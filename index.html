@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<meta name="theme-color" id="meta-theme-color" content="#f4f1ea" />
+<meta name="theme-color" id="meta-theme-color" content="#f4f2ec" />
 <script>document.documentElement.dataset.theme=(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";</script>
 <link rel="icon" href="data:," />
 <title>動了嗎？</title>
@@ -6237,6 +6237,375 @@
     .plan-safety-body .safety-groups{margin-top:0}
     .plan-safety-body .safety-result{grid-column:1/-1}
   }
+
+  /* ============================================================
+     設計系統定版（2026-12-13 視覺優化）
+     醜點診斷：整頁被模式色染色發濁、課表三塊平板色磚、按鈕扁平
+     膠囊、標題層級弱、首頁上下大片空白、槓片顏色濁＋勾選徽章變形、
+     箭頭白團、底部導覽黑磚。
+     解法：一套中性底（暖瓷白／近黑藍灰）全模式共用，模式色只做
+     強調且統一降飽和色票；8pt 間距節奏；卡片髮絲邊＋雙層柔影＋
+     頂部微高光；主按鈕深色漸層＋同色柔影；槓片橡膠霧面＋金屬
+     輪轂精修；圖示線條與字重字距統一。原創設計，不抄任何品牌。
+     ============================================================ */
+
+  /* ---- 色票：中性底共用，模式色只當強調 ---- */
+  html[data-theme="light"] body{
+    --bg:#f4f2ec; --panel:#fffefa; --panel2:#edeae1;
+    --ink:#1c1d1f; --muted:#706d63; --line:#e1ddd1;
+    --warn:#c2452d; --warn-soft:#f9e8e2; --stage:#15181d;
+    --radius:20px;
+    --shadow-sm:0 1px 2px rgba(28,26,20,.04),0 6px 18px rgba(28,26,20,.06);
+    --shadow-md:0 2px 5px rgba(28,26,20,.05),0 18px 40px rgba(28,26,20,.10);
+    --shadow-lg:0 6px 14px rgba(28,26,20,.07),0 32px 64px rgba(28,26,20,.15);
+    --hairline:color-mix(in srgb,var(--line) 88%,transparent);
+    --glass:color-mix(in srgb,var(--panel) 84%,transparent);
+  }
+  html[data-theme="dark"] body{
+    --bg:#0e1116; --panel:#171c24; --panel2:#202834;
+    --ink:#eef1f5; --muted:#9aa4b1; --line:#2b333f;
+    --warn:#e88a6d; --warn-soft:#37221b; --stage:#0a0d11;
+    --radius:20px;
+    --shadow-sm:0 1px 2px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.32);
+    --shadow-md:0 2px 6px rgba(0,0,0,.4),0 18px 42px rgba(0,0,0,.45);
+    --shadow-lg:0 8px 16px rgba(0,0,0,.45),0 34px 68px rgba(0,0,0,.55);
+    --hairline:rgba(255,255,255,.09);
+    --glass:color-mix(in srgb,var(--panel) 80%,transparent);
+  }
+  /* 模式強調色（降飽和統一色票，日間） */
+  html[data-theme="light"] body[data-mode="general"]{
+    --accent:#3d5f83; --accent-bright:#52779c; --accent-soft:#e3eaf1;
+    --accent-ink:#ffffff; --gold:#8a9cae;
+    --mode-deep:#24384f; --mode-on-deep:#e9eff6}
+  html[data-theme="light"] body[data-mode="senior"]{
+    --accent:#4a7156; --accent-bright:#5f8a6c; --accent-soft:#e4ede2;
+    --accent-ink:#ffffff; --gold:#a08c5f;
+    --mode-deep:#2e4a38; --mode-on-deep:#ecf3e8}
+  html[data-theme="light"] body[data-mode="custom"]{
+    --accent:#94463a; --accent-bright:#ac5a4b; --accent-soft:#f3e4de;
+    --accent-ink:#ffffff; --gold:#a8875a;
+    --mode-deep:#5f2c24; --mode-on-deep:#f8ece5}
+  html[data-theme="light"] body[data-mode="assess"]{
+    --accent:#8f6f27; --accent-bright:#a8842f; --accent-soft:#f4ecd4;
+    --accent-ink:#ffffff; --gold:#a8875a;
+    --mode-deep:#55420f; --mode-on-deep:#f7efdb}
+  html[data-theme="light"] body[data-mode="office"]{
+    --accent:#6e675a; --accent-bright:#877f6e; --accent-soft:#eeece4;
+    --accent-ink:#ffffff; --gold:#a49a84;
+    --mode-deep:#3d3a33; --mode-on-deep:#f4f1e8}
+  html[data-theme="light"] body[data-mode="mind"]{
+    --accent:#67547f; --accent-bright:#7f6b99; --accent-soft:#ebe5f2;
+    --accent-ink:#ffffff; --gold:#a98d5f;
+    --mode-deep:#46375e; --mode-on-deep:#f3edfa}
+  /* 模式強調色（夜間：提亮但不螢光） */
+  html[data-theme="dark"] body[data-mode="general"]{
+    --accent:#93b4d4; --accent-bright:#a9c6e0; --accent-soft:#22344a;
+    --accent-ink:#12202f; --gold:#b9c9d8;
+    --mode-deep:#24384f; --mode-on-deep:#e9eff6}
+  html[data-theme="dark"] body[data-mode="senior"]{
+    --accent:#9cc2a4; --accent-bright:#b2d2b6; --accent-soft:#26392c;
+    --accent-ink:#14241a; --gold:#c9b586;
+    --mode-deep:#2e4a38; --mode-on-deep:#ecf3e8}
+  html[data-theme="dark"] body[data-mode="custom"]{
+    --accent:#d69a88; --accent-bright:#e2b09e; --accent-soft:#3d2822;
+    --accent-ink:#2c1712; --gold:#d3ba8d;
+    --mode-deep:#5f2c24; --mode-on-deep:#f8ece5}
+  html[data-theme="dark"] body[data-mode="assess"]{
+    --accent:#dec078; --accent-bright:#ead08e; --accent-soft:#3a3013;
+    --accent-ink:#2e2708; --gold:#d3ba8d;
+    --mode-deep:#55420f; --mode-on-deep:#f7efdb}
+  html[data-theme="dark"] body[data-mode="office"]{
+    --accent:#d3cab8; --accent-bright:#e2dac8; --accent-soft:#2e2c26;
+    --accent-ink:#2b2924; --gold:#c9c0ab;
+    --mode-deep:#3d3a33; --mode-on-deep:#f4f1e8}
+  html[data-theme="dark"] body[data-mode="mind"]{
+    --accent:#bda9d6; --accent-bright:#cfbfe4; --accent-soft:#322845;
+    --accent-ink:#241a36; --gold:#d8c08d;
+    --mode-deep:#46375e; --mode-on-deep:#f3edfa}
+
+  /* ---- 背景：中性底＋頂部一抹模式色光暈，不再整頁染色 ---- */
+  body{background:
+    radial-gradient(110% 52% at 50% -12%,
+      color-mix(in srgb,var(--accent-soft) 62%,transparent),transparent 64%),
+    radial-gradient(80% 42% at 50% 112%,
+      color-mix(in srgb,var(--accent-soft) 34%,transparent),transparent 62%),
+    var(--bg)}
+
+  /* ---- 字體層級：字重＋字距拉開，不靠放大容器 ---- */
+  .page-head h2{font-size:clamp(27px,4.8dvh,40px);font-weight:800;
+    letter-spacing:.015em;line-height:1.18}
+  .plan-head h2,body.senior .plan-head h2{
+    font-size:clamp(31px,8.8vw,40px);font-weight:800;letter-spacing:.015em}
+  .app-top .kicker{color:var(--muted);font-weight:800;font-size:.78em;
+    letter-spacing:.16em}
+  .app-top .ttl{font-weight:800;letter-spacing:.03em}
+  .builder .glabel,.glabel{font-weight:800;letter-spacing:.03em}
+  .num,.plan-metric b,.today-metric b,.stat .v{
+    font-family:"Archivo","Noto Sans TC",sans-serif;font-weight:700;
+    letter-spacing:-.01em}
+  .plan-metric b{font-size:clamp(28px,7.4vw,36px)}
+  .plan-metric small{color:var(--muted);font-weight:700;letter-spacing:.08em}
+
+  /* ---- 頂欄：玻璃膠囊 ---- */
+  .top-action,#theme-toggle,#font-toggle{
+    background:var(--glass);border:1px solid var(--hairline);
+    box-shadow:var(--shadow-sm);
+    backdrop-filter:blur(12px) saturate(1.3);
+    -webkit-backdrop-filter:blur(12px) saturate(1.3);
+    font-weight:800;letter-spacing:.03em}
+  .progress-track{height:4px;background:color-mix(in srgb,var(--line) 70%,transparent)}
+  .progress-track i{background:linear-gradient(90deg,var(--accent),var(--accent-bright))}
+
+  /* ---- 卡片：髮絲邊＋柔影＋頂部微高光，圓角統一 20 ---- */
+  .card,.ex-card,.fold,.quality-panel,.framework,.plan-safety,
+  .consult-slider,.menu-list button,.menu-list .menu-row,
+  .weekly-day,.stat,.plan-item,.detail-right{
+    border:1px solid var(--hairline);border-radius:20px;
+    box-shadow:var(--shadow-sm),
+      inset 0 1px 0 color-mix(in srgb,#fff 60%,transparent)}
+  html[data-theme="dark"] .card,html[data-theme="dark"] .ex-card,
+  html[data-theme="dark"] .fold,html[data-theme="dark"] .quality-panel,
+  html[data-theme="dark"] .plan-safety,html[data-theme="dark"] .consult-slider,
+  html[data-theme="dark"] .menu-list button,html[data-theme="dark"] .stat,
+  html[data-theme="dark"] .plan-item{
+    box-shadow:var(--shadow-sm),inset 0 1px 0 rgba(255,255,255,.07)}
+  .stat,.weekly-day{background:var(--panel)}
+  .stat .k{letter-spacing:.08em}
+
+  /* ---- 選項卡：白卡＋圖示軟圓，選中深色漸層 ---- */
+  .chip{border:1px solid var(--hairline);border-radius:18px;
+    background:linear-gradient(165deg,var(--panel),
+      color-mix(in srgb,var(--panel) 88%,var(--panel2)));
+    box-shadow:var(--shadow-sm),
+      inset 0 1px 0 color-mix(in srgb,#fff 60%,transparent);
+    font-weight:700;letter-spacing:.02em}
+  html[data-theme="dark"] .chip{
+    box-shadow:var(--shadow-sm),inset 0 1px 0 rgba(255,255,255,.07)}
+  .chip .chip-ic{background:var(--accent-soft);color:var(--accent);
+    border-radius:50%}
+  .chip[aria-pressed="true"]:not([data-group="intensity"]):not([data-group="limits"]){
+    background-image:linear-gradient(155deg,
+      color-mix(in srgb,var(--mode-deep) 72%,var(--accent)),var(--mode-deep));
+    background-color:var(--mode-deep);border-color:transparent;
+    color:var(--mode-on-deep);
+    box-shadow:0 14px 30px color-mix(in srgb,var(--mode-deep) 34%,transparent),
+      inset 0 1px 0 rgba(255,255,255,.22)}
+  .chip[aria-pressed="true"] .chip-ic{
+    background:rgba(255,255,255,.16);color:var(--mode-on-deep)}
+
+  /* ---- 主按鈕：深色漸層＋同色柔影＋微高光，圓角 18 不再俗膠囊 ---- */
+  .btn.primary,.consult-nav .nav-btn.primary,#start-plan,.ts-start,
+  #safety-sheet-close{
+    border-radius:18px;border:0;font-weight:800;letter-spacing:.05em;
+    background-image:linear-gradient(160deg,
+      color-mix(in srgb,var(--accent) 82%,#fff 6%),var(--accent) 52%,
+      color-mix(in srgb,var(--mode-deep) 78%,var(--accent)));
+    background-color:var(--accent);color:#fff;
+    box-shadow:0 16px 34px color-mix(in srgb,var(--accent) 36%,transparent),
+      inset 0 1px 0 rgba(255,255,255,.30),
+      inset 0 -1px 0 rgba(0,0,0,.18)}
+  html[data-theme="dark"] .btn.primary,
+  html[data-theme="dark"] .consult-nav .nav-btn.primary,
+  html[data-theme="dark"] #start-plan,html[data-theme="dark"] .ts-start{
+    color:var(--accent-ink)}
+  .consult-nav .nav-btn{border-radius:18px;border:1px solid var(--hairline);
+    background:var(--glass);box-shadow:var(--shadow-sm);font-weight:800;
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+  .btn{border-radius:18px;border:1px solid var(--hairline);
+    background:var(--panel);box-shadow:var(--shadow-sm);font-weight:800}
+
+  /* ---- 課表三塊：深色漸層磚＋霜面圖示圓＋髮絲高光 ---- */
+  .macro-head,.seg-head{
+    background-image:linear-gradient(155deg,
+      color-mix(in srgb,var(--mode-deep) 76%,var(--accent)) 0%,
+      var(--mode-deep) 58%,
+      color-mix(in srgb,var(--mode-deep) 82%,#000) 100%);
+    background-color:var(--mode-deep);color:var(--mode-on-deep);
+    border:1px solid color-mix(in srgb,#fff 14%,transparent);
+    border-radius:20px;
+    box-shadow:0 16px 34px color-mix(in srgb,var(--mode-deep) 30%,transparent),
+      inset 0 1px 0 rgba(255,255,255,.20),
+      inset 0 -12px 24px rgba(0,0,0,.16)}
+  .macro-head b,.seg-head b{font-weight:800;letter-spacing:.05em}
+  .macro-ic{background:rgba(255,255,255,.13);border-radius:50%;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.28),
+      inset 0 0 0 1px rgba(255,255,255,.14);color:var(--mode-on-deep)}
+  .macro-head .seg-sum,.seg-head .seg-sum{
+    color:color-mix(in srgb,var(--mode-on-deep) 66%,transparent);
+    font-family:"Archivo","Noto Sans TC",sans-serif;font-weight:600;
+    letter-spacing:.04em}
+  .plan-goals{background:var(--accent-soft);color:var(--accent);
+    border:1px solid color-mix(in srgb,var(--accent) 22%,transparent);
+    font-weight:800;letter-spacing:.02em}
+  .plan-weight-chip{background:var(--glass);border:1px solid var(--hairline);
+    box-shadow:var(--shadow-sm)}
+
+  /* ---- 底部導覽：浮動玻璃列 ---- */
+  .hub-nav{background:var(--glass);border:1px solid var(--hairline);
+    border-radius:24px;padding:6px;gap:4px;
+    box-shadow:var(--shadow-md);
+    backdrop-filter:blur(18px) saturate(1.4);
+    -webkit-backdrop-filter:blur(18px) saturate(1.4)}
+  .hub-nav button{border-radius:18px;color:var(--muted);font-weight:800;
+    letter-spacing:.03em}
+  .hub-nav button[aria-pressed="true"]{color:var(--accent);
+    background:var(--accent-soft);border-radius:18px;
+    box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 55%,transparent)}
+  html[data-theme="dark"] .hub-nav button[aria-pressed="true"]{
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.10)}
+
+  /* ---- 首頁：標題放大、舞台光暈＋同心細環填滿空白 ---- */
+  .plate-title{font-size:clamp(38px,10vw,48px);font-weight:900;
+    letter-spacing:.09em;text-indent:.09em;line-height:1.12}
+  .plate-title::after{width:52px;height:4px;margin-top:14px;
+    background:linear-gradient(90deg,var(--accent),var(--accent-bright))}
+  body.big-text .plate-title{font-size:clamp(44px,11.5vw,64px)}
+  .plate-stage{aspect-ratio:100/80;
+    width:min(100vw,960px,calc((100dvh - 205px)/.80))}
+  .plate-stage::before{content:"";position:absolute;left:50%;top:50%;
+    width:88cqw;height:88cqw;transform:translate(-50%,-50%);
+    border-radius:50%;pointer-events:none;
+    background:
+      radial-gradient(circle closest-side,transparent 0 71%,
+        color-mix(in srgb,var(--accent) 16%,transparent) 71.4% 71.9%,
+        transparent 72.3% 83%,
+        color-mix(in srgb,var(--accent) 10%,transparent) 83.4% 83.8%,
+        transparent 84.2%),
+      radial-gradient(circle closest-side,
+        color-mix(in srgb,var(--accent-soft) 88%,transparent) 0%,
+        transparent 72%)}
+  .plate-stage::after{content:"";position:absolute;left:50%;top:calc(50% + 31cqw);
+    width:52cqw;height:7cqw;transform:translateX(-50%);
+    border-radius:50%;pointer-events:none;
+    background:radial-gradient(ellipse closest-side,
+      rgba(20,22,26,.20),transparent 72%);filter:blur(2px)}
+  html[data-theme="dark"] .plate-stage::after{
+    background:radial-gradient(ellipse closest-side,
+      rgba(0,0,0,.55),transparent 72%)}
+  @media(max-height:560px){
+    .plate-stage{width:min(100vw,960px,calc((100dvh - 185px)/.80))}}
+
+  /* ---- 槓片色票精修：降飽和、加深、統一金屬 ---- */
+  .plate-hole.mc-general{--q1:#3d5f83;--q2:#24384f;--metal:#b9c9d8;
+    --glow:rgba(93,133,170,.55)}
+  .plate-hole.mc-senior{--q1:#4a7156;--q2:#2e4a38;--metal:#c9b586;
+    --glow:rgba(95,138,108,.55)}
+  .plate-hole.mc-custom{--q1:#94463a;--q2:#5f2c24;--metal:#c9b586;
+    --glow:rgba(172,90,75,.55)}
+  .plate-hole.mc-assess{--q1:#c7a64a;--q2:#96762a;--metal:#8a742f;
+    --glow:rgba(199,166,74,.6)}
+  .plate-hole.mc-office{--q1:#f0ece1;--q2:#d2cbb8;--metal:#a49a84;
+    --glow:rgba(210,203,184,.7)}
+  /* 橡膠霧面：斜光收斂、細紋更細、厚邊側壁加深 */
+  .plate-hole .hole-inner{
+    background:
+      linear-gradient(140deg,rgba(255,255,255,.13),rgba(255,255,255,0) 44%,
+        rgba(0,0,0,.20) 100%),
+      repeating-radial-gradient(circle at 50% 50%,
+        rgba(255,255,255,.018) 0 .13cqw,rgba(0,0,0,.02) .13cqw .27cqw),
+      radial-gradient(circle at 50% 30%,
+        color-mix(in srgb,var(--q1) 92%,#fff 8%),var(--q1) 54%,var(--q2) 100%);
+    box-shadow:inset 0 0 0 .5cqw rgba(16,18,20,.6),
+      inset 0 0 0 .95cqw color-mix(in srgb,var(--metal) 72%,transparent),
+      inset 0 0 0 2.1cqw rgba(0,0,0,.14),
+      inset 0 1.8cqw 2.4cqw rgba(255,255,255,.16),
+      inset 0 -3.2cqw 4cqw rgba(0,0,0,.5),
+      inset 2.4cqw 0 3.4cqw rgba(0,0,0,.14),
+      inset -2.4cqw 0 3.4cqw rgba(255,255,255,.05),
+      0 2.2cqw 4.2cqw rgba(18,20,24,.34)}
+  .plate-hole[aria-pressed="true"] .hole-inner{
+    box-shadow:inset 0 0 0 .5cqw rgba(16,18,20,.55),
+      inset 0 0 0 1.05cqw color-mix(in srgb,var(--metal) 92%,#fff),
+      inset 0 0 0 2.1cqw rgba(0,0,0,.12),
+      inset 0 1.8cqw 2.4cqw rgba(255,255,255,.19),
+      inset 0 -3.2cqw 4cqw rgba(0,0,0,.44),
+      inset 2.4cqw 0 3.4cqw rgba(0,0,0,.11),
+      0 0 7cqw var(--glow),0 2.8cqw 5cqw rgba(18,20,24,.42)}
+  /* 金屬輪轂：拉絲反光＋深軸孔 */
+  .plate-hub{
+    background:
+      radial-gradient(circle at 50% 50%,#060809 0 24%,#20262b 25% 31%,
+        rgba(0,0,0,0) 32%),
+      conic-gradient(from 205deg,rgba(255,255,255,.42),rgba(255,255,255,0) 22%,
+        rgba(0,0,0,.24) 50%,rgba(255,255,255,0) 75%,rgba(255,255,255,.3)),
+      radial-gradient(circle at 42% 32%,#eef2f4 0%,#bcc6cc 40%,
+        #8d979e 72%,#565f66 100%);
+    box-shadow:0 0 0 .6cqw rgba(14,16,18,.55),
+      inset 0 0 0 .38cqw rgba(48,56,62,.6),
+      inset 0 .8cqw 1.2cqw rgba(255,255,255,.6),
+      inset 0 -1cqw 1.4cqw rgba(0,0,0,.42),
+      0 .4cqw .8cqw rgba(0,0,0,.34)}
+  /* 勾選徽章：正圓深玻璃＋金邊（修橢圓變形） */
+  .plate-hole .mc-check{width:7cqw;height:7cqw;min-height:0;aspect-ratio:1;
+    border-radius:50%;top:5.5%;right:5.5%;
+    background:rgba(18,20,24,.72);color:#f0d9a0;
+    border:.4cqw solid rgba(240,217,160,.9);
+    box-shadow:0 .5cqw 1.2cqw rgba(0,0,0,.35),
+      inset 0 1px 0 rgba(255,255,255,.25);
+    backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+  /* 左右箭頭：小玻璃圓，不再白團壓輪轂 */
+  .plate-step{width:clamp(42px,8.4cqw,56px);height:clamp(42px,8.4cqw,56px);
+    background:var(--glass);border:1px solid var(--hairline);
+    box-shadow:var(--shadow-md);color:var(--ink);
+    backdrop-filter:blur(12px) saturate(1.3);
+    -webkit-backdrop-filter:blur(12px) saturate(1.3)}
+  .plate-step svg{width:48%;height:48%}
+  .plate-dots{gap:8px;margin-top:14px}
+  .plate-dots i{width:7px;height:7px;
+    background:color-mix(in srgb,var(--muted) 42%,transparent)}
+  .plate-dots i.on{width:26px;height:7px;
+    background:linear-gradient(90deg,var(--accent),var(--accent-bright))}
+
+  /* ---- 安全確認彈窗：大圓角＋深影 ---- */
+  .safety-sheet-card{border-radius:28px;border:1px solid var(--hairline);
+    box-shadow:var(--shadow-lg)}
+
+  /* ---- 運動／詳情舞台 ---- */
+  .stage,.demo-box,.coach-panel{border-radius:24px;
+    box-shadow:var(--shadow-md),inset 0 0 0 1px rgba(255,255,255,.08)}
+  .feedback{border-radius:18px;border:1px solid
+    color-mix(in srgb,var(--accent) 24%,transparent)}
+  .mini-stat{background:var(--panel);border:1px solid var(--hairline);
+    border-radius:16px;box-shadow:var(--shadow-sm)}
+  input[type="text"],input[type="number"]{border-radius:14px;
+    border:1px solid var(--hairline);background:var(--panel)}
+  .tag,.phase-tag,.domain-tag,.guide-chip,.posture-tag{
+    letter-spacing:.03em;font-weight:800}
+  .today-rail{border-radius:24px;border:1px solid
+    color-mix(in srgb,#fff 14%,transparent);
+    background-image:linear-gradient(160deg,
+      color-mix(in srgb,var(--mode-deep) 74%,var(--accent)),
+      var(--mode-deep) 62%,
+      color-mix(in srgb,var(--mode-deep) 84%,#000));
+    box-shadow:0 28px 56px color-mix(in srgb,var(--mode-deep) 36%,transparent),
+      inset 0 1px 0 rgba(255,255,255,.20)}
+
+  /* ---- 間距節奏：8pt 系統收斂 ---- */
+  .page-body{gap:12px}
+  .chips{gap:10px}
+  .plan-list{gap:10px}
+  .consult-nav{gap:10px}
+  @media(max-width:759px){
+    .page-body{gap:10px}
+    .chips{gap:8px}
+    .plan-list{gap:8px}
+  }
+
+  /* 設計定版修正：標題不裁切、徽章正圓置中、開始鈕圓角、舞台填滿 */
+  .plate-title{line-height:1.3;padding-top:.16em;overflow:visible;
+    letter-spacing:.06em;text-indent:.06em}
+  .crest-col{overflow:visible}
+  .plate-hole .mc-check{padding:0;display:grid;place-items:center;
+    font-size:3.6cqw;line-height:1;text-align:center}
+  body.big-text .plate-hole .mc-check{font-size:4.2cqw}
+  body[data-page="welcome"] #consult-next{border-radius:20px}
+  .plate-stage{aspect-ratio:100/86;
+    width:min(100vw,960px,calc((100dvh - 195px)/.86))}
+  @media(max-height:560px){
+    .plate-stage{width:min(100vw,960px,calc((100dvh - 175px)/.86))}}
+
+  .plate-title{flex:none;font-weight:900}
+  .plate-stage,.plate-dots{flex:none}
 </style>
 </head>
 <body data-mode="general">
@@ -20905,7 +21274,7 @@ function setTheme(t){
   if(tt){ tt.setAttribute("aria-pressed",state.theme==="dark"?"true":"false");
     tt.setAttribute("aria-label",state.theme==="dark"?"切換日間模式":"切換夜間模式"); }
   var m=$("meta-theme-color");
-  if(m) m.setAttribute("content",state.theme==="dark"?"#080a09":"#f4f1ea");
+  if(m) m.setAttribute("content",state.theme==="dark"?"#0e1116":"#f4f2ec");
 }
 function setBigText(on){
   state.bigText=!!on;
