@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<meta name="theme-color" id="meta-theme-color" content="#fafbfa" />
+<meta name="theme-color" id="meta-theme-color" content="#f4f1ea" />
 <script>document.documentElement.dataset.theme=(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";</script>
 <link rel="icon" href="data:," />
 <title>動了嗎？</title>
@@ -3250,11 +3250,11 @@
      諮詢／課表／動作庫／本週／紀錄／更多共用同一組主題變數：
      背景微 tint、強調色、選中態與主按鈕漸層、段落標題、底部導覽都跟著象限走。 */
   body[data-mode="general"]{--bg:#f6f1ee;--panel:#fffaf7;--panel2:#f0e2dc;--ink:#2a1712;
-    --muted:#7a5c52;--line:#e3cec4;--accent:#8e3b34;--accent-bright:#b35448;
+    --muted:#7a5c52;--line:#e3cec4;--accent:#8e3b34;--accent-bright:#a34a3e;
     --accent-soft:#f3e3da;--accent-ink:#fff7f0;--gold:#a87f35;--stage:#241110;
     --mode-deep:#5f211c;--mode-on-deep:#f8ead9}
   body[data-mode="senior"]{--bg:#f2f4ec;--panel:#fbfcf7;--panel2:#e6ebdd;--ink:#1e2a1f;
-    --muted:#5d6f5e;--line:#d3ddc8;--accent:#47624c;--accent-bright:#6d8a6f;
+    --muted:#5d6f5e;--line:#d3ddc8;--accent:#47624c;--accent-bright:#5d7a5f;
     --accent-soft:#e6ebdd;--accent-ink:#f7fbf2;--gold:#9a7a4a;--stage:#16211a;
     --mode-deep:#304737;--mode-on-deep:#eef3e2}
   body[data-mode="custom"]{--bg:#eef1f5;--panel:#fbfcfe;--panel2:#e2e7ee;--ink:#18222e;
@@ -3266,7 +3266,7 @@
     --accent-soft:#eae4f0;--accent-ink:#faf6ff;--gold:#a87f35;--stage:#1d1429;
     --mode-deep:#3f2f55;--mode-on-deep:#f1e9fa}
   body[data-mode="office"]{--bg:#f5f1e8;--panel:#fffdf7;--panel2:#efe6d2;--ink:#2b2110;
-    --muted:#77683f;--line:#e0d2ae;--accent:#8a6d3f;--accent-bright:#b98f4a;
+    --muted:#77683f;--line:#e0d2ae;--accent:#7d6234;--accent-bright:#96763c;
     --accent-soft:#f3ead6;--accent-ink:#fffaf0;--gold:#a87f35;--stage:#211a0e;
     --mode-deep:#54452c;--mode-on-deep:#f8efdb}
   @media (prefers-color-scheme:dark){
@@ -4121,8 +4121,8 @@
   html[data-theme="light"],html[data-theme="light"] body[data-mode="general"],
   html[data-theme="light"] body[data-mode="senior"],html[data-theme="light"] body[data-mode="custom"],
   html[data-theme="light"] body[data-mode="assess"],html[data-theme="light"] body[data-mode="office"]{
-    --bg:#fafbfa;--panel:#ffffff;--panel2:#edf1ee;--ink:#161c18;--muted:#5b6a60;
-    --line:#d8e0da;--accent:#177a52;--accent-bright:#1f9d68;--accent-soft:#e0efe6;
+    --bg:#f4f1ea;--panel:#fffdf8;--panel2:#eae7db;--ink:#1d2019;--muted:#5f6457;
+    --line:#ddd6c4;--accent:#177a52;--accent-bright:#1f9d68;--accent-soft:#e0efe6;
     --accent-ink:#ffffff;--gold:#8f8265;--stage:#101613;
     --warn:#c23b22;--warn-soft:#fde9e2;--warn-ink:#ffffff;
     --shadow:0 2px 6px rgba(22,28,24,.05),0 18px 40px rgba(22,28,24,.09);
@@ -4927,6 +4927,34 @@
   #group-sport .chip-main{flex-direction:column;gap:4px}
   #group-sport .chip:last-child{grid-column:auto}
   body.big-text #group-sport .chip{min-height:84px;font-size:.94em;padding:8px 2px}
+  /* 自訂專項：輸入後即時顯示比對結果；選自訂時九格略縮，一頁完整 */
+  .page[data-page="sport"]:has(.custom-sport-row.show) #group-sport .chip{min-height:60px}
+  body.big-text .page[data-page="sport"]:has(.custom-sport-row.show) #group-sport .chip{min-height:66px}
+  .custom-sport-note{display:none;background:var(--accent-soft);border-radius:14px;
+    padding:10px 14px;font-size:.92em;line-height:1.5;color:var(--ink)}
+  .custom-sport-note.show{display:block}
+  .custom-sport-note b{color:var(--accent)}
+  .custom-sport-note .cs-tag{display:inline-block;background:var(--accent);color:var(--accent-ink);
+    border-radius:999px;padding:1px 10px;font-weight:900;font-size:.86em;margin-right:8px;vertical-align:1px}
+  body.big-text .custom-sport-note{font-size:.88em;padding:8px 12px}
+  /* 未知專項三題：一頁三組，選項緊湊完整 */
+  .page[data-page="customsport"] .page-body{gap:8px;justify-content:flex-start}
+  .page[data-page="customsport"] .page-head p{margin:2px 0 0;color:var(--muted);font-weight:700;font-size:.94em}
+  .cs-q .glabel{margin:0 0 6px}
+  .cs-q .chips{grid-template-columns:repeat(2,1fr);gap:8px}
+  .cs-q-sore .chips{grid-template-columns:repeat(3,1fr)}
+  .cs-q .chip{min-height:48px;padding:8px 12px;justify-content:center;text-align:center}
+  .cs-q .chip-main{justify-content:center}
+  .cs-infer-summary{background:var(--panel2);border-radius:14px;padding:10px 14px;
+    font-size:.92em;line-height:1.5;color:var(--ink)}
+  .cs-infer-summary b{color:var(--accent)}
+  body.big-text .cs-q .chip{min-height:52px;font-size:.94em;padding:8px 6px}
+  body.big-text .page[data-page="customsport"] .page-head p{display:none}
+  @media(max-height:700px){
+    .cs-q .chip{min-height:42px}
+    .page[data-page="customsport"] .page-body{gap:6px}
+    .cs-infer-summary{font-size:.86em;padding:8px 12px}
+  }
   @media(max-width:430px){
     #group-sport .chip{min-height:68px;font-size:.94em}
     body.big-text #group-sport .chip{min-height:76px;font-size:.88em}
@@ -6017,6 +6045,89 @@
     body.big-text .hub-nav button,body.senior.big-text .hub-nav button{
       min-height:40px}
   }
+
+  /* ===== 質感升級：精品運動 app 完成度（原創設計，不抄任何品牌） =====
+     統一節奏：髮絲邊框＋雙層柔影＋頂部高光；字體層級靠字重與字距，
+     不靠放大容器；所有可點元件有按壓回饋與鍵盤焦點環；
+     模式色一路到底，日夜對比維持可讀。 */
+  :root{--ease:cubic-bezier(.32,.72,.24,1);
+    --shadow-sm:0 1px 2px rgba(20,16,12,.05),0 4px 14px rgba(20,16,12,.06);
+    --shadow-md:0 2px 4px rgba(20,16,12,.05),0 14px 34px rgba(20,16,12,.10);
+    --shadow-lg:0 4px 10px rgba(20,16,12,.07),0 26px 56px rgba(20,16,12,.14);
+    --hairline:color-mix(in srgb,var(--line) 82%,transparent)}
+  html[data-theme="dark"]{--shadow-sm:0 1px 2px rgba(0,0,0,.35),0 4px 14px rgba(0,0,0,.30);
+    --shadow-md:0 2px 6px rgba(0,0,0,.35),0 16px 36px rgba(0,0,0,.42);
+    --shadow-lg:0 6px 14px rgba(0,0,0,.40),0 28px 60px rgba(0,0,0,.50)}
+  body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+    letter-spacing:.01em}
+  h1,h2,h3,.page-head h2{letter-spacing:-.015em}
+  .num,.today-num,.stat .v,.stepper .val{font-variant-numeric:tabular-nums;
+    letter-spacing:-.01em}
+  ::selection{background:color-mix(in srgb,var(--accent) 30%,transparent)}
+  button{transition:transform .16s var(--ease),box-shadow .22s var(--ease),
+    background-color .2s ease,border-color .2s ease,color .2s ease,opacity .2s ease;
+    -webkit-tap-highlight-color:transparent}
+  button:active{transform:scale(.975)}
+  @media (prefers-reduced-motion:reduce){
+    button{transition:none} button:active{transform:none}}
+  :focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 65%,transparent);
+    outline-offset:2px;border-radius:10px}
+  .card,.ex-card,.fold,.quality-panel,.framework{
+    border-color:var(--hairline);box-shadow:var(--shadow-sm),inset 0 1px 0
+    color-mix(in srgb,#fff 55%,transparent)}
+  html[data-theme="dark"] .card,html[data-theme="dark"] .ex-card,
+  html[data-theme="dark"] .fold,html[data-theme="dark"] .quality-panel{
+    box-shadow:var(--shadow-sm),inset 0 1px 0 rgba(255,255,255,.06)}
+  @media (hover:hover){
+    .ex-card:hover,.menu-list button:hover{box-shadow:var(--shadow-md);
+      transform:translateY(-1px)}
+    .chip:hover{box-shadow:var(--shadow-sm)}
+    .btn.primary:hover,#start-plan:hover,.consult-nav .nav-btn.primary:hover{
+      filter:brightness(1.05)}
+  }
+  .btn.primary,#start-plan,.consult-nav .nav-btn.primary,.ts-start{
+    box-shadow:0 10px 26px color-mix(in srgb,var(--accent) 36%,transparent),
+      inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(0,0,0,.14);
+    letter-spacing:.04em}
+  .btn.primary:active,#start-plan:active{transform:scale(.98);
+    box-shadow:0 4px 14px color-mix(in srgb,var(--accent) 32%,transparent),
+      inset 0 1px 0 rgba(255,255,255,.22)}
+  .chip{border-color:var(--hairline);box-shadow:inset 0 1px 0
+    color-mix(in srgb,#fff 45%,transparent)}
+  .chip[aria-pressed="true"]{box-shadow:0 8px 20px
+    color-mix(in srgb,var(--accent) 30%,transparent),
+    inset 0 1px 0 rgba(255,255,255,.26)}
+  .plan-item{border-color:var(--hairline);box-shadow:var(--shadow-sm)}
+  .seg-head{box-shadow:0 12px 28px color-mix(in srgb,var(--mode-deep) 34%,transparent),
+    inset 0 1px 0 rgba(255,255,255,.16)}
+  .today-rail{box-shadow:var(--shadow-lg),inset 0 1px 0 rgba(255,255,255,.18)}
+  .hub-nav{box-shadow:0 -6px 28px rgba(20,16,12,.10);
+    backdrop-filter:blur(14px) saturate(1.25);
+    -webkit-backdrop-filter:blur(14px) saturate(1.25)}
+  html[data-theme="dark"] .hub-nav{box-shadow:0 -6px 28px rgba(0,0,0,.45)}
+  .hub-nav button{transition:transform .16s var(--ease),background-color .2s ease,
+    color .2s ease}
+  .hub-nav button[aria-pressed="true"]{box-shadow:inset 0 1px 0
+    color-mix(in srgb,#fff 40%,transparent),var(--shadow-sm)}
+  .guide-chip,.posture-tag,.tag,.phase-tag,.domain-tag{letter-spacing:.02em}
+  .tag.i-midhigh{background:color-mix(in srgb,var(--warn) 16%,var(--panel));
+    color:color-mix(in srgb,var(--warn) 78%,var(--ink))}
+  .app-top-actions{display:flex;align-items:center;gap:8px;flex:none}
+  #theme-toggle{width:40px;height:40px;min-height:40px;flex:none}
+  #theme-toggle svg{width:19px;height:19px}
+  body.big-text #theme-toggle,body.senior #theme-toggle{
+    width:44px;height:44px;min-height:44px}
+  .demo-box,.coach-panel,.stage,.avatar-preview,.rest-coach{
+    box-shadow:var(--shadow-md),inset 0 0 0 1px rgba(255,255,255,.07)}
+  input[type="text"],input[type="number"]{transition:border-color .2s ease,
+    box-shadow .2s ease}
+  input[type="text"]:focus,input[type="number"]:focus{outline:none;
+    border-color:var(--accent);
+    box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 24%,transparent)}
+  .fold-head,.plan-main{-webkit-tap-highlight-color:transparent}
+  .fold-chev,.plan-chev,.seg-chev{transition:transform .28s var(--ease)}
+  .screen.active{animation:in .32s var(--ease)}
+  @media (prefers-reduced-motion:reduce){.screen.active{animation:none}}
 </style>
 </head>
 <body data-mode="general">
@@ -6026,7 +6137,7 @@
   <section class="screen active" id="screen-home">
     <div class="app-top">
       <div><div class="kicker" id="top-kicker">1 / 6</div><div class="ttl" id="top-title">動了嗎？</div></div>
-      <div class="app-top-actions"><button class="top-action" id="top-action">看今日課表</button></div>
+      <div class="app-top-actions"><button id="theme-toggle" type="button" aria-label="切換夜間模式" aria-pressed="false" title="日間／夜間"><svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg><svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.2 5.2l1.7 1.7M17.1 17.1l1.7 1.7M18.8 5.2l-1.7 1.7M6.9 17.1l-1.7 1.7"/></svg></button><button class="top-action" id="top-action">看今日課表</button></div>
     </div>
     <div class="progress-track" id="progress-track"><i id="progress-fill"></i></div>
 
@@ -6195,8 +6306,21 @@
           <div class="hide-label" id="group-sport"></div>
           <div class="custom-sport-row" id="custom-sport-row">
             <label for="custom-sport-name" style="font-weight:700">你的專項</label>
-            <input id="custom-sport-name" type="text" maxlength="20" placeholder="例如：射箭、攀岩、排球">
+            <input id="custom-sport-name" type="text" maxlength="20" placeholder="例如：排球、攀岩、手球、衝浪">
           </div>
+          <div class="custom-sport-note" id="custom-sport-note" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <!-- 2b 未知自訂專項：三個快速問題推斷需求 -->
+      <div class="page" data-page="customsport">
+        <div class="page-body">
+          <div class="page-head"><h2 id="customsport-title">這個專項怎麼動？</h2>
+            <p>不在內建清單，答三題就依你的動作模式排課。</p></div>
+          <div id="group-cs-pattern" class="cs-q"></div>
+          <div id="group-cs-rhythm" class="cs-q"></div>
+          <div id="group-cs-sore" class="cs-q cs-q-sore"></div>
+          <div class="cs-infer-summary" id="cs-infer-summary" role="status" aria-live="polite"></div>
         </div>
       </div>
 
@@ -6982,8 +7106,8 @@ var EXERCISES = [
   { id:"squat", name:"深蹲", met:5.0, unit:"次", target:12, step:2, secPerRep:3.5,
     level:"中強度", muscle:"大腿、臀部",
     desc:"下肢力量的基本動作。相機量測膝關節角度，蹲得夠深、站得夠直才算一次。",
-    cues:["雙腳與肩同寬，腳尖微微朝外","臀部往後坐，像要坐到一張矮椅子","膝蓋方向與腳尖一致，不要向內夾","蹲到大腿接近水平，再用腳跟推地站直"],
-    note:"膝蓋不舒服就蹲淺一點，或改做椅子深蹲。背部保持挺直，不要駝背。",
+    cues:["雙腳與肩同寬，腳尖微微朝外","臀部往後坐，像要坐到一張矮椅子","膝蓋方向與腳尖一致，不要向內夾","蹲到大腿接近水平，再用全腳掌推地站直"],
+    note:"膝蓋不舒服就蹲淺一點，或改做椅子深蹲。軀幹打直、不要圓背，腳跟全程踩穩。",
     metric:"膝關節角度", seniorOk:true },
   { id:"chair", name:"椅子深蹲", met:3.5, unit:"次", target:10, step:2, secPerRep:4,
     level:"低強度", muscle:"大腿、臀部",
@@ -7007,7 +7131,7 @@ var EXERCISES = [
     level:"高強度", muscle:"全身、心肺",
     desc:"跳起時手腳打開、落地收回。相機同時觀察雙手是否舉過頭、雙腳是否張開。",
     cues:["站直，雙手放身體兩側","跳起，雙腳打開、雙手舉過頭輕拍","落地時雙腳收回、雙手放下","保持節奏，落地膝蓋微彎緩衝"],
-    note:"衝擊較大，膝蓋或腰部不舒服，或高齡者，建議改做站姿抬膝。",
+    note:"衝擊較大，膝蓋、腰部或肩部不舒服，或銀髮族群，建議改做站姿抬膝。",
     metric:"手腳張開幅度", seniorOk:false },
   { id:"plank", name:"棒式", met:3.3, unit:"秒", target:30, step:10, secPerRep:1,
     level:"中強度", muscle:"核心、肩膀",
@@ -7100,15 +7224,15 @@ var EXERCISES = [
     note:"膝蓋不舒服時縮小幅度或扶著椅子。",
     metric:"動作幅度", seniorOk:false },
   { id:"bulgarian", name:"保加利亞分腿蹲", met:5.5, unit:"次", target:8, step:2, secPerRep:4,
-    level:"高強度", muscle:"股四頭、臀部、單腳力量", domain:"單腳蹲",
+    level:"中高強度", muscle:"股四頭、臀部、單腳力量", domain:"單腳蹲",
     desc:"後腳抬高放在椅面上，前腳單腳蹲。相機量測前腳膝關節角度，平衡要自己留意。",
     cues:["後腳腳背放椅面，前腳往前站", "身體直上直下蹲，軀幹微前傾", "前腳膝蓋對齊腳尖", "推地站直，左右腳交替"],
     note:"強度高，膝蓋不適或平衡不佳先做分腿蹲。",
     metric:"動作幅度", seniorOk:false },
   { id:"wallsit", name:"靠牆靜蹲", met:3.5, unit:"秒", target:30, step:10, secPerRep:1,
     level:"中強度", muscle:"股四頭等長耐力", domain:"蹲",
-    desc:"背靠牆滑下至大腿接近水平停留。相機觀察膝蓋彎曲幅度，姿勢正確才計時。",
-    cues:["背靠牆，雙腳往前站", "慢慢滑下，大腿接近水平", "膝蓋對齊腳尖，不要向內夾", "撐住呼吸，腿抖就站起來休息"],
+    desc:"背靠牆滑下停留，深度以膝蓋不痛為限；新手與銀髮先淺蹲，不必一開始就到大腿水平。相機觀察膝蓋彎曲幅度，姿勢正確才計時。",
+    cues:["背靠牆，雙腳往前站", "慢慢滑下，先淺蹲、膝蓋不痛再加深", "膝蓋對齊腳尖，不要向內夾", "撐住呼吸，腿抖就站起來休息"],
     note:"膝蓋疼痛就蹲淺一點或停止。",
     metric:"膝蓋彎曲幅度", seniorOk:true },
   { id:"bridgeadv", name:"單腳橋式", met:4.0, unit:"次", target:10, step:2, secPerRep:3.2,
@@ -7130,12 +7254,12 @@ var EXERCISES = [
     note:"椅子要靠牆放穩；肩部疼痛就停。",
     metric:"動作幅度", seniorOk:true },
   { id:"pikepush", name:"派克伏地挺身", met:5.0, unit:"次", target:8, step:2, secPerRep:3.2,
-    level:"高強度", muscle:"肩膀、三頭肌", domain:"推",
+    level:"中高強度", muscle:"肩膀、三頭肌", domain:"推",
     desc:"臀部抬高成倒 V，頭往地面方向推。相機量測手肘角度。",
     cues:["雙手撐地，臀部抬高成倒 V", "手肘彎曲，頭頂往地面靠近", "背部保持平直", "推回手臂打直"],
     note:"肩頸不舒服不要做，改上斜伏地挺身。",
     metric:"動作幅度", seniorOk:false },
-  { id:"shoulderpress", name:"肩上推舉", met:3.5, unit:"次", target:12, step:2, secPerRep:2.5,
+  { id:"shoulderpress", name:"肩上推舉", met:3.0, unit:"次", target:12, step:2, secPerRep:2.5,
     level:"中強度", muscle:"肩膀、三頭肌", domain:"推",
     desc:"雙手持水瓶由肩膀高度往上推直再放下。相機觀察手肘伸直幅度。",
     cues:["雙手持水瓶在肩膀兩側", "往上推到手臂打直，核心收緊", "不要聳肩或後仰借力", "慢慢放回肩膀高度"],
@@ -7146,11 +7270,11 @@ var EXERCISES = [
     desc:"毛巾繞過門把或握住門框，身體後仰再拉回站直。相機觀察手肘彎曲幅度。",
     cues:["握穩毛巾或門框，身體往後傾", "手肘往後拉，肩胛骨往中間收", "身體成一直線，不要塌腰", "慢慢放回手臂伸直"],
     note:"門框與毛巾要牢固，滑脫有跌倒風險。",
-    metric:"動作幅度", seniorOk:true },
+    metric:"動作幅度", seniorOk:false },
   { id:"superman", name:"超人式", met:3.0, unit:"次", target:10, step:2, secPerRep:3,
     level:"低強度", muscle:"背部、臀部、後側鏈", domain:"拉",
-    desc:"俯臥同時抬起手臂與腿，停留再放下。相機觀察手腳抬離地面的高度，抬起一點就算。",
-    cues:["俯臥在墊子上，手臂往前伸", "同時抬起手臂與腿，臀部出力", "停留一秒，頸部放鬆看地面", "慢慢放下，不要憋氣"],
+    desc:"俯臥對側手腳交替抬起，停留再放下；腰部沒問題、控制得住才同時抬雙手雙腳。相機觀察手腳抬離地面的高度，抬起一點就算。",
+    cues:["俯臥在墊子上，手臂往前伸", "對側手腳交替抬起，臀部出力", "停留一秒，頸部放鬆看地面", "慢慢放下，不要憋氣"],
     note:"腰部疼痛就縮小幅度或只抬手臂。",
     metric:"動作幅度", seniorOk:false },
   { id:"reverselunge", name:"後跨弓箭步蹲", met:5.0, unit:"次", target:10, step:2, secPerRep:3.8,
@@ -7204,7 +7328,7 @@ var EXERCISES = [
   { id:"russiantwist", name:"俄羅斯轉體（慢速）", met:3.8, unit:"次", target:12, step:2, secPerRep:3,
     level:"中強度", muscle:"旋轉核心、腹斜肌", domain:"旋轉",
     desc:"坐姿軀幹微後傾，雙手左右慢速轉動。相機觀察胸口與雙手左右轉動。",
-    cues:["坐姿屈膝，軀幹微後傾、背部打直", "雙手合握，胸口帶動左右轉", "骨盆保持穩定，不要只甩手", "慢速控制，左右交替"],
+    cues:["坐姿屈膝、雙腳踩地，軀幹微後傾、背部打直", "雙手合握，胸口帶動左右轉", "骨盆保持穩定，不要只甩手、不要懸空雙腳", "慢速控制，左右交替"],
     note:"腰部疼痛就坐直一點或停止。",
     metric:"動作幅度", seniorOk:false },
   { id:"climber", name:"登山者式", met:7.5, unit:"次", target:24, step:4, secPerRep:1,
@@ -7213,8 +7337,8 @@ var EXERCISES = [
     cues:["手掌撐地，身體成一直線", "雙腳交替往胸口靠近", "核心收緊，臀部不要翹太高", "保持節奏，落地輕"],
     note:"手腕或肩部疼痛改站姿抬膝。",
     metric:"動作幅度", seniorOk:false },
-  { id:"burpee", name:"波比跳（退階版）", met:7.0, unit:"次", target:10, step:2, secPerRep:3.5,
-    level:"高強度", muscle:"全身、心肺", domain:"爆發／體能",
+  { id:"burpee", name:"波比（不跳版）", met:5.8, unit:"次", target:10, step:2, secPerRep:3.5,
+    level:"中高強度", muscle:"全身、心肺", domain:"爆發／體能",
     desc:"不跳躍版本：蹲下手撐地、腳往後走、再走回站直。相機觀察蹲下與站直。",
     cues:["站直，蹲下雙手撐地", "雙腳往後走成棒式", "雙腳走回手邊", "站直，雙手舉高（不用跳）"],
     note:"頭暈或關節疼痛就停，改站姿抬膝。",
@@ -7223,7 +7347,7 @@ var EXERCISES = [
     level:"高強度", muscle:"臀中肌、側向爆發、平衡", domain:"側向移動",
     desc:"左右交替側跳落地站穩，像滑冰。相機觀察雙腳張開與落地。",
     cues:["一腳站穩，往側邊跳出", "落地腳膝蓋微彎緩衝，站穩", "另一腳往後交叉輕點", "再跳回另一側，左右交替"],
-    note:"膝部或腳腳踝不適時改側向跨步、不跳躍。",
+    note:"膝部或腳踝不適時改側向跨步、不跳躍。",
     metric:"動作幅度", seniorOk:false },
   { id:"catcow", name:"貓牛式", met:2.2, unit:"次", target:10, step:2, secPerRep:4,
     level:"低強度", muscle:"脊椎活動度、呼吸", domain:"旋轉活動度",
@@ -7239,8 +7363,8 @@ var EXERCISES = [
     metric:"動作幅度", seniorOk:true },
   { id:"wgs", name:"世界最偉大伸展（簡化）", met:2.8, unit:"次", target:8, step:2, secPerRep:5,
     level:"低強度", muscle:"髖、胸椎、腿後側活動度", domain:"旋轉活動度",
-    desc:"弓箭步姿勢同側手撐地、另一手往天花板打開轉胸。相機觀察弓箭步深度與手往上打開。",
-    cues:["一腳往前跨成弓箭步", "同側手肘往腳內側靠近", "同側手撐地，另一手往上打開轉胸", "收回站起，換邊再做"],
+    desc:"弓箭步姿勢對側手撐地、同側手往天花板打開轉胸。相機觀察弓箭步深度與手往上打開。",
+    cues:["一腳往前跨成弓箭步", "同側手肘往前腳內側靠近", "對側手撐地，同側手往上打開轉胸", "收回站起，換邊再做"],
     note:"平衡不穩時扶牆或椅子。",
     metric:"動作幅度", seniorOk:false },
   { id:"hip9090", name:"90/90 髖旋轉", met:2.5, unit:"次", target:10, step:2, secPerRep:4,
@@ -7342,7 +7466,7 @@ var EXERCISES = [
   { id:"cooldown", name:"緩和呼吸與伸展", met:2.0, unit:"秒", target:60, step:10, secPerRep:1,
     level:"低強度", muscle:"呼吸、柔軟度、放鬆", domain:"緩和／柔軟度",
     desc:"以緩慢呼吸配合溫和伸展結束課表。相機確認人在畫面中就計時，不評判伸展幅度；以輕微緊繃、無疼痛為原則。",
-    cues:["以鼻吸氣、慢慢吐氣，讓心率逐漸下降","輪流伸展小腿、髖部、胸口與背部","每個位置停留約 20–30 秒","只到輕微緊繃，不要彈震拉扯或勉強伸展"],
+    cues:["以鼻吸氣、慢慢吐氣，讓心率逐漸下降","輪流伸展小腿、髖部、胸口與背部","每個位置停留約 10–15 秒，時間較長的課表再延長到 20–30 秒","只到輕微緊繃，不要彈震拉扯或勉強伸展"],
     note:"伸展不應造成疼痛或麻木；頭暈就坐下休息。",
     metric:"相機計時", seniorOk:true },
   { id:"mindbreath", name:"呼吸放鬆", met:1.3, unit:"秒", target:120, step:30, secPerRep:1,
@@ -7647,7 +7771,7 @@ var JUDGE = {
   woodchop:{judge:"auto", confidence:"中", basis:"伐木式的動作幅度，回到起始姿勢才算一次", camera:"正面或斜前方 45°", distance:"手機約 1.2–2 公尺，拍到要動的部位就可以，不需全身入鏡", need:"雙手與肩膀", required:[11,12,23,24,25,26], groups:[[11,12,15,16],[11,15,23],[12,16,24]], machine:{enter:.30,target:.60,exit:.14,minInterval:600}},
   russiantwist:{judge:"auto", confidence:"中低", basis:"胸口與雙手左右轉動", camera:"正面", distance:"手機約 1–1.8 公尺，拍到肩膀、雙手與骨盆就可以，腿不用入鏡", need:"肩膀、雙手與骨盆", required:[11,12,15,16,23,24], groups:[[11,12,15,16],[11,12,23,24],[15,16,23,24]], machine:{enter:.18,target:.42,exit:.15,minInterval:600}},
   climber:{judge:"auto", confidence:"中", basis:"登山者式的動作幅度，回到起始姿勢才算一次", camera:"側面，手機放低一點", distance:"手機約 1.2–2 公尺，拍到要動的部位就可以，不需全身入鏡", need:"髖和膝", required:[11,12,23,24,25,26], groups:[[23,24,25,26],[11,23,25],[12,24,26]], machine:{enter:.30,target:.60,exit:.14,minInterval:600}},
-  burpee:{judge:"auto", confidence:"中", basis:"波比跳（退階版）的動作幅度，回到起始姿勢才算一次", camera:"正面或斜前方 45°", distance:"手機約 1.2–2 公尺，拍到要動的部位就可以，不需全身入鏡", need:"髖、膝與肩膀", required:[11,12,23,24,25,26], groups:[[11,12,23,24],[23,24,25,26]], machine:{enter:.30,target:.60,exit:.14,minInterval:600}},
+  burpee:{judge:"auto", confidence:"中", basis:"波比（不跳版）的動作幅度，回到起始姿勢才算一次", camera:"正面或斜前方 45°", distance:"手機約 1.2–2 公尺，拍到要動的部位就可以，不需全身入鏡", need:"髖、膝與肩膀", required:[11,12,23,24,25,26], groups:[[11,12,23,24],[23,24,25,26]], machine:{enter:.30,target:.60,exit:.14,minInterval:600}},
   skater:{judge:"auto", confidence:"中", basis:"滑冰步的動作幅度，回到起始姿勢才算一次", camera:"正面", distance:"手機約 1.2–2 公尺，拍到要動的部位就可以，不需全身入鏡", need:"雙腳或髖部", required:[11,12,23,24,25,26], groups:[[27,28],[23,24,27,28],[25,26,27,28]], machine:{enter:.30,target:.60,exit:.14,minInterval:600}},
   catcow:{judge:"auto", confidence:"中低", basis:"頭與上背的起伏，拱背／凹背交替", camera:"側面，手機放低一點", distance:"手機約 1.2–2 公尺、放低一點，側面拍到肩膀與骨盆就可以", need:"肩膀與骨盆", required:[0,11,12,23,24], groups:[[11,12,23,24],[11,23],[12,24]], machine:{enter:.18,target:.42,exit:.15,minInterval:800}},
   seatcatcow:{judge:"auto", confidence:"中低", basis:"坐姿頭與上背起伏，拱背／開胸交替", camera:"正面", distance:"手機放桌上約 0.8–1.5 公尺，拍到頭、肩膀與上半身就可以，腿不用入鏡", need:"頭、肩膀與上半身", required:[0,11,12,23,24], groups:[[0,11,12],[11,12,23,24],[11,12]], machine:{enter:.18,target:.42,exit:.15,minInterval:800}},
@@ -7789,7 +7913,7 @@ var DOMAIN_OF = {
   highknee:"步頻／心肺", pushup:"上肢推力／肩胛穩定", balance:"單腳平衡",
   thoracic:"胸椎／肩活動度", hiprot:"髖活動度", antirot:"骨盆／核心抗旋轉",
   slrdl:"臀肌／單腳控制", rotpower:"旋轉爆發力", row:"上肢拉力／肩胛穩定",
-  carry:"負重行走／核心與步態", splitsquat:"單腳蹲", bulgarian:"單腳蹲", wallsit:"蹲", bridgeadv:"髖鉸鏈／單腳", goodmorning:"髖鉸鏈", inclinepush:"推", pikepush:"推", shoulderpress:"推", towelrow:"拉", superman:"拉", reverselunge:"單腳蹲", laterallunge:"側向移動", stepup:"單腳", deadbug:"抗伸展核心", birddog:"抗旋轉", sideplank:"抗伸展核心", bearhold:"抗伸展核心", woodchop:"旋轉", russiantwist:"旋轉", climber:"體能／步頻", burpee:"爆發／體能", skater:"側向移動", catcow:"旋轉活動度", wgs:"旋轉活動度", hip9090:"旋轉活動度", sitstand:"蹲", heeltotoe:"單腳平衡", chairlegraise:"側向移動", cooldown:"緩和／柔軟度", quadstretch:"伸展／柔軟度", hamstretch:"伸展／柔軟度", glutestretch:"伸展／柔軟度", hipflexorstretch:"伸展／柔軟度", calfstretch:"伸展／柔軟度", adductorstretch:"伸展／柔軟度", cheststretch:"伸展／柔軟度", shoulderstretch:"伸展／柔軟度", latstretch:"伸展／柔軟度", neckstretch:"伸展／柔軟度", wriststretch:"伸展／柔軟度", seatcatcow:"伸展／柔軟度", seathamstretch:"伸展／柔軟度", mindbreath:"冥想／呼吸", mindscan:"冥想／身體掃描", mindrelax:"冥想／放鬆", mindfocus:"冥想／呼吸", mindsound:"冥想／覺察", mindstretch:"冥想／正念伸展", toetaps:"皮拉提斯／核心控制", heelslide:"皮拉提斯／核心控制", legcircle:"皮拉提斯／髖部控制"
+  carry:"負重行走／核心與步態", splitsquat:"單腳蹲", bulgarian:"單腳蹲", wallsit:"股四頭等長", bridgeadv:"單腳臀肌", goodmorning:"髖鉸鏈", inclinepush:"推", pikepush:"推", shoulderpress:"推", towelrow:"拉", superman:"後側鏈伸展", reverselunge:"單腳蹲", laterallunge:"側向移動", stepup:"單腳", deadbug:"抗伸展核心", birddog:"抗旋轉", sideplank:"抗側彎核心", bearhold:"抗伸展核心", woodchop:"旋轉", russiantwist:"旋轉", climber:"體能／步頻", burpee:"爆發／體能", skater:"側向移動", catcow:"脊椎屈伸活動度", wgs:"髖／胸椎活動度", hip9090:"髖旋轉活動度", sitstand:"蹲", heeltotoe:"單腳平衡", chairlegraise:"側向移動", cooldown:"緩和／柔軟度", quadstretch:"伸展／柔軟度", hamstretch:"伸展／柔軟度", glutestretch:"伸展／柔軟度", hipflexorstretch:"伸展／柔軟度", calfstretch:"伸展／柔軟度", adductorstretch:"伸展／柔軟度", cheststretch:"伸展／柔軟度", shoulderstretch:"伸展／柔軟度", latstretch:"伸展／柔軟度", neckstretch:"伸展／柔軟度", wriststretch:"伸展／柔軟度", seatcatcow:"伸展／柔軟度", seathamstretch:"伸展／柔軟度", mindbreath:"冥想／呼吸", mindscan:"冥想／身體掃描", mindrelax:"冥想／放鬆", mindfocus:"冥想／呼吸", mindsound:"冥想／覺察", mindstretch:"冥想／正念伸展", toetaps:"皮拉提斯／核心控制", heelslide:"皮拉提斯／核心控制", legcircle:"皮拉提斯／髖部控制"
 };
 var GOLF_CHECKS = [
   {id:"hip",name:"髖旋轉",desc:"轉髖時是否受限，或由骨盆、腰部代償？",exercises:["hiprot","slrdl","bridge"]},
@@ -7854,39 +7978,39 @@ var LIMIT_RULES = {
   back:{label:"腰部不適",
     why:"跳躍、快速旋轉與軀幹負荷動作容易讓腰部代償",
     avoid:["jack","highknee","burpee","skater","climber","rotpower","woodchop","russiantwist",
-      "goodmorning","superman","carry","slrdl","plank","sideplank","bearhold","pushup","hamstretch","seathamstretch"],
+      "goodmorning","superman","carry","slrdl","plank","sideplank","bearhold","pushup","hamstretch","seathamstretch","bridgeadv","wgs","toetaps","legcircle"],
     replace:["bridge","deadbug","birddog","catcow","chair","calf","balance","antirot","thoracic","hiprot"],
     advice:"改橋式、死蟲式、鳥狗式等低負荷核心與臀部動作，縮小轉身幅度；疼痛持續請諮詢專業人員評估。"},
   shoulder:{label:"肩部不適",
     why:"撐地、過頭推與上肢負荷動作會增加肩關節負荷",
     avoid:["pushup","inclinepush","pikepush","shoulderpress","plank","sideplank","bearhold",
-      "climber","burpee","jack","rotpower","woodchop","antirot","row","towelrow","superman","carry","cheststretch","shoulderstretch","catcow","birddog"],
+      "climber","burpee","jack","rotpower","woodchop","antirot","row","towelrow","superman","carry","cheststretch","shoulderstretch","catcow","birddog","wgs","latstretch"],
     replace:["chair","squat","sitstand","bridge","calf","balance","knee","sidestep","hiprot","thoracic"],
     advice:"改下肢與低衝擊動作，縮小胸口轉動幅度；疼痛持續請諮詢專業人員評估。"},
   balance:{label:"平衡不佳",
     why:"跳躍、快速移動與無扶持單腳動作跌倒風險較高",
     avoid:["jack","highknee","burpee","skater","climber","slrdl","bulgarian","lunge",
-      "splitsquat","reverselunge","laterallunge","stepup","carry","rotpower","woodchop","quadstretch"],
+      "splitsquat","reverselunge","laterallunge","stepup","carry","rotpower","woodchop","quadstretch","heeltotoe","antirot"],
     replace:["chair","sitstand","bridge","calf","balance","chairlegraise","thoracic","hiprot","deadbug","catcow"],
     advice:"平衡與側移動作全程扶著椅背或靠牆、縮短站立時間；頭暈就坐下休息，持續不穩請諮詢專業人員評估。"},
   ankle:{label:"腳踝不適",
     why:"跳躍、快速側移與單腳落地對腳踝負荷較高",
-    avoid:["jack","highknee","burpee","skater","climber","laterallunge","stepup","calfstretch"],
-    replace:["chair","sitstand","bridge","balance","deadbug","thoracic","hiprot"],
-    advice:"改椅子深蹲、坐站練習、橋式與扶椅平衡，腳踝幅度以不疼痛為限；腫脹或不穩持續請諮詢專業人員評估。"},
+    avoid:["jack","highknee","burpee","skater","climber","laterallunge","stepup","calfstretch","calf","heeltotoe","lunge","splitsquat","reverselunge","sidestep","chairlegraise","balance"],
+    replace:["chair","sitstand","bridge","deadbug","thoracic","hiprot"],
+    advice:"改椅子深蹲、坐站練習、橋式與坐姿核心，腳踝幅度以不疼痛為限；腫脹或不穩持續請諮詢專業人員評估。"},
   hip:{label:"髖部不適",
     why:"深蹲、單腳蹲與大幅度髖旋轉容易增加髖關節負荷",
-    avoid:["squat","lunge","splitsquat","bulgarian","reverselunge","laterallunge","stepup","slrdl","rotpower","hip9090","glutestretch","hipflexorstretch","legcircle"],
+    avoid:["squat","lunge","splitsquat","bulgarian","reverselunge","laterallunge","stepup","slrdl","rotpower","hip9090","glutestretch","hipflexorstretch","legcircle","knee","highknee","climber","wgs","bridgeadv","chairlegraise","adductorstretch","hamstretch","toetaps"],
     replace:["chair","bridge","calf","balance","deadbug","thoracic","catcow"],
     advice:"改椅子深蹲、橋式與小幅度活動，髖部不勉強拉到疼痛；疼痛持續請諮詢專業人員評估。"},
   neck:{label:"頸部不適",
     why:"過頭推、快速轉體與聳肩負荷容易讓頸肩代償",
-    avoid:["pikepush","shoulderpress","rotpower","woodchop","russiantwist","superman","neckstretch"],
+    avoid:["pikepush","shoulderpress","rotpower","woodchop","russiantwist","superman","neckstretch","jack","climber","burpee","carry","row","towelrow","latstretch","shoulderstretch","cheststretch"],
     replace:["chair","bridge","calf","balance","deadbug","thoracic","hiprot"],
     advice:"改下肢與低負荷核心，縮小轉頭與轉體幅度；麻木、無力或疼痛持續請諮詢專業人員評估。"},
   wrist:{label:"手腕不適",
     why:"撐地與握持負荷會增加手腕負荷",
-    avoid:["pushup","plank","sideplank","bearhold","climber","burpee","carry","wriststretch","catcow","birddog"],
+    avoid:["pushup","inclinepush","pikepush","plank","sideplank","bearhold","climber","burpee","carry","wriststretch","catcow","birddog","wgs","woodchop","antirot","row","towelrow","shoulderpress"],
     replace:["chair","squat","bridge","calf","balance","knee","sidestep"],
     advice:"改下肢與不需撐地的動作，避免手腕承重；疼痛持續請諮詢專業人員評估。"},
   arm:{label:"手臂不適",
@@ -7901,12 +8025,12 @@ var LIMIT_RULES = {
     advice:"改下肢動作，避免手肘承重與反覆屈伸負荷；疼痛持續請諮詢專業人員評估。"},
   chest:{label:"胸部不適",
     why:"伏地挺身與上肢推力會增加胸部負荷",
-    avoid:["pushup","inclinepush","pikepush","plank","bearhold","climber","burpee","cheststretch"],
+    avoid:["pushup","inclinepush","pikepush","plank","bearhold","climber","burpee","cheststretch","antirot","woodchop","carry"],
     replace:["chair","bridge","calf","balance","thoracic","hiprot"],
     advice:"改下肢與低負荷核心；胸痛、胸悶或呼吸異常請立刻停止並就醫評估。"},
   abdomen:{label:"腹部不適",
     why:"棒式、捲腹式與快速旋轉會增加腹部負荷",
-    avoid:["plank","sideplank","bearhold","climber","russiantwist","woodchop","burpee","superman","legcircle"],
+    avoid:["plank","sideplank","bearhold","climber","russiantwist","woodchop","burpee","superman","legcircle","toetaps","pushup","antirot","carry","jack","highknee"],
     replace:["bridge","deadbug","chair","calf","balance","thoracic"],
     advice:"改低負荷核心與下肢動作，不憋氣用力；疼痛持續請諮詢專業人員評估。"},
   thigh:{label:"大腿不適",
@@ -7916,22 +8040,22 @@ var LIMIT_RULES = {
     advice:"改椅子深蹲、橋式等低負荷動作，幅度以不疼痛為限；疼痛持續請諮詢專業人員評估。"},
   calf:{label:"小腿不適",
     why:"跳躍、提踵與快速側移對小腿負荷較高",
-    avoid:["jack","highknee","burpee","skater","climber","calf","stepup","calfstretch"],
+    avoid:["jack","highknee","burpee","skater","climber","calf","stepup","calfstretch","sidestep","laterallunge","heeltotoe"],
     replace:["chair","sitstand","bridge","balance","deadbug","thoracic"],
     advice:"改低衝擊下肢與平衡動作，不跳躍；腫脹或疼痛持續請諮詢專業人員評估。"},
   glute:{label:"臀部不適",
     why:"橋式、單腳硬舉與深蹲對臀部負荷較高",
-    avoid:["bridge","bridgeadv","slrdl","goodmorning","squat","lunge","splitsquat","bulgarian","stepup","glutestretch"],
+    avoid:["bridge","bridgeadv","slrdl","goodmorning","squat","lunge","splitsquat","bulgarian","stepup","glutestretch","reverselunge","laterallunge","chairlegraise","skater","sidestep","hip9090"],
     replace:["chair","sitstand","calf","balance","deadbug","thoracic"],
     advice:"改椅子深蹲、坐站練習與低負荷核心；疼痛持續請諮詢專業人員評估。"},
   foot:{label:"腳掌不適",
     why:"跳躍、提踵與單腳落地對腳掌負荷較高",
-    avoid:["jack","highknee","burpee","skater","climber","calf","stepup","laterallunge"],
+    avoid:["jack","highknee","burpee","skater","climber","calf","stepup","laterallunge","heeltotoe","balance","lunge","sidestep"],
     replace:["chair","sitstand","bridge","deadbug","thoracic","hiprot"],
     advice:"改坐姿與低衝擊動作，避免跳躍與單腳承重；疼痛持續請諮詢專業人員評估。"},
   head:{label:"頭部不適",
     why:"快速轉體、過頭推與跳躍容易加重頭部不適",
-    avoid:["rotpower","woodchop","russiantwist","pikepush","shoulderpress","jack","highknee","burpee","neckstretch"],
+    avoid:["rotpower","woodchop","russiantwist","pikepush","shoulderpress","jack","highknee","burpee","neckstretch","climber","skater","superman","catcow","latstretch"],
     replace:["chair","bridge","calf","balance","thoracic","hiprot"],
     advice:"改慢速低衝擊動作；頭暈、噁心或視力變化請立刻停止並就醫評估。"},
   nofloor:{label:"不方便做地板動作",
@@ -8247,7 +8371,7 @@ Object.assign(GENERAL_BASE,{splitsquat:2,bulgarian:1,wallsit:1,bridgeadv:1,goodm
   laterallunge:1,stepup:2,deadbug:2,birddog:2,sideplank:1,bearhold:1,woodchop:1,
   russiantwist:1,climber:0,burpee:0,skater:1,catcow:2,wgs:1,hip9090:1,sitstand:1,
   heeltotoe:1,chairlegraise:1});
-Object.assign(SENIOR_BASE,{wallsit:1,inclinepush:2,shoulderpress:1,towelrow:2,stepup:1,
+Object.assign(SENIOR_BASE,{wallsit:1,inclinepush:2,shoulderpress:1,stepup:1,
   deadbug:1,birddog:1,catcow:2,hip9090:2,sitstand:3,heeltotoe:3,chairlegraise:3});
 Object.assign(BASE_REASON,{splitsquat:"單腳蹲力量",bulgarian:"單腳力量進階",wallsit:"股四頭等長耐力",
   bridgeadv:"單腳臀部力量",goodmorning:"髖鉸鏈與後側鏈",inclinepush:"低強度推力",pikepush:"肩膀推力",
@@ -8648,7 +8772,7 @@ function conflictText(analysis){
 
 /* ================= 狀態 ================= */
 function blankProfile(fields){
-  var base={ sport:"golf", customSport:"", goals:[], level:"beginner",
+  var base={ sport:"golf", customSport:"", customAnswers:{pattern:"",rhythm:"",sore:""}, goals:[], level:"beginner",
     minutes:10, equipment:"none", limits:[], intensity:0.8,
     golfCheck:{hip:null,thoracic:null,shoulder:null,ankle:null,balance:null,dissociation:null},
     safety:safetyDefaults(),
@@ -10528,6 +10652,10 @@ function reasonFor(exId){
   if(state.mode==="custom"){
     var sr=SPORT_REASON[state.custom.sport];
     r=(sr&&sr[exId])||BASE_REASON[exId]||"";
+    if(state.custom.sport==="custom"){
+      var rp=resolvedCustomSport();
+      if(rp&&rp.reasons&&rp.reasons[exId]) r=rp.reasons[exId];
+    }
   }else{
     r=BASE_REASON[exId]||"";
   }
@@ -10570,14 +10698,14 @@ function tempoFor(phase){
       "慢速控制、幅度以不疼痛為限，疼痛時停止";
   if(state.mode==="senior"){
     if(phase==="warmup") return "慢慢活動，幅度以不疼痛為限";
-    if(phase==="strength") return "緩慢坐下輕碰椅面、有力站起，扶椅也可以";
+    if(phase==="strength") return "慢速控制、站穩再出力，扶椅也可以";
     if(phase==="stability") return "扶著椅子站穩，正常呼吸";
     if(phase==="finisher") return "穩定節奏，能說完整句子";
     if(phase==="cooldown") return "慢呼吸，輕微緊繃就好";
     return "慢慢來，不趕速度";
   }
   if(phase==="warmup") return "慢速活動、逐步加大範圍";
-  if(phase==="power") return "向心快速爆發、落地／穩定停住並等長停留，速度下降就停止該組";
+  if(phase==="power") return "快速發力、落地站穩再做下一下，速度下降就停止該組";
   if(phase==="strength") return hasGoal("strength")?"離心下降放慢 3 秒、底端停 1 秒、起身／推起有力":"離心控制、完整幅度";
   if(phase==="stability") return "等長停留、骨盆與軀幹穩定，正常呼吸";
   if(phase==="finisher") return hasGoal("recovery")?"低衝擊連續移動":"連續節奏、維持呼吸";
@@ -10638,6 +10766,8 @@ function customScores(){
   var sport=findById(SPORTS,c.sport)||SPORTS[5];
   var base=state.mode==="custom"?sport.focus:
            state.mode==="senior"?SENIOR_BASE:GENERAL_BASE;
+  var csBoost=(state.mode==="custom"&&c.sport==="custom")?
+    customProfileBoostMap(resolvedCustomSport()):null;
   EXERCISES.forEach(function(ex){
     var s=base[ex.id]||0;
     analysis.effective.forEach(function(g,i){
@@ -10645,6 +10775,7 @@ function customScores(){
     });
     if(analysis.assess.corrective.indexOf(ex.id)>=0) s+=6;
     if(state.mode==="custom") s+=golfBoost(ex.id);
+    if(csBoost) s+=csBoost[ex.id]||0;
     if(analysis.level===0&&(c.level==="athlete"||c.level==="advanced")&&["jack","highknee","lunge","pushup","squat","rotpower","antirot","slrdl"].indexOf(ex.id)>=0) s+=1;
     if(c.level==="beginner"){
       if(["chair","bridge","balance","calf","thoracic","hiprot"].indexOf(ex.id)>=0) s+=1;
@@ -10858,8 +10989,8 @@ function seniorPrescription(phase,ex,target){
     target=ex.unit==="次"?clamp(target,8,10):clamp(target,20,40);
   }else if(phase==="strength"){
     rest=90; rpe=moderate?"吃力 4–6"+talk:"吃力 3–4"+talk;
-    target=ex.id==="calf"?clamp(target,10,15):clamp(target,8,12);
-    if(hasSelectedGoal("leg")||hasSelectedGoal("daily")) target=Math.max(target,10);
+    target=ex.unit==="秒"?clamp(target,20,40):(ex.id==="calf"?clamp(target,10,15):clamp(target,8,12));
+    if(ex.unit==="次"&&(hasSelectedGoal("leg")||hasSelectedGoal("daily"))) target=Math.max(target,10);
   }else if(phase==="stability"){
     rest=60; rpe="吃力 3–5（扶得住、站得穩）";
     if(ex.unit==="秒"){
@@ -10870,9 +11001,13 @@ function seniorPrescription(phase,ex,target){
   }else if(phase==="finisher"){
     rest=hasSelectedGoal("walk")?45:60;
     rpe=moderate?"吃力 4–6"+talk:"吃力 3–4"+talk;
-    target=clamp(target,10,16);
-    if(hasSelectedGoal("walk")) target=Math.max(target,14);
-    if(hasSelectedGoal("relax")){ sets=1; target=Math.min(target,10); }
+    if(ex.unit==="秒") target=clamp(target,20,40);
+    else{
+      target=clamp(target,10,16);
+      if(hasSelectedGoal("walk")) target=Math.max(target,14);
+      if(hasSelectedGoal("relax")) target=Math.min(target,10);
+    }
+    if(hasSelectedGoal("relax")) sets=1;
   }else if(phase==="cooldown"){
     sets=1; rest=0; rpe="吃力 1–2（放鬆呼吸）";
     target=hasSelectedGoal("relax")?90:60;
@@ -10911,7 +11046,7 @@ function prescriptionFor(phase,ex){
     if(ex.unit==="次"){
       var cap=hasGoal("strength")?10:12;
       target=clamp(target,ex.step,cap);
-      if(c.level==="beginner"&&!hasGoal("strength")) target=Math.max(target,10);
+      if(c.level==="beginner"&&!hasGoal("strength")&&ex.level!=="高強度"&&ex.level!=="中高強度") target=Math.max(target,10);
     }
   }else if(phase==="stability"){
     sets=(state.mode==="general"&&c.minutes>=45)?3:2; rest=45;
@@ -10922,10 +11057,11 @@ function prescriptionFor(phase,ex){
     sets=(hasGoal("cardio")||(state.mode==="general"&&c.minutes>=45))?3:2;
     rest=hasGoal("cardio")?35:(hasGoal("recovery")?60:45);
     rpe=hasGoal("recovery")?"吃力 3–5":(hasGoal("cardio")?"吃力 7–8（只能說短句）":"吃力 6–7");
-    if(conflictAnalysis().level<2&&ex.unit==="次"&&hasGoal("cardio")) target=Math.max(target,20);
+    if(conflictAnalysis().level<2&&ex.unit==="次"&&hasGoal("cardio")) target=Math.max(target,({burpee:12,skater:16,climber:20}[ex.id]||20));
     if(hasSelectedGoal("endurance")&&ex.unit==="次") target=clamp(target,16,24);
   }else if(phase==="cooldown"){
-    sets=1; rest=0; rpe="吃力 1–2"; target=60;
+    sets=1; rest=0; rpe="吃力 1–2";
+    target=ex.unit==="秒"?60:clamp(target,8,12);
   }
   var a=conflictAnalysis();
   if(a.level>0&&phase!=="warmup"&&phase!=="cooldown"){
@@ -11024,7 +11160,7 @@ function scRoleFor(slot,phase){
 }
 var PLAN_TEMPLATES={
   muscle:{why:"靠大肌群負荷與足夠休息：依段落分段排深蹲（下肢段）→伏地挺身（推段）→彈力帶划船（拉／背段）→單腳硬舉（單腳段），推拉平衡，次數壓低、延長休息，讓每組都推得動、姿勢不走樣。",
-    diff:"跟高消耗循環差在：不排開合跳／高抬腿衝心率，主動作全是肌力動作，休息 120 秒而不是 45 秒；跟軀幹控制差在主動作是下肢與上肢推力，不是棒式停留。",
+    diff:"跟高消耗循環差在：不排開合跳／高抬腿衝心率，主動作全是肌力動作，組間休息較長、把每組品質做滿；跟軀幹控制差在主動作是下肢與上肢推力，不是棒式停留。",
     dose:{setsMain:3,restMain:120,rpeMain:"吃力 6–8",tempo:"離心下降放慢 3 秒、底端等長停留 1 秒、起身／推起有力",mul:0.8,capReps:10,capSec:40},
     slots:[tplSlot("warmup","暖身／活動度",["thoracic","hiprot","knee"]),
       tplSlot("strength","主項 A · 蹲",["squat","lunge","chair","wallsit","reverselunge"]),
@@ -11094,7 +11230,7 @@ var PLAN_TEMPLATES={
       tplSlot("cooldown","緩和／伸展",["cooldown"])],
     extra:tplSlot("warmup","胸椎放鬆",["thoracic","hiprot","knee"])},
   power:{why:"靠速度與充分恢復：主訓練排旋轉爆發、開合跳、深蹲推蹬，輔助排單腳硬舉／划船，次數壓到最少、休息最長，速度下降就停止該組。",
-    diff:"跟肌力訓練差在：每下要快、次數更少、休息 120 秒；跟高消耗循環差在不連續循環，疲勞前就停，練品質不是消耗。",
+    diff:"跟肌力訓練差在：每下要快、次數更少、組間休息較長；跟高消耗循環差在不連續循環，疲勞前就停，練品質不是消耗。",
     dose:{setsMain:3,restMain:120,rpeMain:"吃力 6–8（速度優先）",tempo:"向心爆發、穩定停住並等長停留、速度下降停止該組",mul:0.7,capReps:6,capSec:30},
     slots:[tplSlot("warmup","暖身／活動度",["thoracic","hiprot","knee"]),
       tplSlot("power","旋轉爆發",["rotpower","jack","highknee"]),
@@ -11213,42 +11349,356 @@ var SPORT_POOLS={
     strength:["squat","pushup","row","slrdl","bridge","carry"],stability:["antirot","plank","balance","deadbug"],
     finisher:["sidestep","knee","highknee","carry"],extra:["carry","antirot","balance"]}
 };
-/* 自訂專項關鍵字：輸入名稱真的改變動作池（射箭重肩胛、攀岩重拉力、排球重跳躍落地…） */
+/* 自訂專項內建知識庫（離線內建、不連外部資料庫）：名稱關鍵字比對到
+   動作模式需求／能量系統／易傷部位照護／動作池／劑量微調，課表真的跟著變。
+   沒收錄的項目改用三個快速問題推斷（見 CUSTOM_ARCHETYPES），並明示推斷依據。 */
 var CUSTOM_SPORT_KEYWORDS=[
-  {keys:["射箭","弓"],label:"射箭",pool:{warmup:["thoracic","catcow","hiprot"],power:["antirot","woodchop","rotpower"],
-    strength:["row","towelrow","antirot","pushup","bridge","squat"],stability:["antirot","balance","deadbug","sideplank"],
-    finisher:["knee","sidestep","carry"],extra:["towelrow","balance"]}},
-  {keys:["攀岩","抱石"],label:"攀岩",pool:{warmup:["thoracic","catcow","hiprot"],power:["burpee","jack","skater"],
-    strength:["row","towelrow","slrdl","pushup","bridgeadv","carry"],stability:["plank","deadbug","bearhold","sideplank"],
-    finisher:["climber","highknee","knee"],extra:["carry","plank"]}},
-  {keys:["排球"],label:"排球",pool:{warmup:["knee","sidestep","thoracic"],power:["jack","skater","burpee","highknee"],
-    strength:["squat","splitsquat","pikepush","stepup","shoulderpress","bridgeadv"],stability:["balance","antirot","plank"],
-    finisher:["sidestep","highknee","skater"],extra:["calf","balance"]}},
-  {keys:["自行車","單車","騎車"],label:"自行車",pool:{warmup:["knee","hiprot","thoracic"],power:["highknee","jack","skater"],
-    strength:["splitsquat","bridgeadv","stepup","wallsit","goodmorning","calf"],stability:["plank","antirot","deadbug"],
-    finisher:["highknee","knee","sidestep"],extra:["calf","carry"]}},
-  {keys:["舞蹈","芭蕾"],label:"舞蹈",pool:{warmup:["hip9090","thoracic","hiprot"],power:["skater","jack","knee"],
-    strength:["laterallunge","chairlegraise","bridgeadv","calf","splitsquat","bridge"],stability:["balance","heeltotoe","antirot"],
-    finisher:["sidestep","knee","chairlegraise"],extra:["balance","calf"]}},
-  {keys:["瑜伽","皮拉提斯"],label:"瑜伽／皮拉提斯",pool:{warmup:["catcow","thoracic","hip9090"],power:["antirot","woodchop","skater"],
-    strength:["bridgeadv","pushup","slrdl","row","chair","bridge"],stability:["deadbug","sideplank","birddog","plank"],
-    finisher:["knee","sidestep","balance"],extra:["deadbug","balance"]}}
+  {keys:["射箭","弓箭"],label:"射箭",demand:"肩胛穩定、抗旋轉、單腳站穩與精準控制",
+    energy:"磷酸原＋有氧基礎（短暫用力、長時間專注站立）",care:"肩頸與腰部：拉推平衡、軀幹不被弓弦帶偏",
+    restAdd:15,targetMul:0.9,careStretch:["cheststretch","shoulderstretch","latstretch"],signature:["antirot","row"],
+    reasons:{antirot:"抗旋轉穩定，瞄準時軀幹不晃",row:"肩胛後側拉力，支撐拉弓與放箭",balance:"單腳與站姿穩定，射姿不偏移"},
+    pool:{warmup:["thoracic","catcow","hiprot"],power:["antirot","woodchop","rotpower"],
+      strength:["row","towelrow","antirot","pushup","bridge","squat"],stability:["antirot","balance","deadbug","sideplank"],
+      finisher:["knee","sidestep","carry"],extra:["towelrow","balance"]}},
+  {keys:["攀岩","抱石"],label:"攀岩",demand:"上肢拉力、握力、核心張力與髖活動度",
+    energy:"磷酸原＋醣解（短路線高張力、間歇休息）",care:"手指手腕與肩部：拉推平衡、落下緩衝、負荷漸進",
+    restAdd:15,targetMul:0.95,careStretch:["latstretch","cheststretch","hipflexorstretch"],signature:["row","carry"],
+    reasons:{row:"拉力主項，支撐身體貼牆上攀",carry:"握力與負重穩定，如抓握與掛腳支撐",bearhold:"核心張力，身體不離牆面晃動"},
+    pool:{warmup:["thoracic","catcow","hiprot"],power:["burpee","jack","skater"],
+      strength:["row","towelrow","slrdl","pushup","bridgeadv","carry"],stability:["plank","deadbug","bearhold","sideplank"],
+      finisher:["climber","highknee","knee"],extra:["carry","plank"]}},
+  {keys:["排球"],label:"排球",demand:"跳躍落地、過頭扣球、側向移動與快速回位",
+    energy:"磷酸原＋醣解（跳躍扣球與多拍來回間歇）",care:"膝部、腳踝與肩部：落地緩衝、過頭推力照護",
+    restAdd:10,targetMul:0.95,careStretch:["quadstretch","calfstretch","shoulderstretch"],signature:["jack","pikepush"],
+    reasons:{jack:"起跳爆發，攔網與扣球推蹬",pikepush:"過頭推力，扣球與發球肩部照護",balance:"落地單腳站穩，減少膝踝負荷"},
+    pool:{warmup:["knee","sidestep","thoracic"],power:["jack","skater","burpee","highknee"],
+      strength:["squat","splitsquat","pikepush","stepup","shoulderpress","bridgeadv"],stability:["balance","antirot","plank"],
+      finisher:["sidestep","highknee","skater"],extra:["calf","balance"]}},
+  {keys:["手球"],label:"手球",demand:"跳投過頭投擲、衝刺變向與身體對抗",
+    energy:"磷酸原＋醣解（快攻、跳投與攻防間歇）",care:"肩部、膝部與腳踝：投擲肩照護、落地與變向控制",
+    restAdd:10,targetMul:0.95,careStretch:["shoulderstretch","quadstretch","calfstretch"],signature:["jack","rotpower"],
+    reasons:{jack:"跳投起跳爆發",rotpower:"轉髖帶臂的投擲旋轉爆發",shoulderpress:"過頭推力與投擲肩照護"},
+    pool:{warmup:["thoracic","knee","sidestep"],power:["jack","rotpower","skater","highknee"],
+      strength:["splitsquat","shoulderpress","row","stepup","pushup","bridgeadv"],stability:["antirot","balance","sideplank"],
+      finisher:["sidestep","highknee","skater"],extra:["calf","antirot"]}},
+  {keys:["曲棍球"],label:"曲棍球",demand:"間歇衝刺跑動、低姿勢持棍推進、側向變向與旋轉擊球",
+    energy:"醣解＋有氧（反覆衝刺、攻防間歇與長時間跑動）",care:"腿後肌群、內收肌與腰部：低姿勢不由腰硬撐、變向控制",
+    restAdd:5,targetMul:1.05,careStretch:["hamstretch","adductorstretch","glutestretch"],signature:["highknee","slrdl"],
+    reasons:{highknee:"衝刺步頻與抬膝，攻防轉換跑動",slrdl:"單腳髖鉸鏈，低姿勢持棍時臀部支撐",skater:"側向變向落地與再啟動"},
+    pool:{warmup:["hip9090","knee","wgs"],power:["highknee","skater","rotpower","jack"],
+      strength:["slrdl","bridgeadv","splitsquat","row","goodmorning","squat"],stability:["antirot","sideplank","balance"],
+      finisher:["highknee","sidestep","climber"],extra:["laterallunge","carry"]}},
+  {keys:["冰上曲棍球","冰球"],label:"冰球",demand:"滑行側向推蹬、低姿勢髖鉸鏈、旋轉擊球與身體對抗",
+    energy:"醣解＋有氧（反覆衝刺滑行與攻防間歇）",care:"髖部內收肌、腰部與膝部：側向控制、軀幹不由腰代償",
+    restAdd:5,targetMul:1,careStretch:["adductorstretch","glutestretch","hipflexorstretch"],signature:["skater","slrdl"],
+    reasons:{skater:"側向推蹬與滑行落地，如溜冰步",slrdl:"單腳髖鉸鏈，低姿勢滑行支撐",laterallunge:"側向髖活動度與推蹬幅度"},
+    pool:{warmup:["hip9090","hiprot","wgs"],power:["skater","laterallunge","rotpower","jack"],
+      strength:["slrdl","bridgeadv","splitsquat","row","goodmorning","squat"],stability:["antirot","sideplank","balance"],
+      finisher:["skater","sidestep","climber"],extra:["laterallunge","carry"]}},
+  {keys:["橄欖球"],label:"橄欖球",demand:"衝刺、身體對抗、負重推進與倒地起身",
+    energy:"磷酸原＋醣解＋有氧（衝刺對抗與長時間跑動）",care:"頸肩、膝部與腿後肌群：對抗前力量打底、衝刺後側鏈",
+    restAdd:15,targetMul:0.95,careStretch:["hamstretch","quadstretch","cheststretch"],signature:["carry","squat"],
+    reasons:{carry:"負重推進與握力，如持球對抗推進",squat:"下肢推蹬，支撐衝刺與對抗",burpee:"倒地起身銜接，如被擒抱後快速起身"},
+    pool:{warmup:["knee","hiprot","thoracic"],power:["jack","skater","burpee","highknee"],
+      strength:["squat","carry","row","pushup","bridgeadv","splitsquat"],stability:["antirot","plank","bearhold"],
+      finisher:["highknee","climber","sidestep"],extra:["carry","balance"]}},
+  {keys:["滑雪","單板","雙板"],label:"滑雪",demand:"離心下肢耐力、側向控制、核心穩定與落地站穩",
+    energy:"醣解＋有氧（連續轉彎的下肢耐力）",care:"膝部、髖部與腰部：離心控制漸進、側向負荷管理",
+    restAdd:5,targetMul:1,careStretch:["quadstretch","adductorstretch","glutestretch"],signature:["skater","wallsit"],
+    reasons:{skater:"側向推蹬與重心轉移，如轉彎換刃",wallsit:"股四頭離心與等長耐力，支撐連續下滑",balance:"單腳穩定，雪面不平時站得穩"},
+    pool:{warmup:["hiprot","knee","thoracic"],power:["skater","jack","laterallunge"],
+      strength:["wallsit","splitsquat","bridgeadv","chairlegraise","slrdl","squat"],stability:["balance","antirot","sideplank"],
+      finisher:["sidestep","skater","knee"],extra:["balance","calf"]}},
+  {keys:["衝浪"],label:"衝浪",demand:"划水拉力、起乘爆發、單腳平衡與旋轉控制",
+    energy:"磷酸原＋有氧（划水耐力與起乘瞬間爆發）",care:"肩部、腰部與膝部：划水肩照護、起乘不由腰硬撐",
+    restAdd:10,targetMul:0.95,careStretch:["latstretch","glutestretch","quadstretch"],signature:["balance","row"],
+    reasons:{balance:"板上單腳與重心控制",row:"划水拉力與肩胛穩定",burpee:"起乘爆發：由俯臥快速站上板"},
+    pool:{warmup:["thoracic","catcow","hiprot"],power:["burpee","rotpower","skater"],
+      strength:["row","pushup","bridgeadv","slrdl","superman","splitsquat"],stability:["balance","sideplank","antirot"],
+      finisher:["climber","knee","sidestep"],extra:["balance","carry"]}},
+  {keys:["拳擊"],label:"拳擊",demand:"出拳旋轉、步法移動、核心抗旋轉與心肺間歇",
+    energy:"磷酸原＋醣解（出拳爆發與回合間歇）",care:"肩部、手腕與小腿：出拳肩照護、步法彈性",
+    restAdd:10,targetMul:1,careStretch:["shoulderstretch","calfstretch","latstretch"],signature:["rotpower","highknee"],
+    reasons:{rotpower:"轉髖帶拳的旋轉爆發",woodchop:"旋轉力量傳遞，出拳力量經軀幹傳遞",sidestep:"步法橫移與距離控制"},
+    pool:{warmup:["thoracic","sidestep","hiprot"],power:["rotpower","woodchop","skater","jack"],
+      strength:["pushup","row","splitsquat","bridgeadv","squat","shoulderpress"],stability:["antirot","plank","deadbug"],
+      finisher:["highknee","climber","sidestep"],extra:["antirot","calf"]}},
+  {keys:["柔道","摔角"],label:"柔道",demand:"拉拽握力、髖鉸鏈投摔、全身對抗與倒地起身",
+    energy:"磷酸原＋醣解（投摔爆發與對抗間歇）",care:"肩部、腰部與膝部：拉拽肩照護、投摔不由腰硬扛",
+    restAdd:15,targetMul:0.95,careStretch:["latstretch","glutestretch","hamstretch"],signature:["row","carry"],
+    reasons:{row:"拉拽力量，如抓道服破勢拉近",carry:"握力與負重穩定，對抗時站得住",goodmorning:"髖鉸鏈力量，投摔的轉髖來源"},
+    pool:{warmup:["hip9090","catcow","thoracic"],power:["rotpower","burpee","skater"],
+      strength:["row","carry","goodmorning","bridgeadv","squat","pushup"],stability:["bearhold","antirot","sideplank"],
+      finisher:["climber","highknee","knee"],extra:["carry","balance"]}},
+  {keys:["跆拳道","空手道"],label:"跆拳道",demand:"髖旋轉踢擊、單腳平衡、反應步法與出腿速度",
+    energy:"磷酸原＋醣解（出腿爆發與攻防間歇）",care:"髖部、膝部與腳踝：髖活動度、支撐腳穩定",
+    restAdd:10,targetMul:0.95,careStretch:["glutestretch","adductorstretch","hipflexorstretch"],signature:["knee","rotpower"],
+    reasons:{knee:"爆發抬膝，前踢出腿預備",rotpower:"轉髖帶腿的旋轉爆發，如迴旋踢",balance:"單腳支撐，踢擊時站得穩"},
+    pool:{warmup:["hip9090","hiprot","wgs"],power:["rotpower","knee","skater","woodchop"],
+      strength:["splitsquat","stepup","bridgeadv","pushup","squat","row"],stability:["balance","antirot","sideplank"],
+      finisher:["highknee","climber","sidestep"],extra:["antirot","balance"]}},
+  {keys:["標槍","鉛球","鐵餅","鏈球"],label:"田徑投擲",demand:"旋轉爆發、單腳支撐、過頭投擲與核心傳遞",
+    energy:"磷酸原為主（單次投擲爆發，充分休息保品質）",care:"肩部、腰部與膝部：投擲肩照護、旋轉不由腰代償",
+    restAdd:20,targetMul:0.9,careStretch:["shoulderstretch","latstretch","quadstretch"],signature:["rotpower","antirot"],
+    reasons:{rotpower:"旋轉投擲爆發，力量由下肢經髖部傳遞",antirot:"抗旋轉穩定，投擲後軀幹不被帶偏",shoulderpress:"過頭推力與投擲肩照護"},
+    pool:{warmup:["thoracic","hiprot","catcow"],power:["rotpower","woodchop","jack"],
+      strength:["splitsquat","shoulderpress","row","bridgeadv","pushup","slrdl"],stability:["antirot","balance","deadbug"],
+      finisher:["knee","sidestep","carry"],extra:["antirot","carry"]}},
+  {keys:["田徑","短跑","跳遠","跳高","跨欄","衝刺"],label:"田徑",demand:"衝刺推蹬、單腳支撐、跳躍落地與腿後肌群",
+    energy:"磷酸原＋醣解（短衝刺與跳躍爆發）",care:"腿後肌群、小腿與膝踝：單腳力量與落地控制",
+    restAdd:15,targetMul:0.95,careStretch:["hamstretch","calfstretch","quadstretch"],signature:["highknee","slrdl"],
+    reasons:{highknee:"步頻與抬膝速度，衝刺節奏",slrdl:"單腳支撐與腿後肌群，支撐每一步落地",calf:"腳踝彈性與推蹬"},
+    pool:{warmup:["knee","hiprot","calf"],power:["highknee","jack","skater"],
+      strength:["slrdl","splitsquat","bridgeadv","calf","stepup","squat"],stability:["balance","antirot","sideplank"],
+      finisher:["highknee","knee","climber"],extra:["calf","balance"]}},
+  {keys:["鐵人三項","三鐵"],label:"鐵人三項",demand:"游泳拉力、騎乘下肢耐力、跑步單腳支撐與轉換耐力",
+    energy:"有氧為主＋醣解（長時間持續與配速變化）",care:"肩部、髖屈肌與膝小腿：三項交替的負荷管理",
+    restAdd:0,targetMul:1.05,careStretch:["latstretch","hipflexorstretch","calfstretch"],signature:["row","highknee"],
+    reasons:{row:"游泳划水拉力與肩胛穩定",splitsquat:"騎乘與跑步共用的單腳下肢耐力",highknee:"跑步步頻與轉換後抬膝"},
+    pool:{warmup:["thoracic","hiprot","knee"],power:["highknee","skater","jack"],
+      strength:["row","splitsquat","bridgeadv","stepup","calf","pushup"],stability:["plank","antirot","balance"],
+      finisher:["highknee","knee","sidestep"],extra:["calf","carry"]}},
+  {keys:["划船","龍舟","皮划艇","獨木舟"],label:"划船",demand:"髖鉸鏈、背部拉力、核心傳遞與下肢推蹬",
+    energy:"有氧＋醣解（持續划槳與衝刺段）",care:"腰部、肩部與髖部：拉力由髖與背分擔、不由腰硬拉",
+    restAdd:5,targetMul:1,careStretch:["latstretch","glutestretch","hipflexorstretch"],signature:["row","goodmorning"],
+    reasons:{row:"划槳拉力主項，背部與肩胛發力",goodmorning:"髖鉸鏈，划槳前傾與回槳的髖部動作",plank:"核心傳遞，下肢推蹬力量傳到槳"},
+    pool:{warmup:["catcow","thoracic","hiprot"],power:["woodchop","jack","skater"],
+      strength:["row","goodmorning","bridgeadv","squat","towelrow","pushup"],stability:["plank","deadbug","antirot"],
+      finisher:["climber","knee","highknee"],extra:["carry","plank"]}},
+  {keys:["擊劍"],label:"擊劍",demand:"弓步爆發、單腳控制、反應步法與持劍肩穩定",
+    energy:"磷酸原＋醣解（弓步攻擊與攻防間歇）",care:"膝部、髖部與持劍肩：弓步負荷漸進、左右均衡",
+    restAdd:10,targetMul:0.95,careStretch:["quadstretch","hipflexorstretch","shoulderstretch"],signature:["lunge","sidestep"],
+    reasons:{lunge:"弓步攻擊的單腳爆發與回位",sidestep:"進退步法與距離控制",balance:"弓步後單腳站穩"},
+    pool:{warmup:["hiprot","knee","thoracic"],power:["skater","jack","rotpower"],
+      strength:["lunge","splitsquat","reverselunge","row","bridgeadv","calf"],stability:["balance","antirot","sideplank"],
+      finisher:["sidestep","highknee","skater"],extra:["balance","calf"]}},
+  {keys:["體操"],label:"體操",demand:"支撐與拉力、核心張力、髖活動度與落地控制",
+    energy:"磷酸原＋醣解（短套路高張力）",care:"肩部、手腕與腰部：支撐負荷漸進、落地緩衝",
+    restAdd:15,targetMul:0.9,careStretch:["latstretch","hipflexorstretch","wriststretch"],signature:["plank","pushup"],
+    reasons:{plank:"核心張力，身體成一直線不塌腰",bearhold:"支撐張力與肩胛穩定",balance:"落地與平衡木式單腳控制"},
+    pool:{warmup:["catcow","hip9090","thoracic"],power:["jack","burpee","skater"],
+      strength:["pushup","row","bridgeadv","slrdl","pikepush","squat"],stability:["plank","bearhold","deadbug","sideplank"],
+      finisher:["climber","knee","sidestep"],extra:["plank","balance"]}},
+  {keys:["舉重"],label:"舉重",demand:"深蹲與髖鉸鏈力量、過頭穩定、爆發推蹬與核心剛性",
+    energy:"磷酸原為主（單次大重量，充分休息保品質）",care:"腰部、肩部與膝部：負荷漸進、過頭活動度先行",
+    restAdd:20,targetMul:0.9,careStretch:["latstretch","quadstretch","glutestretch"],signature:["squat","goodmorning"],
+    reasons:{squat:"下肢推蹬主項，支撐站起與接槓",goodmorning:"髖鉸鏈後側鏈，拉槓力量來源",shoulderpress:"過頭推力與接槓穩定"},
+    pool:{warmup:["thoracic","hiprot","catcow"],power:["jack","rotpower","skater"],
+      strength:["squat","goodmorning","shoulderpress","row","bridgeadv","carry"],stability:["antirot","plank","balance"],
+      finisher:["knee","sidestep","carry"],extra:["carry","antirot"]}},
+  {keys:["自行車","單車","騎車"],label:"自行車",demand:"下肢推蹬耐力、髖鉸鏈姿勢與核心穩定",
+    energy:"有氧為主＋醣解（長時間騎乘與爬坡）",care:"膝部、髖屈肌與腰部：推蹬負荷管理、姿勢不塌腰",
+    restAdd:0,targetMul:1.05,careStretch:["quadstretch","hipflexorstretch","glutestretch"],signature:["splitsquat","wallsit"],
+    reasons:{splitsquat:"單腳推蹬力量，如踩踏出力",wallsit:"股四頭等長耐力，支撐長時間騎乘",bridgeadv:"臀部發力，減少膝部代償"},
+    pool:{warmup:["knee","hiprot","thoracic"],power:["highknee","jack","skater"],
+      strength:["splitsquat","bridgeadv","stepup","wallsit","goodmorning","calf"],stability:["plank","antirot","deadbug"],
+      finisher:["highknee","knee","sidestep"],extra:["calf","carry"]}},
+  {keys:["舞蹈","芭蕾"],label:"舞蹈",demand:"髖活動度、單腳平衡、側向控制與落地優雅站穩",
+    energy:"醣解＋有氧（連續舞段與跳躍）",care:"髖部、腳踝與膝部：外開幅度漸進、落地控制",
+    restAdd:5,targetMul:0.95,careStretch:["adductorstretch","calfstretch","glutestretch"],signature:["balance","laterallunge"],
+    reasons:{balance:"單腳平衡與轉圈站穩",laterallunge:"側向髖活動度與重心轉移",calf:"腳踝推蹬與 relevé 支撐"},
+    pool:{warmup:["hip9090","thoracic","hiprot"],power:["skater","jack","knee"],
+      strength:["laterallunge","chairlegraise","bridgeadv","calf","splitsquat","bridge"],stability:["balance","heeltotoe","antirot"],
+      finisher:["sidestep","knee","chairlegraise"],extra:["balance","calf"]}},
+  {keys:["瑜伽","皮拉提斯"],label:"瑜伽／皮拉提斯",demand:"核心控制、髖與胸椎活動度、平衡與呼吸穩定",
+    energy:"有氧基礎（慢速控制與停留）",care:"腰部與頸部：不極端扭轉、不頸部承重",
+    restAdd:10,targetMul:0.9,careStretch:["glutestretch","latstretch","hipflexorstretch"],signature:["deadbug","bridgeadv"],
+    reasons:{deadbug:"核心抗伸展，骨盆不翻轉",bridgeadv:"臀部與骨盆控制",sideplank:"側腹穩定與支撐控制"},
+    pool:{warmup:["catcow","thoracic","hip9090"],power:["antirot","woodchop","skater"],
+      strength:["bridgeadv","pushup","slrdl","row","chair","bridge"],stability:["deadbug","sideplank","birddog","plank"],
+      finisher:["knee","sidestep","balance"],extra:["deadbug","balance"]}}
 ];
+/* 已內建專項的別名：自訂欄填「籃球」等也直接用該專項的完整編排 */
+var CUSTOM_SPORT_ALIASES=[
+  {keys:["高爾夫"],id:"golf"},{keys:["馬拉松","路跑","跑步"],id:"run"},
+  {keys:["籃球"],id:"basketball"},{keys:["足球"],id:"soccer"},
+  {keys:["棒壘球","棒球","壘球"],id:"baseball"},
+  {keys:["羽毛球","羽球"],id:"badminton"},{keys:["網球"],id:"tennis"},
+  {keys:["乒乓球","桌球"],id:"tabletennis"},{keys:["匹克球"],id:"pickleball"},
+  {keys:["游泳"],id:"swim"},{keys:["技擊","武術"],id:"martial"}
+];
+function customSportNameNorm(){
+  return (state.custom.customSport||"").trim().toLowerCase().replace(/\s+/g,"");
+}
+/* 關鍵字比對：取最長命中關鍵字，避免「沙灘排球」「鐵人三項」被短詞搶走 */
 function customSportProfile(){
+  var name=customSportNameNorm();
+  if(!name) return null;
+  var best=null,bestLen=0;
+  CUSTOM_SPORT_KEYWORDS.forEach(function(p){
+    p.keys.forEach(function(k){
+      if(name.indexOf(k)>=0&&k.length>bestLen){ best=p; bestLen=k.length; }
+    });
+  });
+  CUSTOM_SPORT_ALIASES.forEach(function(a){
+    a.keys.forEach(function(k){
+      if(name.indexOf(k)>=0&&k.length>bestLen){
+        var sp=findById(SPORTS,a.id), dose=SPORT_DOSE[a.id]||SPORT_DOSE.custom;
+        best={label:sp?sp.name:a.id,demand:SPORT_DEMAND[a.id]||"",energy:dose.energy,care:dose.care,
+          restAdd:dose.restAdd,targetMul:dose.targetMul,
+          careStretch:SPORT_CARE_STRETCH[a.id]||SPORT_CARE_STRETCH.custom,
+          signature:SPORT_SIGNATURE[a.id]||[],reasons:SPORT_REASON[a.id]||{},
+          pool:SPORT_POOLS[a.id]||SPORT_POOLS.custom};
+        bestLen=k.length;
+      }
+    });
+  });
+  return best;
+}
+/* 未知專項推斷：三個快速問題（主要動作模式／比賽節奏／最常不舒服部位） */
+var CUSTOM_Q_PATTERN=[
+  {id:"jump",name:"跳躍／衝刺變向"},{id:"rotate",name:"旋轉揮擊／投擲"},
+  {id:"pull",name:"拉撐／攀爬"},{id:"endurance",name:"長時間重複"},
+  {id:"balance",name:"平衡／精準控制"},{id:"contact",name:"全身對抗／負重"}];
+var CUSTOM_Q_RHYTHM=[
+  {id:"burst",name:"短爆發、多休息"},{id:"interval",name:"間歇來回"},
+  {id:"continuous",name:"長時間持續"},{id:"precision",name:"慢速精準"}];
+var CUSTOM_Q_SORE=[
+  {id:"shoulder",name:"肩"},{id:"back",name:"腰"},{id:"knee",name:"膝"},
+  {id:"ankle",name:"腳踝"},{id:"hip",name:"髖"},{id:"none",name:"無明顯"}];
+var CUSTOM_ARCHETYPES={
+  jump:{label:"跳躍／衝刺變向型",demand:"跳躍落地、衝刺變向與單腳支撐",
+    care:"膝部與腳踝：落地緩衝與單腳穩定",signature:["jack","skater"],
+    reasons:{jack:"起跳爆發推蹬",skater:"變向落地與側向爆發",balance:"落地單腳站穩"},
+    pool:{warmup:["knee","sidestep","hiprot"],power:["jack","skater","highknee","burpee"],
+      strength:["squat","splitsquat","stepup","bridgeadv","pushup","row"],stability:["balance","antirot","plank"],
+      finisher:["sidestep","highknee","skater"],extra:["calf","balance"]}},
+  rotate:{label:"旋轉揮擊／投擲型",demand:"旋轉爆發、抗旋轉穩定與單腳支撐",
+    care:"肩部與腰部：旋轉由胸椎與髖部帶動、不由腰代償",signature:["rotpower","antirot"],
+    reasons:{rotpower:"旋轉爆發，力量由下肢經髖部傳遞",antirot:"抗旋轉穩定，動作後軀幹不被帶偏",thoracic:"胸椎旋轉，轉身幅度來源"},
+    pool:{warmup:["thoracic","hiprot","catcow"],power:["rotpower","woodchop","skater","jack"],
+      strength:["splitsquat","row","bridgeadv","pushup","slrdl","shoulderpress"],stability:["antirot","deadbug","balance"],
+      finisher:["sidestep","knee","carry"],extra:["antirot","carry"]}},
+  pull:{label:"拉撐／攀爬型",demand:"上肢拉力、握力、核心張力與髖活動度",
+    care:"肩部與手腕：拉推平衡、支撐負荷漸進",signature:["row","carry"],
+    reasons:{row:"拉力主項，支撐拉撐與攀爬",carry:"握力與負重穩定",bearhold:"核心張力，身體不晃動"},
+    pool:{warmup:["thoracic","catcow","hiprot"],power:["burpee","jack","skater"],
+      strength:["row","towelrow","pushup","bridgeadv","slrdl","carry"],stability:["plank","bearhold","deadbug"],
+      finisher:["climber","highknee","knee"],extra:["carry","plank"]}},
+  endurance:{label:"長時間重複型",demand:"單腳支撐耐力、下肢推蹬與核心穩定",
+    care:"膝部與小腿：重複負荷管理、單腳力量打底",signature:["highknee","slrdl"],
+    reasons:{highknee:"步頻與重複抬膝耐力",slrdl:"單腳支撐與後側鏈耐力",calf:"腳踝彈性與推蹬耐力"},
+    pool:{warmup:["knee","hiprot","thoracic"],power:["highknee","skater","jack"],
+      strength:["slrdl","splitsquat","bridgeadv","stepup","calf","row"],stability:["balance","antirot","plank"],
+      finisher:["highknee","knee","sidestep"],extra:["calf","carry"]}},
+  balance:{label:"平衡／精準控制型",demand:"單腳平衡、抗旋轉穩定與精準控制",
+    care:"腰部與肩頸：穩定打底、不勉強極端角度",signature:["balance","antirot"],
+    reasons:{balance:"單腳平衡與重心控制",antirot:"抗旋轉穩定，動作精準不晃",deadbug:"核心控制，骨盆不翻轉"},
+    pool:{warmup:["thoracic","catcow","hiprot"],power:["antirot","woodchop","skater"],
+      strength:["row","bridgeadv","slrdl","pushup","chair","bridge"],stability:["balance","deadbug","sideplank"],
+      finisher:["knee","sidestep","carry"],extra:["balance","deadbug"]}},
+  contact:{label:"全身對抗／負重型",demand:"全身力量、負重推進、衝刺與倒地起身",
+    care:"頸肩、腰部與膝部：對抗前力量打底、負荷漸進",signature:["carry","squat"],
+    reasons:{carry:"負重推進與握力，對抗時站得住",squat:"下肢推蹬，支撐衝刺與對抗",burpee:"倒地起身銜接"},
+    pool:{warmup:["knee","hiprot","thoracic"],power:["jack","burpee","skater"],
+      strength:["squat","carry","row","pushup","bridgeadv","goodmorning"],stability:["antirot","plank","bearhold"],
+      finisher:["highknee","climber","sidestep"],extra:["carry","balance"]}}
+};
+var CUSTOM_RHYTHM_DOSE={
+  burst:{restAdd:15,targetMul:0.92,energy:"磷酸原為主（短爆發、充分休息保品質）"},
+  interval:{restAdd:0,targetMul:1,energy:"醣解＋有氧（反覆間歇、攻防來回）"},
+  continuous:{restAdd:-10,targetMul:1.08,energy:"有氧為主（長時間持續、配速耐力）"},
+  precision:{restAdd:15,targetMul:0.88,energy:"磷酸原＋有氧基礎（慢速精準、品質優先）"}
+};
+var CUSTOM_SORE_CARE={
+  shoulder:{care:"肩部：拉推平衡、過頭負荷漸進",careStretch:["cheststretch","shoulderstretch","latstretch"],boost:["balance","bridge"]},
+  back:{care:"腰部：抗旋轉與髖鉸鏈、旋轉不由腰代償",careStretch:["glutestretch","hipflexorstretch","hamstretch"],boost:["deadbug","birddog","antirot"]},
+  knee:{care:"膝部：單腳控制與落地緩衝、負荷漸進",careStretch:["quadstretch","calfstretch","glutestretch"],boost:["chairlegraise","balance","bridge"]},
+  ankle:{care:"腳踝：小腿彈性與單腳穩定",careStretch:["calfstretch","quadstretch","glutestretch"],boost:["balance","chairlegraise"]},
+  hip:{care:"髖部：髖活動度與臀部力量",careStretch:["glutestretch","adductorstretch","hipflexorstretch"],boost:["bridge","balance","hiprot"]},
+  none:{care:"依今天狀況避開不適動作",careStretch:["quadstretch","hamstretch","cheststretch"],boost:[]}
+};
+function customAnswers(){
+  var a=state.custom.customAnswers||{};
+  return {pattern:a.pattern||"",rhythm:a.rhythm||"",sore:a.sore||""};
+}
+function customQName(list,id){ var o=findById(list,id); return o?o.name:""; }
+/* 解析自訂專項：known＝知識庫命中；inferred＝三題推斷；generic＝通用運動員安排。
+   basis 明示依據，課表頁「為什麼這樣排」與需求分析都引用同一句，不假裝查了外部資料庫。 */
+function resolvedCustomSport(){
+  if(state.mode!=="custom"||state.custom.sport!=="custom") return null;
   var name=(state.custom.customSport||"").trim();
-  for(var i=0;i<CUSTOM_SPORT_KEYWORDS.length;i++){
-    var p=CUSTOM_SPORT_KEYWORDS[i];
-    if(p.keys.some(function(k){ return name.indexOf(k)>=0; })) return p;
+  var known=customSportProfile();
+  if(known) return {kind:"known",label:known.label,demand:known.demand,energy:known.energy,
+    care:known.care,pool:known.pool,signature:known.signature||[],reasons:known.reasons||{},
+    careStretch:known.careStretch||SPORT_CARE_STRETCH.custom,
+    dose:{restAdd:known.restAdd||0,targetMul:known.targetMul||1,energy:known.energy,care:known.care},
+    basis:"「"+(name||known.label)+"」比對到內建專項知識庫的「"+known.label+
+      "」（離線內建、不連外部資料庫）：主要需要"+known.demand+"，課表依此挑動作、排劑量與照護伸展。",
+    basisShort:"專項依據：內建知識庫比對到「"+known.label+"」，依"+known.demand+"排課。"};
+  var a=customAnswers(), answered=[a.pattern,a.rhythm,a.sore].filter(Boolean).length;
+  if(name&&answered>0){
+    var arch=CUSTOM_ARCHETYPES[a.pattern]||null;
+    var rhythm=CUSTOM_RHYTHM_DOSE[a.rhythm]||CUSTOM_RHYTHM_DOSE.interval;
+    var sore=CUSTOM_SORE_CARE[a.sore]||CUSTOM_SORE_CARE.none;
+    var parts=[];
+    if(a.pattern) parts.push("主要動作是「"+customQName(CUSTOM_Q_PATTERN,a.pattern)+"」");
+    if(a.rhythm) parts.push("節奏是「"+customQName(CUSTOM_Q_RHYTHM,a.rhythm)+"」");
+    if(a.sore) parts.push("最常不舒服是「"+customQName(CUSTOM_Q_SORE,a.sore)+"」");
+    var demand=arch?arch.demand:"全身肌力、核心穩定與體能";
+    var care=(arch?arch.care+"；":"")+sore.care;
+    return {kind:"inferred",label:name,demand:demand,energy:rhythm.energy,care:care,
+      pool:arch?arch.pool:SPORT_POOLS.custom,signature:arch?arch.signature:[],
+      reasons:arch?arch.reasons:{},careStretch:sore.careStretch,boost:sore.boost,
+      dose:{restAdd:rhythm.restAdd,targetMul:rhythm.targetMul,energy:rhythm.energy,care:care},
+      basis:"「"+name+"」不在內建專項清單，依你的回答推斷："+parts.join("、")+
+        (answered<3?"（未答的部分先用通用運動員安排）":"")+
+        "。因此以"+(arch?arch.label:"通用運動員")+"需求排課："+demand+
+        "；能量系統依節奏安排，照護伸展優先顧"+customQName(CUSTOM_Q_SORE,a.sore||"none")+
+        "。這是推斷不是查表，覺得不對就回來改答案。",
+      basisShort:"專項依據：「"+name+"」不在內建清單，依你三題回答（"+parts.join("、")+"）推斷排課。"};
   }
-  return null;
+  return {kind:"generic",label:name||"自訂專項",demand:"全身肌力、核心穩定、單腳控制與體能",
+    energy:"依目標安排能量系統",care:"依今天狀況避開不適動作",pool:SPORT_POOLS.custom,
+    signature:[],reasons:{},careStretch:SPORT_CARE_STRETCH.custom,
+    dose:{restAdd:0,targetMul:1,energy:"依目標安排能量系統",care:"依今天狀況避開不適動作"},
+    basis:name?("「"+name+"」不在內建專項清單，也還沒回答三個快速問題，先用通用運動員課表（全身肌力、核心、單腳與體能）。答完三題後，課表會依你的動作模式、節奏與常不舒服部位調整。"):
+      "還沒填專項名稱，先用通用運動員課表。填了名稱會先比對內建知識庫，沒收錄的再用三個快速問題推斷。",
+    basisShort:name?("專項依據：「"+name+"」不在內建清單且未答三題，先用通用運動員課表。"):
+      "專項依據：未填專項名稱，先用通用運動員課表。"};
 }
 function sportPool(){
   if(state.mode!=="custom") return null;
   if(state.custom.sport==="custom"){
-    var p=customSportProfile();
-    return p?p.pool:SPORT_POOLS.custom;
+    var r=resolvedCustomSport();
+    return r?r.pool:SPORT_POOLS.custom;
   }
   return SPORT_POOLS[state.custom.sport]||null;
+}
+function sportDose(){
+  if(state.mode==="custom"&&state.custom.sport==="custom"){
+    var r=resolvedCustomSport();
+    if(r) return r.dose;
+  }
+  return SPORT_DOSE[state.custom.sport]||SPORT_DOSE.custom;
+}
+function sportCareStretch(){
+  if(state.mode==="custom"&&state.custom.sport==="custom"){
+    var r=resolvedCustomSport();
+    if(r) return r.careStretch;
+  }
+  return SPORT_CARE_STRETCH[state.custom.sport]||[];
+}
+function sportSignature(){
+  if(state.mode==="custom"&&state.custom.sport==="custom"){
+    var r=resolvedCustomSport();
+    return r?r.signature:[];
+  }
+  return SPORT_SIGNATURE[state.custom.sport]||[];
+}
+/* 自訂專項動作加分：動作池越前面越優先，讓知識庫／推斷真的影響挑選分數 */
+function customProfileBoostMap(profile){
+  var map={};
+  if(!profile||!profile.pool) return map;
+  var weights={power:5,strength:5,stability:3,finisher:3,warmup:2,extra:2};
+  Object.keys(weights).forEach(function(phase){
+    (profile.pool[phase]||[]).forEach(function(id,i){
+      map[id]=Math.max(map[id]||0,weights[phase]-Math.min(i,3));
+    });
+  });
+  (profile.signature||[]).forEach(function(id){ map[id]=Math.max(map[id]||0,6); });
+  (profile.boost||[]).forEach(function(id){ map[id]=(map[id]||0)+3; });
+  return map;
 }
 var SPORT_DOSE={
   golf:{restAdd:15,targetMul:0.9,energy:"磷酸原＋有氧基礎（揮桿爆發、走完整場）",care:"腰部與肩部：旋轉由胸椎與髖部帶動，抗旋轉打底"},
@@ -11264,6 +11714,17 @@ var SPORT_DOSE={
   martial:{restAdd:10,targetMul:0.95,energy:"磷酸原＋醣解（出招爆發、心肺間歇）",care:"髖部與膝部：髖活動度、單腳支撐與落地站穩"},
   custom:{restAdd:0,targetMul:1,energy:"依目標安排能量系統",care:"依不適部位避開與替代"}
 };
+var SPORT_DEMAND={golf:"旋轉活動度與穩定、地面反作用力傳遞、單腳控制與抗旋轉",
+  run:"單腳支撐、踝彈性、髖鉸鏈與步頻體能",
+  basketball:"跳躍爆發、側向移動、單腳落地與上肢對抗",
+  soccer:"單腳肌力、腿後肌群、變向與有氧耐力",
+  baseball:"旋轉爆發、肩部照護、單腳支撐與抗旋轉",
+  badminton:"過頭動作、跨步弓步、啟動步與回位速度",
+  tennis:"發球過頭力量、橫移耐力與旋轉爆發",
+  tabletennis:"反應啟動、軀幹旋轉與重心轉移",
+  pickleball:"橫移救球、下肢負荷管理與單腳穩定",
+  swim:"上肢拉力、核心流線、髖鉸鏈與肩活動度",
+  martial:"爆發踢擊下肢、髖活動度、核心旋轉、單腳平衡、反應步法與心肺間歇"};
 var SPORT_CARE_STRETCH={
   golf:["glutestretch","hipflexorstretch","cheststretch"],run:["calfstretch","quadstretch","hamstretch"],
   basketball:["quadstretch","calfstretch","glutestretch"],soccer:["hamstretch","adductorstretch","calfstretch"],
@@ -11363,25 +11824,16 @@ function scNeedsText(){
       "」、器材「"+(equip?equip.name:"")+"」、限制「"+limits+"」、可用 "+c.minutes+" 分鐘。"+
       "課表先補活動度，再練主動作模式，最後才加核心與體能；強度用 RPE／RIR 管理。"+conflictNote;
   var sport=sportName();
-  var demand={golf:"旋轉活動度與穩定、地面反作用力傳遞、單腳控制與抗旋轉",
-    run:"單腳支撐、踝彈性、髖鉸鏈與步頻體能",
-    basketball:"跳躍爆發、側向移動、單腳落地與上肢對抗",
-    soccer:"單腳肌力、腿後肌群、變向與有氧耐力",
-    baseball:"旋轉爆發、肩部照護、單腳支撐與抗旋轉",
-    badminton:"過頭動作、跨步弓步、啟動步與回位速度",
-    tennis:"發球過頭力量、橫移耐力與旋轉爆發",
-    tabletennis:"反應啟動、軀幹旋轉與重心轉移",
-    pickleball:"橫移救球、下肢負荷管理與單腳穩定",
-    swim:"上肢拉力、核心流線、髖鉸鏈與肩活動度",
-    martial:"爆發踢擊下肢、髖活動度、核心旋轉、單腳平衡、反應步法與心肺間歇"}[c.sport]||
-    "依專項動作需求補活動度、肌力、爆發與體能";
+  var csProfile=c.sport==="custom"?resolvedCustomSport():null;
+  var demand=csProfile?csProfile.demand:(SPORT_DEMAND[c.sport]||
+    "依專項動作需求補活動度、肌力、爆發與體能");
   var weak=c.sport==="martial"
     ?"技擊處方依目標分工：爆發目標先練轉髖爆發與爆發抬膝、反應步法收尾；活動度目標主攻髖旋轉與踢擊幅度；平衡目標練單腳支撐；心肺目標以高抬腿／登山者式間歇拉高心率。"
     :c.sport==="golf"&&golfCheckAnsweredCount()>0
     ?"身體自評較弱項目（"+golfWeaknessText()+"）先在活動度準備與輔助段處理，爆發與主要肌力照常排在未疲勞時。"
     :(c.sport==="golf"?"尚未完成身體自評，先用一般高爾夫需求編排；完成自評後依較弱項目調整。":"");
-  var sd=SPORT_DOSE[c.sport]||SPORT_DOSE.custom;
-  return "需求分析：專項「"+sport+"」主要需要"+demand+"；能量系統："+sd.energy+"；易受傷部位照護："+sd.care+"；經驗程度「"+
+  var sd=sportDose();
+  return "需求分析：專項「"+sport+"」主要需要"+demand+"；能量系統："+sd.energy+"；易受傷部位照護："+sd.care+"；"+(csProfile?csProfile.basis+" ":"")+"經驗程度「"+
     (level?level.name:"")+"」、器材「"+(equip?equip.name:"")+"」、限制「"+limits+
     "」、可用 "+c.minutes+" 分鐘。"+weak+
     "排課順序：活動度準備 → 爆發（未疲勞時）→ 主要肌力 → 輔助 → 核心／負重行走 → 體能 → 緩和。"+conflictNote;
@@ -11450,13 +11902,24 @@ function prescriptionExplain(items){
   if(state.mode==="custom"&&state.custom.sport==="golf"&&golfCheckAnsweredCount()>0)
     text+=" 高爾夫自評較弱項目（"+golfWeaknessText()+"）的對應動作已排進活動度準備與輔助段"+
     (analysis.caps.noPower?"；因活動度／安全限制，旋轉爆發已改低衝擊控制。":"，主項保留爆發／肌力。");
+  if(state.mode==="custom"&&state.custom.sport==="custom"){
+    var csP=resolvedCustomSport();
+    /* 專項依據放最前面：課表頁折疊一打開就看到，不用捲 */
+    if(csP) text=csP.basisShort+"能量系統："+csP.energy+"；照護："+csP.care+"。 "+text;
+  }
+  var mainRests=main.map(function(it){ return it.rest||0; }).filter(function(r){ return r>0; });
+  var restText=mainRests.length?
+    (Math.min.apply(null,mainRests)===Math.max.apply(null,mainRests)?
+      Math.min.apply(null,mainRests)+" 秒":
+      Math.min.apply(null,mainRests)+"–"+Math.max.apply(null,mainRests)+" 秒"):
+    dose.restMain+" 秒";
   return {text:text,
     mainNames:main.map(function(it){ return exById(it.id).name; }).join("、"),
     shortDose:"主項每項 "+(main.length?Math.max.apply(null,main.map(function(it){return it.sets;})):dose.setsMain)+
-      " 組、輔助／核心／體能段依時間 1–2 組、主項休息約 "+dose.restMain+
-      " 秒、"+dose.rpeMain+"、"+rirForGoal()+"、"+dose.tempo+"。",
+      " 組、輔助／核心／體能段依時間 1–2 組、主項休息 "+restText+
+      "（依可用時間調整）、"+dose.rpeMain+"、"+rirForGoal()+"、"+dose.tempo+"。",
     doseText:"主項每項 "+(main.length?Math.max.apply(null,main.map(function(it){return it.sets;})):dose.setsMain)+
-      " 組、輔助／核心／體能段依可用時間 1–2 組、主項休息約 "+dose.restMain+" 秒、"+dose.rpeMain+"、"+dose.tempo+
+      " 組、輔助／核心／體能段依可用時間 1–2 組、主項休息 "+restText+"（依可用時間調整）、"+dose.rpeMain+"、"+dose.tempo+
       "。編排依頻率、強度、時間、類型、總量與漸進安排，肌力／有氧／柔軟度／平衡各有份量；"+
       "課程分暖身、主訓練、緩和，每個動作都能進階或退階；"+
       "先看需求（目標、程度、器材、身體限制），再依動作模式排主項與輔助動作，用吃力程度管理強度，週期安排累積、強化與減量；"+
@@ -11590,7 +12053,7 @@ function segmentPool(seg){
   if(seg&&seg.indexOf("mind")===0) return mindPoolFor(mindGoalId());
   return {warmup:PHASE_POOLS.warmup,mobility:["thoracic","hiprot","catcow","hip9090","wgs","knee"],
     power:PHASE_POOLS.power,lower:["squat","chair","sitstand","bridge","bridgeadv","goodmorning","wallsit","calf"],
-    push:["pushup","inclinepush","pikepush","shoulderpress"],pull:["row","towelrow","superman"],
+    push:["pushup","inclinepush","pikepush","shoulderpress"],pull:["row","towelrow"],
     single:["slrdl","lunge","splitsquat","reverselunge","stepup","balance","heeltotoe","laterallunge"],
     core:["antirot","deadbug","birddog","plank","sideplank","bearhold","carry","woodchop"],
     rehearsal:["chair","sidestep","knee","bridge","deadbug","inclinepush","calf","balance"],
@@ -11696,7 +12159,7 @@ function completeStructure(items,sc){
     insert("mobility",senior?["catcow","hip9090","thoracic"]:["thoracic","hiprot","catcow","hip9090","wgs"],"活動度");
   if(engine==="strength"&&analysis.level<3&&(!senior||c.minutes>=20)){
     insert("push",["pushup","inclinepush","shoulderpress"],"推段主項");
-    insert("pull",["row","towelrow","superman"],"拉／背段主項");
+    insert("pull",["row","towelrow"],"拉／背段主項");
   }
   var wantSingle=senior?goalId!=="relax"&&analysis.level<3:
     (analysis.level<3&&(engine==="strength"||engine==="power"||engine==="balance"||
@@ -11824,7 +12287,7 @@ function completeStructure(items,sc){
         });
       });
     if(state.mode==="custom"){
-      var careList=SPORT_CARE_STRETCH[state.custom.sport]||[];
+      var careList=sportCareStretch();
       cand=careList.concat(cand.filter(function(id){ return careList.indexOf(id)<0; }));
     }
     cand=cand.concat(["quadstretch","hamstretch","glutestretch","hipflexorstretch",
@@ -11850,8 +12313,7 @@ function completeStructure(items,sc){
      安全降階（level>=2）不突破每項組數／吃力上限，改用更多低衝擊
      輔助段落填時間；疼痛嚴重或剛受傷才不填，照保守劑量。 */
   var fillSf=ensureSafety(c);
-  if(state.mode==="custom"&&c.minutes>=35&&
-     fillSf.painScore<7&&fillSf.stage!=="acute"){
+  if(c.minutes>=10&&fillSf.painScore<7&&fillSf.stage!=="acute"){
     var fillTarget=c.minutes*60*0.98;
     var addFillItem=function(seg){
       var pool=segmentPool(seg), chosen2=null;
@@ -11875,7 +12337,8 @@ function completeStructure(items,sc){
         target2=clamp(target2,ex2.step,
           ex2.unit==="秒"?analysis.caps.capSec:analysis.caps.capReps);
       items.push({id:chosen2,target:target2,
-        sets:analysis.level>=2?Math.min(2,analysis.caps.maxSets):3,
+        sets:analysis.level>=2?Math.min(2,analysis.caps.maxSets):
+          c.minutes>=35?3:c.minutes>=20?2:1,
         rest:Math.max(seg==="conditioning"?45:60,
           analysis.level>0?analysis.caps.minRest:0),
         rpe:analysis.caps.maxRpe&&analysis.level>=2?analysis.caps.maxRpe:
@@ -11890,12 +12353,14 @@ function completeStructure(items,sc){
         variant:variantFor(chosen2),slot:99,segment:seg,inserted:true});
       return true;
     };
-    if(c.minutes>=45)
+    if(c.minutes>=45&&state.mode==="custom")
       ["single","core","conditioning"].forEach(function(seg){
         if(planTotals(items).totalSec<fillTarget) addFillItem(seg);
       });
     if(analysis.level<2){
-      var setCap=c.level==="beginner"?4:(c.minutes>=55?6:5);
+      var setCap=senior?(c.level==="support"?2:3):
+        c.level==="beginner"?3:(state.mode==="custom"&&c.minutes>=55?6:
+        state.mode==="custom"&&c.minutes>=35?5:4);
       var fillItems=items.filter(function(it){
         return ["power","lower","push","pull","single","core","conditioning"]
           .indexOf(it.segment)>=0;
@@ -11918,6 +12383,39 @@ function completeStructure(items,sc){
         if(addFillItem(extraSegs[ei])) added=true;
       }
       if(!added) break;
+    }
+  }
+  /* 超時縮減：估時超過所選時間 106% 時，先減體能／核心／輔助段組數，
+     再逐步減目標量，不動暖身與緩和結構；手動微調在這之後套用，不被覆寫 */
+  if(c.minutes>=10){
+    var overTarget=c.minutes*60*1.06, guardOver=0;
+    while(planTotals(items).totalSec>overTarget&&guardOver++<80){
+      var shrinkCand=items.filter(function(it){
+        return it.sets>1&&["conditioning","core","single","push","pull","lower","power"]
+          .indexOf(it.segment)>=0;
+      }).sort(function(a,b){
+        var pri=function(it){ return it.segment==="conditioning"?0:
+          it.segment==="core"?1:it.inserted?2:3; };
+        return pri(a)-pri(b)||b.sets-a.sets;
+      })[0];
+      if(!shrinkCand) break;
+      shrinkCand.sets--;
+    }
+    guardOver=0;
+    while(planTotals(items).totalSec>overTarget&&guardOver++<120){
+      var shrank=false;
+      for(var oi=items.length-1;oi>=0;oi--){
+        var oit=items[oi], oex=exById(oit.id);
+        if(oit.segment==="warmup"||oit.segment==="cooldown"||
+           oit.segment==="rehearsal") continue;
+        var floorT=oex.unit==="次"?6:20;
+        if(oit.target>floorT){
+          oit.target=Math.max(floorT,oit.target-(oex.unit==="次"?2:10));
+          shrank=true;
+          if(planTotals(items).totalSec<=overTarget) break;
+        }
+      }
+      if(!shrank) break;
     }
   }
   /* 依段落順序排列（同段維持原順序），再套用換動作／目標微調（以最終位置為準） */
@@ -12271,8 +12769,8 @@ function buildCustomPlan(){
     if(analysis.assess.corrective.length&&slot===4)
       picks=analysis.assess.corrective.slice(1).concat(picks);
     /* 專項招牌動作（高爾夫以外） */
-    if(analysis.level<2&&state.mode==="custom"&&c.sport!=="golf"&&!martialOv&&slot===2&&SPORT_SIGNATURE[c.sport])
-      picks=SPORT_SIGNATURE[c.sport].concat(picks);
+    if(analysis.level<2&&state.mode==="custom"&&c.sport!=="golf"&&!martialOv&&slot===2&&sportSignature().length)
+      picks=sportSignature().concat(picks);
     /* 高爾夫較弱項目優先但不佔主項：活動度準備先處理最弱的一項，
        爆發／主要肌力照常排，輔助段再補第二較弱項目（主輔順序） */
     if(weak.length&&slot===0) picks=weak[0].exercises.concat(picks);
@@ -12325,7 +12823,7 @@ function buildCustomPlan(){
       if(analysis.level>0) rx.rest+=(analysis.caps.restAdd||0);
       /* 專項劑量微調＋強度選擇真的改變組數／休息（不只是次數） */
       if(state.mode==="custom"&&analysis.level<2){
-        var sd2=SPORT_DOSE[c.sport]||SPORT_DOSE.custom;
+        var sd2=sportDose();
         rx.rest=clamp(rx.rest+sd2.restAdd,30,180);
         if(c.intensity>1&&slot<=2) rx.sets=Math.min(4,rx.sets+1);
         if(c.intensity<1&&slot>=3) rx.sets=Math.max(1,rx.sets-1);
@@ -12335,7 +12833,7 @@ function buildCustomPlan(){
       }
       var minMul=c.minutes<=10?0.65:c.minutes<=15?0.85:c.minutes>=30?0.9:1;
       var sportMul=(state.mode==="custom"&&analysis.level<2)?
-        ((SPORT_DOSE[c.sport]||SPORT_DOSE.custom).targetMul):1;
+        (sportDose().targetMul):1;
       /* 可用時間每 5 分鐘一格都改變劑量：時間多，次數略增、休息略縮 */
       var minutesMul=1+(c.minutes-20)*0.008;
       rx.target=Math.round(rx.target*dose.mul*minMul*sportMul*minutesMul/ex.step)*ex.step;
@@ -12360,7 +12858,7 @@ function buildCustomPlan(){
       rx.tempo="慢速到活動範圍末端、等長停留一下";
     }
     if(phase==="cooldown"&&hasSelectedGoal("relax")) rx.target=90;
-    if(phase==="cooldown"&&c.minutes>=30) rx.target=Math.max(rx.target,90);
+    if(phase==="cooldown"&&c.minutes>=30&&ex.unit==="秒") rx.target=Math.max(rx.target,90);
     var target=rx.target;
     var label=martialOv?martialOv.label:slotDef.label;
     if(analysis.caps.noPower&&slotDef.phase==="power") label="低衝擊速度／控制";
@@ -12622,7 +13120,8 @@ var UNI_LEG={lunge:1,splitsquat:1,bulgarian:1,reverselunge:1,laterallunge:1,
 function uniLegEx(id){ return !!UNI_LEG[id]; }
 function intensityRank(id){
   var ex=exById(id);
-  return !ex?1:ex.level==="高強度"?3:ex.level==="中強度"?2:1;
+  return !ex?1:ex.level==="高強度"?3:ex.level==="中高強度"?2.5:
+    ex.level==="中強度"?2:1;
 }
 /* 器材合不合目前選擇：徒手可做、或需要的那樣正是選的器材，才算合 */
 function equipFitEx(id){
@@ -13977,9 +14476,11 @@ document.addEventListener("click",function(ev){
     });
   }
 });
-/* 強度色階：低綠 ●○○、中黃 ●●○、高橘紅 ●●●，全站一致 */
-function intensityClass(level){ return level==="高強度"?"i-high":level==="低強度"?"i-low":"i-mid"; }
-function intensityMeter(level){ return level==="高強度"?"●●●":level==="低強度"?"●○○":"●●○"; }
+/* 強度色階四級：低 ●○○○、中 ●●○○、中高 ●●●○、高 ●●●●，全站一致 */
+function intensityClass(level){ return level==="高強度"?"i-high":
+  level==="中高強度"?"i-midhigh":level==="低強度"?"i-low":"i-mid"; }
+function intensityMeter(level){ return level==="高強度"?"●●●●":
+  level==="中高強度"?"●●●○":level==="低強度"?"●○○○":"●●○○"; }
 function intensityTag(ex){
   return '<span class="tag '+intensityClass(ex.level)+'">'+intensityMeter(ex.level)+
     ' <span class="tag-text">'+ex.level+'</span></span>';
@@ -14314,6 +14815,40 @@ function bindConsultSliders(){
     });
   });
 }
+function renderCustomSportQuestions(){
+  $("group-cs-pattern").innerHTML=groupHtml("主要動作模式",CUSTOM_Q_PATTERN,"cs-pattern");
+  $("group-cs-rhythm").innerHTML=groupHtml("比賽／練習節奏",CUSTOM_Q_RHYTHM,"cs-rhythm");
+  $("group-cs-sore").innerHTML=groupHtml("最常不舒服的部位",CUSTOM_Q_SORE,"cs-sore");
+}
+/* 專項頁即時提示＋三題頁推斷摘要：比對到就講需求，沒收錄就講下一步 */
+function updateCustomSportUI(){
+  var note=$("custom-sport-note"), summary=$("cs-infer-summary");
+  var show=state.mode==="custom"&&state.custom.sport==="custom";
+  if(note){
+    note.classList.toggle("show",show);
+    if(show){
+      var name=(state.custom.customSport||"").trim(), r=resolvedCustomSport();
+      if(!name) note.innerHTML="填了名稱先比對<b>內建專項知識庫</b>（離線可用）；沒收錄的，下一步答三題推斷需求。";
+      else if(r&&r.kind==="known")
+        note.innerHTML='<span class="cs-tag">內建知識庫</span>比對到<b>'+escHtml(r.label)+
+          "</b>：主要需要"+escHtml(r.demand)+"。課表依此排動作與劑量。";
+      else if(r&&r.kind==="inferred")
+        note.innerHTML='<span class="cs-tag">三題推斷</span><b>'+escHtml(name)+
+          "</b>不在內建清單，已依你的回答推斷："+escHtml(r.demand)+"。下一步可改答案。";
+      else note.innerHTML='<span class="cs-tag">未收錄</span><b>'+escHtml(name)+
+        "</b>不在內建清單，下一步答三題（動作模式／節奏／常不舒服部位）推斷需求。";
+    }
+  }
+  var title=$("customsport-title");
+  if(title){
+    var nm=(state.custom.customSport||"").trim();
+    title.textContent=nm?("「"+nm+"」怎麼動？"):"這個專項怎麼動？";
+  }
+  if(summary){
+    var r2=resolvedCustomSport();
+    summary.innerHTML=r2?("<b>推斷依據</b>　"+escHtml(r2.basis)):"";
+  }
+}
 function renderBuilder(){
   var cfg=modeConfig(); normalizeSport(state.custom);
   $("builder-title").textContent=cfg.title;
@@ -14331,6 +14866,7 @@ function renderBuilder(){
   $("group-equipment").innerHTML=groupHtml(cfg.labels.equipment,cfg.equipment,"equipment");
   bindConsultSliders();
   $("custom-sport-name").value=state.custom.customSport||"";
+  renderCustomSportQuestions();
   refreshChips();
 }
 function refreshChips(){
@@ -14344,6 +14880,9 @@ function refreshChips(){
     else if(g==="equipment") on=c.equipment===v;
     else if(g==="limits") on=c.limits.indexOf(v)>=0;
     else if(g==="intensity") on=c.intensity===parseFloat(v);
+    else if(g==="cs-pattern") on=customAnswers().pattern===v;
+    else if(g==="cs-rhythm") on=customAnswers().rhythm===v;
+    else if(g==="cs-sore") on=customAnswers().sore===v;
     chip.setAttribute("aria-pressed",on?"true":"false");
   });
   /* 經驗／時間／強度滑桿由 renderBuilder 重繪同步目前值 */
@@ -14360,6 +14899,7 @@ function refreshChips(){
     renderConflictBanners();
   }catch(e){}
   $("custom-sport-row").classList.toggle("show",state.mode==="custom"&&c.sport==="custom");
+  updateCustomSportUI();
   $("golf-check").classList.toggle("show",state.mode==="custom"&&c.sport==="golf");
   Array.prototype.forEach.call(document.querySelectorAll("[data-golf-check]"),function(btn){
     var id=btn.getAttribute("data-golf-check");
@@ -14429,7 +14969,7 @@ function renderSummaryText(flash){
     if(hasLimit("shoulder")) lines.push("肩部不適：已避開撐地、過頭推與上肢負荷動作，改下肢低衝擊動作，轉胸口縮小幅度。");
   }else if(state.mode==="general"){
     lines.push("順序為暖身／活動度 → 主要訓練（肌力）→ 穩定／核心 → 體能訓練 → 緩和／伸展；進階增肌會在主要訓練前加入爆發力訓練，趁未疲勞時先練習速度。");
-    lines.push("經驗程度「"+level.name+"」與整體強度會調整訓練量；肌力採較少次數與 90–120 秒休息，減脂與耐力訓練採較多次數與短休息，活動度／平衡採慢速或停留。");
+    lines.push("經驗程度「"+level.name+"」與整體強度會調整訓練量；肌力採較少次數，主項休息依可用時間調整（"+(c.minutes<=10?"本次短課表約 30–45 秒；20 分鐘以上拉長到 90–120 秒":c.minutes<=15?"本次約 45–60 秒；20 分鐘以上拉長到 90–120 秒":"本次 90–120 秒")+"），減脂與耐力訓練採較多次數與短休息，活動度／平衡採慢速或停留。");
     lines.push("器材「"+equip.name+"」"+(c.equipment==="none"?"：以徒手動作為主。":"：已提高對應動作的優先順序，課表標示每個動作的器材用法。"));
     if(hasLimit("knee")) lines.push("膝部不適：已排除跳躍、深蹲與單腳蹲，改椅子深蹲、坐站練習與橋式，訓練量減少；課表頁「已避開」折疊有完整清單。");
     if(hasLimit("balance")) lines.push("平衡不佳：已排除跳躍、快速移動與無扶持單腳動作，平衡動作扶著椅背或靠牆、時間縮短。");
@@ -14447,13 +14987,17 @@ function renderSummaryText(flash){
         lines.push("高爾夫自我評估優先處理："+golfWeaknessText()+"。對應動作排入活動度準備與輔助段（標示較弱項目優先／較弱項目輔助），爆發力與主要肌力不被較弱項目佔用。");
       }
     }
-    lines.push("經驗程度「"+level.name+"」與整體強度會調整訓練量；爆發力與肌力訓練採較少次數與 90–120 秒休息，活動度與平衡訓練採慢速或停留，心肺訓練收尾才縮短休息。");
+    lines.push("經驗程度「"+level.name+"」與整體強度會調整訓練量；爆發力與肌力訓練採較少次數，主項休息依可用時間調整（"+(c.minutes<=10?"本次短課表約 30–45 秒；20 分鐘以上拉長到 90–120 秒":c.minutes<=15?"本次約 45–60 秒；20 分鐘以上拉長到 90–120 秒":"本次 90–120 秒")+"），活動度與平衡訓練採慢速或停留，心肺訓練收尾才縮短休息。");
     lines.push("器材「"+equip.name+"」"+(c.equipment==="none"?"：以徒手動作為主，抗旋轉與旋轉爆發力改用徒手版本。":"：已提高對應動作的優先順序，課表標示每個動作的器材用法。"));
     if(hasLimit("knee")) lines.push("膝部不適：已排除跳躍、深蹲、單腳蹲與旋轉爆發力，改椅子深蹲、坐站練習與橋式，訓練量減少；課表頁「已避開」折疊有完整清單。");
     if(hasLimit("balance")) lines.push("平衡不佳：已排除跳躍、快速移動與無扶持單腳動作，平衡動作扶著椅背或靠牆、時間縮短。");
     if(hasLimit("back")) lines.push("腰部不適：已排除跳躍、快速旋轉、棒式、單腳硬舉與軀幹負荷動作，改橋式、死蟲式、鳥狗式，訓練量減少。");
     if(hasLimit("shoulder")) lines.push("肩部不適：已排除撐地、過頭推、划船、旋轉爆發力與上肢負荷動作，改下肢與低衝擊動作，訓練量減少。");
     if(hasGoal("recovery")) lines.push("恢復模式：不安排爆發力訓練，排除跳躍與旋轉爆發力，全程低衝擊並延長休息。");
+    if(c.sport==="custom"){
+      var csS=resolvedCustomSport();
+      if(csS) lines.push("專項依據："+csS.basis);
+    }
     lines.push("需求分析：依專項需求、較弱項目、經驗程度、器材與限制排課；動作模式涵蓋蹲、髖鉸鏈、推、拉、單腳、旋轉、抗旋轉、負重行走，主要動作在前、輔助動作在後，強度以 RPE／RIR 管理。");
     lines.push("週期化與追蹤：一週分為強度日、技術日、恢復日，漸進式超負荷一次只增加一個變項，每累積 3 週增加訓練量、第 4 週減量週（deload）；以訓練 RPE 與評分追蹤反應，爆發力與主要動作依速度品質決定是否停止該組，減量週後重測再安排下一週期。");
     lines.push("漸進規則：連續兩次輕鬆完成、吃力程度不高於目標且評分良好，下次才小幅增加一個變項；疼痛或評分明顯下降就退階。");
@@ -14691,12 +15235,18 @@ function initBuilder(){
       if(c.limits.indexOf(v)>=0) sf.areas.push(v);
     }
     else if(g==="intensity") c.intensity=parseFloat(v);
+    else if(g==="cs-pattern"||g==="cs-rhythm"||g==="cs-sore"){
+      if(!c.customAnswers) c.customAnswers={pattern:"",rhythm:"",sore:""};
+      c.customAnswers[g.slice(3)]=v;
+    }
     onCustomChange();
     if(typeof showPage==="function") showPage(currentPage);
   });
   $("custom-sport-name").addEventListener("input",function(){
     state.custom.customSport=this.value;
-    /* 名稱關鍵字會改變動作池，課表即時跟著變 */
+    /* 名稱關鍵字會改變動作池，課表即時跟著變；提示與步數同步更新 */
+    updateCustomSportUI();
+    if(typeof showPage==="function"&&currentPage==="sport") showPage("sport");
     renderPlan(); renderSummaryText(); renderWeekly();
   });
   renderBuilder(); renderSummaryText(); renderWeekly();
@@ -18309,14 +18859,14 @@ var ASSESS_TESTS=[
   ref:"參考：膝方向對齊腳尖不內夾，足弓有弧度、腳跟不浮起。",
   obsOptions:["膝蓋往內夾","膝蓋往外開","足弓塌陷","腳跟容易浮起","腳尖外八明顯"],
   obsLow:"膝方向或足弓控制不足，下蹲與走路時膝蓋容易受力不均。",obsOk:"膝方向與足弓觀察不錯，下蹲時膝蓋大致對齊腳尖。",
-  corrective:["splitsquat","stepup","calf"],advice:"分腿蹲與登階練膝方向控制，提踵補足踝與足弓力量。"},
+  corrective:["chairlegraise","stepup","calf"],advice:"扶椅側抬腿與登階練膝方向控制，提踵補足踝與足弓力量。"},
  /* ---- 階段二：關節活動度 ROM ---- */
  {id:"shoulder",cat:"rom",view:"左右",name:"肩上舉",ex:"shoulderpress",side:true,unit:"分",min:0,max:100,def:75,
   zones:["shoulder","thorax"],
   how:"一手往上舉過頭貼近耳朵，看能否舉直、是否聳肩或腰部後仰代償。左右各評分（100＝舉得直又輕鬆）；相機估算手腕高過肩膀的程度。",
   ref:"參考：手臂貼近耳朵舉直、不聳肩不後仰，左右差 ≤15%。",
   obsLow:"手臂上舉受限或容易聳肩，肩活動度需要改善。",obsOk:"肩活動度不錯，手臂能舉直不過度代償。",
-  corrective:["thoracic","shoulderpress","towelrow"],advice:"胸椎活動加輕量肩推與划船，改善肩胛控制。"},
+  corrective:["thoracic","shoulderpress","row"],advice:"胸椎活動加輕量肩推與划船，改善肩胛控制。"},
  {id:"thoracic",cat:"rom",view:"左右",name:"胸椎旋轉",ex:"thoracic",side:true,unit:"度",min:0,max:60,def:30,
   zones:["thorax"],
   how:"骨盆朝前固定，胸口往左右轉。記錄每邊大約轉動角度，或依順暢程度估算；相機估算胸口轉動角度。",
@@ -18334,7 +18884,7 @@ var ASSESS_TESTS=[
   how:"躺平、一腳踩地，另一腳伸直慢慢抬起，記錄抬起與地面的夾角，骨盆不要翻開、膝蓋不要彎。相機放側面估算抬腿角度；不方便躺下就依感覺估算角度。後側緊繃或腰不舒服就停在不痛的範圍。",
   ref:"參考：約 70 度上下且骨盆不翻，重點看左右差 ≤15%。",
   obsLow:"直膝抬腿角度偏小，後側鏈柔軟度或髖屈活動受限。",obsOk:"直膝抬腿角度不錯，後側鏈柔軟度足夠。",
-  corrective:["goodmorning","bridge","wgs"],advice:"早安式與橋式練後側鏈，搭配伸展，較弱一側先做。"},
+  corrective:["hamstretch","bridge","goodmorning"],advice:"腿後肌群伸展與橋式練後側鏈，較弱一側先做。"},
  {id:"ankle",cat:"rom",view:"左右",name:"踝背屈",ex:"calf",side:true,unit:"公分",min:0,max:15,def:8,
   zones:["ankle"],
   how:"腳尖離牆一小段，膝蓋往牆方向推，腳跟不離地。記錄腳尖離牆最遠還能碰牆的距離（公分），左右各一次；相機估算膝蓋前推程度，實際距離以量測為準。",
@@ -18362,7 +18912,7 @@ var ASSESS_TESTS=[
  {id:"balance",cat:"move",view:"左右",name:"單腳平衡",ex:"balance",side:true,unit:"秒",min:0,max:60,def:20,
   zones:["ankle","core"],
   how:"扶椅旁單腳站立計時，左右腳各一次，晃到要扶或腳落地就停。記錄站穩秒數。",
-  ref:"參考：每邊站穩約 30 秒，左右差 ≤15%。",
+  ref:"參考：年輕成人每邊站穩約 30 秒，年齡越大參考秒數越短；重點看左右差 ≤15%。",
   obsLow:"單腳站穩時間偏短，平衡與腳踝控制需要加強。",obsOk:"單腳平衡不錯，左右都站得穩。",
   corrective:["balance","heeltotoe","calf"],advice:"扶椅單腳平衡與腳跟接腳尖走，較弱一側多練一組。"},
  {id:"slrdl",cat:"move",view:"左右",name:"單腳硬舉",ex:"slrdl",side:true,unit:"分",min:0,max:100,def:65,
@@ -19325,10 +19875,10 @@ function confirmAvatar(){
   }
 }
 var libPage=0;
-var CONSULT_PAGES=["welcome","sport","goal","safety","golf","level","body","avatar",
+var CONSULT_PAGES=["welcome","sport","customsport","goal","safety","golf","level","body","avatar",
   "assess","assess-test","assess-report"];
 var HUB_PAGES=["plan","info","library","weekly","record","more","reference"];
-var PAGE_TITLES={welcome:"動了嗎？",sport:"專項",goal:"訓練目標",
+var PAGE_TITLES={welcome:"動了嗎？",sport:"專項",customsport:"專項需求",goal:"訓練目標",
   golf:"身體自我檢查",safety:"今天狀況如何？",level:"經驗、強度與時間",body:"器材",
   avatar:"示範替身",plan:"今日課表",info:"為什麼這樣排",library:"動作庫",weekly:"本週安排",
   record:"本次紀錄",more:"更多",reference:"訓練原則與安全",prep:"準備一下",
@@ -19337,7 +19887,12 @@ function consultSteps(){
   if(state.officeMode) return ["welcome","office"];
   if(state.assessMode) return ["welcome","assess","assess-test","assess-report"];
   var steps=["welcome"];
-  if(state.mode==="custom") steps.push("sport");
+  if(state.mode==="custom"){
+    steps.push("sport");
+    /* 自訂且名稱未收錄：多一頁三題推斷；比對到知識庫就直接往下 */
+    if(state.custom.sport==="custom"&&(state.custom.customSport||"").trim()&&!customSportProfile())
+      steps.push("customsport");
+  }
   steps.push("goal");
   /* 課表前必經兩頁：先經驗／強度／時間三列滑桿，再「今天狀況如何」，
      確認後才建議課表。器材／教練只在更多設定出現。 */
@@ -20092,8 +20647,11 @@ function setTheme(t){
   state.theme=(t==="dark")?"dark":"light";
   document.documentElement.dataset.theme=state.theme;
   var mt=$("more-theme-toggle"); if(mt) mt.checked=state.theme==="dark";
+  var tt=$("theme-toggle");
+  if(tt){ tt.setAttribute("aria-pressed",state.theme==="dark"?"true":"false");
+    tt.setAttribute("aria-label",state.theme==="dark"?"切換日間模式":"切換夜間模式"); }
   var m=$("meta-theme-color");
-  if(m) m.setAttribute("content",state.theme==="dark"?"#080a09":"#fafbfa");
+  if(m) m.setAttribute("content",state.theme==="dark"?"#080a09":"#f4f1ea");
 }
 function setBigText(on){
   state.bigText=!!on;
@@ -20156,6 +20714,13 @@ function sanitizeProfile(mode,src){
   var cfg=MODE_CONFIG[mode], out=blankProfile({});
   out.sport=findById(SPORTS,src.sport)||src.sport==="custom"?src.sport:"golf";
   out.customSport=typeof src.customSport==="string"?src.customSport.slice(0,20):"";
+  if(src.customAnswers&&typeof src.customAnswers==="object"){
+    var ca=src.customAnswers;
+    out.customAnswers={
+      pattern:findById(CUSTOM_Q_PATTERN,ca.pattern)?ca.pattern:"",
+      rhythm:findById(CUSTOM_Q_RHYTHM,ca.rhythm)?ca.rhythm:"",
+      sore:findById(CUSTOM_Q_SORE,ca.sore)?ca.sore:""};
+  }
   out.goals=Array.isArray(src.goals)?src.goals.filter(function(id){ return !!findById(cfg.goals,id); }):[];
   if(!out.goals.length) out.goals=cur.goals.slice();
   if(mode==="mind") out.goals=out.goals.slice(0,1); /* 瑜珈冥想三子類單選 */
@@ -20307,6 +20872,10 @@ function initLearnedFeatures(){
     if(prepAction&&prepAction.kind==="office"){ showPage("office"); return; }
     var steps=consultSteps();
     showPage(steps[1]||"goal");
+  });
+  $("theme-toggle").addEventListener("click",function(){
+    state.themeManual=true;
+    setTheme(state.theme==="dark"?"light":"dark");
   });
   $("more-theme-toggle").addEventListener("change",function(){
     state.themeManual=true;
