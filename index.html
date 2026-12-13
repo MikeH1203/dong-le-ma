@@ -5156,6 +5156,91 @@
     #screen-detail .est{margin-top:8px;padding-top:8px}
     #screen-detail .toggle-row{margin-top:8px;padding-top:8px}
   }
+
+  /* ===== 課表三層折疊：熱身／主運動／緩和大標 → 小段 → 單項動作 =====
+     預設只看得到三個大標；小段降成中性面板、不再重複列動作名，
+     逐層縮排看得出層級，顏色只留給大標 */
+  .macro-group{display:flex;flex-direction:column;gap:6px;flex:none}
+  .macro-head{width:100%;display:flex;align-items:center;gap:10px;text-align:left;cursor:pointer;
+    background-image:linear-gradient(150deg,var(--mode-deep),
+      color-mix(in srgb,var(--mode-deep) 58%,var(--accent)));
+    background-color:var(--mode-deep);color:var(--mode-on-deep);border:0;border-radius:18px;
+    padding:14px 18px;min-height:64px;
+    box-shadow:0 10px 24px color-mix(in srgb,var(--mode-deep) 32%,transparent)}
+  .macro-head b{font-size:1.38em;font-weight:900;letter-spacing:.14em;white-space:nowrap}
+  .macro-time{display:inline-flex;align-items:center;gap:4px;flex:none;margin-left:auto;
+    font-weight:800;color:var(--gold);white-space:nowrap}
+  .macro-time svg{width:17px;height:17px;flex:none}
+  .macro-chev{color:var(--gold);font-weight:900;transition:transform .2s ease}
+  .macro-group.open .macro-chev{transform:rotate(180deg)}
+  .macro-body{display:none;flex-direction:column;gap:6px;min-height:0}
+  .macro-group.open .macro-body{display:flex}
+  @media (prefers-reduced-motion:reduce){.macro-chev{transition:none}}
+  .macro-body .seg-group{margin-left:12px}
+  .seg-head{background:var(--panel);background-image:none;color:var(--ink);
+    border:1px solid var(--line);border-radius:14px;padding:10px 14px;min-height:48px;
+    box-shadow:none}
+  .seg-head b{font-size:1em;letter-spacing:.06em}
+  .seg-head .seg-time{margin-left:auto;color:var(--muted)}
+  .seg-head .seg-chev{color:var(--accent)}
+  .seg-body{margin-left:12px}
+  /* 三個大標全收時等高填滿清單區，不留一大片空白；任一展開就回到自然高度內捲 */
+  .plan-list:not(:has(.macro-group.open)) .macro-group{flex:1 1 0;min-height:64px}
+  .plan-list:not(:has(.macro-group.open)) .macro-head{flex:1}
+  .plan-list:not(:has(.macro-group.open)) .macro-head b{font-size:1.72em}
+  body.big-text .plan-list:not(:has(.macro-group.open)) .macro-head b{font-size:1.5em}
+  body.big-text .macro-head{min-height:72px;padding:14px 16px}
+  body.big-text .macro-head b{font-size:1.3em}
+  body.big-text .seg-head{min-height:56px}
+  body.big-text .macro-body .seg-group,body.big-text .seg-body{margin-left:7px}
+  @media(max-height:720px){
+    .macro-head{min-height:56px;padding:11px 16px}
+    .macro-head b{font-size:1.26em}
+  }
+  /* 大標圖示：熱身火焰／主運動啞鈴／緩和蓮花，金色小方塊 */
+  .macro-ic{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;
+    background:color-mix(in srgb,var(--mode-on-deep) 14%,transparent);color:var(--gold)}
+  .macro-ic svg{width:26px;height:26px}
+  .plan-list:not(:has(.macro-group.open)) .macro-ic{width:58px;height:58px;border-radius:17px}
+  .plan-list:not(:has(.macro-group.open)) .macro-ic svg{width:34px;height:34px}
+  /* 全收時清單不用捲，拿掉底部漸層遮罩，緩和塊完整可見 */
+  .plan-list:not(:has(.macro-group.open)){padding-bottom:2px;
+    -webkit-mask-image:none;mask-image:none}
+
+  /* ===== 課表頭部放大：標題、訓練目標膠囊、數字都大一級 =====
+     三大塊折收後上方有版面，頭部用大字；中段清單自己滑動，
+     開始按鈕固定在下方，不留大片空白 */
+  .plan-head{margin-bottom:14px;flex-wrap:nowrap}
+  .plan-head>div{flex:1;min-width:0;width:auto}
+  .plan-head h2,body.senior .plan-head h2{font-size:clamp(36px,9.5vw,48px);
+    letter-spacing:.02em;line-height:1.08}
+  .plan-goals{display:inline-flex;align-items:center;gap:9px;margin:11px 0 0;
+    padding:7px 15px;border-radius:999px;background:var(--accent-soft);
+    color:var(--accent);font-weight:800;font-size:1.02em;line-height:1.3;
+    white-space:nowrap;max-width:100%}
+  .plan-goals .goal-label{flex:none;font-size:.8em;font-weight:900;letter-spacing:.16em;opacity:.72}
+  .plan-goals b{min-width:0;overflow:hidden;text-overflow:ellipsis}
+  .plan-goals:empty{display:none}
+  #plan-total{margin-top:15px;gap:28px;flex-wrap:nowrap}
+  .plan-metric b{font-size:clamp(32px,8.5vw,42px)}
+  .plan-metric small{font-size:.86em;margin-top:5px}
+  .plan-weight{padding:10px 17px;min-height:48px;font-size:1.02em}
+  #start-plan{min-height:62px;height:62px;font-size:1.18em}
+  body.senior #start-plan{min-height:66px;height:66px}
+  body.big-text .plan-head h2{font-size:clamp(38px,10vw,48px)}
+  body.big-text #plan-total{gap:18px}
+  body.big-text .plan-metric b{font-size:30px}
+  body.big-text .plan-goals{font-size:1em;padding:8px 14px;gap:7px}
+  body.big-text .plan-weight{padding:9px 13px}
+  body.big-text .macro-ic{width:50px;height:50px}
+  @media(max-height:720px){
+    .plan-head{margin-bottom:9px}
+    .plan-head h2,body.senior .plan-head h2{font-size:32px}
+    .plan-goals{margin-top:7px;padding:5px 12px}
+    #plan-total{margin-top:9px}
+    .plan-metric b{font-size:28px}
+    #start-plan{min-height:56px;height:56px}
+  }
 </style>
 </head>
 <body data-mode="general">
@@ -10416,13 +10501,29 @@ function renderAvoidedFold(items){
   wrap.style.display="";
 }
 var planOpen=-1; /* 課表折收：一次只展開一個動作的細節，預設全收 */
-var planSegOpen={}; /* 段落折疊：預設全收（含第一段暖身），點段落標題才展開，之後記住使用者開關 */
+var planSegOpen={}; /* 小段折疊：預設全收，點小段標題才展開單項動作，之後記住使用者開關 */
+var planMacroOpen={}; /* 大標折疊：熱身／主運動／緩和，預設全收，點大標才展開小段 */
+/* 小段歸到哪個大標：暖身＋活動度＋動作預演＝熱身，緩和收操＝緩和，其餘＝主運動 */
+function macroOfSeg(seg){
+  if(seg==="warmup"||seg==="mobility"||seg==="rehearsal") return "warm";
+  if(seg==="cooldown") return "cool";
+  return "main";
+}
+var MACRO_LABELS={warm:"熱身",main:"主運動",cool:"緩和"};
+/* 大標圖示沿用諮詢選項的原創圖示畫法：火焰／啞鈴／蓮花 */
+var MACRO_ICONS={
+  warm:'<path d="M12 2.6c.8 3.4-1.1 5.5-2.7 7.3C7.9 11.6 6.9 13.2 6.9 15.3a5.1 5.1 0 0 0 10.2 0c0-2-.9-3.6-2-5-.3 1.2-1 2.2-2.1 2.8.4-3.4-.1-7.1-1-10.5z" fill="currentColor" stroke="none"/>',
+  main:'<rect x="2.2" y="9" width="3.2" height="6" rx="1.2" fill="currentColor" stroke="none"/><rect x="6" y="6.2" width="3.6" height="11.6" rx="1.4" fill="currentColor" stroke="none"/><rect x="14.4" y="6.2" width="3.6" height="11.6" rx="1.4" fill="currentColor" stroke="none"/><rect x="18.6" y="9" width="3.2" height="6" rx="1.2" fill="currentColor" stroke="none"/><rect x="9.2" y="10.7" width="5.6" height="2.6" fill="currentColor" stroke="none"/>',
+  cool:'<path d="M12 4.2c2.1 2.6 2.1 5.8 0 8.4-2.1-2.6-2.1-5.8 0-8.4z" fill="currentColor" stroke="none"/><path d="M4.2 9c3.2.2 5.6 2.1 6.5 4.9-3.3.3-5.8-1.4-6.5-4.9z"/><path d="M19.8 9c-3.2.2-5.6 2.1-6.5 4.9 3.3.3 5.8-1.4 6.5-4.9z"/><path d="M3.8 17c2.5 2.3 5.4 3.4 8.2 3.4s5.7-1.1 8.2-3.4"/>'
+};
 function renderPlan(flash){
   var items=buildPlan(), totals=planTotals(items), html="";
   $("plan-heading").textContent = state.mode==="custom" ? "你的專項課表" :
     state.mode==="senior" ? "今天的課表" : "今日課表";
   var analysis=conflictAnalysis();
-  $("plan-goals").textContent = analysis.summary||selectedGoalNames().join("、");
+  var goalNames=selectedGoalNames();
+  $("plan-goals").innerHTML = goalNames.length ?
+    '<span class="goal-label">訓練目標</span><b>'+escHtml(goalNames.join("、"))+"</b>" : "";
   if(typeof renderConflictBanners==="function") renderConflictBanners();
   renderFramework(items,totals);
   var segGroups=[];
@@ -10433,30 +10534,55 @@ function renderPlan(flash){
     segGroups[segGroups.length-1].items.push(i);
   });
   if(!planSegOpen) planSegOpen={};
+  if(!planMacroOpen) planMacroOpen={};
   var segOfIndex={};
   segGroups.forEach(function(g){ g.items.forEach(function(i){ segOfIndex[i]=g; }); });
+  /* 每小段估時，再往上彙總成熱身／主運動／緩和三個大標 */
+  segGroups.forEach(function(g,gi){
+    var sec=0;
+    g.items.forEach(function(j,ii){
+      var sit=items[j];
+      sec+=estSeconds(exById(sit.id),sit.target)*sit.sets+
+        Math.max(0,sit.sets-1)*(sit.rest||0);
+      if(ii<g.items.length-1) sec+=Math.min(sit.rest||0,60);
+    });
+    /* 段間轉場休息算進本段，各段分鐘加總才會接近總時間 */
+    if(gi<segGroups.length-1)
+      sec+=Math.min(items[g.items[g.items.length-1]].rest||0,60);
+    g.sec=sec; g.macro=macroOfSeg(g.id);
+    g.min=Math.max(1,Math.round(sec/60));
+  });
+  var macroGroups=[];
+  segGroups.forEach(function(g){
+    if(!macroGroups.length||macroGroups[macroGroups.length-1].id!==g.macro)
+      macroGroups.push({id:g.macro,segs:[],min:0});
+    var mg=macroGroups[macroGroups.length-1];
+    /* 大標分鐘＝底下小段分鐘加總，展開後數字對得起來 */
+    mg.segs.push(g); mg.min+=g.min; g.macroGroup=mg;
+  });
+  var clockSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" '+
+    'stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/>'+
+    '<path d="M12 7.5V12l3.2 2"/></svg>';
   items.forEach(function(it,i){
     var grp=segOfIndex[i];
     if(grp.items[0]===i){
+      var mg=grp.macroGroup;
+      if(mg.segs[0]===grp){
+        var macroOpen=!!planMacroOpen[mg.id];
+        var macroMin=mg.min;
+        html+='<div class="macro-group'+(macroOpen?" open":"")+'">'+
+          '<button class="macro-head" data-macro-toggle="'+mg.id+'" aria-expanded="'+macroOpen+'">'+
+          '<span class="macro-ic" aria-hidden="true">'+chipSvg(MACRO_ICONS[mg.id])+'</span>'+
+          '<b>'+escHtml(MACRO_LABELS[mg.id])+'</b>'+
+          '<span class="macro-time num" aria-label="約 '+macroMin+' 分鐘">'+clockSvg+macroMin+' 分</span>'+
+          '<span class="macro-chev" aria-hidden="true">▾</span></button>'+
+          '<div class="macro-body">';
+      }
       var def=segmentDef(grp.id), segOpen=!!planSegOpen[grp.id];
-      var sum=grp.items.map(function(j){ return plainText(exById(items[j].id).name); }).join("、");
-      var segSec=0;
-      grp.items.forEach(function(j,gi){
-        var sit=items[j];
-        segSec+=estSeconds(exById(sit.id),sit.target)*sit.sets+
-          Math.max(0,sit.sets-1)*(sit.rest||0);
-        if(gi<grp.items.length-1) segSec+=Math.min(sit.rest||0,60);
-      });
-      /* 段間轉場休息算進本段，各段分鐘加總才會接近總時間 */
-      if(segGroups[segGroups.length-1]!==grp)
-        segSec+=Math.min(items[grp.items[grp.items.length-1]].rest||0,60);
-      var segMin=Math.max(1,Math.round(segSec/60));
-      var clockSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" '+
-        'stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/>'+
-        '<path d="M12 7.5V12l3.2 2"/></svg>';
+      var segMin=grp.min;
       html+='<div class="seg-group'+(segOpen?" open":"")+'">'+
         '<button class="seg-head" data-seg-toggle="'+grp.id+'" aria-expanded="'+segOpen+'">'+
-        '<b>'+escHtml(segDisplayName(def))+'</b><span class="seg-sum">'+escHtml(sum)+'</span>'+
+        '<b>'+escHtml(segDisplayName(def))+'</b>'+
         '<span class="seg-time num" aria-label="約 '+segMin+' 分鐘">'+clockSvg+segMin+' 分</span>'+
         '<span class="seg-chev" aria-hidden="true">▾</span></button>'+
         '<div class="seg-body">';
@@ -10492,9 +10618,20 @@ function renderPlan(flash){
         (edited?'<button class="plan-reset" data-plan-reset="'+i+'">還原</button>':"")+
         '</div>'+
       "</div></div>";
-    if(grp.items[grp.items.length-1]===i) html+="</div></div>";
+    if(grp.items[grp.items.length-1]===i){
+      html+="</div></div>";
+      if(grp.macroGroup.segs[grp.macroGroup.segs.length-1]===grp)
+        html+="</div></div>";
+    }
   });
   $("plan-list").innerHTML=html;
+  Array.prototype.forEach.call($("plan-list").querySelectorAll("[data-macro-toggle]"),function(btn){
+    btn.addEventListener("click",function(){
+      var id=btn.getAttribute("data-macro-toggle");
+      planMacroOpen[id]=!planMacroOpen[id];
+      renderPlan();
+    });
+  });
   Array.prototype.forEach.call($("plan-list").querySelectorAll("[data-seg-toggle]"),function(btn){
     btn.addEventListener("click",function(){
       var id=btn.getAttribute("data-seg-toggle");
@@ -16717,6 +16854,9 @@ $("swap-confirm").addEventListener("click",function(){
   delete state.custom.targetAdj[slot];
   closeSwapPicker();
   planOpen=slot;
+  /* 換完直接展開該動作：所屬大標與小段一併打開，不然細節藏在折疊裡看不到 */
+  var swapSeg=(buildPlan()[slot]||{}).segment;
+  if(swapSeg){ planSegOpen[swapSeg]=true; planMacroOpen[macroOfSeg(swapSeg)]=true; }
   renderPlan(true); renderSummaryText(true);
 });
 renderPlan();
