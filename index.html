@@ -5378,6 +5378,40 @@
   .lib-pager .pg{white-space:nowrap}
   body.big-text .lib-pager{gap:8px}
   body.big-text .lib-pager button{padding:7px 14px}
+
+  /* ===== 器材用法＋姿勢分類：圖示膠囊一眼看懂用在哪、站／坐／地板 ===== */
+  .safety-options.cols-2{grid-template-columns:repeat(2,1fr)}
+  .guide-row{display:flex;flex-wrap:wrap;gap:7px}
+  .guide-chip{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;
+    border-radius:999px;background:var(--accent-soft);color:var(--ink);
+    font-weight:850;font-size:.94em;line-height:1.35}
+  .guide-chip svg{width:20px;height:20px;color:var(--accent);flex:none}
+  .guide-chip.posture{background:var(--panel2);border:1.5px solid var(--line)}
+  .guide-chip.floor{background:var(--warn-soft);border:1.5px solid var(--warn)}
+  .guide-chip.floor svg{color:var(--warn)}
+  body.big-text .guide-chip{font-size:1em;padding:9px 15px}
+  body.big-text .guide-chip svg{width:23px;height:23px}
+  #detail-guide{flex:none}
+  #detail-guide:empty{display:none}
+  .plan-guide{margin:2px 0 9px}
+  .plan-item .grow{display:flex;align-items:center;gap:8px}
+  .plan-item .grow .t{min-width:0}
+  .posture-tag{flex:none;display:inline-flex;align-items:center;gap:4px;
+    border:1.5px solid var(--line);background:var(--panel2);color:var(--muted);
+    border-radius:999px;padding:2px 9px;font-size:.72em;font-weight:900;line-height:1.4}
+  .posture-tag svg{width:14px;height:14px;flex:none}
+  .posture-tag.floor{border-color:var(--warn);background:var(--warn-soft);color:var(--ink)}
+  .posture-tag.floor svg{color:var(--warn)}
+  body.big-text .posture-tag{font-size:.78em;padding:3px 11px}
+  .lib-chip-row.posture .lib-chip{background:var(--panel2);font-size:.92em;min-height:38px}
+  .lib-chip-row.posture .lib-chip[aria-pressed="true"]{background:var(--accent-soft);
+    border-color:var(--accent);color:var(--accent)}
+  body.senior .lib-chip-row.posture .lib-chip{min-height:46px}
+  body.big-text .lib-chip-row.posture .lib-chip{min-height:42px;font-size:.86em}
+  @media(max-width:430px){
+    .guide-chip{font-size:.9em;padding:6px 11px}
+    .posture-tag{padding:2px 7px}
+  }
 </style>
 </head>
 <body data-mode="general">
@@ -5739,7 +5773,7 @@
         <div class="prep-chips">
           <div class="prep-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.4"/><path d="M11 18h2"/></svg><span id="prep-chip-1">手機放穩</span></div>
           <div class="prep-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M4 12l4-4M4 12l4 4M20 12l-4-4M20 12l-4 4"/></svg><span id="prep-chip-2">退後一點</span></div>
-          <div class="prep-chip"><svg id="prep-ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.5 5.5l1.4 1.4M17.1 17.1l1.4 1.4M18.5 5.5l-1.4 1.4M6.9 17.1l-1.4 1.4"/></svg><svg id="prep-ic-chair" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none"><path d="M7 3v10M7 13h11M9 13v8M16 13v8M7 8h8"/></svg><span id="prep-chip-3">光線夠亮</span></div>
+          <div class="prep-chip"><svg id="prep-ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.5 5.5l1.4 1.4M17.1 17.1l1.4 1.4M18.5 5.5l-1.4 1.4M6.9 17.1l-1.4 1.4"/></svg><svg id="prep-ic-chair" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none"><path d="M7 3v10M7 13h11M9 13v8M16 13v8M7 8h8"/></svg><svg id="prep-ic-mat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none"><path d="M3 17.5 8.5 7h12L15 17.5z"/><path d="M3 17.5h12M8.5 7 3 17.5"/></svg><span id="prep-chip-3">光線夠亮</span></div>
         </div>
         <div class="prep-alt">
           <button id="prep-demo">先看示範</button>
@@ -5820,6 +5854,7 @@
         <div class="lib-filter-rows">
           <div class="lib-chip-row" id="lib-part-row" role="group" aria-label="依部位篩選動作"></div>
           <div class="lib-chip-row equip" id="lib-equip-row" role="group" aria-label="依器材篩選動作"></div>
+          <div class="lib-chip-row posture" id="lib-posture-row" role="group" aria-label="依姿勢篩選動作：站姿、坐姿或地板"></div>
         </div>
       </div>
       <div class="ex-grid" id="ex-grid"></div>
@@ -5990,6 +6025,7 @@
           </div>
           <div class="demo-rhythm-pill"><span id="demo-avatar-name">汪教練</span>示範 · <span id="demo-rhythm"></span></div>
         </div>
+        <div class="guide-row" id="detail-guide" role="note" aria-label="姿勢與器材用法"></div>
         <div class="fold txt cues-card">
           <button class="fold-head" data-txt-fold aria-expanded="false"><span>動作說明與要點</span><span class="fold-chev" aria-hidden="true">▾</span></button>
           <div class="fold-body">
@@ -6672,6 +6708,195 @@ var EXERCISES = [
     note:"伸展不應造成疼痛或麻木；頭暈就坐下休息。",
     metric:"相機計時", seniorOk:true }
 ];
+/* ================= 姿勢分類＋器材用法 =================
+   每個動作標站姿／坐姿／地板：地板動作要躺／趴／跪／坐地板或手撐地，
+   需瑜伽墊或乾淨地板；諮詢選「不方便躺地板」就整類避開、改站姿／坐姿。
+   器材用法寫明放哪裡、怎麼握／套／固定，課表放大卡、動作詳情與
+   教練示範（器材直接畫在教練身上）共用同一份資料，不會文字一套、示範一套。 */
+var POSTURE_OF={
+  thoracic:"seat",sitstand:"seat",seatcatcow:"seat",seathamstretch:"seat",
+  glutestretch:"seat",cheststretch:"seat",shoulderstretch:"seat",
+  neckstretch:"seat",wriststretch:"seat",
+  plank:"floor",pushup:"floor",pikepush:"floor",bridge:"floor",bridgeadv:"floor",
+  deadbug:"floor",birddog:"floor",sideplank:"floor",bearhold:"floor",
+  superman:"floor",climber:"floor",burpee:"floor",catcow:"floor",
+  hip9090:"floor",russiantwist:"floor",wgs:"floor"
+};
+var POSTURE_LABEL={stand:"站姿",seat:"坐姿",floor:"地板"};
+/* 姿勢依器材版本判斷：選椅子時伏地挺身改扶椅面斜式（站姿、不用下地板）、
+   划船改坐椅毛巾繞腳底（坐姿），標示與示範才不會互相矛盾 */
+function postureOf(id,equip){
+  if(!equip) equip=(typeof state!=="undefined"&&state.custom)?state.custom.equipment:"none";
+  if(id==="pushup"&&equip==="chair") return "stand";
+  if(id==="row"&&equip==="chair") return "seat";
+  return POSTURE_OF[id]||"stand";
+}
+function isFloorEx(id,equip){ return postureOf(id,equip)==="floor"; }
+var FLOOR_IDS=EXERCISES.filter(function(ex){ return isFloorEx(ex.id); })
+  .map(function(ex){ return ex.id; });
+/* 身體不適限制數（不含「不方便躺地板」這種場地選擇，不觸發安全降階） */
+function bodyLimitCount(c){
+  return (c&&c.limits?c.limits:[]).filter(function(id){ return id!=="nofloor"; }).length;
+}
+/* 動作本身就要用的支撐物（不管選哪種器材都要準備） */
+var INHERENT_GUIDE={
+  chair:{icon:"chair",key:"椅子",text:"椅子靠牆放身後，屁股輕碰椅面就站起"},
+  sitstand:{icon:"chair",key:"椅子",text:"坐穩固椅子前緣，雙腳踩穩再站起"},
+  knee:{icon:"chair",key:"椅背",text:"雙手輕扶前方椅背保持平衡"},
+  calf:{icon:"chair",key:"椅背",text:"雙手輕扶前方椅背保持平衡"},
+  balance:{icon:"chair",key:"椅子",text:"椅子放旁邊，晃動就輕扶椅背"},
+  hiprot:{icon:"chair",key:"椅背",text:"一手扶椅背，胸口朝前轉骨盆"},
+  thoracic:{icon:"chair",key:"椅子",text:"坐椅子，骨盆朝前只轉胸口"},
+  inclinepush:{icon:"chair",key:"椅面",text:"雙手扶穩椅面，椅子靠牆放穩"},
+  bulgarian:{icon:"chair",key:"椅面",text:"後腳腳背放椅面，椅子靠牆放穩"},
+  stepup:{icon:"step",key:"台階",text:"踩穩固低台階，一手扶牆或扶手"},
+  wallsit:{icon:"wall",key:"牆",text:"背靠牆，雙腳往前站再滑下"},
+  towelrow:{icon:"towel",key:"毛巾",text:"毛巾繞門把或握門框，雙手握緊再後仰"},
+  chairlegraise:{icon:"chair",key:"椅背",text:"雙手扶椅背，單腳往側邊抬"},
+  heeltotoe:{icon:"chair",key:"扶",text:"旁邊扶牆或椅背，慢慢走直線"},
+  quadstretch:{icon:"chair",key:"椅背",text:"一手扶椅背，另一手抓腳背"},
+  hipflexorstretch:{icon:"chair",key:"扶",text:"扶桌邊或椅背站穩，後腳退一小步"},
+  calfstretch:{icon:"chair",key:"扶",text:"扶桌邊或椅背，後腳打直腳跟踩地"},
+  latstretch:{icon:"chair",key:"扶",text:"扶桌邊或椅背站穩，一手舉高側彎"},
+  seatcatcow:{icon:"chair",key:"椅子",text:"坐椅子前緣，雙手扶膝"},
+  seathamstretch:{icon:"chair",key:"椅子",text:"坐椅子前緣，一腳往前伸直"},
+  glutestretch:{icon:"chair",key:"椅子",text:"坐椅子前緣，腳踝放對側膝上"},
+  cheststretch:{icon:"chair",key:"椅子",text:"坐椅子前緣，雙臂往兩側打開"},
+  shoulderstretch:{icon:"chair",key:"椅子",text:"坐椅子，一手橫過胸前"},
+  neckstretch:{icon:"chair",key:"椅子",text:"坐椅子，肩膀放鬆下沉"},
+  wriststretch:{icon:"chair",key:"椅子",text:"坐椅子，手臂往前伸直"},
+  shoulderpress:{icon:"bottle",key:"水瓶",text:"雙手持水瓶放肩膀兩側，往上推直"},
+  woodchop:{icon:"bottle",key:"水瓶",text:"雙手握水瓶，由肩高斜向對側髖"},
+  carry:{icon:"bottle",key:"水瓶",text:"雙手各提水瓶垂放身體兩側"}
+};
+/* 選了某種器材時，這個動作把器材用在哪、怎麼用 */
+var EQUIP_GUIDE={
+  dumbbell:{
+    squat:"啞鈴／水瓶雙手抱在胸前",chair:"啞鈴／水瓶雙手抱在胸前",
+    sitstand:"啞鈴／水瓶雙手抱在胸前",wallsit:"啞鈴／水瓶雙手抱在胸前",
+    laterallunge:"啞鈴／水瓶雙手抱在胸前",goodmorning:"啞鈴／水瓶雙手抱在胸前",
+    knee:"雙手各握輕啞鈴垂放兩側（可選）",calf:"雙手各握啞鈴／水瓶垂放兩側",
+    lunge:"雙手各握啞鈴／水瓶垂放兩側",splitsquat:"雙手各握啞鈴／水瓶垂放兩側",
+    reverselunge:"雙手各握啞鈴／水瓶垂放兩側",bulgarian:"雙手各握啞鈴／水瓶垂放兩側",
+    stepup:"一手扶扶手，另一手握啞鈴垂放",
+    bridge:"啞鈴／水瓶放髖部上方，雙手扶穩",
+    bridgeadv:"啞鈴／水瓶放髖部上方，雙手扶穩",
+    sidestep:"雙手各握輕啞鈴垂放兩側（可選）",
+    slrdl:"對側手握啞鈴／水瓶自然垂放",
+    antirot:"雙手握水瓶放胸前，往前推直停留",
+    rotpower:"雙手握水瓶抱胸前，快速轉體",
+    row:"俯身雙手各握啞鈴／水瓶，手肘往後拉",
+    carry:"雙手各提啞鈴／水瓶垂放兩側",
+    shoulderpress:"雙手各握水瓶放肩膀兩側，往上推直",
+    woodchop:"雙手握水瓶，由肩高斜向對側髖",
+    russiantwist:"雙手抱水瓶在胸前，左右慢轉",
+    jack:{icon:"person",text:"徒手跳，啞鈴先放旁邊，不要持重跳躍"},
+    highknee:{icon:"person",text:"徒手做，啞鈴先放旁邊，不要持重"},
+    skater:{icon:"person",text:"徒手跳，啞鈴先放旁邊，不要持重跳躍"},
+    burpee:{icon:"person",text:"徒手做，啞鈴先放旁邊"},
+    climber:{icon:"person",text:"徒手撐地，啞鈴先放旁邊"}
+  },
+  band:{
+    squat:"彈力帶套大腿上方、膝蓋上方一點",chair:"彈力帶套大腿上方、膝蓋上方一點",
+    sitstand:"彈力帶套大腿上方、膝蓋上方一點",wallsit:"彈力帶套大腿上方、膝蓋上方一點",
+    laterallunge:"彈力帶套大腿上方、膝蓋上方一點",
+    knee:"彈力帶套大腿上方，抬膝時把帶子拉開",
+    bridge:"彈力帶套大腿上方、膝蓋上方一點",
+    bridgeadv:"彈力帶套大腿上方、膝蓋上方一點",
+    calf:"雙腳踩彈力帶中段，雙手握帶兩端在髖旁",
+    lunge:"前腳踩彈力帶中段，雙手握帶兩端在髖旁",
+    splitsquat:"前腳踩彈力帶中段，雙手握帶兩端在髖旁",
+    reverselunge:"前腳踩彈力帶中段，雙手握帶兩端在髖旁",
+    sidestep:"彈力帶套腳踝上方，往側邊跨步拉開",
+    chairlegraise:"彈力帶套腳踝上方，往側邊抬腿拉開",
+    antirot:"彈力帶固定在側邊胸口高度，雙手握帶放胸前前推",
+    row:"彈力帶固定在前方胸口高度，雙手握帶手肘往後拉",
+    slrdl:"支撐腳踩彈力帶中段，對側手握帶垂放",
+    goodmorning:"雙腳踩彈力帶中段，雙手握帶放肩前折髖",
+    shoulderpress:"雙腳踩彈力帶中段，雙手握帶放肩側往上推",
+    pushup:"彈力帶繞過上背，雙手壓住帶子兩端撐地",
+    carry:{icon:"bottle",text:"雙手各提水瓶垂放兩側（彈力帶不適合攜帶）"},
+    woodchop:{icon:"person",text:"雙手合握徒手轉體，彈力帶先放旁邊"}
+  },
+  chair:{
+    squat:"穩固椅子放身後，屁股輕碰椅面就站起",
+    lunge:"椅子放側邊，一手扶椅背保持平衡",
+    splitsquat:"椅子放側邊，一手扶椅背保持平衡",
+    reverselunge:"椅子放側邊，一手扶椅背保持平衡",
+    laterallunge:"椅子放側邊，一手扶椅背保持平衡",
+    sidestep:"椅子放側邊，一手扶椅背再側跨",
+    slrdl:"椅子放側邊，一手扶椅背輔助平衡",
+    bridge:"椅子放旁邊，做完扶著站起來",
+    bridgeadv:"椅子放旁邊，做完扶著站起來",
+    pushup:"雙手扶穩椅面做斜式伏地挺身，椅子靠牆",
+    highknee:"椅子放前方，雙手輕扶椅背（可選）",
+    row:{icon:"towel",text:"坐椅子前緣，毛巾繞腳底雙手握緊往後拉"},
+    carry:{icon:"bottle",text:"雙手各提水瓶或購物袋，椅子放旁邊休息"},
+    antirot:{icon:"person",text:"雙手胸前徒手前推停留，椅子放旁邊"},
+    hamstretch:"一手扶椅背，前腳伸直腳跟踩地",
+    adductorstretch:"雙手扶前方椅背，臀部往側邊坐",
+    plank:"椅子放旁邊，起身時扶著",
+    deadbug:"椅子放旁邊，起身時扶著",
+    birddog:"椅子放旁邊，起身時扶著",
+    sideplank:"椅子放旁邊，起身時扶著",
+    bearhold:"椅子放旁邊，起身時扶著",
+    superman:"椅子放旁邊，起身時扶著",
+    catcow:"椅子放旁邊，起身時扶著",
+    hip9090:"椅子放旁邊，起身時扶著",
+    russiantwist:"椅子放旁邊，起身時扶著",
+    climber:"椅子放旁邊，起身時扶著",
+    burpee:"椅子放旁邊，累了扶著休息",
+    pikepush:"椅子放旁邊，起身時扶著",
+    cooldown:"椅子放旁邊，頭暈就坐下休息"
+  },
+  none:{
+    row:{icon:"towel",text:"俯身雙手握書包往後拉，或改毛巾繞門把划船"},
+    carry:{icon:"bottle",text:"雙手各提水瓶或購物袋垂放兩側"},
+    antirot:{icon:"person",text:"雙手放胸前徒手前推，推直停留"},
+    shoulderpress:{icon:"person",text:"雙手徒手由肩膀兩側往上推直"},
+    woodchop:{icon:"person",text:"雙手合握，由肩高斜向對側髖"},
+    rotpower:{icon:"person",text:"雙手抱胸前，徒手快速轉體"},
+    russiantwist:{icon:"person",text:"雙手合握在胸前，左右慢轉"}
+  }
+};
+function equipGuideFor(id,equip){
+  if(!equip) equip=(typeof state!=="undefined"&&state.custom)?state.custom.equipment:"none";
+  var items=[], table=EQUIP_GUIDE[equip]||{}, entry=table[id];
+  var equipIcon={dumbbell:"dumbbell",band:"band",chair:"chair",none:"person"}[equip]||"person";
+  if(entry){
+    if(typeof entry==="string") items.push({icon:equipIcon,text:entry});
+    else items.push({icon:entry.icon||equipIcon,text:entry.text});
+  }
+  var inh=INHERENT_GUIDE[id];
+  /* 器材版已取代水瓶版（彈力帶肩推）、或雙手被器材佔住不能扶椅（持重抬膝／提踵）時，
+     不再疊加本身支撐物說明，避免自相矛盾 */
+  var superseded=entry&&inh&&(inh.icon==="bottle"||
+    ((equip==="dumbbell"||equip==="band")&&(id==="knee"||id==="calf")));
+  if(inh&&!superseded&&!(entry&&inh.key&&items[0].text.indexOf(inh.key)>=0))
+    items.push({icon:inh.icon,text:inh.text});
+  if(!items.length)
+    items.push({icon:"person",text:equip==="none"?"徒手做":"徒手做，器材先放旁邊"});
+  return {items:items,
+    text:items.map(function(g){ return g.text; }).join("；")};
+}
+/* 姿勢＋器材用法膠囊列（課表放大卡／動作詳情共用） */
+function guideRowHtml(id,equip){
+  var post=postureOf(id,equip), guide=equipGuideFor(id,equip);
+  var html='<span class="guide-chip posture'+(post==="floor"?" floor":"")+'">'+
+    chipSvg(CHIP_ICONS[post==="floor"?"mat":post==="seat"?"chair":"person"])+
+    escHtml(POSTURE_LABEL[post]+(post==="floor"?" · 需瑜伽墊或乾淨地板":""))+"</span>";
+  guide.items.forEach(function(g){
+    html+='<span class="guide-chip">'+chipSvg(CHIP_ICONS[g.icon]||CHIP_ICONS.person)+
+      escHtml(g.text)+"</span>";
+  });
+  return html;
+}
+function postureTagHtml(id,equip){
+  var post=postureOf(id,equip);
+  return '<span class="posture-tag'+(post==="floor"?" floor":"")+'">'+
+    chipSvg(CHIP_ICONS[post==="floor"?"mat":post==="seat"?"chair":"person"])+
+    escHtml(POSTURE_LABEL[post]+(post==="floor"?" · 需墊":""))+"</span>";
+}
 /* ================= 判定方式（全部動作相機判定） =================
    judge: 一律 auto=相機判定；不好偵測的地面／坐姿動作改用放寬的代理訊號
    （手腳抬高、一腳伸直、雙膝倒向、頭與上背起伏等），寧可寬鬆計次不要判不到。
@@ -6894,7 +7119,8 @@ var EQUIPMENT = [
 ];
 var LIMITS = [
   { id:"knee", name:"膝不適" }, { id:"back", name:"腰不適" },
-  { id:"shoulder", name:"肩不適" }, { id:"balance", name:"平衡不佳" }
+  { id:"shoulder", name:"肩不適" }, { id:"balance", name:"平衡不佳" },
+  { id:"nofloor", name:"不方便躺地板" }
 ];
 /* 不舒服部位 → 禁忌動作（自動避開）＋替換優先順序。
    諮詢選限制、結算／運動中回報疼痛都共用這張表；一般運動建議，非醫療診斷。 */
@@ -6943,6 +7169,12 @@ var LIMIT_RULES = {
     avoid:["pushup","plank","sideplank","bearhold","climber","burpee","carry","wriststretch"],
     replace:["chair","squat","bridge","calf","balance","knee","sidestep"],
     advice:"改下肢與不需撐地的動作，避免手腕承重；疼痛持續請諮詢專業評估。"},
+  nofloor:{label:"不方便躺地板",
+    why:"地板動作要躺、趴、跪或手撐地，需要瑜伽墊或乾淨地板",
+    avoid:FLOOR_IDS.slice(),
+    replace:["inclinepush","antirot","chair","sitstand","goodmorning","shoulderpress",
+      "towelrow","row","calf","balance","thoracic","hiprot"],
+    advice:"已全部避開地板動作，改站姿／坐姿替代（上斜伏地挺身、抗旋轉推、椅子深蹲、坐站等），不用下地板。"},
   other:{label:"其他不適",
     why:"先降低整體強度並跳過同一個動作的後續組數",
     avoid:[],
@@ -7187,7 +7419,7 @@ var MODE_CONFIG={
     goals:SENIOR_GOALS, levels:SENIOR_LEVELS,
     minutes:[{id:10,name:"10 分鐘"},{id:15,name:"15 分鐘"},{id:20,name:"20 分鐘"},{id:30,name:"30 分鐘"}],
     equipment:[{id:"chair",name:"椅子"},{id:"band",name:"彈力帶"},{id:"dumbbell",name:"水瓶"}],
-    limits:[{id:"knee",name:"膝不適"},{id:"back",name:"腰不適"},{id:"shoulder",name:"肩不適"},{id:"balance",name:"平衡不佳"}],
+    limits:[{id:"knee",name:"膝不適"},{id:"back",name:"腰不適"},{id:"shoulder",name:"肩不適"},{id:"balance",name:"平衡不佳"},{id:"nofloor",name:"不方便躺地板"}],
     intensities:[{id:0.85,name:"輕鬆",phrase:"1 組起步，能說完整句子、微微喘"},{id:1,name:"中等",phrase:"站得穩、時間夠，才加第 2 組"}],
     labels:{goal:"今天的目標",level:"今天的活動能力",minutes:"想練多久",equipment:"手邊有什麼",limits:"哪裡不舒服",intensity:"強度"}
   },
@@ -7253,13 +7485,14 @@ var SAFETY_BALANCE=[{id:"steady",name:"站得穩"},{id:"wobbly",name:"有點晃"
   {id:"support",name:"需扶持"},{id:"unknown",name:"不確定"}];
 var SAFETY_ACTIVITY=[{id:"support",name:"需扶椅"},{id:"independent",name:"可獨立站"},
   {id:"free",name:"活動自如"}];
+var SAFETY_FLOOR=[{id:"can",name:"可以躺地板"},{id:"no",name:"不方便躺地板"}];
 /* 安全問卷先都預設沒問題：無疼痛、無痛、活動度順暢、平衡站得穩；
    之後選了不舒服部位，恢復階段與專業諮詢也先預設已恢復／已問專業，
    使用者有狀況再自己改，改了就照改的排課。
    經驗／銀髮活動能力不在這裡預設，照上一頁選的為準。 */
 function safetyDefaults(){
   return {areas:["none"],pain:"none",stage:"cleared",clearance:"yes",
-    mobility:"good",balance:"steady",activity:null,experience:null,confirmedKey:""};
+    mobility:"good",balance:"steady",floor:"can",activity:null,experience:null,confirmedKey:""};
 }
 function ensureSafety(c){
   if(!c.safety||typeof c.safety!=="object") c.safety=safetyDefaults();
@@ -7277,6 +7510,8 @@ function ensureSafety(c){
   if(!valid(SAFETY_CLEARANCE,sf.clearance)) sf.clearance="yes";
   if(!valid(SAFETY_MOBILITY,sf.mobility)) sf.mobility="good";
   if(!valid(SAFETY_BALANCE,sf.balance)) sf.balance="steady";
+  if(!valid(SAFETY_FLOOR,sf.floor))
+    sf.floor=(c.limits&&c.limits.indexOf("nofloor")>=0)?"no":"can";
   return sf;
 }
 function goalKind(g){
@@ -7321,7 +7556,7 @@ function conflictAnalysis(){
   var balanceRisk=c.limits.indexOf("balance")>=0||sf.balance==="wobbly"||sf.balance==="support"||seniorSupport;
   var assessRed=assess.red.length>0||(assess.overall!=null&&assess.overall<55);
   var needsCheck=!!recovery||
-    (c.limits.length>0&&(demanding.length>0||highIntensity||advancedLevel))||
+    (bodyLimitCount(c)>0&&(demanding.length>0||highIntensity||advancedLevel))||
     (seniorSupport&&demanding.length>0&&c.intensity>=1)||
     (assessRed&&demanding.length>0)||
     (balanceRisk&&selected.some(function(g){
@@ -7334,7 +7569,7 @@ function conflictAnalysis(){
     reasons.push(goalDisplayName(recovery)+"與"+demanding.map(goalDisplayName).join("、")+
       "的劑量方向相反：一個要低衝擊減量，一個要速度／消耗／負荷");
   else if(recovery) reasons.push(goalDisplayName(recovery)+"需要先確認部位、疼痛與恢復階段");
-  if(c.limits.length&&(demanding.length||highIntensity))
+  if(bodyLimitCount(c)&&(demanding.length||highIntensity))
     reasons.push("已有不適部位，又選了較高負荷目標或加強強度");
   if(demanding.length&&gentle.length&&!recovery)
     reasons.push("高負荷目標與活動度／平衡／核心同時選，疲勞會影響動作品質");
@@ -7378,7 +7613,7 @@ function conflictAnalysis(){
   }else if(level===2){
     caps.maxSets=2; caps.maxRpe=state.mode==="senior"?"吃力 3–5（扶得住、能說話）":"吃力 3–5";
     caps.minRest=75; caps.targetMul=.85; caps.capReps=12; caps.capSec=40;
-    caps.noHighImpact=!!recovery||c.limits.length>0||assessRed||balanceRisk;
+    caps.noHighImpact=!!recovery||bodyLimitCount(c)>0||assessRed||balanceRisk;
     caps.noPower=!!recovery||sf.mobility==="limited"||balanceRisk;
     caps.noConditioning=!!recovery;
   }else if(level>=3){
@@ -7576,8 +7811,112 @@ function holdPhase(t){
 var STRETCH_POSE_IDS=["quadstretch","hamstretch","seathamstretch","glutestretch",
   "hipflexorstretch","calfstretch","adductorstretch","cheststretch","shoulderstretch",
   "latstretch","neckstretch","wriststretch","seatcatcow"];
-function posePoints(id, t){ /* t: 0..1 動作相位，回傳正規化座標 */
+/* 依選的器材調整示範：抱胸前就把手移到胸前、扶椅就把手放到椅背、
+   套帶／踩帶／繞背／手持都標記給 drawAvatar 畫在正確位置。
+   地板動作一律鋪瑜伽墊。骨架方向與關節角度不動，只動手與道具。 */
+function applyEquipPose(p,id,equip){
+  var cx=0.5;
+  p.mat=isFloorEx(id);
+  function chestHold(){
+    var nx=p.neck[0], ny=p.neck[1]+0.10;
+    p.wrL=[nx-0.03,ny]; p.wrR=[nx+0.03,ny];
+    p.elL=[nx-0.17,ny+0.11]; p.elR=[nx+0.17,ny+0.11];
+  }
+  function armsDown(){
+    p.elL=[cx-0.15,p.shL[1]+0.16]; p.elR=[cx+0.15,p.shR[1]+0.16];
+    p.wrL=[cx-0.16,p.shL[1]+0.32]; p.wrR=[cx+0.16,p.shR[1]+0.32];
+  }
+  function holdChairL(){
+    p.prop="chairL"; p.elL=[cx-0.20,0.40]; p.wrL=[0.21,0.47];
+  }
+  if(id==="towelrow"){ p.towel=true; p.band=false; return p; }
+  if(id==="row"){
+    if(equip==="band"){ p.band=true; p.bandAnchor="front"; }
+    else if(equip==="chair"){ /* 坐椅前緣，毛巾繞腳底往後拉 */
+      p.band=false; p.towelFeet=true; p.chair=true; p.seated=true;
+      ["head","neck","shL","shR","elL","elR","wrL","wrR"].forEach(function(k){ p[k][1]+=0.08; });
+      p.hipL=[cx-0.06,0.64]; p.hipR=[cx+0.06,0.64];
+      p.knL=[cx-0.10,0.73]; p.knR=[cx+0.10,0.73];
+      p.anL=[cx-0.10,0.92]; p.anR=[cx+0.10,0.92];
+    }
+    else{ p.band=false; p.hold="both"; if(equip==="none") p.holdKind="bag"; }
+    return p;
+  }
+  if(id==="antirot"){
+    if(equip==="band"){ p.band=true; p.bandAnchor="side"; }
+    else{ p.band=false; if(equip==="dumbbell") p.hold="one"; }
+    return p;
+  }
+  if(id==="carry"){
+    p.hold="both";
+    if(equip==="none"||equip==="chair"||equip==="band") p.holdKind="bag";
+    return p;
+  }
+  if(id==="shoulderpress"){
+    if(equip==="band") p.bandFoot="both"; else p.hold="both";
+    return p;
+  }
+  if(id==="woodchop"){ if(equip!=="band") p.hold="one"; return p; }
+  if(equip==="dumbbell"){
+    if(["squat","chair","sitstand","wallsit","laterallunge"].indexOf(id)>=0){
+      chestHold(); p.hold="one";
+    }else if(id==="goodmorning"||id==="rotpower"||id==="russiantwist"){
+      p.hold="one"; /* 雙手本來就合在胸前 */
+    }else if(id==="knee"||id==="calf"){
+      p.prop=null; armsDown(); p.hold="both";
+    }else if(["lunge","reverselunge","bulgarian","sidestep"].indexOf(id)>=0){
+      if(id==="sidestep") p.prop=null;
+      p.hold="both";
+    }else if(id==="stepup"){
+      p.hold="left"; /* 右手扶扶手，左手持重垂放 */
+    }else if(id==="slrdl"){
+      p.hold="right"; /* 支撐腳對側手持重垂放 */
+    }else if(id==="bridge"||id==="bridgeadv"){
+      p.hipWeight=true;
+    }
+  }else if(equip==="band"){
+    if(["squat","chair","sitstand","wallsit","laterallunge","knee",
+        "bridge","bridgeadv"].indexOf(id)>=0){
+      p.bandLoop="thigh";
+    }else if(id==="sidestep"||id==="chairlegraise"){
+      p.bandLoop="ankle";
+    }else if(id==="calf"){
+      p.prop=null; armsDown(); p.bandFoot="both";
+    }else if(id==="lunge"||id==="reverselunge"){
+      p.bandFoot="front";
+    }else if(id==="slrdl"){
+      p.bandFoot="support";
+    }else if(id==="goodmorning"){
+      p.bandFoot="both";
+    }else if(id==="pushup"){
+      p.bandBack=true;
+    }
+  }else if(equip==="chair"){
+    if(id==="squat") p.chair=true;
+    else if(["lunge","reverselunge","laterallunge","slrdl","sidestep"].indexOf(id)>=0)
+      holdChairL();
+    else if(id==="pushup"){ /* 扶椅面斜式：身體抬高、雙手落椅面，不下地板 */
+      p.mat=false; p.prop="chairL";
+      ["head","neck","shL","shR","hipL","hipR","knL","knR","anL","anR"]
+        .forEach(function(k){ p[k][1]-=0.16; });
+      p.elL=[0.24,0.56]; p.elR=[0.24,0.56];
+      p.wrL=[0.30,0.70]; p.wrR=[0.30,0.70];
+    }
+    else if(id==="highknee"){
+      p.prop="chairFront";
+      p.elL=[cx-0.18,0.42]; p.elR=[cx+0.18,0.42];
+      p.wrL=[0.38,0.50]; p.wrR=[0.62,0.50];
+    }
+    else if(id==="hamstretch") holdChairL();
+    else if(id==="adductorstretch"){
+      p.prop="chairFront"; p.wrL=[0.38,0.50]; p.wrR=[0.62,0.50];
+    }
+  }
+  return p;
+}
+function posePoints(id, t, equip){ /* t: 0..1 動作相位，回傳正規化座標 */
   if(POSE_ALIAS[id]) id=POSE_ALIAS[id];
+  if(!equip) equip=state.custom.equipment;
   var s = (Math.sin(t*Math.PI*2 - Math.PI/2)+1)/2; /* 0→1→0 */
   var hs = holdPhase(t); /* 伸展：進入→停留→回來 */
   var cx=0.5, ground=0.92;
@@ -8143,7 +8482,7 @@ function posePoints(id, t){ /* t: 0..1 動作相位，回傳正規化座標 */
     if(id==="seatcatcow"){ p.wrL=[cx-0.13,0.72]; p.wrR=[cx+0.13,0.72]; }
     p.chair=true; p.seated=true;
   }
-  return p;
+  return applyEquipPose(p,id,equip);
 }
 /* ================= 虛擬替身（汪教練／男教練／女教練） =================
    同一套程序化骨架（posePoints 關鍵幀插值）換不同外觀，示範動作相同；
@@ -8308,7 +8647,7 @@ function drawAvatar(ctx,w,h,id,t,opts){
   opts=opts||{};
   var av=state.avatar;
   ctx.clearRect(0,0,w,h);
-  var p=posePoints(id,t);
+  var p=posePoints(id,t,opts.equip||state.custom.equipment);
   /* 大頭比例下仍留邊距，耳朵與舉高手不被裁切；zoom 供替身預覽放大教練（深蹲姿勢窄，可安全放大） */
   var unit=opts.zoom?Math.min(w*1.08*opts.zoom,h*0.96):Math.min(w*1.08,h*0.9);
   function X(pt){ return w/2+(pt[0]-0.5)*unit; }
@@ -8329,6 +8668,17 @@ function drawAvatar(ctx,w,h,id,t,opts){
   ctx.strokeStyle=dark?(cssVar("--accent-bright")||"#2bd98f"):cssVar("--accent"); ctx.globalAlpha=.4; ctx.lineWidth=2;
   ctx.beginPath(); ctx.moveTo(X([0.06,0.93]),Y([0.06,0.93])); ctx.lineTo(X([0.94,0.93]),Y([0.94,0.93])); ctx.stroke();
   ctx.globalAlpha=1;
+  /* 地板動作：身體下方鋪瑜伽墊，一眼知道要下地板、要鋪墊 */
+  if(p.mat){
+    ctx.fillStyle=dark?"rgba(43,217,143,.20)":"rgba(20,140,90,.16)";
+    ctx.strokeStyle=dark?"rgba(43,217,143,.65)":"rgba(20,140,90,.55)";
+    ctx.lineWidth=Math.max(2,unit*0.007);
+    var mx1=X([0.07,0]),mx2=X([0.93,0]),my1=Y([0,0.888]),my2=Y([0,0.948]);
+    ctx.beginPath();
+    if(ctx.roundRect) ctx.roundRect(mx1,my1,mx2-mx1,my2-my1,unit*0.02);
+    else ctx.rect(mx1,my1,mx2-mx1,my2-my1);
+    ctx.fill(); ctx.stroke();
+  }
   /* 支撐物道具：椅子／桌子／牆／階梯都畫出來，示範一眼知道要扶什麼、坐什麼 */
   var propStroke=dark?"#cfe6d8":cssVar("--muted");
   function propLine(pts){
@@ -8384,16 +8734,53 @@ function drawAvatar(ctx,w,h,id,t,opts){
       propLine([[0.57,0.48],[0.67,0.48]]); /* 椅背頂端橫桿 */
     }
   }
-  /* 抗旋轉彈力帶：左側固定點連到雙手 */
+  /* 彈力帶固定點：抗旋轉在側邊胸高、划船在前方胸高，帶子連到雙手 */
   if(p.band){
-    var anchor=[X([0.08,0.40]),Y([0.08,0.40])];
-    ctx.fillStyle=secondary;
-    ctx.beginPath(); ctx.arc(anchor[0],anchor[1],Math.max(3,unit*0.012),0,Math.PI*2); ctx.fill();
-    ctx.strokeStyle=secondary; ctx.lineWidth=Math.max(2.5,unit*0.008); ctx.globalAlpha=.85;
+    var anchorPt=p.bandAnchor==="front"?[0.08,0.34]:[0.08,0.40];
+    var anchor=[X(anchorPt),Y(anchorPt)];
+    ctx.strokeStyle=propStroke; ctx.globalAlpha=.55; ctx.lineWidth=Math.max(3,unit*0.010);
+    ctx.beginPath(); ctx.moveTo(X([0.08,0.10]),Y([0.08,0.10]));
+    ctx.lineTo(X([0.08,0.93]),Y([0.08,0.93])); ctx.stroke(); ctx.globalAlpha=1;
+    ctx.fillStyle="#d9a521";
+    ctx.beginPath(); ctx.arc(anchor[0],anchor[1],Math.max(3.5,unit*0.014),0,Math.PI*2); ctx.fill();
+    ctx.strokeStyle="rgba(0,0,0,.35)"; ctx.lineWidth=Math.max(4,unit*0.016);
     ["wrL","wrR"].forEach(function(k){
       var a=pt(k); ctx.beginPath(); ctx.moveTo(anchor[0],anchor[1]); ctx.lineTo(a[0],a[1]); ctx.stroke();
     });
-    ctx.globalAlpha=1;
+    ctx.strokeStyle="#d9a521"; ctx.lineWidth=Math.max(2.5,unit*0.010);
+    ["wrL","wrR"].forEach(function(k){
+      var a=pt(k); ctx.beginPath(); ctx.moveTo(anchor[0],anchor[1]); ctx.lineTo(a[0],a[1]); ctx.stroke();
+    });
+  }
+  /* 毛巾划船：門框＋門把，毛巾兩端連到雙手 */
+  if(p.towel){
+    propLine([[0.07,0.08],[0.07,0.93]]);
+    propLine([[0.17,0.08],[0.17,0.93]]);
+    propLine([[0.07,0.08],[0.17,0.08]]);
+    var knob=[X([0.145,0.46]),Y([0.145,0.46])];
+    ctx.fillStyle=propStroke;
+    ctx.beginPath(); ctx.arc(knob[0],knob[1],Math.max(3.5,unit*0.013),0,Math.PI*2); ctx.fill();
+    ctx.strokeStyle="rgba(0,0,0,.30)"; ctx.lineWidth=Math.max(5,unit*0.018);
+    ["wrL","wrR"].forEach(function(k){
+      var a=pt(k); ctx.beginPath(); ctx.moveTo(knob[0],knob[1]); ctx.lineTo(a[0],a[1]); ctx.stroke();
+    });
+    ctx.strokeStyle=dark?"#e8dcc0":"#b89b5e"; ctx.lineWidth=Math.max(3.5,unit*0.013);
+    ["wrL","wrR"].forEach(function(k){
+      var a=pt(k); ctx.beginPath(); ctx.moveTo(knob[0],knob[1]); ctx.lineTo(a[0],a[1]); ctx.stroke();
+    });
+  }
+  /* 坐椅毛巾划船：毛巾繞腳底，兩端握在手裡 */
+  if(p.towelFeet){
+    ctx.strokeStyle="rgba(0,0,0,.30)"; ctx.lineWidth=Math.max(5,unit*0.018);
+    [["wrL","anL"],["wrR","anR"]].forEach(function(pair){
+      var a=pt(pair[0]),b=pt(pair[1]);
+      ctx.beginPath(); ctx.moveTo(a[0],a[1]); ctx.lineTo(b[0],b[1]); ctx.stroke();
+    });
+    ctx.strokeStyle=dark?"#e8dcc0":"#b89b5e"; ctx.lineWidth=Math.max(3.5,unit*0.013);
+    [["wrL","anL"],["wrR","anR"]].forEach(function(pair){
+      var a=pt(pair[0]),b=pt(pair[1]);
+      ctx.beginPath(); ctx.moveTo(a[0],a[1]); ctx.lineTo(b[0],b[1]); ctx.stroke();
+    });
   }
   function seg(a,b,color,width){
     ctx.strokeStyle=color; ctx.lineWidth=width;
@@ -8481,6 +8868,81 @@ function drawAvatar(ctx,w,h,id,t,opts){
     ctx.fillStyle=skin;
     ctx.beginPath(); ctx.arc(wr[0],wr[1],limbW*0.68,0,Math.PI*2); /* 圓手掌／爪 */ ctx.fill();
   });
+  /* 器材畫在教練身上：手持啞鈴／水瓶／購物袋、彈力帶套腿／踩帶／繞背。
+     尺寸刻意放大，手機放 2 公尺外也看得出器材在哪、怎麼用。 */
+  (function drawEquip(){
+    var gold="#d9a521", edge="rgba(30,24,10,.55)";
+    function bandLine(a,b){
+      ctx.strokeStyle="rgba(0,0,0,.35)"; ctx.lineWidth=Math.max(5,unit*0.019);
+      ctx.beginPath(); ctx.moveTo(a[0],a[1]); ctx.lineTo(b[0],b[1]); ctx.stroke();
+      ctx.strokeStyle=gold; ctx.lineWidth=Math.max(3.5,unit*0.013);
+      ctx.beginPath(); ctx.moveTo(a[0],a[1]); ctx.lineTo(b[0],b[1]); ctx.stroke();
+    }
+    if(p.bandLoop){
+      var f=p.bandLoop==="thigh"?0.32:0.80;
+      var a=lerpPt(pt(p.bandLoop==="thigh"?"hipL":"knL"),
+                   pt(p.bandLoop==="thigh"?"knL":"anL"),f);
+      var b=lerpPt(pt(p.bandLoop==="thigh"?"hipR":"knR"),
+                   pt(p.bandLoop==="thigh"?"knR":"anR"),f);
+      bandLine(a,b);
+      [a,b].forEach(function(q){
+        bandLine([q[0],q[1]-unit*0.022],[q[0],q[1]+unit*0.022]);
+      });
+    }
+    if(p.bandFoot==="both"){ bandLine(pt("anL"),pt("wrL")); bandLine(pt("anR"),pt("wrR")); }
+    else if(p.bandFoot==="front"){ bandLine(pt("anL"),pt("wrL")); bandLine(pt("anL"),pt("wrR")); }
+    else if(p.bandFoot==="support"){ bandLine(pt("anL"),pt("wrR")); }
+    if(p.bandBack){
+      var back=lerpPt(neck,hipMid,0.30);
+      bandLine(pt("wrL"),back); bandLine(back,pt("wrR"));
+    }
+    function drawHeld(q,kind){
+      ctx.save(); ctx.translate(q[0],q[1]);
+      ctx.strokeStyle=edge; ctx.lineWidth=Math.max(1.6,unit*0.005);
+      if(kind==="bottle"){
+        var bw=unit*0.046,bh=unit*0.115;
+        ctx.fillStyle="rgba(110,180,225,.92)";
+        ctx.beginPath();
+        if(ctx.roundRect) ctx.roundRect(-bw/2,-bh*0.28,bw,bh,unit*0.014);
+        else ctx.rect(-bw/2,-bh*0.28,bw,bh);
+        ctx.fill(); ctx.stroke();
+        ctx.fillStyle="#2f6f9f";
+        ctx.fillRect(-bw*0.22,-bh*0.46,bw*0.44,bh*0.20); ctx.strokeRect(-bw*0.22,-bh*0.46,bw*0.44,bh*0.20);
+        ctx.fillStyle="rgba(255,255,255,.75)";
+        ctx.fillRect(-bw*0.30,-bh*0.05,bw*0.16,bh*0.55);
+      }else if(kind==="bag"){
+        var gw=unit*0.085,gh=unit*0.10;
+        ctx.strokeStyle=edge; ctx.lineWidth=Math.max(2.5,unit*0.009);
+        ctx.beginPath(); ctx.arc(0,unit*0.012,gw*0.30,Math.PI,Math.PI*2); ctx.stroke();
+        ctx.fillStyle=dark?"#8fd8b4":"#3d9970";
+        ctx.beginPath();
+        ctx.moveTo(-gw/2,unit*0.012); ctx.lineTo(gw/2,unit*0.012);
+        ctx.lineTo(gw*0.40,unit*0.012+gh); ctx.lineTo(-gw*0.40,unit*0.012+gh);
+        ctx.closePath(); ctx.fill();
+        ctx.strokeStyle=edge; ctx.lineWidth=Math.max(1.6,unit*0.005); ctx.stroke();
+      }else{ /* 啞鈴：握把＋兩端槓片 */
+        var bar=unit*0.115,plateH=unit*0.082,plateW=unit*0.026;
+        ctx.strokeStyle="#4a4a52"; ctx.lineWidth=Math.max(3.5,unit*0.014);
+        ctx.beginPath(); ctx.moveTo(-bar/2,0); ctx.lineTo(bar/2,0); ctx.stroke();
+        ctx.fillStyle=gold;
+        [-bar/2,bar/2-plateW].forEach(function(x){
+          ctx.beginPath();
+          if(ctx.roundRect) ctx.roundRect(x,-plateH/2,plateW,plateH,unit*0.008);
+          else ctx.rect(x,-plateH/2,plateW,plateH);
+          ctx.fill(); ctx.strokeStyle=edge; ctx.lineWidth=Math.max(1.6,unit*0.005); ctx.stroke();
+        });
+      }
+      ctx.restore();
+    }
+    var kind=p.holdKind||(state.mode==="senior"?"bottle":"dumbbell");
+    if(p.hold==="both"){ drawHeld(pt("wrL"),kind); drawHeld(pt("wrR"),kind); }
+    else if(p.hold==="left"){ drawHeld(pt("wrL"),kind); }
+    else if(p.hold==="right"){ drawHeld(pt("wrR"),kind); }
+    else if(p.hold==="one"){
+      drawHeld(lerpPt(pt("wrL"),pt("wrR"),0.5),kind);
+    }
+    if(p.hipWeight) drawHeld([hipMid[0],hipMid[1]-unit*0.015],kind);
+  })();
   /* 腳尖朝上（腿後伸展）／手指被輕拉（手腕伸展）：把關鍵小段畫出來 */
   if(p.toeUp){
     var ankT=pt("an"+p.toeUp);
@@ -8866,7 +9328,8 @@ function animateCards(now){
     var f=fitCanvas(c.el); if(!f) return;
     var ex=exById(c.id);
     var t=(now/(demoCycleSec(ex)*1000)+c.phase)%1;
-    drawAvatar(f.ctx,f.w,f.h,c.id,t,{dark:false,joints:true});
+    drawAvatar(f.ctx,f.w,f.h,c.id,t,{dark:false,joints:true,
+      equip:(typeof libEquip!=="undefined"&&libEquip!=="all")?libEquip:state.custom.equipment});
     c.drawnOnce=true;
   });
   var ac=$("assess-canvas");
@@ -8879,7 +9342,7 @@ function animateCards(now){
     var r2=pv.getBoundingClientRect();
     if((r2.bottom>=-40&&r2.top<=vh+40)||!pv.dataset.drawn){
       var f2=fitCanvas(pv);
-      if(f2){ drawAvatar(f2.ctx,f2.w,f2.h,"squat",(now/3200)%1,{dark:true,detail:true,joints:true,zoom:2.45}); pv.dataset.drawn="1"; }
+      if(f2){ drawAvatar(f2.ctx,f2.w,f2.h,"squat",(now/3200)%1,{dark:true,detail:true,joints:true,zoom:2.45,equip:"none"}); pv.dataset.drawn="1"; }
     }
   }
 }
@@ -9037,24 +9500,35 @@ function hasGoal(id){
 }
 function hasLimit(id){ return state.custom.limits.indexOf(id)>=0; }
 function variantFor(exId){
-  var v=VARIANTS[state.custom.equipment];
-  var text=(v&&v[exId])||"";
+  /* 器材用法為主（放哪、怎麼握／套／固定），地板動作再標瑜伽墊 */
+  var text=equipGuideFor(exId).text;
+  if(isFloorEx(exId)) text+="；地板動作，先鋪瑜伽墊或在乾淨地板上做";
+  function add(extra){
+    /* 已寫扶椅／坐椅就不再重複同一句提醒 */
+    if(/扶椅|扶牆|靠牆/.test(extra)&&/扶椅|扶牆|靠牆|椅背/.test(text)) return;
+    if(/坐椅/.test(extra)&&/坐椅/.test(text)) return;
+    if(text.indexOf(extra)>=0) return;
+    text=(text?text+"；":"")+extra;
+  }
+  /* 雙手被器材佔住（持重／握帶的抬膝、提踵）就不再叫人扶椅背 */
+  var handsBusy=(state.custom.equipment==="dumbbell"||state.custom.equipment==="band")&&
+    (exId==="knee"||exId==="calf");
   /* 身體限制的扶持／幅度提醒（所有模式） */
-  if(hasLimit("balance")&&["balance","knee","calf","sidestep","heeltotoe","chairlegraise","hiprot"].indexOf(exId)>=0)
-    text=(text?text+"；":"")+"全程扶椅背或靠牆，站穩再放手";
+  if(!handsBusy&&hasLimit("balance")&&["balance","knee","calf","sidestep","heeltotoe","chairlegraise","hiprot"].indexOf(exId)>=0)
+    add("全程扶椅背或靠牆，站穩再放手");
   if(hasLimit("knee")&&["chair","sitstand","sidestep","knee"].indexOf(exId)>=0)
-    text=(text?text+"；":"")+"幅度以不疼痛為限，扶椅也可以";
+    add("幅度以不疼痛為限，扶椅也可以");
   if((hasLimit("back")||hasLimit("shoulder"))&&["thoracic","hiprot"].indexOf(exId)>=0)
-    text=(text?text+"；":"")+"幅度放小，不疼痛為限，可坐椅子做";
+    add("幅度放小，不疼痛為限，可坐椅子做");
   if(state.mode==="senior"){
     var support=state.custom.level==="support"||hasLimit("balance");
-    if(["balance","knee","calf","sidestep","hiprot"].indexOf(exId)>=0)
-      text=(text?text+"；":"")+(support?"全程扶椅背或靠牆":"扶椅背或靠牆，穩了再放手");
+    if(!handsBusy&&["balance","knee","calf","sidestep","hiprot"].indexOf(exId)>=0)
+      add(support?"全程扶椅背或靠牆":"扶椅背或靠牆，穩了再放手");
     if(["thoracic","hiprot","cooldown"].indexOf(exId)>=0)
-      text=(text?text+"；":"")+"可坐椅子做（坐姿替代）";
+      add("可坐椅子做（坐姿替代）");
     if(STRETCH_IDS.indexOf(exId)>=0)
-      text=(text?text+"；":"")+"扶椅子或坐著做，只到輕微緊繃";
-    if(exId==="chair") text=(text?text+"；":"")+"椅子靠牆放穩";
+      add("扶椅子或坐著做，只到輕微緊繃");
+    if(exId==="chair") add("椅子靠牆放穩");
   }
   return text;
 }
@@ -9234,6 +9708,15 @@ function customScores(){
     EXERCISES.forEach(function(ex){ if(!ex.seniorOk) excluded[ex.id]=true; });
     if(c.level==="support"||hasLimit("knee")) excluded.squat=true;
   }
+  /* 不方便躺地板＋選椅子：伏地挺身改扶椅面斜式（站姿），不用下地板，可排入；
+     但其他不適（肩等）仍禁忌就維持排除 */
+  if(hasLimit("nofloor")&&c.equipment==="chair"&&state.mode!=="senior"&&
+     !conflictEx.pushup&&
+     !c.limits.some(function(id){
+       var r=id!=="nofloor"&&limitRule(id);
+       return r&&r.avoid.indexOf("pushup")>=0;
+     }))
+    delete excluded.pushup;
   return {scores:scores,excluded:excluded};
 }
 function customTargetFor(ex){
@@ -9250,7 +9733,7 @@ function customTargetFor(ex){
   if(hasGoal("mobility")&&["knee","lunge","sidestep","thoracic","hiprot"].indexOf(ex.id)>=0) f*=1.15;
   if(hasGoal("balance")&&["balance","plank","calf","slrdl"].indexOf(ex.id)>=0) f*=1.2;
   if(hasGoal("core")&&["plank","bridge","pushup","balance","antirot","carry"].indexOf(ex.id)>=0) f*=1.2;
-  if(a.level<2&&state.custom.limits.length) f*=0.85; /* 有不適限制：整體目標量先降一級 */
+  if(a.level<2&&bodyLimitCount(state.custom)) f*=0.85; /* 有不適限制：整體目標量先降一級 */
   if(a.level>0) f*=a.caps.targetMul;
   if(hasLimit("balance")&&ex.id==="balance") f*=0.7;
   var t=scaledTarget(ex,f);
@@ -9268,7 +9751,7 @@ function customTargetFor(ex){
 }
 function customPhaseSlots(){
   var c=state.custom;
-  var lowImpact=hasGoal("recovery")||hasGoal("mobility")||hasGoal("balance")||c.limits.length>0;
+  var lowImpact=hasGoal("recovery")||hasGoal("mobility")||hasGoal("balance")||bodyLimitCount(c)>0;
   var powerOrStrength=(hasGoal("power")&&!lowImpact)?"power":"strength";
   if(c.minutes<=10) return ["warmup",powerOrStrength,"stability","cooldown"];
   if(c.minutes<=20){
@@ -9286,7 +9769,7 @@ function customPhaseSlots(){
 }
 function generalPhaseSlots(){
   var c=state.custom;
-  var lowImpact=hasGoal("recovery")||hasGoal("mobility")||hasGoal("balance")||c.limits.length>0;
+  var lowImpact=hasGoal("recovery")||hasGoal("mobility")||hasGoal("balance")||bodyLimitCount(c)>0;
   var main=(hasSelectedGoal("muscle")&&c.level==="advanced"&&!lowImpact)?"power":"strength";
   if(c.minutes<=10){
     if(hasGoal("cardio")&&!hasGoal("strength")) return ["warmup","finisher","stability","cooldown"];
@@ -10424,7 +10907,7 @@ function swapOptionHtml(item,slot,ex,opts){
   /* 選項只留動作名＋關鍵標籤＋劑量；肌群／強度預設折疊，點「肌群／強度」才展開 */
   return '<button class="swap-opt" data-swap-pick="'+ex.id+'" '+(opts.disabled?"disabled":"")+'>'+
     '<span class="so-main"><span class="so-name">'+escHtml(ex.name)+'</span>'+
-    '<span class="so-sub">'+escHtml(plainText(ex.muscle))+' · '+escHtml(ex.level)+'</span></span>'+
+    '<span class="so-sub">'+escHtml(POSTURE_LABEL[postureOf(ex.id)]+(isFloorEx(ex.id)?" · 需墊":""))+' · '+escHtml(plainText(ex.muscle))+' · '+escHtml(ex.level)+'</span></span>'+
     (opts.badge?'<span class="so-badge">'+escHtml(opts.badge)+'</span>'
       :'<span class="so-tag">'+escHtml(patternOf(ex.id))+'</span>')+
     '<span class="so-dose num">'+dose+'</span></button>';
@@ -10507,7 +10990,7 @@ function renderSwapList(){
       :plainText(patternOf(id));
     swapWheelOpts.push({id:id,name:c.ex.name,badge:badge,stars:c.stars,
       dose:swapDosePreview(item,slot,c.ex),
-      sub:plainText(c.ex.muscle)+" · "+c.ex.level});
+      sub:POSTURE_LABEL[postureOf(id)]+(isFloorEx(id)?" · 需墊":"")+" · "+plainText(c.ex.muscle)+" · "+c.ex.level});
   });
   var list=$("swap-list");
   list.innerHTML=swapWheelOpts.length?swapWheelOpts.map(function(o,i){
@@ -10922,7 +11405,10 @@ function renderAvoidedFold(items){
   var totalAvoided={}, html="";
   limits.forEach(function(id){
     var r=limitRule(id);
-    var avoidedNames=r.avoid.map(function(exId){
+    var avoidedNames=r.avoid.filter(function(exId){
+      /* 椅子版斜式伏地挺身是站姿，不算被「不方便躺地板」避開 */
+      return !(id==="nofloor"&&!isFloorEx(exId));
+    }).map(function(exId){
       totalAvoided[exId]=true;
       var ex=exById(exId); return ex?ex.name:exId;
     }).join("、");
@@ -10934,7 +11420,8 @@ function renderAvoidedFold(items){
   });
   if(analysis.level>=2)
     html+="<p><b>多目標／安全優先</b>："+escHtml(conflictText(analysis))+"</p>";
-  html+="<p>整體目標量已降低一級。這是一般運動建議、不是醫療診斷；疼痛持續、加劇或頭暈胸悶，請停止並諮詢醫師或物理治療師。</p>";
+  html+="<p>"+(bodyLimitCount(state.custom)?"整體目標量已降低一級。":"")+
+    "這是一般運動建議、不是醫療診斷；疼痛持續、加劇或頭暈胸悶，請停止並諮詢醫師或物理治療師。</p>";
   var conflictCount=Object.keys(conflictExcludedIds(analysis)).length;
   $("avoided-title").textContent="已避開 "+Math.max(Object.keys(totalAvoided).length,conflictCount)+" 個動作";
   $("avoided-body").innerHTML=html;
@@ -11044,7 +11531,6 @@ function renderPlan(flash){
     var ex=exById(it.id), sec=estSeconds(ex,it.target);
     var d=it.rpe+(it.rir&&state.mode!=="senior"?" · "+it.rir:"")+" · 休息 "+it.rest+" 秒"+
           " · 約 "+kcalOf(ex,sec*it.sets).toFixed(0)+" kcal · "+judgeLabel(ex);
-    if(it.variant) d+=" · "+it.variant;
     var open=planOpen===i;
     var edited=!!(state.custom.overrides[i]||state.custom.targetAdj[i]||
       (state.custom.setsAdj||{})[i]||(state.custom.restAdj||{})[i]);
@@ -11054,10 +11540,13 @@ function renderPlan(flash){
       (open?'<button type="button" class="plan-shrink" data-plan-shrink '+
         'aria-label="縮小，回到上一層">'+shrinkSvg+'縮小</button>':"")+
       '<button class="plan-main" data-plan-toggle="'+i+'" aria-expanded="'+open+'" '+
-        'aria-label="'+escHtml(ex.name)+'，'+it.sets+" 組 × "+it.target+" "+ex.unit+
+        'aria-label="'+escHtml(ex.name+'，'+POSTURE_LABEL[postureOf(it.id)]+
+          (isFloorEx(it.id)?'，需瑜伽墊或乾淨地板':'')+'，'+equipGuideFor(it.id).text)+
+        '，'+it.sets+" 組 × "+it.target+" "+ex.unit+
         (open?'，點一下縮小回上一層':'，點開放大看細節')+'">'+
       '<span class="order num '+intensityClass(ex.level)+'" title="'+ex.level+'">'+(i+1)+'</span>'+
-      '<span class="grow"><span class="t">'+escHtml(plainText(ex.name))+'</span></span>'+
+      '<span class="grow"><span class="t">'+escHtml(plainText(ex.name))+'</span>'+
+      postureTagHtml(it.id)+'</span>'+
       '<span class="plan-dose num">'+it.sets+" 組 × "+it.target+" "+ex.unit+'</span>'+
       '<span class="plan-chev" aria-hidden="true">▾</span></button>'+
       '<div class="plan-detail">'+
@@ -11067,6 +11556,8 @@ function renderPlan(flash){
         edited?'<span class="edited-tag">已微調</span>':"")+
       '<span class="pattern-tag">'+escHtml(plainText(it.scRole||""))+' · '+escHtml(plainText(it.pattern||patternOf(it.id)))+'</span>'+
       intensityTag(ex)+'<span class="domain-tag">'+escHtml(plainText(it.domain))+'</span></div>'+
+      '<div class="guide-row plan-guide" role="note" aria-label="姿勢與器材用法">'+
+      guideRowHtml(it.id)+'</div>'+
       '<span class="d">'+escHtml(plainText(d))+'</span>'+
       (it.reason?'<span class="why">'+escHtml(plainText(it.reason))+'</span>':"")+
       '<div class="plan-tools"><button class="plan-start-btn" data-plan-start="'+i+'">開始這組</button>'+
@@ -11261,27 +11752,34 @@ var EQUIP_OF={
   lunge:["none","chair","band","dumbbell"],bridge:["none","chair","band","dumbbell"],
   sidestep:["none","chair","band","dumbbell"],pushup:["none","chair","band"],
   balance:["none","chair"],highknee:["none","chair"],
-  row:["band","dumbbell"],antirot:["none","band","dumbbell"],
-  carry:["dumbbell"],woodchop:["dumbbell"],shoulderpress:["none","dumbbell"],
-  towelrow:[],sitstand:["chair"],bulgarian:["chair"],inclinepush:["chair"],
-  stepup:["chair"],chairlegraise:["chair"],seatcatcow:["chair"],
+  row:["none","chair","band","dumbbell"],antirot:["none","chair","band","dumbbell"],
+  carry:["none","chair","dumbbell"],woodchop:["none","dumbbell"],shoulderpress:["none","band","dumbbell"],
+  goodmorning:["none","band","dumbbell"],wallsit:["none","band","dumbbell"],
+  bridgeadv:["none","chair","band","dumbbell"],laterallunge:["none","chair","band","dumbbell"],
+  russiantwist:["none","chair","dumbbell"],rotpower:["none","dumbbell"],
+  towelrow:[],sitstand:["chair"],bulgarian:["chair","dumbbell"],inclinepush:["chair"],
+  stepup:["chair","dumbbell"],chairlegraise:["chair","band"],seatcatcow:["chair"],
   seathamstretch:["chair"],glutestretch:["chair"],cheststretch:["chair"],
   thoracic:["none","chair"],heeltotoe:["none","chair"],quadstretch:["none","chair"],
   hipflexorstretch:["none","chair"],adductorstretch:["none","chair"],
-  calfstretch:["none","chair"],slrdl:["none","chair"],reverselunge:["none","chair"],
-  splitsquat:["none","chair"]
+  calfstretch:["none","chair"],slrdl:["none","chair","band","dumbbell"],
+  reverselunge:["none","chair","band","dumbbell"],splitsquat:["none","chair","band","dumbbell"]
 };
 function equipOf(id){ return EQUIP_OF[id]||["none"]; }
-var libPart="all", libEquip="all";
+var LIB_POSTURES=[{id:"all",name:"全部姿勢"},{id:"stand",name:"站姿"},
+  {id:"seat",name:"坐姿"},{id:"floor",name:"地板 · 需墊"}];
+var libPart="all", libEquip="all", libPosture="all";
 function libFiltered(){
   return EXERCISES.filter(function(ex){
     if(libPart!=="all"&&PART_OF[ex.id]!==libPart) return false;
     if(libEquip!=="all"&&equipOf(ex.id).indexOf(libEquip)<0) return false;
+    if(libPosture!=="all"&&postureOf(ex.id,libEquip!=="all"?libEquip:undefined)!==libPosture) return false;
     return true;
   });
 }
 function renderLibFilters(){
-  var partRow=$("lib-part-row"), equipRow=$("lib-equip-row");
+  var partRow=$("lib-part-row"), equipRow=$("lib-equip-row"),
+      postureRow=$("lib-posture-row");
   if(!partRow||!equipRow) return;
   if(!partRow.children.length){
     partRow.innerHTML=LIB_PARTS.map(function(o){
@@ -11301,9 +11799,19 @@ function renderLibFilters(){
         libEquip=b.getAttribute("data-lib-equip"); libPage=0; renderLibrary();
       });
     });
+    if(postureRow){
+      postureRow.innerHTML=LIB_POSTURES.map(function(o){
+        return '<button type="button" class="lib-chip" data-lib-posture="'+o.id+'" aria-pressed="false">'+o.name+'</button>';
+      }).join("");
+      Array.prototype.forEach.call(postureRow.querySelectorAll("[data-lib-posture]"),function(b){
+        b.addEventListener("click",function(){
+          libPosture=b.getAttribute("data-lib-posture"); libPage=0; renderLibrary();
+        });
+      });
+    }
     var reset=$("lib-reset");
     if(reset) reset.addEventListener("click",function(){
-      libPart="all"; libEquip="all"; libPage=0; renderLibrary();
+      libPart="all"; libEquip="all"; libPosture="all"; libPage=0; renderLibrary();
     });
   }
   Array.prototype.forEach.call(partRow.querySelectorAll("[data-lib-part]"),function(b){
@@ -11311,6 +11819,9 @@ function renderLibFilters(){
   });
   Array.prototype.forEach.call(equipRow.querySelectorAll("[data-lib-equip]"),function(b){
     b.setAttribute("aria-pressed",b.getAttribute("data-lib-equip")===libEquip?"true":"false");
+  });
+  if(postureRow) Array.prototype.forEach.call(postureRow.querySelectorAll("[data-lib-posture]"),function(b){
+    b.setAttribute("aria-pressed",b.getAttribute("data-lib-posture")===libPosture?"true":"false");
   });
   var map=$("lib-map"); if(map) map.setAttribute("data-part",libPart);
 }
@@ -11327,11 +11838,14 @@ function renderLibrary(){
     if(state.mode==="senior" && !ex.seniorOk) tag='<span class="tag hot">高齡慎選</span>'+tag;
     var jg=judgeOf(ex);
     if(isSideStretchId(ex.id)) tag+='<span class="tag gold">左右換邊</span>';
+    var post=postureOf(ex.id,libEquip!=="all"?libEquip:undefined);
     html+='<button class="ex-card" data-ex="'+ex.id+'" aria-label="'+
-      escHtml(ex.name+"，"+patternOf(ex.id)+"，"+ex.muscle)+'">'+
+      escHtml(ex.name+"，"+POSTURE_LABEL[post]+
+        (post==="floor"?"，需瑜伽墊或乾淨地板":"")+"，"+patternOf(ex.id)+"，"+ex.muscle)+'">'+
       '<canvas data-anim="'+ex.id+'" aria-hidden="true"></canvas>'+
       '<span class="t">'+ex.name+tag+'</span>'+
-      '<span class="meta"><span>'+escHtml(primaryMuscle(ex))+' · '+tgt+' '+ex.unit+'</span></span>'+
+      '<span class="meta"><span>'+escHtml(primaryMuscle(ex))+' · '+
+        POSTURE_LABEL[post]+(post==="floor"?" · 需墊":"")+' · '+tgt+' '+ex.unit+'</span></span>'+
       '</button>';
   });
   $("ex-grid").innerHTML=html;
@@ -11752,6 +12266,14 @@ var CHIP_ICONS={
   shoulderLimit:'<circle cx="12" cy="4.6" r="2.8" fill="currentColor" stroke="none"/><path d="M4.2 21v-5.2a7.8 6.2 0 0 1 15.6 0V21"/><circle cx="5.6" cy="13.4" r="3.7" style="stroke:var(--warn)"/><circle cx="5.6" cy="13.4" r="1.4" stroke="none" style="fill:var(--warn)"/>',
   /* 平衡不佳：傾斜的天平 */
   balanceLimit:'<g transform="rotate(-11 12 12)">'+CHIP_SCALE+'</g>',
+  /* 瑜伽墊：斜放的墊子（地板動作標示） */
+  mat:'<path d="M3 17.5 8.5 7h12L15 17.5z"/><path d="M3 17.5h12M8.5 7 3 17.5"/>',
+  /* 毛巾：掛著的毛巾兩端垂下 */
+  towel:'<path d="M4 4.5h16"/><path d="M7 4.5v13a2.5 2.5 0 0 0 5 0v-13M12 4.5v10a2.5 2.5 0 0 0 5 0v-10"/>',
+  /* 牆：磚牆 */
+  wall:'<rect x="3.5" y="4.5" width="17" height="15" rx="1.6"/><path d="M3.5 9.5h17M3.5 14.5h17M9 4.5v5M15 9.5v5M9 14.5v5" stroke-width="2.1"/>',
+  /* 台階：兩階階梯 */
+  step:'<path d="M3 20.5h6v-5h6v-5h6"/><path d="M3 20.5v-5h6" stroke-width="2.1"/>',
   golf:'<path d="M6.8 21.2V3.4"/><path d="M6.8 4c3.2-1.9 5.6 1.4 9.4 0v5.4c-3.8 1.4-6.2-1.9-9.4 0z" fill="currentColor" stroke="none"/><circle cx="17" cy="19.2" r="2.1" fill="currentColor" stroke="none"/><path d="M3.4 21.2h8.8"/>',
   run:'<circle cx="15.6" cy="4.2" r="2.5" fill="currentColor" stroke="none"/><path d="M14.4 7.2 11 12.2M13.4 8.8l-4 2.2M13.8 9.4l3.2 2.2"/><path d="M11 12.2 7.4 15.4 5.2 19.8M11 12.2l3.8 2.8-.6 5"/>',
   basketball:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18" stroke-width="2.1"/><path d="M5.4 5.4c3.2 3.8 3.2 9.4 0 13.2M18.6 5.4c-3.2 3.8-3.2 9.4 0 13.2" stroke-width="2.1"/>',
@@ -11935,6 +12457,10 @@ function renderSummaryText(flash){
   lines.push("你的選擇："+selectionText()+"。");
   var analysis=conflictAnalysis();
   if(analysis.level>0) lines.push("多目標衝突與安全優先："+conflictText(analysis));
+  if(hasLimit("nofloor"))
+    lines.push("不方便躺地板：已避開全部地板動作（躺、趴、跪、手撐地），改站姿／坐姿替代，不用下地板。");
+  else if(items.some(function(it){ return isFloorEx(it.id); }))
+    lines.push("這份課表含地板動作（課表標「地板 · 需墊」）：先鋪瑜伽墊，或在乾淨地板上做。");
   if(state.mode==="senior"){
     lines.push("編排順序：暖身／關節活動 → 平衡與主訓練（預防跌倒目標先練站穩、未疲勞時練平衡）→ 有氧／行走體能 → 緩和／柔軟放鬆。有氧、肌力、平衡、柔軟度每個面向都涵蓋，目標決定比重，不只練單一面向。");
     lines.push("活動能力「"+level.name+"」與強度會調整次數與組數；起始量保守：輕鬆強度每個動作 1 組起步，連續兩次輕鬆完成、無疼痛，下次才改中等強度加第 2 組，或多 2 次／多 10 秒，一次只改一項。");
@@ -12007,7 +12533,7 @@ function renderSummaryText(flash){
     note.textContent="全程扶穩固椅子或靠牆防跌，椅子靠牆放穩、不要用有輪子的；地面乾燥、清除雜物、穿防滑鞋，避免高衝擊、快速轉身與無扶持單腳動作，可坐椅子做替代動作。"+
       "疼痛、頭暈、胸悶、呼吸異常、麻木或無力就立刻停止並坐下休息，建議有人陪同。有慢性病、心血管疾病、骨質疏鬆、近期手術／跌倒或正在服藥，先問醫師或物理治療師。這是一般運動與自我評估參考，不是醫療診斷；疼痛持續請諮詢專業人員。";
     noteWrap.style.display="block";
-  }else if(c.limits.length||hasGoal("recovery")||analysis.level>=2){
+  }else if(bodyLimitCount(c)||hasGoal("recovery")||analysis.level>=2){
     noteTitle.textContent="身體限制提醒";
     note.textContent="課表已避開或降低高衝擊動作，但這不是醫療診斷。"+
       "若疼痛持續、加劇，或傷後尚未經專業評估，請先停止並尋求醫療或物理治療等專業評估，再決定是否訓練。";
@@ -12568,6 +13094,11 @@ function openDetail(id,opts){
   state.planContext=(opts&&opts.queue)?opts:null;
   if(!state.planContext) state.queue=null;
   state.target=(opts&&opts.target)?opts.target:targetFor(ex);
+  /* 器材脈絡：課表進行中用諮詢選的器材；動作庫自由瀏覽用器材篩選，
+     示範與用法膠囊都照這個器材呈現 */
+  state.detailEquip=state.planContext?state.custom.equipment:
+    (typeof libEquip!=="undefined"&&libEquip!=="all"?libEquip:state.custom.equipment);
+  $("detail-guide").innerHTML=guideRowHtml(id,state.detailEquip);
   /* 上方只留一行進度膠囊；段落說明／RPE／器材版本等細節收進「動作說明與要點」折疊，
      畫面主角是標題、教練示範、目標與開始按鈕，一眼看懂下一步。 */
   var banner=$("queue-banner");
@@ -12584,7 +13115,7 @@ function openDetail(id,opts){
     if(prevSeg&&prevSeg!==opts.segment) notes.push("進入「"+segDisplayName(segDef)+"」："+plainText(segDef.hint)+"。");
     else if(state.queuePos===0&&!isOffice) notes.push("從「"+segDisplayName(segDef)+"」開始："+plainText(segDef.hint)+"。");
     if(opts.reason) notes.push(plainText(opts.reason));
-    if(opts.variant) notes.push(plainText(opts.variant));
+    /* 器材用法已在示範下方膠囊列常駐顯示，折疊裡不重複 */
     if(opts.tempo) notes.push("節奏："+plainText(opts.tempo));
     if(opts.rpe) notes.push(plainText(opts.rpe+(opts.rir&&state.mode!=="senior"?" · "+opts.rir:"")));
     if(state.queuePos>0&&prevRest) notes.push("上一組後建議休息約 "+prevRest+" 秒，準備好再開始。");
@@ -12595,6 +13126,7 @@ function openDetail(id,opts){
   $("detail-title").textContent=ex.name;
   var sub=(ex.muscle.indexOf(patternOf(ex.id))>=0?[plainText(ex.muscle)]:[plainText(patternOf(ex.id)),plainText(ex.muscle)]);
   sub.push(ex.level);
+  sub.push(POSTURE_LABEL[postureOf(ex.id,state.detailEquip)]+(isFloorEx(ex.id,state.detailEquip)?" · 需瑜伽墊":""));
   if(opts&&opts.pose==="站姿") sub.push("需起立");
   if(opts&&opts.sets>1) sub.push("第 "+opts.setNo+"／"+opts.sets+" 組");
   if(state.mode==="senior"&&!ex.seniorOk) sub.push("高齡慎選");
@@ -12711,6 +13243,7 @@ function startDemo(id){
     var phase=demoView==="start"?0.02:demoView==="peak"?0.5:cyc%1;
     if(demoView==="start"||demoView==="peak") flip=false;
     drawAvatar(f.ctx,f.w,f.h,id,phase,{dark:true,detail:true,joints:true,clean:true,
+      equip:state.detailEquip||state.custom.equipment,
       mirror:flip,sideLabel:isSideStretchId(id)?(flip?"右邊":"左邊"):null});
   }
   demoAnim=requestAnimationFrame(frame);
@@ -12768,6 +13301,7 @@ function coachFrame(now){
   if(sideState&&(sideState.idx===1||sideState.switching)) coachMirror=!coachMirror;
   else if(isAltSideId(ex.id)&&(state.coach.cycle||0)%2===1) coachMirror=!coachMirror; /* 單邊動作逐輪換邊示範 */
   drawAvatar(f.ctx,f.w,f.h,ex.id,state.coach.phaseT,{dark:true,detail:true,joints:true,mirror:coachMirror,
+    equip:state.detailEquip||state.custom.equipment,
     sideLabel:sideState?(sideState.switching?"換邊中":sideName(sideState.idx)):null});
   setCoachPhase(state.coach.paused?"已暫停"
     :sideState?(sideState.switching?"換邊 → 右邊":sideName(sideState.idx)+"停留中")
@@ -16852,6 +17386,9 @@ function syncSafetyToLimits(){
     if(known.indexOf(id)>=0&&c.limits.indexOf(id)<0) c.limits.push(id);
   });
   if(sf.balance==="support"&&c.limits.indexOf("balance")<0) c.limits.push("balance");
+  /* 不方便躺地板：同步成 nofloor 限制，排課自動避開全部地板動作 */
+  c.limits=c.limits.filter(function(id){ return id!=="nofloor"; });
+  if(sf.floor==="no") c.limits.push("nofloor");
   if(state.mode==="senior"&&sf.activity) c.level=sf.activity;
   if(state.mode!=="senior"&&sf.experience) c.level=sf.experience;
 }
@@ -16976,6 +17513,7 @@ function renderSafetyPage(){
   }
   groups+=safetyOptionGroup("活動度","mobility",SAFETY_MOBILITY,4,sf.mobility);
   groups+=safetyOptionGroup("平衡","balance",SAFETY_BALANCE,4,sf.balance);
+  groups+=safetyOptionGroup("地板","floor",SAFETY_FLOOR,2,sf.floor);
   $("safety-groups").innerHTML=groups;
   Array.prototype.forEach.call($("safety-groups").querySelectorAll("[data-safety-field]"),function(btn){
     btn.addEventListener("click",function(){
@@ -17192,22 +17730,37 @@ function openPrep(action,returnPage){
       ?"桌邊扶好":"坐穩扶好";
     $("prep-chip-3").textContent="光線夠亮";
     $("prep-ic-sun").style.display=""; $("prep-ic-chair").style.display="none";
+    $("prep-ic-mat").style.display="none";
     $("prep-adjust").style.display="";
     $("prep-adjust").textContent="回動作清單";
   }else{
     var modeName=state.mode==="senior"?"銀髮活力":state.mode==="custom"?"專項體能":"一般模式";
     var analysis=conflictAnalysis();
+    var remainItems=buildCustomPlan().slice(prepAction.fromItem||0);
+    var hasFloor=remainItems.some(function(it){ return isFloorEx(it.id); });
+    var equipName={chair:"椅子靠牆放穩",band:"彈力帶備好",
+      dumbbell:state.mode==="senior"?"水瓶備好":"啞鈴／水瓶備好"}[state.custom.equipment];
     $("prep-summary").textContent=modeName+" · "+(analysis.summary||selectedGoalNames().join("、"))+
       " · "+state.custom.minutes+" 分鐘"+
+      (hasFloor?" · 含地板動作，先鋪瑜伽墊或乾淨地板":"")+
+      (equipName?" · "+equipName:"")+
       (state.mode==="senior"?" · 扶椅防跌，疼痛就停":"");
     $("prep-chip-1").textContent="手機放穩";
     $("prep-chip-2").textContent="退後一點";
-    if(state.mode==="senior"){
+    $("prep-ic-sun").style.display="none"; $("prep-ic-chair").style.display="none";
+    $("prep-ic-mat").style.display="none";
+    if(hasFloor){
+      $("prep-chip-3").textContent="瑜伽墊鋪好";
+      $("prep-ic-mat").style.display="";
+    }else if(state.mode==="senior"||state.custom.equipment==="chair"){
       $("prep-chip-3").textContent="椅子在旁邊";
-      $("prep-ic-sun").style.display="none"; $("prep-ic-chair").style.display="";
+      $("prep-ic-chair").style.display="";
+    }else if(equipName){
+      $("prep-chip-3").textContent=equipName;
+      $("prep-ic-sun").style.display="";
     }else{
       $("prep-chip-3").textContent="光線夠亮";
-      $("prep-ic-sun").style.display=""; $("prep-ic-chair").style.display="none";
+      $("prep-ic-sun").style.display="";
     }
     $("prep-adjust").style.display="none"; /* 調整課表回課表頁按，不在準備頁再放一個入口 */
   }
@@ -17315,6 +17868,8 @@ function sanitizeProfile(mode,src){
     out.safety.clearance=valid(SAFETY_CLEARANCE,sf.clearance)?sf.clearance:"yes";
     out.safety.mobility=valid(SAFETY_MOBILITY,sf.mobility)?sf.mobility:"good";
     out.safety.balance=valid(SAFETY_BALANCE,sf.balance)?sf.balance:"steady";
+    out.safety.floor=valid(SAFETY_FLOOR,sf.floor)?sf.floor:
+      (out.limits.indexOf("nofloor")>=0?"no":"can");
     out.safety.activity=valid(SAFETY_ACTIVITY,sf.activity)?sf.activity:null;
     out.safety.experience=findById(cfg.levels,sf.experience)?sf.experience:null;
     out.safety.confirmedKey=""; /* 匯入後重新確認，不沿用舊確認 */
