@@ -4920,12 +4920,12 @@
     body.big-text #group-sport .chip{min-height:76px;font-size:.88em}
   }
   .goal-sep{margin:0 6px;opacity:.7}
-  .office-map{display:flex;justify-content:center}
-  .office-body-map{max-height:56dvh;width:auto;max-width:100%}
-  .office-body-map .zone.on{fill:var(--accent);stroke:var(--accent)}
-  .office-body-map .zone-stroke.on{fill:none;stroke:var(--accent)}
+  .office-map{display:flex;flex-direction:column;align-items:center;gap:8px}
+  .office-body-map{height:min(50dvh,520px);width:auto;max-width:100%}
+  .office-body-map .zone.on{fill:var(--accent)}
   .office-labels{justify-content:center;min-height:40px}
-  body.big-text .office-body-map{max-height:44dvh}
+  .office-labels .area-label{border-color:var(--accent);background:var(--accent-soft)}
+  body.big-text .office-body-map{height:min(42dvh,440px)}
   .plan-weight-metric{background:none;border:0;padding:0;cursor:pointer;text-align:left;
     color:inherit;font:inherit;min-height:44px}
   .plan-weight-metric b u{text-decoration:underline;text-underline-offset:5px;
@@ -4933,9 +4933,51 @@
   .plan-weight-metric .pw-edit{font-size:.55em;color:var(--accent);margin-left:5px;vertical-align:top}
   .plan-weight-metric .pw-set{font-size:clamp(19px,5.2vw,24px);white-space:nowrap;color:var(--accent);
     text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:3px}
+  /* 體重入口：標題右側空白處，數據列只留組數／時間／大卡 */
+  .plan-head{display:grid;grid-template-columns:1fr auto;align-items:start;column-gap:12px}
+  .plan-head-main{display:contents}
+  .plan-head-main h2{grid-column:1;grid-row:1}
+  .plan-weight-top{grid-column:2;grid-row:1}
+  .plan-head-main .plan-goals{grid-column:1/-1;grid-row:2}
+  .plan-head-main #plan-total{grid-column:1/-1;grid-row:3}
+  .plan-weight-top{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:1px;
+    border:1.5px solid var(--line);background:var(--panel);color:var(--ink);
+    border-radius:16px;padding:8px 14px;min-height:52px;cursor:pointer;font:inherit}
+  .plan-weight-top small{color:var(--muted);font-weight:800;font-size:.78em}
+  .plan-weight-top b{font-size:1.08em;font-weight:900;color:var(--accent);white-space:nowrap}
+  /* 安全確認折疊：只留標題列，點開才看長文 */
+  .conflict-fold-head{display:flex;align-items:center;gap:8px;width:100%;border:0;
+    background:none;color:inherit;font:inherit;font-weight:900;cursor:pointer;
+    padding:2px 0;min-height:40px;text-align:left}
+  .conflict-fold-head .fold-chev{margin-left:auto;flex:none}
+  .conflict-fold-body{margin-top:4px}
+  /* 體重橫向捲動尺規：中央大數字＋中央指示線，停穩吸附整數公斤 */
+  .ws-band{display:none}
+  .ws-ruler-wrap{position:relative;margin-top:6px}
+  .ws-ruler{overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;
+    -webkit-overflow-scrolling:touch;scrollbar-width:none;padding:26px 0 8px;
+    touch-action:pan-x}
+  .ws-ruler::-webkit-scrollbar{display:none}
+  .ws-ruler-track{display:flex;align-items:flex-start;width:max-content;
+    padding:0 calc(50% - 7px)}
+  .ws-tick{flex:none;width:14px;scroll-snap-align:center;display:flex;
+    flex-direction:column;align-items:center;gap:5px}
+  .ws-tick i{display:block;width:2px;height:16px;border-radius:2px;
+    background:color-mix(in srgb,var(--muted) 55%,transparent)}
+  .ws-tick.major i{height:28px;background:var(--muted)}
+  .ws-tick span{font-size:.72em;font-weight:800;color:var(--muted);
+    white-space:nowrap;min-height:1em}
+  .ws-ruler-center{position:absolute;left:50%;top:8px;bottom:26px;width:3px;
+    margin-left:-1.5px;border-radius:3px;background:var(--accent);
+    pointer-events:none}
+  .ws-card.ruler .ws-now{font-size:2em;text-align:center}
+  .ws-card.ruler .ws-head{align-items:center}
+  @media(max-height:740px){
+    .macro-head{min-height:50px}
+    .plan-metric b{font-size:22px}
+  }
   .safety-result:empty{display:none}
-  .page[data-page="safety"].has-injury .body-map{max-height:23dvh}
-  body.big-text .page[data-page="safety"].has-injury .body-map{max-height:20dvh}
+  /* 人體圖保持大圖，選了部位不縮小（頁面可捲，圖不犧牲） */
   .rpe-slider{padding:2px 4px}
   .rpe-value{display:block;text-align:center;font-size:1.25em;font-weight:900;min-height:34px}
   .rpe-slider input[type="range"]{-webkit-appearance:none;appearance:none;width:100%;
@@ -5031,7 +5073,7 @@
   .safety-assess button{flex:none;border:0;background:var(--accent);color:var(--accent-ink);border-radius:999px;
     padding:10px 14px;min-height:48px;font-weight:900;white-space:nowrap}
   .safety-result{border-color:var(--line);background:var(--panel)}
-  /* 哪裡不舒服：部位全列出，比照久坐放鬆滑選勾選——
+  /* 今天狀況如何：部位全列出，比照久坐放鬆滑選勾選——
      壓著滑過部位卡多選／取消，點選也可；「無疼痛」整列在最上面，
      選了部位自動取消無疼痛，部位全取消自動回到無疼痛 */
   .area-grid{flex:none;display:grid;grid-template-columns:repeat(3,1fr);gap:7px;
@@ -5059,32 +5101,45 @@
   .area-card.none .area-check{background:var(--accent);color:var(--accent-ink)}
   .area-card.paint-hit{transform:scale(.965)}
   .safety-options button:disabled{opacity:.38;cursor:default}
-  /* 人體圖：乾淨中性剪影＋淡淡肌肉線，正反面並列，熱區大且寬鬆 */
+  /* 人體圖：一次一個大圖，正面／背面切換；8 個粗分區拼圖式相鄰不重疊，
+     一次點選只命中一區，選中整區實色填滿 */
   .page[data-page="safety"] .area-grid{display:block;touch-action:auto}
-  .area-quick-row{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:6px}
+  .area-quick-row{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:8px}
+  .body-view-toggle{display:flex;justify-content:center;margin:0 auto 4px;
+    border:1.5px solid var(--line);border-radius:999px;padding:3px;gap:3px;
+    width:fit-content;background:var(--panel)}
+  .body-view-toggle button{border:0;background:transparent;color:var(--muted);
+    font:inherit;font-weight:900;min-height:42px;padding:6px 26px;border-radius:999px;
+    cursor:pointer;white-space:nowrap}
+  .body-view-toggle button[aria-pressed="true"]{background:var(--accent);
+    color:var(--accent-ink)}
   .area-quick{min-height:44px;border:1.5px solid var(--line);border-radius:13px;
     background:var(--panel);color:var(--ink);font:inherit;font-weight:900;cursor:pointer}
   .area-quick[aria-pressed="true"]{border-color:var(--warn);background:var(--warn-soft);
     box-shadow:inset 0 0 0 1.5px var(--warn)}
   .area-quick.none[aria-pressed="true"]{border-color:var(--accent);
     background:var(--accent-soft);box-shadow:inset 0 0 0 1.5px var(--accent)}
-  .body-map{display:block;width:min(100%,520px);height:auto;max-height:36dvh;margin:0 auto}
-  .body-map .sil circle,.body-map .sil path{fill:color-mix(in srgb,var(--muted) 26%,var(--panel));
-    stroke:color-mix(in srgb,var(--muted) 55%,var(--panel));stroke-width:2}
-  .body-map .sil .limb{fill:none;stroke:color-mix(in srgb,var(--muted) 26%,var(--panel));
-    stroke-width:25;stroke-linecap:round}
-  .body-map .sil .limb.leg{stroke-width:29}
-  .body-map .muscle path{fill:none;stroke:var(--muted);stroke-width:2;opacity:.4;stroke-linecap:round}
-  .body-map .zone{fill:transparent;stroke:transparent;cursor:pointer;outline:none}
-  .body-map .zone.on{fill:var(--warn);fill-opacity:.5;stroke:var(--warn);stroke-width:2}
-  .body-map .zone-stroke{fill:none;stroke:transparent;stroke-width:36;stroke-linecap:round}
-  .body-map .zone-stroke.thigh{stroke-width:40}
-  .body-map .zone-stroke.on{fill:none;stroke:var(--warn);stroke-opacity:.45}
-  .body-map .zone:focus-visible{stroke:var(--accent);stroke-width:3}
-  .body-map .fig-label{fill:var(--muted);font-size:15px;font-weight:900}
+  .body-map{display:block;height:min(43dvh,500px);width:auto;max-width:100%;margin:0 auto}
+  .body-map .zone{fill:color-mix(in srgb,var(--muted) 30%,var(--panel));
+    stroke:var(--bg);stroke-width:3;stroke-linejoin:round;cursor:pointer;outline:none}
+  .body-map .zone.arm{fill:none;stroke:color-mix(in srgb,var(--muted) 30%,var(--panel));
+    stroke-width:24;stroke-linecap:round}
+  @media(hover:hover){.body-map .zone:hover{filter:brightness(1.3)}}
+  .body-map .zone.on{fill:var(--warn)}
+  .body-map .zone.arm.on{fill:none;stroke:var(--warn)}
+  .body-map .zone:focus-visible{stroke:var(--accent);stroke-width:4}
+  .body-map .zone.arm:focus-visible{stroke:var(--accent);stroke-width:24}
+  .body-map .fig-detail{fill:none;stroke:var(--bg);stroke-width:2.5;
+    stroke-linecap:round;opacity:.65;pointer-events:none}
   .area-labels{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:6px}
   .area-label{border:1.5px solid var(--warn);background:var(--warn-soft);color:var(--ink);
-    border-radius:999px;padding:6px 12px;min-height:38px;font:inherit;font-weight:900;cursor:pointer}
+    border-radius:999px;padding:6px 12px;min-height:38px;font:inherit;font-weight:900;
+    cursor:pointer;white-space:nowrap}
+  /* 恢復階段／專業諮詢／地板：緊湊一列，標籤不換行 */
+  .safety-group.compact{grid-template-columns:56px minmax(0,1fr);gap:8px}
+  .safety-group.compact>span{white-space:nowrap}
+  .safety-group.compact .safety-options button{min-height:42px;padding:6px 2px;
+    font-size:.94em;white-space:nowrap}
   /* 安全滑桿：大拖曳熱區，顏色＋文字＋數字同步，不只靠顏色 */
   .safety-slider{display:grid;grid-template-columns:58px 1fr auto auto;align-items:center;
     gap:10px;min-height:52px}
@@ -5095,15 +5150,17 @@
   .safety-slider.unknown .ss-value{color:var(--muted)}
   .safety-slider input[type="range"]{-webkit-appearance:none;appearance:none;width:100%;
     height:44px;background:transparent;cursor:pointer;touch-action:pan-y}
-  .safety-slider input[type="range"]::-webkit-slider-runnable-track{height:14px;border-radius:999px;
-    background:linear-gradient(90deg,#3d9970 0 5%,#d9a441 15% 35%,#e07b39 45% 65%,#d64545 75% 100%)}
-  .safety-slider input[type="range"]::-moz-range-track{height:14px;border-radius:999px;
-    background:linear-gradient(90deg,#3d9970 0 5%,#d9a441 15% 35%,#e07b39 45% 65%,#d64545 75% 100%)}
+  .safety-slider input[type="range"]::-webkit-slider-runnable-track{height:10px;border-radius:999px;
+    background:linear-gradient(90deg,var(--sc) var(--pct,0%),
+      color-mix(in srgb,var(--muted) 32%,var(--panel2)) var(--pct,0%))}
+  .safety-slider input[type="range"]::-moz-range-track{height:10px;border-radius:999px;
+    background:linear-gradient(90deg,var(--sc) var(--pct,0%),
+      color-mix(in srgb,var(--muted) 32%,var(--panel2)) var(--pct,0%))}
   .safety-slider input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;
-    width:36px;height:36px;margin-top:-11px;border-radius:50%;background:#fff;
-    border:5px solid var(--sc);box-shadow:0 2px 8px rgba(0,0,0,.28)}
-  .safety-slider input[type="range"]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;
-    background:#fff;border:5px solid var(--sc);box-shadow:0 2px 8px rgba(0,0,0,.28)}
+    width:28px;height:28px;margin-top:-9px;border-radius:50%;background:#fff;
+    border:4px solid var(--sc);box-shadow:0 2px 8px rgba(0,0,0,.28)}
+  .safety-slider input[type="range"]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;
+    background:#fff;border:4px solid var(--sc);box-shadow:0 2px 8px rgba(0,0,0,.28)}
   .ss-unknown{border:1.5px solid var(--line);background:var(--panel);color:var(--muted);
     border-radius:999px;padding:6px 10px;min-height:38px;font:inherit;font-weight:800;cursor:pointer}
   .ss-unknown[aria-pressed="true"]{background:var(--muted);color:#fff;border-color:var(--muted)}
@@ -5111,11 +5168,12 @@
     border-radius:13px;padding:9px 12px;font-weight:900;line-height:1.4}
   .page[data-page="safety"] .page-body{gap:8px}
   .page[data-page="safety"] .safety-groups{gap:6px}
-  body.big-text .body-map{max-height:31dvh}
+  body.big-text .body-map{height:min(37dvh,430px)}
+  body.big-text .office-body-map{height:min(42dvh,440px)}
   body.big-text .safety-slider{min-height:58px;grid-template-columns:64px 1fr auto auto}
   body.big-text .safety-slider .ss-value{font-size:1.05em}
   @media(max-width:430px){
-    .body-map{max-height:33dvh}
+    .body-map{height:min(41dvh,470px)}
     .safety-slider{grid-template-columns:50px 1fr auto auto;gap:7px;min-height:48px}
     .safety-slider .ss-value{min-width:4.1em;font-size:1.02em}
     .area-quick{min-height:42px}
@@ -5712,7 +5770,7 @@
         <div class="page-body">
           <div class="page-head"><h2 id="builder-title">依訓練目標安排課表</h2><p id="builder-sub"></p></div>
           <div class="hide-label" id="group-goal"></div>
-          <div class="conflict-banner" id="goal-conflict" role="status" hidden></div>
+          <div class="conflict-banner" id="goal-conflict" hidden></div>
           <div class="goal-actions">
             <button type="button" class="advanced-link" id="goal-advanced">更多設定</button>
           </div>
@@ -5720,11 +5778,11 @@
       </div>
 
 
-      <!-- 哪裡不舒服：疼痛部位全列出，比照久坐放鬆滑選勾選可多選，
+      <!-- 今天狀況如何：疼痛部位全列出，比照久坐放鬆滑選勾選可多選，
            也可選無疼痛；疼痛／活動度／平衡同頁確認 -->
       <div class="page" data-page="safety">
         <div class="page-body top">
-          <div class="page-head"><h2>哪裡不舒服？</h2><p id="safety-sub">可多選</p></div>
+          <div class="page-head"><h2>今天狀況如何？</h2><p id="safety-sub">可多選</p></div>
           <div class="area-grid" id="area-grid" role="group"
             aria-label="不舒服部位，點人體圖多選，也可選無疼痛"></div>
           <div class="safety-groups" id="safety-groups"></div>
@@ -5923,9 +5981,11 @@
     <!-- 課表 -->
     <div class="page" data-page="plan">
       <div class="plan-head" id="plan-anchor">
-        <div><h2 id="plan-heading">今日課表</h2><p class="plan-goals" id="plan-goals"></p><p id="plan-total"></p></div>
+        <div class="plan-head-main"><h2 id="plan-heading">今日課表</h2><p class="plan-goals" id="plan-goals"></p><p id="plan-total"></p></div>
+        <button type="button" class="plan-weight-top" id="plan-weight"
+          aria-label="設定體重，用來估算熱量"><small>體重</small><b id="plan-weight-val">設定 ✎</b></button>
       </div>
-      <div class="conflict-banner plan-conflict" id="plan-conflict" role="status" hidden></div>
+      <div class="conflict-banner plan-conflict" id="plan-conflict" hidden></div>
       <div class="plan-list" id="plan-list"></div>
       <div class="fold txt warn-fold avoided-fold" id="avoided-fold" style="display:none"><button class="fold-head" data-txt-fold aria-expanded="false"><span id="avoided-title">已依不適避開的動作</span><span class="fold-chev" aria-hidden="true">▾</span></button><div class="fold-body" id="avoided-body"></div></div>
       <div class="start-plan">
@@ -6329,7 +6389,7 @@
     </div>
     <div class="pain-sheet" id="pain-sheet" hidden role="dialog" aria-modal="true" aria-labelledby="pain-sheet-title">
       <div class="pain-sheet-card">
-        <h3 id="pain-sheet-title">哪裡不舒服？先停下來</h3>
+        <h3 id="pain-sheet-title">今天狀況如何？先停下來</h3>
         <p>疼痛、頭暈或胸悶就停下；若持續或加劇，請諮詢醫師或物理治療師。</p>
         <div class="pain-area-options" role="group" aria-label="不舒服的部位">
           <button data-workout-pain="knee" aria-pressed="false">膝</button>
@@ -7253,7 +7313,9 @@ var LEVELS = [
   { id:"intermediate", name:"進階", factor:1 },
   { id:"athlete", name:"選手級", factor:1.3 }
 ];
-var MINUTES = [ {id:10,name:"10 分鐘"}, {id:20,name:"20 分鐘"}, {id:30,name:"30 分鐘"} ];
+/* 專項體能可用時間上限 60 分鐘（運動員 30 分鐘不夠）；滑桿每 5 分鐘一格 */
+var MINUTES = [10,15,20,25,30,35,40,45,50,55,60].map(function(m){
+  return {id:m,name:m+" 分鐘"}; });
 var EQUIPMENT = [
   { id:"none", name:"無器材" }, { id:"chair", name:"椅子" },
   { id:"band", name:"彈力帶" }, { id:"dumbbell", name:"啞鈴或水瓶" }
@@ -7614,7 +7676,7 @@ var MODE_CONFIG={
     equipment:[{id:"chair",name:"椅子"},{id:"band",name:"彈力帶"},{id:"dumbbell",name:"水瓶"}],
     limits:[{id:"knee",name:"膝部不適"},{id:"back",name:"腰部不適"},{id:"shoulder",name:"肩部不適"},{id:"balance",name:"平衡不佳"},{id:"nofloor",name:"不方便做地板動作"}],
     intensities:[{id:0.85,name:"輕鬆",phrase:"從 1 組開始，能說完整句子、微微喘氣"},{id:1,name:"中等",phrase:"站得穩、時間足夠，才加第 2 組"}],
-    labels:{goal:"今天的目標",level:"今天的活動能力",minutes:"想練多久",equipment:"手邊有什麼器材",limits:"哪裡不舒服",intensity:"強度"}
+    labels:{goal:"今天的目標",level:"今天的活動能力",minutes:"想練多久",equipment:"手邊有什麼器材",limits:"今天狀況如何",intensity:"強度"}
   },
   custom:{
     title:"今天想加強什麼？",
@@ -7669,9 +7731,24 @@ var SAFETY_AREAS=[
   {id:"knee",name:"膝"},{id:"calf",name:"小腿"},{id:"ankle",name:"腳踝"},
   {id:"foot",name:"腳掌"},{id:"balance",name:"平衡"},{id:"other",name:"其他"},
   {id:"none",name:"無疼痛"}];
-/* 寬鬆熱區涵蓋範圍：點手臂可能其實是手肘或手腕，先一起保守涵蓋；
-   選中後下方標籤顯示涵蓋範圍，點標籤可移除鄰近部位，避免過度避開。
-   左右側先不問，避開邏輯左右一起保守處理。 */
+/* 人體圖粗分區（8 區）：畫面拼圖式不重疊、一次只選一區；
+   鄰近關節涵蓋只在排課邏輯做（點手臂涵蓋手肘／手腕），
+   畫面不重疊、不一次跳出多個標籤。左右側先不問，兩邊一起保守處理。 */
+var BODY_ZONES=[
+  {id:"neckshoulder",name:"頸肩"},{id:"arm",name:"手臂"},
+  {id:"chestback",name:"胸背"},{id:"waist",name:"腰腹"},
+  {id:"hipglute",name:"髖臀"},{id:"thigh",name:"大腿"},
+  {id:"knee",name:"膝"},{id:"calfankle",name:"小腿腳踝"}];
+var BODY_ZONE_COVER={
+  neckshoulder:["neck","shoulder"], arm:["arm","elbow","wrist"],
+  chestback:["chest","shoulder"], waist:["back","abdomen"],
+  hipglute:["hip","glute"], thigh:["thigh"], knee:["knee"],
+  calfankle:["calf","ankle","foot"], other:["other"]};
+/* 舊版細部位 → 粗分區（舊紀錄／匯入資料自動對應） */
+var AREA_TO_ZONE={head:"neckshoulder",neck:"neckshoulder",shoulder:"neckshoulder",
+  chest:"chestback",back:"waist",abdomen:"waist",arm:"arm",elbow:"arm",wrist:"arm",
+  hip:"hipglute",glute:"hipglute",thigh:"thigh",knee:"knee",calf:"calfankle",
+  ankle:"calfankle",foot:"calfankle",other:"other"};
 var BODY_COVER={
   head:["head","neck"], neck:["neck","head","shoulder"],
   shoulder:["shoulder","neck","arm"], chest:["chest","shoulder"],
@@ -7688,9 +7765,8 @@ function coveredAreas(sf){
   if(!roots.length) return sf.areas.slice();
   var out=[];
   roots.forEach(function(id){
-    (BODY_COVER[id]||[id]).forEach(function(cid){
-      if(out.indexOf(cid)<0&&(!sf.areaExcluded||sf.areaExcluded.indexOf(cid)<0))
-        out.push(cid);
+    (BODY_ZONE_COVER[id]||BODY_COVER[id]||[id]).forEach(function(cid){
+      if(out.indexOf(cid)<0) out.push(cid);
     });
   });
   return out.length?out:["none"];
@@ -7707,7 +7783,7 @@ var SAFETY_BALANCE=[{id:"steady",name:"站得穩"},{id:"wobbly",name:"有些不�
   {id:"support",name:"需扶持"},{id:"unknown",name:"不確定"}];
 var SAFETY_ACTIVITY=[{id:"support",name:"需扶椅"},{id:"independent",name:"可獨立站"},
   {id:"free",name:"活動自如"}];
-var SAFETY_FLOOR=[{id:"can",name:"可以做地板動作"},{id:"no",name:"不方便做地板動作"}];
+var SAFETY_FLOOR=[{id:"can",name:"可以躺地板"},{id:"no",name:"不方便躺地板"}];
 /* 安全問卷先都預設沒問題：無疼痛、無痛、活動度順暢、平衡站得穩；
    之後選了不舒服部位，恢復階段與專業諮詢也先預設已恢復／已諮詢，
    使用者有狀況再自己改，改了就照改的排課。
@@ -7740,13 +7816,14 @@ function ensureSafety(c){
   sf.painScore=Math.max(0,Math.min(10,Math.round(sf.painScore)));
   sf.pain=sf.painScore===0?"none":sf.painScore<=3?"mild":
     sf.painScore<=6?"moderate":"severe";
-  /* 人體圖根部位與標籤移除清單；舊資料以已選部位為根 */
+  /* 人體圖選取以粗分區為根；舊版細部位自動對應到分區 */
   if(!Array.isArray(sf.areaRoots))
     sf.areaRoots=sf.areas.filter(function(id){ return id!=="none"; });
-  sf.areaRoots=sf.areaRoots.filter(function(id){
-    return id!=="none"&&valid(SAFETY_AREAS,id); });
-  if(!Array.isArray(sf.areaExcluded)) sf.areaExcluded=[];
-  sf.areaExcluded=sf.areaExcluded.filter(function(id){ return valid(SAFETY_AREAS,id); });
+  var zoneIds=BODY_ZONES.map(function(z){ return z.id; }).concat(["other"]);
+  sf.areaRoots=sf.areaRoots.map(function(id){ return AREA_TO_ZONE[id]||id; })
+    .filter(function(id,i,arr){
+      return zoneIds.indexOf(id)>=0&&arr.indexOf(id)===i; });
+  sf.areaExcluded=[];
   if(sf.areaRoots.length) sf.areas=coveredAreas(sf);
   if(!valid(SAFETY_MOBILITY,sf.mobility)) sf.mobility="good";
   if(!valid(SAFETY_BALANCE,sf.balance)) sf.balance="steady";
@@ -7807,9 +7884,8 @@ function conflictAnalysis(){
   var confirmed=complete&&sf.confirmedKey===safetySelectionKey(); /* 課表前設定必經，不可跳過 */
   var reasons=[];
   if(recovery&&demanding.length)
-    reasons.push(goalDisplayName(recovery)+"與"+demanding.map(goalDisplayName).join("、")+
-      "的訓練安排方向相反：一個要低衝擊減量，一個要速度／消耗／負荷");
-  else if(recovery) reasons.push(goalDisplayName(recovery)+"需要先確認部位、疼痛與恢復階段");
+    reasons.push("恢復與高負荷目標的訓練安排方向相反：一個要低衝擊減量，一個要速度／消耗／負荷");
+  else if(recovery) reasons.push("恢復目標需要先確認部位、疼痛與恢復階段");
   if(bodyLimitCount(c)&&(demanding.length||highIntensity))
     reasons.push("已有不適部位，又選了較高負荷目標或選擇加強強度");
   if(demanding.length&&gentle.length&&!recovery)
@@ -7976,7 +8052,7 @@ function adjustedDose(dose,analysis){
 }
 function conflictText(analysis){
   var a=analysis||conflictAnalysis(), parts=[];
-  if(a.summary) parts.push(a.summary+"。");
+  /* 主／次目標名稱只在課表標題下一行出現，這裡不重複列名 */
   if(a.reasons.length) parts.push(a.reasons.join("；")+"。");
   if(a.restricted.length) parts.push("受限項目："+a.restricted.join("、")+"。");
   if(!a.confirmed)
@@ -9828,7 +9904,7 @@ function reasonFor(exId){
       (GOAL_REASON[g.engine]&&GOAL_REASON[g.engine][exId])||
       (exId==="cooldown"?"緩和呼吸與柔軟度，幫助恢復":
        exId==="antirot"?"抗旋轉核心，穩住軀幹":g.phrase);
-    r=(r?r+"｜":"")+g.name+"："+gr;
+    r=(r?r+"｜":"")+gr;
   }
   return r;
 }
@@ -10291,8 +10367,8 @@ function scRoleFor(slot,phase){
   return slot<=2?"主項":"輔助動作";
 }
 var PLAN_TEMPLATES={
-  muscle:{why:"增肌靠大肌群負荷與足夠休息：依段落分段排深蹲（下肢段）→伏地挺身（推段）→彈力帶划船（拉／背段）→單腳硬舉（單腳段），推拉平衡，次數壓低、延長休息，讓每組都推得動、姿勢不走樣。",
-    diff:"跟減脂差在：不排開合跳／高抬腿衝心率，主動作全是肌力動作，休息 120 秒而不是 45 秒；跟核心差在主動作是下肢與上肢推力，不是棒式停留。",
+  muscle:{why:"靠大肌群負荷與足夠休息：依段落分段排深蹲（下肢段）→伏地挺身（推段）→彈力帶划船（拉／背段）→單腳硬舉（單腳段），推拉平衡，次數壓低、延長休息，讓每組都推得動、姿勢不走樣。",
+    diff:"跟高消耗循環差在：不排開合跳／高抬腿衝心率，主動作全是肌力動作，休息 120 秒而不是 45 秒；跟軀幹控制差在主動作是下肢與上肢推力，不是棒式停留。",
     dose:{setsMain:3,restMain:120,rpeMain:"吃力 6–8",tempo:"離心下降放慢 3 秒、底端等長停留 1 秒、起身／推起有力",mul:0.8,capReps:10,capSec:40},
     slots:[tplSlot("warmup","暖身／活動度",["thoracic","hiprot","knee"]),
       tplSlot("strength","主項 A · 蹲",["squat","lunge","chair","wallsit","reverselunge"]),
@@ -10301,8 +10377,8 @@ var PLAN_TEMPLATES={
       tplSlot("strength","單腳段 · 輔助 D",["slrdl","splitsquat","lunge","bulgarian","stepup","reverselunge"]),
       tplSlot("cooldown","緩和／伸展",["cooldown"])],
     extra:tplSlot("stability","核心／負重行走",["carry","antirot","plank"])},
-  fatloss:{why:"減脂／心肺靠高消耗與短休息：主訓練排開合跳、原地高抬腿、側向跨步、站姿抬膝連續循環，心率拉高、休息壓到 45 秒，每組次數有上限、姿勢走樣就停。",
-    diff:"跟增肌差在：主動作是跳躍與連續移動、次數拉高到約 20 下、休息最短；跟耐力差在強度更高、休息更短，是間歇而不是穩定配速。",
+  fatloss:{why:"靠高消耗與短休息：主訓練排開合跳、原地高抬腿、側向跨步、站姿抬膝連續循環，心率拉高、休息壓到 45 秒，每組次數有上限、姿勢走樣就停。",
+    diff:"跟肌力訓練差在：主動作是跳躍與連續移動、次數拉高到約 20 下、休息最短；跟穩定配速差在強度更高、休息更短，是間歇而不是穩定配速。",
     dose:{setsMain:3,restMain:45,rpeMain:"吃力 7–8（只能說短句）",tempo:"連續節奏、短休息循環",mul:1.1,capReps:20,capSec:40},
     slots:[tplSlot("warmup","暖身／活動度",["sidestep","knee","thoracic"]),
       tplSlot("finisher","體能循環 A",["jack","highknee","sidestep","burpee","skater"]),
@@ -10311,8 +10387,8 @@ var PLAN_TEMPLATES={
       tplSlot("strength","肌力循環",["squat","lunge","pushup"]),
       tplSlot("cooldown","緩和／伸展",["cooldown"])],
     extra:tplSlot("finisher","體能循環 D",["knee","sidestep","calf"])},
-  endurance:{why:"耐力靠中強度長時間連續移動：主訓練排側向跨步、站姿抬膝、弓箭步蹲、負重踏步，次數較多、配速穩定、休息中等。",
-    diff:"跟減脂差在：不衝跳躍間歇，強度維持吃力 5–6、休息 60 秒把總量做長；跟增肌差在次數高、負荷感低，練的是撐得久不是推得重。",
+  endurance:{why:"靠中強度長時間連續移動：主訓練排側向跨步、站姿抬膝、弓箭步蹲、負重踏步，次數較多、配速穩定、休息中等。",
+    diff:"跟高消耗間歇差在：不衝跳躍間歇，強度維持吃力 5–6、休息 60 秒把總量做長；跟肌力訓練差在次數高、負荷感低，練的是撐得久不是推得重。",
     dose:{setsMain:3,restMain:60,rpeMain:"吃力 5–6（能說話、不能唱歌）",tempo:"穩定配速、不衝刺",mul:1.25,capReps:24,capSec:45},
     slots:[tplSlot("warmup","暖身／活動度",["knee","sidestep","thoracic"]),
       tplSlot("finisher","耐力移動 A",["sidestep","knee","calf"]),
@@ -10321,7 +10397,7 @@ var PLAN_TEMPLATES={
       tplSlot("stability","負重行走耐力",["carry","calf","balance"]),
       tplSlot("cooldown","緩和／伸展",["cooldown"])],
     extra:tplSlot("finisher","耐力移動 C",["highknee","sidestep","knee"])},
-  mobility:{why:"活動度靠慢速大幅度：主訓練排髖旋轉、站姿抬膝、弓箭步蹲深幅度、側向跨步，每下到活動範圍末端停留，不衝心率也不堆負荷。",
+  mobility:{why:"靠慢速大幅度：主訓練排髖旋轉、站姿抬膝、弓箭步蹲深幅度、側向跨步，每下到活動範圍末端停留，不衝心率也不堆負荷。",
     diff:"跟其他目標差在：主動作全是活動範圍動作，沒有跳躍、沒有棒式停留、沒有大負荷深蹲；節奏最慢，休息用來放鬆而不是恢復力量。",
     dose:{setsMain:2,restMain:45,rpeMain:"吃力 3–5",tempo:"慢速到活動範圍末端、等長停留一下",mul:1.1,capReps:14,capSec:45},
     slots:[tplSlot("warmup","暖身／活動度",["thoracic","hiprot","knee"]),
@@ -10331,8 +10407,8 @@ var PLAN_TEMPLATES={
       tplSlot("finisher","側向活動度",["sidestep","calf","knee"]),
       tplSlot("cooldown","緩和／伸展",["cooldown"])],
     extra:tplSlot("stability","踝活動度",["calf","balance","slrdl"])},
-  balance:{why:"平衡靠單腳停留與腳踝控制：主訓練排單腳平衡、提踵、單腳硬舉、側向跨步，停留秒數拉長、組數增加。",
-    diff:"跟核心差在：主動作是站姿單腳控制而不是地面棒式；跟增肌差在不堆負荷，練的是站得穩、能及時恢復平衡。",
+  balance:{why:"靠單腳停留與腳踝控制：主訓練排單腳平衡、提踵、單腳硬舉、側向跨步，停留秒數拉長、組數增加。",
+    diff:"跟軀幹控制差在：主動作是站姿單腳控制而不是地面棒式；跟肌力訓練差在不堆負荷，練的是站得穩、能及時恢復平衡。",
     dose:{setsMain:3,restMain:45,rpeMain:"吃力 3–5（站得穩）",tempo:"等長停留穩定、視線固定",mul:1.3,capReps:14,capSec:45},
     slots:[tplSlot("warmup","暖身／活動度",["hiprot","thoracic","knee"]),
       tplSlot("stability","單腳平衡",["balance","calf","slrdl"]),
@@ -10341,8 +10417,8 @@ var PLAN_TEMPLATES={
       tplSlot("finisher","重心轉移",["sidestep","knee","calf"]),
       tplSlot("cooldown","緩和／伸展",["cooldown"])],
     extra:tplSlot("stability","抗旋轉穩定",["antirot","plank","balance"])},
-  core:{why:"核心靠軀幹抗伸展與抗旋轉：主訓練排棒式、抗旋轉推、橋式、負重踏步，停留與慢速控制優先。",
-    diff:"跟平衡差在：主動作是地面與軀幹控制，不是單腳站立；跟增肌差在不排深蹲／弓箭步大負荷，次數換成停留秒數與慢推。",
+  core:{why:"靠軀幹抗伸展與抗旋轉：主訓練排棒式、抗旋轉推、橋式、負重踏步，停留與慢速控制優先。",
+    diff:"跟單腳站穩差在：主動作是地面與軀幹控制，不是單腳站立；跟肌力訓練差在不排深蹲／弓箭步大負荷，次數換成停留秒數與慢推。",
     dose:{setsMain:3,restMain:50,rpeMain:"吃力 5–7",tempo:"等長停留、收緊核心、正常呼吸",mul:1.25,capReps:14,capSec:45},
     slots:[tplSlot("warmup","暖身／活動度",["thoracic","hiprot","bridge"]),
       tplSlot("stability","核心抗伸展",["plank","antirot","bridge"]),
@@ -10351,8 +10427,8 @@ var PLAN_TEMPLATES={
       tplSlot("stability","負重行走＋軀幹穩定",["carry","pushup","antirot"]),
       tplSlot("cooldown","緩和／伸展",["cooldown"])],
     extra:tplSlot("stability","單腳核心",["balance","slrdl","calf"])},
-  recovery:{why:"恢復靠低衝擊與減量：主訓練排橋式、椅子深蹲、髖旋轉、輕量平衡，全程不跳、不衝、延長休息，疼痛就停。",
-    diff:"跟其他目標差在：拿掉跳躍、高抬腿與大負荷深蹲，組數與次數都減量，吃力只到 2–4；目的是活動與恢復，不是消耗或增肌。",
+  recovery:{why:"靠低衝擊與減量：主訓練排橋式、椅子深蹲、髖旋轉、輕量平衡，全程不跳、不衝、延長休息，疼痛就停。",
+    diff:"跟其他目標差在：拿掉跳躍、高抬腿與大負荷深蹲，組數與次數都減量，吃力只到 2–4；目的是活動與恢復，不是消耗或堆負荷。",
     dose:{setsMain:2,restMain:90,rpeMain:"吃力 2–4",tempo:"輕鬆慢速、疼痛就停",mul:0.75,capReps:12,capSec:40},
     slots:[tplSlot("warmup","溫和活動",["thoracic","hiprot","knee"]),
       tplSlot("warmup","髖部放鬆活動",["hiprot","thoracic","bridge"]),
@@ -10361,8 +10437,8 @@ var PLAN_TEMPLATES={
       tplSlot("stability","輕量平衡",["balance","calf","sidestep"]),
       tplSlot("cooldown","緩和／伸展",["cooldown"])],
     extra:tplSlot("warmup","胸椎放鬆",["thoracic","hiprot","knee"])},
-  power:{why:"爆發力靠速度與充分恢復：主訓練排旋轉爆發、開合跳、深蹲推蹬，輔助排單腳硬舉／划船，次數壓到最少、休息最長，速度下降就停止該組。",
-    diff:"跟增肌差在：每下要快、次數更少、休息 120 秒；跟減脂差在不連續循環，疲勞前就停，練品質不是消耗。",
+  power:{why:"靠速度與充分恢復：主訓練排旋轉爆發、開合跳、深蹲推蹬，輔助排單腳硬舉／划船，次數壓到最少、休息最長，速度下降就停止該組。",
+    diff:"跟肌力訓練差在：每下要快、次數更少、休息 120 秒；跟高消耗循環差在不連續循環，疲勞前就停，練品質不是消耗。",
     dose:{setsMain:3,restMain:120,rpeMain:"吃力 6–8（速度優先）",tempo:"向心爆發、穩定停住並等長停留、速度下降停止該組",mul:0.7,capReps:6,capSec:30},
     slots:[tplSlot("warmup","暖身／活動度",["thoracic","hiprot","knee"]),
       tplSlot("power","旋轉爆發",["rotpower","jack","highknee"]),
@@ -10372,8 +10448,8 @@ var PLAN_TEMPLATES={
       tplSlot("cooldown","緩和／伸展",["cooldown"])],
     extra:tplSlot("stability","抗旋轉穩定",["antirot","plank","balance"])},
   /* 高齡各目標：都涵蓋肌力／平衡／有氧／柔軟，但主動作與比重明顯不同 */
-  fall:{why:"預防跌倒以平衡為主：主訓練排單腳平衡、提踵、側向跨步、椅子深蹲，延長停留、全程可扶椅。",
-    diff:"跟下肢肌力差在：平衡與重心轉移佔大半，起身力量只是輔助；跟行走耐力差在不連續移動，練站穩與恢復平衡。",
+  fall:{why:"以平衡為主：主訓練排單腳平衡、提踵、側向跨步、椅子深蹲，延長停留、全程可扶椅。",
+    diff:"跟起身力量差在：平衡與重心轉移佔大半，起身力量只是輔助；跟連續步行差在不連續移動，練站穩與恢復平衡。",
     dose:{setsMain:2,restMain:60,rpeMain:"吃力 3–5（扶得住、站得穩）",tempo:"扶椅站穩、正常呼吸",mul:1.2,capReps:14,capSec:40},
     slots:[tplSlot("warmup","暖身／關節活動",["knee","thoracic","hiprot"]),
       tplSlot("stability","單腳平衡",["balance","calf","sidestep"]),
@@ -10382,8 +10458,8 @@ var PLAN_TEMPLATES={
       tplSlot("strength","起身站穩",["chair","bridge","squat"]),
       tplSlot("cooldown","緩和／柔軟度與放鬆",["cooldown"])],
     extra:tplSlot("warmup","髖部活動",["hiprot","thoracic","knee"])},
-  leg:{why:"下肢肌力以起身與推蹬為主：主訓練排椅子深蹲、橋式、深蹲，輔助排彈力帶划船（拉，提東西有力），延長休息讓每組站得有力。",
-    diff:"跟預防跌倒差在：主動作是起身與臀腿力量，平衡只佔一小部分；跟行走耐力差在次數少、休息長，練力量不是連續移動。",
+  leg:{why:"以起身與推蹬為主：主訓練排椅子深蹲、橋式、深蹲，輔助排彈力帶划船（拉，提東西有力），延長休息讓每組站得有力。",
+    diff:"跟站穩練習差在：主動作是起身與臀腿力量，平衡只佔一小部分；跟連續步行差在次數少、休息長，練力量不是連續移動。",
     dose:{setsMain:2,restMain:90,rpeMain:"吃力 4–6（能說話、不能唱歌）",tempo:"緩慢坐下輕碰椅面、有力站起",mul:1.1,capReps:12,capSec:30},
     slots:[tplSlot("warmup","暖身／關節活動",["knee","thoracic","hiprot"]),
       tplSlot("strength","起身力量",["chair","squat","bridge"]),
@@ -10392,8 +10468,8 @@ var PLAN_TEMPLATES={
       tplSlot("strength","上肢拉力輔助",["row","calf","balance"]),
       tplSlot("cooldown","緩和／柔軟度與放鬆",["cooldown"])],
     extra:tplSlot("finisher","側向肌力",["sidestep","knee","calf"])},
-  walk:{why:"行走耐力以連續低衝擊移動為主：主訓練排側向跨步、站姿抬膝、提踵、椅子深蹲，次數較多、休息縮短累積步行體能。",
-    diff:"跟下肢肌力差在：連續移動佔大半、休息只有 45 秒；跟預防跌倒差在不停留站穩，練走得久、步伐順。",
+  walk:{why:"以連續低衝擊移動為主：主訓練排側向跨步、站姿抬膝、提踵、椅子深蹲，次數較多、休息縮短累積步行體能。",
+    diff:"跟起身力量差在：連續移動佔大半、休息只有 45 秒；跟站穩練習差在不停留站穩，練走得久、步伐順。",
     dose:{setsMain:2,restMain:45,rpeMain:"吃力 4–6（能說話、不能唱歌）",tempo:"穩定節奏、連續移動",mul:1.3,capReps:16,capSec:30},
     slots:[tplSlot("warmup","暖身／關節活動",["thoracic","knee","hiprot"]),
       tplSlot("finisher","側移耐力",["sidestep","knee","calf"]),
@@ -10402,8 +10478,8 @@ var PLAN_TEMPLATES={
       tplSlot("strength","下肢支撐",["chair","bridge","squat"]),
       tplSlot("cooldown","緩和／柔軟度與放鬆",["cooldown"])],
     extra:tplSlot("finisher","連續移動",["sidestep","knee","bridge"])},
-  joint:{why:"關節活動度以慢速活動為主：主訓練排胸椎旋轉、髖旋轉、站姿抬膝、提踵，幅度以不疼痛為限。",
-    diff:"跟柔軟度與放鬆差在：主動活動關節範圍、組數較多；跟下肢肌力差在不堆起身負荷，練轉得開、跨得順。",
+  joint:{why:"以慢速活動為主：主訓練排胸椎旋轉、髖旋轉、站姿抬膝、提踵，幅度以不疼痛為限。",
+    diff:"跟被動伸展差在：主動活動關節範圍、組數較多；跟起身力量差在不堆起身負荷，練轉得開、跨得順。",
     dose:{setsMain:2,restMain:45,rpeMain:"吃力 2–4（能說完整句子）",tempo:"慢慢活動、幅度以不疼痛為限",mul:1.1,capReps:12,capSec:40},
     slots:[tplSlot("warmup","胸椎活動",["thoracic","hiprot","knee"]),
       tplSlot("warmup","髖旋轉活動",["hiprot","thoracic","knee"]),
@@ -10412,8 +10488,8 @@ var PLAN_TEMPLATES={
       tplSlot("strength","臀部輕啟動",["bridge","chair","calf"]),
       tplSlot("cooldown","緩和／柔軟度與放鬆",["cooldown"])],
     extra:tplSlot("finisher","側向活動",["sidestep","knee","calf"])},
-  daily:{why:"日常功能練起身、上下樓與提東西：主訓練排椅子深蹲、深蹲、橋式、彈力帶划船，力量與站穩各半。",
-    diff:"跟下肢肌力差在：多了平衡與提東西的穩定；跟預防跌倒差在起身力量比重更高。",
+  daily:{why:"練起身、上下樓與提東西：主訓練排椅子深蹲、深蹲、橋式、彈力帶划船，力量與站穩各半。",
+    diff:"跟起身力量差在：多了平衡與提東西的穩定；跟站穩練習差在起身力量比重更高。",
     dose:{setsMain:2,restMain:75,rpeMain:"吃力 4–6（能說話、不能唱歌）",tempo:"緩慢坐下輕碰椅面、有力站起",mul:1,capReps:12,capSec:35},
     slots:[tplSlot("warmup","暖身／關節活動",["knee","thoracic","hiprot"]),
       tplSlot("strength","起身力量",["sitstand","chair","bridge"]),
@@ -10422,8 +10498,8 @@ var PLAN_TEMPLATES={
       tplSlot("strength","提東西的拉力與站穩",["towelrow","balance","calf"]),
       tplSlot("cooldown","緩和／柔軟度與放鬆",["cooldown"])],
     extra:tplSlot("finisher","側向移動",["sidestep","knee","calf"])},
-  relax:{why:"柔軟度與放鬆以慢呼吸與溫和伸展為主：主訓練排胸椎旋轉、髖旋轉、輕量橋式，強度最低、緩和時間最長。",
-    diff:"跟關節活動度差在：組數最少、休息最長、緩和延長至 90 秒；跟其他高齡目標差在不練力量也不練耐力。",
+  relax:{why:"以慢呼吸與溫和伸展為主：主訓練排胸椎旋轉、髖旋轉、輕量橋式，強度最低、緩和時間最長。",
+    diff:"跟主動活動關節差在：組數最少、休息最長、緩和延長至 90 秒；跟其他安排差在不練力量也不練耐力。",
     dose:{setsMain:1,restMain:90,rpeMain:"吃力 1–3（放鬆呼吸）",tempo:"慢呼吸、輕微緊繃就好",mul:0.8,capReps:10,capSec:40},
     slots:[tplSlot("warmup","胸口打開",["thoracic","hiprot","knee"]),
       tplSlot("warmup","髖部放鬆",["hiprot","thoracic","bridge"]),
@@ -10623,11 +10699,11 @@ function scNeedsText(){
   var conflict=conflictAnalysis();
   var conflictNote=conflict.level>0?" 多目標／安全判定："+conflictText(conflict):"";
   if(state.mode==="senior")
-    return "先看日常需求再排課：目標「"+goals+"」、活動能力「"+(level?level.name:"")+
+    return "先看日常需求再排課：活動能力「"+(level?level.name:"")+
       "」、身體狀況「"+limits+"」。因此以扶椅安全、起身與走路功能、平衡為先，"+
       "強度保留力氣、能說完整句子，不追求做到力竭。"+conflictNote;
   if(state.mode==="general")
-    return "需求分析（簡化版）：目標「"+goals+"」、經驗程度「"+(level?level.name:"")+
+    return "需求分析（簡化版）：經驗程度「"+(level?level.name:"")+
       "」、器材「"+(equip?equip.name:"")+"」、限制「"+limits+"」、可用 "+c.minutes+" 分鐘。"+
       "課表先補活動度，再練主動作模式，最後才加核心與體能；強度用 RPE／RIR 管理。"+conflictNote;
   var sport=sportName();
@@ -10649,7 +10725,7 @@ function scNeedsText(){
     ?"身體自評較弱項目（"+golfWeaknessText()+"）先在活動度準備與輔助段處理，爆發與主要肌力照常排在未疲勞時。"
     :(c.sport==="golf"?"尚未完成身體自評，先用一般高爾夫需求編排；完成自評後依較弱項目調整。":"");
   var sd=SPORT_DOSE[c.sport]||SPORT_DOSE.custom;
-  return "需求分析：專項「"+sport+"」主要需要"+demand+"；能量系統："+sd.energy+"；易受傷部位照護："+sd.care+"；目標「"+goals+"」、經驗程度「"+
+  return "需求分析：專項「"+sport+"」主要需要"+demand+"；能量系統："+sd.energy+"；易受傷部位照護："+sd.care+"；經驗程度「"+
     (level?level.name:"")+"」、器材「"+(equip?equip.name:"")+"」、限制「"+limits+
     "」、可用 "+c.minutes+" 分鐘。"+weak+
     "排課順序：活動度準備 → 爆發（未疲勞時）→ 主要肌力 → 輔助 → 核心／負重行走 → 體能 → 緩和。"+conflictNote;
@@ -10913,6 +10989,7 @@ function completeStructure(items,sc){
       seg==="conditioning"?"finisher":seg==="cooldown"?"cooldown":"strength";
     var rx=prescriptionFor(phase,ex);
     var sets=c.minutes<=20?1:2;
+    if(state.mode==="custom"&&c.minutes>=45&&seg!=="mobility") sets=3;
     if(senior||seg==="mobility") sets=1;
     if(seg==="conditioning"&&(hasGoal("cardio")||hasSelectedGoal("walk"))) sets=c.minutes<=10?1:2;
     if(analysis.level>0) sets=Math.min(sets,analysis.caps.maxSets);
@@ -11020,7 +11097,7 @@ function completeStructure(items,sc){
         return (a.segment==="conditioning"?0:1)-(b.segment==="conditioning"?0:1);
       return segmentOrder(a.segment)-segmentOrder(b.segment);
     });
-  var rehearsalCount=c.minutes<=15?1:2;
+  var rehearsalCount=c.minutes<=15?1:(state.mode==="custom"&&c.minutes>=45)?3:2;
   var prepUsed={};
   items.forEach(function(it){
     if(it.segment==="warmup"||it.segment==="mobility") prepUsed[it.id]=true;
@@ -11077,7 +11154,7 @@ function completeStructure(items,sc){
     cand=cand.concat(["quadstretch","hamstretch","glutestretch","hipflexorstretch",
       "calfstretch","cheststretch","neckstretch","wriststretch"]);
     var pool=cand.filter(function(id){ return !used[id]&&!sc.excluded[id]&&exById(id); });
-    var count=c.minutes<=10?1:2;
+    var count=c.minutes<=10?1:(state.mode==="custom"&&c.minutes>=45)?3:2;
     for(var i=0;i<count&&i<pool.length;i++){
       var sid=pool[i];
       used[sid]=true;
@@ -11092,6 +11169,81 @@ function completeStructure(items,sc){
         variant:variantFor(sid),slot:items.length});
     }
   })();
+  /* 專項長課表（35 分鐘以上）：劑量真的填滿所選時間——
+     先加輔助段落，再逐項加組數（不是只拉長休息），估時與排課一致。
+     安全降階（level>=2）不突破每項組數／吃力上限，改用更多低衝擊
+     輔助段落填時間；疼痛嚴重或剛受傷才不填，照保守劑量。 */
+  var fillSf=ensureSafety(c);
+  if(state.mode==="custom"&&c.minutes>=35&&
+     fillSf.painScore<7&&fillSf.stage!=="acute"){
+    var fillTarget=c.minutes*60*0.98;
+    var addFillItem=function(seg){
+      var pool=segmentPool(seg), chosen2=null;
+      var sp3=analysis.level<2?sportPool():null;
+      var segKey={single:"stability",core:"stability",conditioning:"finisher",
+        push:"strength",pull:"strength",lower:"strength",mobility:"warmup"}[seg];
+      if(sp3&&sp3[segKey]) pool=sp3[segKey].concat(pool);
+      for(var fi=0;fi<pool.length;fi++){
+        if(!used[pool[fi]]&&!sc.excluded[pool[fi]]&&exById(pool[fi])){
+          chosen2=pool[fi]; break; }
+      }
+      if(!chosen2) return false;
+      used[chosen2]=true;
+      var ex2=exById(chosen2);
+      var phase2=seg==="conditioning"?"finisher":seg==="mobility"?"warmup":
+        (seg==="push"||seg==="pull"||seg==="lower")?"strength":"stability";
+      var rx2=prescriptionFor(phase2,ex2);
+      var target2=clamp(Math.round(rx2.target*0.9/ex2.step)*ex2.step,ex2.step,
+        ex2.unit==="秒"?45:16);
+      if(analysis.level>0)
+        target2=clamp(target2,ex2.step,
+          ex2.unit==="秒"?analysis.caps.capSec:analysis.caps.capReps);
+      items.push({id:chosen2,target:target2,
+        sets:analysis.level>=2?Math.min(2,analysis.caps.maxSets):3,
+        rest:Math.max(seg==="conditioning"?45:60,
+          analysis.level>0?analysis.caps.minRest:0),
+        rpe:analysis.caps.maxRpe&&analysis.level>=2?analysis.caps.maxRpe:
+          seg==="conditioning"?"吃力 6–7":"吃力 5–7",
+        tempo:tempoFor(phase2),phase:phase2,
+        phaseLabel:{single:"單腳／輔助",core:"核心",conditioning:"體能訓練",
+          push:"推段輔助",pull:"拉／背段輔助",lower:"下肢輔助",
+          mobility:"活動度輔助"}[seg]||"輔助",
+        domain:DOMAIN_OF[chosen2]||ex2.muscle,pattern:patternOf(chosen2),
+        scRole:"輔助動作",rir:rirForGoal(),
+        reason:phaseReason(phase2,chosen2),
+        variant:variantFor(chosen2),slot:99,segment:seg,inserted:true});
+      return true;
+    };
+    if(c.minutes>=45)
+      ["single","core","conditioning"].forEach(function(seg){
+        if(planTotals(items).totalSec<fillTarget) addFillItem(seg);
+      });
+    if(analysis.level<2){
+      var setCap=c.level==="beginner"?4:(c.minutes>=55?6:5);
+      var fillItems=items.filter(function(it){
+        return ["power","lower","push","pull","single","core","conditioning"]
+          .indexOf(it.segment)>=0;
+      }).sort(function(a,b){ return segmentOrder(a.segment)-segmentOrder(b.segment); });
+      var guard2=0;
+      while(planTotals(items).totalSec<fillTarget&&guard2++<80){
+        var cand=fillItems.filter(function(it){ return it.sets<setCap; })
+          .sort(function(a,b){ return a.sets-b.sets; })[0];
+        if(!cand) break;
+        cand.sets++;
+      }
+    }
+    /* 還沒填滿（或安全降階）：輪流加輔助段落，每項劑量不突破上限 */
+    var extraSegs=["core","single","push","pull","lower","conditioning","mobility"];
+    var guard3=0;
+    while(planTotals(items).totalSec<fillTarget&&guard3++<14){
+      var added=false;
+      for(var ei=0;ei<extraSegs.length;ei++){
+        if(planTotals(items).totalSec>=fillTarget) break;
+        if(addFillItem(extraSegs[ei])) added=true;
+      }
+      if(!added) break;
+    }
+  }
   /* 依段落順序排列（同段維持原順序），再套用換動作／目標微調（以最終位置為準） */
   items.forEach(function(it,i){ it._ord=i; });
   items.sort(function(a,b){
@@ -11261,7 +11413,7 @@ function buildCustomPlan(){
     if(analysis.caps.noPower&&slotDef.phase==="power") label="低衝擊速度／控制";
     if(analysis.caps.noConditioning&&slotDef.phase==="finisher") label="低衝擊移動";
     if(analysis.level>=2&&slot>=3&&goals[1]&&goalKind(goals[1])==="demanding")
-      label=goalDisplayName(goals[1])+"降階版 · "+label;
+      label="次目標降階版 · "+label;
     if(weak.length&&slot===0) label="較弱項目優先 · "+label;
     if(weak.length&&slot===4) label="較弱項目輔助 · "+label;
     picked.push({
@@ -11786,7 +11938,7 @@ function fittSummary(items,totals){
   if(state.mode==="senior"){
     frequency="肌力每週至少 2 天；平衡每週 2–3 天；柔軟度每週至少 2 天；有氧分散在每週多天累積（散步也可以）";
     intensity="吃力 2–6，說話測試：輕鬆時能說完整句子，中等強度能說話、不能唱歌；平衡要挑戰但扶得住";
-    type="有氧＋肌力＋平衡＋柔軟度（目標「"+goalText+"」決定比重，每個面向都涵蓋）";
+    type="有氧＋肌力＋平衡＋柔軟度（依目標決定比重，每個面向都涵蓋）";
   }else if(state.mode==="general"){
     if(hasSelectedGoal("fatloss")||hasSelectedGoal("endurance"))
       frequency="有氧每週 150–300 分鐘中等強度（或 75–150 分鐘高強度），分散 3–5 天；主要肌群肌力至少 2 天";
@@ -11798,7 +11950,7 @@ function fittSummary(items,totals){
       "體能訓練 吃力 7–8（只能說短句）；肌力 吃力 5–7；用說話測試確認":
       hasGoal("recovery")?"吃力 3–5，能輕鬆說完整句子，疼痛就退階":
       "主訓練 吃力 6–8；有氧用說話測試確認（中等強度能說話、不能唱歌）";
-    type="活動度＋肌力＋穩定／核心＋有氧＋緩和（目標「"+goalText+"」決定比重）";
+    type="活動度＋肌力＋穩定／核心＋有氧＋緩和（依目標決定比重）";
   }else{
     if(hasGoal("recovery")) frequency="低衝擊活動可每日短時間；結構化課表每週 2–3 次，依疼痛反應調整";
     else if(hasGoal("cardio")) frequency="有氧每週 3–5 天累積；肌力至少 2 天（可與有氧分開）";
@@ -11812,8 +11964,7 @@ function fittSummary(items,totals){
   }
   if(analysis.level>=2)
     intensity="安全優先上限："+dose.rpeMain+"，休息至少 "+dose.restMain+" 秒，疼痛就停";
-  intensity=intensity+"；主要動作訓練量："+dose.rpeMain+"；"+dose.tempo+
-    (analysis.summary?"；"+analysis.summary:"");
+  intensity=intensity+"；主要動作訓練量："+dose.rpeMain+"；"+dose.tempo;
   var timeText="設定 "+state.custom.minutes+" 分鐘；本課表約 "+fmtTime(totals.totalSec)+
     "（活動 "+fmtTime(totals.activeSec)+"＋休息 "+fmtTime(totals.restTotal)+"）";
   var volume="共 "+totals.totalSets+" 組"+(totals.totalReps?"、計次動作約 "+totals.totalReps+" 次":"")+
@@ -11826,9 +11977,8 @@ function fittSummary(items,totals){
 function renderFramework(items,totals){
   var f=fittSummary(items,totals);
   var analysis=conflictAnalysis();
-  var goalBody="訓練目標："+escHtml(selectedGoalNames().join("、"))+" — "+
-    escHtml(selectedGoalDefs().map(function(g){ return g.phrase; }).join("；"))+"。"+
-    (analysis.summary?escHtml(analysis.summary)+"。":"")+
+  /* 目標名稱只在課表標題下一行，這裡只講編排原則不列名 */
+  var goalBody=escHtml(selectedGoalDefs().map(function(g){ return g.phrase; }).join("；"))+"。"+
     (analysis.secondary.length?"次目標降階混入後段，不與主目標搶訓練量。":"")+
     (analysis.deferred.length?"延後目標排其他訓練日，避免同一天互相干擾。":"");
   var logic=txtFold("訓練流程",escHtml(f.flow)+"。")+txtFold("訓練目標",goalBody)+
@@ -11839,12 +11989,12 @@ function renderFramework(items,totals){
     txtFold("課表段落流程",
       "暖身準備段（輕有氧升溫）→ 活動度與啟動段 → 動作預演段（當日主動作輕量版先做一輪）→ 神經啟動／爆發段（適合時）→ 下肢段 → 推段 → 拉／背段 → 單腳／輔助段 → "+
       "核心段 → 體能訓練段 → 緩和收操段。課表頁以段落大標題折疊呈現，運動時依段落進行，"+
-      "換段會顯示轉場提示；段落依目標與時間取捨（例如減脂拉高體能段、增肌拉高下肢／推／拉段；"+
+      "換段會顯示轉場提示；段落依目標與時間取捨（例如高消耗拉高體能段、肌力拉高下肢／推／拉段；"+
       "恢復／活動度／平衡不勉強加入體能訓練，短課表只保留必要段落，平衡目標的單腳段排在下肢肌力之前先練站穩）。");
   logic+=txtFold("暖身準備＋動作預演",state.mode==="senior"
     ?"每份課表第一段固定暖身準備：先輕有氧升溫（側向跨步／抬膝慢慢做），再活動關節、扶椅子啟動臀部與核心；接著動作預演段，把今天的主動作先用輕量版輕鬆做一輪，確認站得穩、沒不舒服，再進主訓練。頭暈或疼痛就停下休息。"
     :"每份課表第一段固定暖身準備：①輕有氧升溫（側向跨步／抬膝，心率慢慢拉高）②活動度（增加髖、胸椎、踝的活動範圍）③啟動（低強度啟動臀部與核心，例如橋式）；接著動作預演段：當日主動作先以輕量／退階版本做一輪（例如深蹲先預演椅子深蹲、伏地挺身先預演上斜版），確認姿勢路徑與身體反應，沒不舒服再進主訓練。");
-  logic+=txtFold("評估 → 訓練 → 恢復","把訓練當成一個系統循環，而不是只排動作：先確認經驗、時間與哪裡不舒服（高爾夫再加身體自評）→ 依結果排訓練（較弱項目優先、動作模式補齊）→ 訓練中留意（RPE、動作評分、疼痛反應）→ 緩和恢復（課表最後的緩和收操段、休息日、睡眠與營養）→ 4–6 週後依完成度與身體反應調整下一週期。");
+  logic+=txtFold("評估 → 訓練 → 恢復","把訓練當成一個系統循環，而不是只排動作：先確認經驗、時間與今天狀況（高爾夫再加身體自評）→ 依結果排訓練（較弱項目優先、動作模式補齊）→ 訓練中留意（RPE、動作評分、疼痛反應）→ 緩和恢復（課表最後的緩和收操段、休息日、睡眠與營養）→ 4–6 週後依完成度與身體反應調整下一週期。");
   if(state.mode==="senior")
     logic+=txtFold("安全優先","全程扶穩固椅子或靠牆防跌，椅子靠牆放穩、不用有輪子的椅子；地面乾燥、清除雜物、穿防滑鞋，避免高衝擊、快速轉身與無扶持單腳動作，可坐椅子做替代動作。疼痛、頭暈、胸悶、呼吸異常、麻木或無力立刻停止並坐下休息，建議有人陪同。有慢性病、心血管疾病、骨質疏鬆、近期手術／跌倒或正在服藥，開始前先諮詢醫師或物理治療師。本課表與自評是一般運動參考，非醫療診斷。");
   if(state.mode==="custom"&&state.custom.sport==="golf"){
@@ -12112,15 +12262,16 @@ function renderPlan(flash){
   $("plan-total").innerHTML=
     '<span class="plan-metric"><b class="num">'+totals.totalSets+'</b><small>組數</small></span>'+
     '<span class="plan-metric"><b class="num">'+fmtTime(totals.totalSec)+'</b><small>時間</small></span>'+
-    '<span class="plan-metric"><b class="num">'+totals.kcal.toFixed(0)+'</b><small>大卡</small></span>'+
-    '<button type="button" class="plan-metric plan-weight-metric" id="plan-weight" '+
-    'aria-label="'+(state.weightSet?"調整體重":"設定體重")+'，用來估算熱量">'+
-    (state.weightSet
-      ? '<b class="num"><u>'+state.weight+'</u><span class="pw-edit" aria-hidden="true">✎</span></b><small>體重 kg</small>'
-      : '<b class="pw-set">設定體重<span class="pw-edit" aria-hidden="true">✎</span></b><small>體重 kg</small>')+
-    '</button>';
+    '<span class="plan-metric"><b class="num">'+totals.kcal.toFixed(0)+'</b><small>大卡</small></span>';
   var pwBtn=$("plan-weight");
-  if(pwBtn) pwBtn.addEventListener("click",openWeightWheel);
+  if(pwBtn){
+    $("plan-weight-val").textContent=state.weightSet?
+      weightLabel(state.weight)+" kg ✎":"設定 ✎";
+    pwBtn.setAttribute("aria-label",
+      (state.weightSet?"調整體重，目前 "+weightLabel(state.weight)+" 公斤":"設定體重")+
+      "，用來估算熱量");
+    pwBtn.onclick=openWeightWheel;
+  }
   renderAvoidedFold(items);
   var rxInfo=prescriptionExplain(items);
   $("start-plan-note").innerHTML="<p>"+escHtml(rxInfo.text)+"</p>"+
@@ -12506,7 +12657,7 @@ function renderTodayRail(){
   $("today-mode").textContent=modeName;
   var analysis=conflictAnalysis();
   $("today-goal").textContent=(state.mode==="custom"?sportName()+" · ":"")+
-    (analysis.summary||selectedGoalNames().join("、"));
+    selectedGoalNames().join("、");
   var items=buildCustomPlan(), totals=planTotals(items);
   var range=setsRange(items,totals);
   $("today-min").textContent=state.custom.minutes; $("today-min-k").textContent="分鐘";
@@ -12516,7 +12667,7 @@ function renderTodayRail(){
     " 分鐘約可容納 "+range.minSets+"–"+range.maxSets+" 組";
   $("today-kcal").textContent=Math.round(totals.kcal);
   $("today-kcal-k").textContent="kcal";
-  $("today-weight-val").textContent=state.weightSet?state.weight:"設定";
+  $("today-weight-val").textContent=state.weightSet?weightLabel(state.weight):"設定";
   $("today-min").disabled=false; $("today-sets").disabled=false;
   /* 轉盤防呆：分鐘依模式選項上限；組數轉盤只列估時可容納區間 */
   var atMax=totals.totalSets>=range.maxSets, atMin=totals.totalSets<=range.minSets;
@@ -12568,8 +12719,9 @@ function adjustTodaySets(delta){
   renderPlan(true);       /* 課表頁組數／時間／kcal 同步 */
   renderSummaryText(true);/* 今日卡分鐘／組數／kcal 即時更新 */
 }
+function weightLabel(w){ return w>200?"200+":String(Math.round(w)); }
 function setTodayWeight(next){
-  next=clamp(Math.round(next),30,200);
+  next=clamp(Math.round(next),20,201);
   if(next===state.weight) return;
   state.weight=next; state.weightSet=true;
   renderPlan(); renderLibrary(); renderSummaryText();
@@ -12592,23 +12744,65 @@ function openWheel(cfg){
   $("ws-title").textContent=cfg.title;
   $("weight-sheet").setAttribute("aria-label",cfg.title);
   $("ws-hint").textContent=cfg.hint||"";
-  $("ws-now").textContent=cfg.current+" "+cfg.unit;
-  var idx=Math.max(0,cfg.values.indexOf(cfg.current));
-  wheel.innerHTML='<div class="ws-slider-wrap">'+
-    '<input type="range" id="ws-slider" min="0" max="'+(cfg.values.length-1)+'" step="1" '+
-    'value="'+idx+'" aria-label="'+escHtml(cfg.title)+'">'+
-    '<div class="ws-slider-ends"><span class="num">'+cfg.values[0]+" "+escHtml(cfg.unit)+'</span>'+
-    '<span class="num">'+cfg.values[cfg.values.length-1]+" "+escHtml(cfg.unit)+'</span></div></div>';
-  var slider=$("ws-slider");
-  slider.addEventListener("input",function(){
-    pickWheel(cfg.values[parseInt(slider.value,10)]);
-  });
+  $("ws-hint").style.display=cfg.hint?"":"none";
+  var card=wheel.closest(".ws-card");
+  if(card) card.classList.toggle("ruler",!!cfg.ruler);
+  var fmt=cfg.format||function(v){ return v+" "+cfg.unit; };
+  $("ws-now").textContent=fmt(cfg.current);
+  if(cfg.ruler){
+    /* 橫向捲動尺規：每 1 公斤一刻度、5 公斤長刻度、10 公斤標數字，
+       中央指示線對準目前值，停穩吸附整數公斤 */
+    var min=cfg.values[0], max=cfg.values[cfg.values.length-1];
+    var ticks="";
+    for(var v=min;v<=max;v++){
+      var major=v%5===0;
+      ticks+='<div class="ws-tick'+(major?" major":"")+'" data-ws-tick="'+v+'"><i></i>'+
+        '<span>'+(v%10===0?weightLabel(v):"")+'</span></div>';
+    }
+    wheel.innerHTML='<div class="ws-ruler-wrap">'+
+      '<div class="ws-ruler" id="ws-ruler" role="slider" tabindex="0" '+
+      'aria-label="'+escHtml(cfg.title)+'" aria-valuemin="'+min+'" aria-valuemax="'+max+
+      '" aria-valuenow="'+cfg.current+'" aria-valuetext="'+escHtml(fmt(cfg.current))+'">'+
+      '<div class="ws-ruler-track">'+ticks+'</div></div>'+
+      '<div class="ws-ruler-center" aria-hidden="true"></div></div>';
+    var ruler=$("ws-ruler"), tickW=14, applyTimer=null;
+    /* 彈窗顯示後才定位捲動，中央指示線對準目前體重 */
+    requestAnimationFrame(function(){
+      ruler.scrollLeft=(cfg.current-min)*tickW;
+    });
+    ruler.addEventListener("scroll",function(){
+      var val=clamp(min+Math.round(ruler.scrollLeft/tickW),min,max);
+      $("ws-now").textContent=fmt(val);
+      ruler.setAttribute("aria-valuenow",val);
+      ruler.setAttribute("aria-valuetext",fmt(val));
+      clearTimeout(applyTimer);
+      applyTimer=setTimeout(function(){ pickWheel(val); },140);
+    },{passive:true});
+    ruler.addEventListener("keydown",function(e){
+      var delta=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0;
+      if(!delta) return;
+      e.preventDefault();
+      var val=clamp(wheelCfg.current+delta,min,max);
+      ruler.scrollTo({left:(val-min)*tickW,behavior:"smooth"});
+    });
+  }else{
+    var idx=Math.max(0,cfg.values.indexOf(cfg.current));
+    wheel.innerHTML='<div class="ws-slider-wrap">'+
+      '<input type="range" id="ws-slider" min="0" max="'+(cfg.values.length-1)+'" step="1" '+
+      'value="'+idx+'" aria-label="'+escHtml(cfg.title)+'"></div>';
+    var slider=$("ws-slider");
+    slider.addEventListener("input",function(){
+      pickWheel(cfg.values[parseInt(slider.value,10)]);
+    });
+  }
   $("weight-sheet").hidden=false;
 }
 function pickWheel(v){
-  if(!wheelCfg||v===wheelCfg.current) return;
-  wheelCfg.current=v;
-  $("ws-now").textContent=v+" "+wheelCfg.unit;
+  if(!wheelCfg) return;
+  var fmt=wheelCfg.format||function(x){ return x+" "+wheelCfg.unit; };
+  $("ws-now").textContent=fmt(v);
+  if(v===wheelCfg.current&&wheelCfg.applied) return;
+  wheelCfg.current=v; wheelCfg.applied=true;
   wheelCfg.onPick(v);
 }
 function closeWeightWheel(){
@@ -12622,8 +12816,10 @@ function rangeValues(min,max,step,include){
 }
 function openWeightWheel(){
   if(state.assessMode||state.officeMode) return;
-  openWheel({title:"選擇體重",unit:"kg",current:Math.round(state.weight),
-    values:rangeValues(30,200,1),hint:"30–200 kg",
+  openWheel({title:"選擇體重",unit:"kg",ruler:true,
+    current:clamp(Math.round(state.weight),20,201),
+    values:rangeValues(20,201,1),hint:"",
+    format:function(v){ return weightLabel(v)+" kg"; },
     onPick:function(v){ setTodayWeight(v); }});
 }
 function openMinutesWheel(){
@@ -12646,7 +12842,7 @@ function openTargetWheel(title,unit,step,current,onPick){
   var max=unit==="秒"?300:200;
   openWheel({title:title,unit:unit,current:current,
     values:rangeValues(step,max,step,current),
-    hint:step+"–"+max+" "+unit,
+    hint:"",
     onPick:onPick});
 }
 function initTodayAdjust(){
@@ -13026,9 +13222,9 @@ function selectionText(){
   });
   var analysis=conflictAnalysis();
   var head=state.mode==="custom"?sportName()+"＋":"";
-  return head+selectedGoalNames().join("、")+"｜"+(level?level.name:"")+"｜"+c.minutes+" 分鐘｜器材："+(equip?equip.name:"")+
+  return head+(level?level.name:"")+"｜"+c.minutes+" 分鐘｜器材："+(equip?equip.name:"")+
     "｜限制："+(limitNames.length?limitNames.join("、"):"無")+"｜強度："+(inten?inten.name:"標準")+
-    (analysis.summary?"｜"+analysis.summary:"")+
+
     (state.mode==="custom"&&c.sport==="golf"?"｜自評優先："+golfWeaknessText():"");
 }
 function renderLivePlan(flash){
@@ -13103,11 +13299,11 @@ function renderSummaryText(flash){
   if(lines[1]) lines[1]="編排順序："+items.map(function(it){ return it.phaseLabel; }).join(" → ")+"。";
   var head=state.mode==="custom"?(sportName()+" ＋ "):"";
   $("custom-summary").innerHTML=
-    txtFold("目前設定",escHtml(head+goalNames.join("、"))+" 的課表："+escHtml(phrases.join("；"))+"。"+escHtml(lines[0]||""))+
+    txtFold("目前設定",escHtml(phrases.join("；"))+"。"+escHtml(lines[0]||""))+
     txtFold("課表順序",items.map(function(it){ return "["+escHtml(it.phaseLabel)+"] "+escHtml(exById(it.id).name); }).join(" → ")+"。")+
     txtFold("預估時間與熱量","總時間約 "+fmtTime(totals.totalSec)+"（活動 "+fmtTime(totals.activeSec)+
       "＋休息 "+fmtTime(totals.restTotal)+"），消耗約 "+totals.kcal.toFixed(0)+
-      (state.weightSet?" kcal（依體重 "+state.weight+" kg 估算）。":" kcal（體重未設定，暫估；設定體重後即時重算）。"));
+      (state.weightSet?" kcal（依體重 "+weightLabel(state.weight)+" kg 估算）。":" kcal（體重未設定，暫估；設定體重後即時重算）。"));
   var rxInfo2=prescriptionExplain(buildCustomPlan());
   $("reason-summary").innerHTML=txtFold("與其他目標的差別",escHtml(rxInfo2.text)+
     "<br>主要動作："+escHtml(plainText(rxInfo2.mainNames))+"。"+escHtml(rxInfo2.doseText))+
@@ -13155,23 +13351,23 @@ function weeklyPlan(){
       ["週六","輕鬆活動（無痛才做）"],
       ["週日","休息"]
     ];
-    return {sub:"安全優先："+(analysis.summary||selectedGoalNames().join("、")),days:days,
+    return {sub:"安全優先：先降階安排，疼痛就停",days:days,
       note:"這週不安排爆發力日、高強度體能訓練日或大負荷日；先確認受傷部位、疼痛程度與專業許可，疼痛下降且活動度與平衡改善後，再把受限目標排回其他訓練日。銀髮請扶著椅子防跌，慢性病先諮詢醫師，疼痛就停。"};
   }
   if(analysis.demanding.length>1){
     var names=analysis.demanding.map(goalDisplayName);
     days=[
-      ["週一",names[0]+"日：今日課表（主要目標優先）"],
+      ["週一","主目標日：今日課表"],
       ["週二","恢復／活動度"],
-      ["週三",(names[1]||"次目標")+"日：另排一份課表"],
+      ["週三","次目標日：另排一份課表"],
       ["週四","休息或散步"],
-      ["週五",names[0]+"日：今日課表"],
+      ["週五","主目標日：今日課表"],
       ["週六","輕鬆有氧／活動度"],
       ["週日","休息"]
     ];
-    return {sub:"分日安排："+selectedGoalNames().join("、"),days:days,
+    return {sub:"分日安排：主目標與次目標分開練",days:days,
       note:"多個高負荷目標同一天會互相干擾：今天以主要目標訓練量為準、次要目標降階；本週把不同高負荷目標分到不同天，恢復日不勉強訓練。"+
-        (analysis.deferred.length?"延後目標「"+analysis.deferred.map(goalDisplayName).join("、")+"」安排到其他訓練日。":"")};
+        (analysis.deferred.length?"延後目標安排到其他訓練日。":"")};
   }
   if(state.mode==="senior"){
     var walkMin=hasSelectedGoal("walk")?"散步 20–30 分鐘":"散步 15–30 分鐘";
@@ -13184,7 +13380,7 @@ function weeklyPlan(){
       ["週六","輕鬆日：平衡練習（扶椅）＋輕鬆活動"],
       ["週日","休息"]
     ];
-    return {sub:"目標："+selectedGoalNames().join("、"),
+    return {sub:"本週安排",
       days:days,
       note:"一週總計：肌力 2 天（週一、週四課表）、平衡 3 天（週一、週四課表＋週六）、柔軟度至少 2 天、有氧分散多天累積。散步時間依體力調整，中等強度以能說話、不能唱歌為準；累了就休息，頭暈或疼痛立刻停止，建議有人陪同。恢復日以散步、伸展與放鬆為主，睡眠充足、蛋白質與水分攝取足夠，恢復也是訓練的一部分。連續 3 週逐漸增加訓練量後，第 4 週安排輕鬆週（組數或次數減少、散步縮短）讓身體恢復，每 4–6 週檢視平衡與活動度是否進步。"};
   }
@@ -13199,7 +13395,7 @@ function weeklyPlan(){
         ["週六","技術日 · 有氧 45 分"],
         ["週日","休息"]
       ];
-      return {sub:"目標："+selectedGoalNames().join("、"),
+      return {sub:"本週安排",
         days:days,
         note:"一週總計：有氧約 150–300 分鐘中等強度（或 75–150 分鐘高強度）、主要肌群肌力至少 2 天。恢復日做低強度有氧、活動度訓練與放鬆，不勉強訓練；體重管理還要配合飲食、蛋白質與睡眠，運動量漸進增加。每累積 3 週增加訓練量，第 4 週減量（deload）：總量減少約 30–50%、強度降一級，減量週後依身體反應調整下一週期。"};
     }
@@ -13213,7 +13409,7 @@ function weeklyPlan(){
         ["週六","輕鬆活動"],
         ["週日","休息"]
       ];
-      return {sub:"目標："+selectedGoalNames().join("、"),
+      return {sub:"本週安排",
         days:days,
         note:"一週總計：結構化課表 2–3 次、輕量肌力至少 2 天、有氧以散步分散累積。疼痛加劇就退階或休息，必要時諮詢專業人員。"};
     }
@@ -13226,7 +13422,7 @@ function weeklyPlan(){
       ["週六","體能日 · 有氧 30–45 分"],
       ["週日","休息"]
     ];
-    return {sub:"目標："+selectedGoalNames().join("、"),
+    return {sub:"本週安排",
       days:days,
       note:"一週總計：主要肌群肌力 2–3 天（非連續日）、有氧累積 150–300 分鐘中等強度或 75–150 分鐘高強度（散步、快走都算）。連續兩次輕鬆完成才小幅增加訓練量，一次只調整一個變項。每累積 3 週增加訓練量，第 4 週減量週（deload）：總組數減少約 30–50%、RPE 降 1–2 級、保留更多 RIR。"};
   }
@@ -13239,7 +13435,7 @@ function weeklyPlan(){
     ["週六","技術日 · 輕鬆有氧"],
     ["週日","休息"]
   ];
-  return {sub:"專項："+sportName()+" · "+selectedGoalNames().join("、"),
+  return {sub:"專項："+sportName(),
     days:days,
     note:"週期化與追蹤：強度日訓練主要肌力、爆發力與技術日訓練速度與較弱項目、恢復日做低強度有氧、活動度訓練與放鬆，同一肌群強度日不連續。結構化體能訓練每週 2–3 次，活動度可每日短時間練習；爆發力與肌力訓練依速度品質決定是否停止該組，訓練 RPE 與評分連續變差就減量。每累積 3 週漸進增加訓練量，第 4 週減量週（deload）：總組數減少約 30–50%、RPE 降低 1–2 級，之後依身體反應安排下一週期；比賽前一週也減量恢復。睡眠、蛋白質與水分是恢復的一部分，狀態不佳時降低一級強度。"};
 }
@@ -17568,20 +17764,21 @@ function officeFigureSvg(id){
 }
 /* 選取狀態留在本次使用期間：離開再回來，客制選擇還在。
    預設只先選一樣（頸部伸展），其他讓使用者自己滑選加進來 */
+/* 與安全頁共用 8 個粗分區，一次點選只選一區 */
 var OFFICE_AREA_STRETCH={
-  head:["neckstretch"],neck:["neckstretch"],shoulder:["shoulderstretch"],
-  chest:["cheststretch"],back:["thoracic","seatcatcow"],abdomen:["latstretch"],
-  arm:["wriststretch"],elbow:["wriststretch"],wrist:["wriststretch"],
-  hip:["glutestretch","hipflexorstretch"],glute:["glutestretch","hipflexorstretch"],
-  thigh:["seathamstretch"],knee:["seathamstretch"],
-  calf:["calfstretch"],ankle:["calfstretch"],foot:["calfstretch"]
+  neckshoulder:["neckstretch","shoulderstretch"],
+  arm:["wriststretch"],
+  chestback:["cheststretch","thoracic"],
+  waist:["seatcatcow","latstretch"],
+  hipglute:["glutestretch","hipflexorstretch"],
+  thigh:["seathamstretch"], knee:["seathamstretch"],
+  calfankle:["calfstretch"]
 };
-var OFFICE_AREA_NAMES={head:"頭",neck:"頸",shoulder:"肩",chest:"胸",back:"背",
-  abdomen:"腹／側腹",arm:"手臂",elbow:"手肘",wrist:"手腕",hip:"髖",glute:"臀",
-  thigh:"大腿",knee:"膝",calf:"小腿",ankle:"腳踝",foot:"腳掌"};
+var OFFICE_AREA_NAMES={neckshoulder:"頸肩",arm:"手臂",chestback:"胸背",
+  waist:"腰腹",hipglute:"髖臀",thigh:"大腿",knee:"膝",calfankle:"小腿腳踝"};
 var officeAreas=null, officeSeatedOnly=false;
 function officeEnsureSel(){
-  if(!officeAreas) officeAreas={neck:true};
+  if(!officeAreas) officeAreas={neckshoulder:true};
   return officeAreas;
 }
 function officeSelectedAreaIds(){
@@ -17624,11 +17821,10 @@ function syncOfficeSelUI(){
   var map=$("office-list");
   if(map){
     var areas=officeSelectedAreaIds();
-    map.innerHTML='<svg class="body-map office-body-map" viewBox="26 0 348 302" role="group" '+
-      'aria-label="人體正面與背面，點想放鬆的部位可多選">'+
-      bodyFigureSvg(100,false,null,{areas:areas,attr:"data-office-area",
-        labelFn:function(id){ return OFFICE_AREA_NAMES[id]||id; }})+
-      bodyFigureSvg(300,true,null,{areas:areas,attr:"data-office-area",
+    map.innerHTML=bodyViewToggleHtml(officeView,"data-office-view")+
+      '<svg class="body-map office-body-map" viewBox="14 0 172 316" role="group" '+
+      'aria-label="人體'+(officeView==="back"?"背面":"正面")+'，點想放鬆的部位可多選">'+
+      bodyFigureSvg(officeView==="back",{areas:areas,attr:"data-office-area",
         labelFn:function(id){ return OFFICE_AREA_NAMES[id]||id; }})+'</svg>';
   }
   var labels=$("office-labels");
@@ -17673,6 +17869,8 @@ function initOfficePaint(){
   var page=document.querySelector('.page[data-page="office"]');
   if(!page) return;
   page.addEventListener("click",function(e){
+    var view=e.target&&e.target.closest?e.target.closest("[data-office-view]"):null;
+    if(view){ officeView=view.getAttribute("data-office-view"); syncOfficeSelUI(); return; }
     var rm=e.target&&e.target.closest?e.target.closest("[data-office-area-remove]"):null;
     if(rm){ setOfficeSel(rm.getAttribute("data-office-area-remove"),false,true); return; }
     var el=e.target&&e.target.closest?e.target.closest("[data-office-area]"):null;
@@ -17763,7 +17961,7 @@ var CONSULT_PAGES=["welcome","sport","goal","safety","golf","level","body","inte
   "assess","assess-test","assess-report"];
 var HUB_PAGES=["plan","info","library","weekly","record","more","reference"];
 var PAGE_TITLES={welcome:"動了嗎？",sport:"專項",goal:"訓練目標",
-  golf:"身體自我檢查",safety:"哪裡不舒服？",level:"經驗與時間",body:"器材",intensity:"強度",
+  golf:"身體自我檢查",safety:"今天狀況如何？",level:"經驗與時間",body:"器材",intensity:"強度",
   avatar:"示範替身",plan:"今日課表",info:"為什麼這樣排",library:"動作庫",weekly:"本週安排",
   record:"本次紀錄",more:"更多",reference:"訓練原則與安全",prep:"準備一下",
   assess:"動作檢測","assess-test":"動作檢測","assess-report":"檢測報告",office:"久坐放鬆"};
@@ -17773,7 +17971,7 @@ function consultSteps(){
   var steps=["welcome"];
   if(state.mode==="custom") steps.push("sport");
   steps.push("goal");
-  /* 課表前必經兩頁（原始版面）：先「經驗與時間」，再「哪裡不舒服」
+  /* 課表前必經兩頁（原始版面）：先「經驗與時間」，再「今天狀況如何」
      （部位全列滑選勾選、可多選或無疼痛，含疼痛、活動度、平衡；銀髮經驗頁是活動能力），
      確認後才建議課表。器材／強度／教練只在更多設定出現。 */
   if(state.advancedSetup){
@@ -17979,8 +18177,8 @@ function syncSafetyToLimits(){
   if(state.mode==="senior"&&sf.activity) c.level=sf.activity;
   if(state.mode!=="senior"&&sf.experience) c.level=sf.experience;
 }
-function safetyOptionGroup(title,field,options,cols,selected,disabledValues){
-  return '<div class="safety-group"><span>'+escHtml(title)+'</span>'+
+function safetyOptionGroup(title,field,options,cols,selected,disabledValues,compact){
+  return '<div class="safety-group'+(compact?" compact":"")+'"><span>'+escHtml(title)+'</span>'+
     '<div class="safety-options cols-'+cols+'" role="group" aria-label="'+escHtml(title)+'">'+
     options.map(function(o){
       var on=Array.isArray(selected)?selected.indexOf(o.id)>=0:selected===o.id;
@@ -17992,95 +18190,84 @@ function safetyOptionGroup(title,field,options,cols,selected,disabledValues){
 }
 function areaLabel(id){
   if(id==="none") return "無疼痛";
+  var zone=findById(BODY_ZONES,id);
+  if(zone) return zone.name+"不適";
   var r=limitRule(id);
   if(r) return r.label;
   var o=findById(SAFETY_AREAS,id);
   return o?(id==="other"?"其他":o.name+"不適"):id;
 }
-/* 疼痛部位全列出：比照久坐放鬆，壓著滑過部位卡多選／取消，點選也可。
-   「無疼痛」整列在最上面：選它清掉所有部位；選任一部位自動取消無疼痛；
-   部位全取消自動回到無疼痛（setSafetyAnswer 已處理）。 */
-function bodyFigureSvg(cx,back,sf,opts){
+/* 人體圖：一次一個大圖（正面／背面切換），8 個粗分區拼圖式相鄰、
+   形狀不重疊，一次點選只命中一區；選中整區實色填滿。
+   安全頁與久坐放鬆共用同一套圖與分區。 */
+var safetyView="front", officeView="front";
+function bodyViewToggleHtml(view,attr){
+  return '<div class="body-view-toggle" role="group" aria-label="人體圖正反面">'+
+    '<button type="button" '+attr+'="front" aria-pressed="'+(view==="front")+'">正面</button>'+
+    '<button type="button" '+attr+'="back" aria-pressed="'+(view==="back")+'">背面</button></div>';
+}
+function bodyFigureSvg(back,opts){
   opts=opts||{};
-  var areas=opts.areas||sf.areas, attr=opts.attr||"data-area-id";
+  var areas=opts.areas||[], attr=opts.attr||"data-area-id";
   var labelFn=opts.labelFn||areaLabel;
   var on=function(id){ return areas.indexOf(id)>=0; };
   var zone=function(id,shape){
-    return shape.replace('class="zone','class="zone'+(on(id)?' on':'')+
-      '" '+attr+'="'+id+'" role="button" tabindex="0" aria-label="'+
-      escHtml(labelFn(id)+(on(id)?"，已選取":"，未選取"))+'" data-x="');
+    return shape.replace(/class="zone( [^"]*)?"/,function(m,extra){
+      return 'class="zone'+(extra||"")+(on(id)?' on':'')+
+        '" '+attr+'="'+id+'" role="button" tabindex="0" aria-pressed="'+on(id)+
+        '" aria-label="'+escHtml(labelFn(id)+(on(id)?"，已選取":"，未選取"))+'"';
+    });
   };
-  var sil='<g class="sil" aria-hidden="true">'+
-    '<circle cx="'+cx+'" cy="38" r="20"/>'+
-    '<path d="M'+(cx-30)+' 72 Q'+cx+' 60 '+(cx+30)+' 72 L'+(cx+22)+' 142 Q'+cx+' 152 '+(cx-22)+' 142 Z"/>'+
-    '<path class="limb" d="M'+(cx-28)+' 78 L'+(cx-50)+' 132 L'+(cx-56)+' 178"/>'+
-    '<path class="limb" d="M'+(cx+28)+' 78 L'+(cx+50)+' 132 L'+(cx+56)+' 178"/>'+
-    '<path class="limb leg" d="M'+(cx-14)+' 148 L'+(cx-18)+' 222 L'+(cx-20)+' 276"/>'+
-    '<path class="limb leg" d="M'+(cx+14)+' 148 L'+(cx+18)+' 222 L'+(cx+20)+' 276"/></g>';
-  var muscle=back?
-    '<g class="muscle" aria-hidden="true"><path d="M'+cx+' 72 V140"/>'+
-    '<path d="M'+(cx-24)+' 84 Q'+(cx-10)+' 96 '+(cx-22)+' 112M'+(cx+24)+' 84 Q'+(cx+10)+' 96 '+(cx+22)+' 112"/>'+
-    '<path d="M'+(cx-20)+' 158 Q'+cx+' 170 '+(cx+20)+' 158"/></g>':
-    '<g class="muscle" aria-hidden="true">'+
-    '<path d="M'+(cx-22)+' 92 Q'+cx+' 102 '+(cx+22)+' 92M'+cx+' 104 V140M'+(cx-16)+' 122 H'+(cx+16)+'"/></g>';
   var z="";
-  z+=zone("head",'<ellipse class="zone" cx="'+cx+'" cy="38" rx="25" ry="27"/>');
-  z+=zone("neck",'<rect class="zone" x="'+(cx-17)+'" y="54" width="34" height="24" rx="9"/>');
-  z+=zone("shoulder",'<ellipse class="zone" cx="'+(cx-32)+'" cy="78" rx="25" ry="21"/>');
-  z+=zone("shoulder",'<ellipse class="zone" cx="'+(cx+32)+'" cy="78" rx="25" ry="21"/>');
-  if(back){
-    z+=zone("back",'<rect class="zone" x="'+(cx-28)+'" y="86" width="56" height="62" rx="14"/>');
-    z+=zone("glute",'<ellipse class="zone" cx="'+(cx-16)+'" cy="160" rx="24" ry="20"/>');
-    z+=zone("glute",'<ellipse class="zone" cx="'+(cx+16)+'" cy="160" rx="24" ry="20"/>');
-  }else{
-    z+=zone("chest",'<rect class="zone" x="'+(cx-28)+'" y="84" width="56" height="46" rx="14"/>');
-    z+=zone("abdomen",'<rect class="zone" x="'+(cx-24)+'" y="128" width="48" height="38" rx="12"/>');
-    z+=zone("hip",'<ellipse class="zone" cx="'+(cx-20)+'" cy="166" rx="24" ry="19"/>');
-    z+=zone("hip",'<ellipse class="zone" cx="'+(cx+20)+'" cy="166" rx="24" ry="19"/>');
-  }
-  z+=zone("arm",'<path class="zone zone-stroke" d="M'+(cx-30)+' 82 L'+(cx-50)+' 132 L'+(cx-56)+' 178"/>');
-  z+=zone("arm",'<path class="zone zone-stroke" d="M'+(cx+30)+' 82 L'+(cx+50)+' 132 L'+(cx+56)+' 178"/>');
-  z+=zone("thigh",'<path class="zone zone-stroke thigh" d="M'+(cx-15)+' 166 L'+(cx-18)+' 212"/>');
-  z+=zone("thigh",'<path class="zone zone-stroke thigh" d="M'+(cx+15)+' 166 L'+(cx+18)+' 212"/>');
-  z+=zone("calf",'<path class="zone zone-stroke" d="M'+(cx-19)+' 234 L'+(cx-20)+' 264"/>');
-  z+=zone("calf",'<path class="zone zone-stroke" d="M'+(cx+19)+' 234 L'+(cx+20)+' 264"/>');
-  z+=zone("elbow",'<circle class="zone" cx="'+(cx-50)+'" cy="132" r="18"/>');
-  z+=zone("elbow",'<circle class="zone" cx="'+(cx+50)+'" cy="132" r="18"/>');
-  z+=zone("wrist",'<circle class="zone" cx="'+(cx-56)+'" cy="180" r="16"/>');
-  z+=zone("wrist",'<circle class="zone" cx="'+(cx+56)+'" cy="180" r="16"/>');
-  z+=zone("knee",'<circle class="zone" cx="'+(cx-18)+'" cy="222" r="20"/>');
-  z+=zone("knee",'<circle class="zone" cx="'+(cx+18)+'" cy="222" r="20"/>');
-  z+=zone("ankle",'<circle class="zone" cx="'+(cx-20)+'" cy="272" r="16"/>');
-  z+=zone("ankle",'<circle class="zone" cx="'+(cx+20)+'" cy="272" r="16"/>');
-  z+=zone("foot",'<ellipse class="zone" cx="'+(cx-20)+'" cy="288" rx="21" ry="11"/>');
-  z+=zone("foot",'<ellipse class="zone" cx="'+(cx+20)+'" cy="288" rx="21" ry="11"/>');
-  return sil+muscle+z+
-    '<text class="fig-label" x="'+cx+'" y="16" text-anchor="middle">'+(back?"背面":"正面")+'</text>';
+  /* 由下往上疊：相鄰區只共用邊界，命中永遠只有最上層一區 */
+  z+=zone("thigh",'<path class="zone" d="M72 188 L98 188 L96 232 L75 232 Z"/>');
+  z+=zone("thigh",'<path class="zone" d="M102 188 L128 188 L125 232 L104 232 Z"/>');
+  z+=zone("knee",'<path class="zone" d="M75 235 L96 235 L95 252 L76 252 Z"/>');
+  z+=zone("knee",'<path class="zone" d="M104 235 L125 235 L124 252 L105 252 Z"/>');
+  z+=zone("calfankle",'<path class="zone" d="M76 255 L95 255 L94 294 L78 294 Z"/>');
+  z+=zone("calfankle",'<path class="zone" d="M105 255 L124 255 L122 294 L106 294 Z"/>');
+  z+=zone("calfankle",'<ellipse class="zone" cx="86" cy="302" rx="15" ry="8"/>');
+  z+=zone("calfankle",'<ellipse class="zone" cx="114" cy="302" rx="15" ry="8"/>');
+  z+=zone("hipglute",'<path class="zone" d="M76 156 L124 156 L126 185 Q100 194 74 185 Z"/>');
+  z+=zone("waist",'<path class="zone" d="M75 122 L125 122 L124 153 L76 153 Z"/>');
+  z+=zone("chestback",'<path class="zone" d="M70 70 Q100 59 130 70 L125 119 L75 119 Z"/>');
+  z+=zone("arm",'<path class="zone arm" d="M58 94 L45 136 L39 184"/>');
+  z+=zone("arm",'<path class="zone arm" d="M142 94 L155 136 L161 184"/>');
+  z+=zone("neckshoulder",'<ellipse class="zone" cx="64" cy="72" rx="17" ry="13"/>');
+  z+=zone("neckshoulder",'<ellipse class="zone" cx="136" cy="72" rx="17" ry="13"/>');
+  z+=zone("neckshoulder",'<rect class="zone" x="90" y="46" width="20" height="18" rx="6"/>');
+  z+=zone("neckshoulder",'<circle class="zone" cx="100" cy="29" r="20"/>');
+  var detail=back?
+    '<path class="fig-detail" d="M100 74 V148M82 166 Q100 176 118 166"/>':
+    '<path class="fig-detail" d="M80 94 Q100 104 120 94M100 136 v.1"/>';
+  return z+detail;
 }
 function renderAreaPicker(){
   var sf=ensureSafety(state.custom);
-  var quick=["none","balance","other"].map(function(id){
-    var on=sf.areas.indexOf(id)>=0;
+  var quick=["none","other"].map(function(id){
+    var on=id==="none"?sf.areas.indexOf("none")>=0:sf.areaRoots.indexOf(id)>=0;
     return '<button type="button" class="area-quick'+(id==="none"?" none":"")+
       '" data-area-id="'+id+'" aria-pressed="'+on+'">'+escHtml(areaLabel(id))+'</button>';
   }).join("");
-  var labels="";
-  if(sf.areas.indexOf("none")<0){
-    labels='<div class="area-labels" aria-label="已涵蓋部位，點標籤可移除">'+
-      sf.areas.map(function(id){
+  var zoneRoots=sf.areaRoots.filter(function(id){ return id!=="other"; });
+  var labels=zoneRoots.length?
+    '<div class="area-labels" aria-label="已選部位，點標籤可移除">'+
+      zoneRoots.map(function(id){
         return '<button type="button" class="area-label" data-area-remove="'+id+
           '" aria-label="移除'+escHtml(areaLabel(id))+'">'+escHtml(areaLabel(id))+' ✕</button>';
-      }).join("")+'</div>';
-  }
+      }).join("")+'</div>':"";
   $("area-grid").innerHTML='<div class="area-quick-row">'+quick+'</div>'+
-    '<svg class="body-map" viewBox="0 0 400 302" role="group" '+
-    'aria-label="人體正面與背面，點不舒服的部位可多選">'+
-    bodyFigureSvg(100,false,sf)+bodyFigureSvg(300,true,sf)+'</svg>'+labels;
+    bodyViewToggleHtml(safetyView,"data-body-view")+
+    '<svg class="body-map" viewBox="14 0 172 316" role="group" '+
+    'aria-label="人體'+(safetyView==="back"?"背面":"正面")+'，點不舒服的部位可多選">'+
+    bodyFigureSvg(safetyView==="back",{areas:zoneRoots})+'</svg>'+labels;
 }
 function initAreaPaint(){
   var grid=$("area-grid");
   if(!grid) return;
   grid.addEventListener("click",function(e){
+    var view=e.target&&e.target.closest?e.target.closest("[data-body-view]"):null;
+    if(view){ safetyView=view.getAttribute("data-body-view"); renderAreaPicker(); return; }
     var rm=e.target&&e.target.closest?e.target.closest("[data-area-remove]"):null;
     if(rm){ setSafetyAnswer("areaRemove",rm.getAttribute("data-area-remove")); return; }
     var el=e.target&&e.target.closest?e.target.closest("[data-area-id]"):null;
@@ -18089,7 +18276,9 @@ function initAreaPaint(){
   grid.addEventListener("keydown",function(e){
     if(e.key!=="Enter"&&e.key!==" ") return;
     var el=e.target&&e.target.closest?e.target.closest("[data-area-id]"):null;
-    if(el){ e.preventDefault(); setSafetyAnswer("areas",el.getAttribute("data-area-id")); }
+    if(el&&el.tagName!=="BUTTON"){
+      e.preventDefault(); setSafetyAnswer("areas",el.getAttribute("data-area-id"));
+    }
   });
 }
 function painSeverityText(score){
@@ -18100,7 +18289,8 @@ function painColor(score){
 }
 function safetySliderHtml(field,label,value,max,display,color,disabled,unknownOn){
   return '<div class="safety-slider'+(disabled?" disabled":"")+(unknownOn?" unknown":"")+
-    '" style="--sc:'+color+'"><span class="ss-label">'+escHtml(label)+'</span>'+
+    '" style="--sc:'+color+';--pct:'+(max?Math.round(value/max*100):0)+
+    '%"><span class="ss-label">'+escHtml(label)+'</span>'+
     '<input type="range" min="0" max="'+max+'" step="1" value="'+value+'" '+
     'data-safety-slider="'+field+'" aria-label="'+escHtml(label)+'" '+
     'aria-valuetext="'+escHtml(display)+'"'+(disabled?" disabled":"")+'>'+
@@ -18123,10 +18313,11 @@ function renderSafetyPage(){
     sf.painScore+" "+painSeverityText(sf.painScore),painColor(sf.painScore),noInjury,false);
   if(sf.painScore>=7)
     groups+='<div class="severe-note" role="alert">疼痛嚴重：建議先停下並尋求專業評估，今天不排高強度。</div>';
-  if(!noInjury){
-    groups+=safetyOptionGroup("恢復階段","stage",SAFETY_STAGE,4,sf.stage);
-    groups+=safetyOptionGroup("專業諮詢","clearance",
-      SAFETY_CLEARANCE.filter(function(o){ return o.id!=="na"; }),2,sf.clearance);
+  /* 恢復階段／專業諮詢預設收起，選了部位或疼痛大於 0 才展開 */
+  if(sf.areaRoots.length||sf.painScore>0){
+    groups+=safetyOptionGroup("恢復","stage",SAFETY_STAGE,4,sf.stage,null,true);
+    groups+=safetyOptionGroup("諮詢","clearance",
+      SAFETY_CLEARANCE.filter(function(o){ return o.id!=="na"; }),2,sf.clearance,null,true);
   }
   var mobStops=["good","stiff","limited"], mobNames=["順暢","有些受限","明顯受限"];
   var mobIdx=Math.max(0,mobStops.indexOf(sf.mobility));
@@ -18138,7 +18329,7 @@ function renderSafetyPage(){
   groups+=safetySliderHtml("balance","平衡",balIdx,2,
     sf.balance==="unknown"?"不確定":balNames[balIdx],
     ["#3d9970","#d9a441","#d64545"][balIdx],false,sf.balance==="unknown");
-  groups+=safetyOptionGroup("地板","floor",SAFETY_FLOOR,2,sf.floor);
+  groups+=safetyOptionGroup("地板","floor",SAFETY_FLOOR,2,sf.floor,null,true);
   $("safety-groups").innerHTML=groups;
   Array.prototype.forEach.call($("safety-groups").querySelectorAll("[data-safety-field]"),function(btn){
     btn.addEventListener("click",function(){
@@ -18158,6 +18349,8 @@ function renderSafetyPage(){
       var v=parseInt(input.value,10), sf2=ensureSafety(state.custom);
       var labelEl=$("safety-groups").querySelector('[data-slider-value="'+field+'"]');
       var row=input.closest(".safety-slider");
+      if(row) row.style.setProperty("--pct",
+        Math.round(v/parseInt(input.max,10)*100)+"%");
       if(field==="painScore"){
         sf2.painScore=v;
         sf2.pain=v===0?"none":v<=3?"mild":v<=6?"moderate":"severe";
@@ -18202,13 +18395,7 @@ function setSafetyAnswer(field,value){
     }else{
       var ri=sf.areaRoots.indexOf(value);
       if(ri>=0) sf.areaRoots.splice(ri,1);
-      else{
-        sf.areaRoots.push(value);
-        /* 重新點選部位時，恢復先前用標籤移除的鄰近部位 */
-        var cover=BODY_COVER[value]||[value];
-        sf.areaExcluded=sf.areaExcluded.filter(function(id){
-          return cover.indexOf(id)<0; });
-      }
+      else sf.areaRoots.push(value);
       sf.areas=coveredAreas(sf);
       if(!sf.areaRoots.length||sf.areas.indexOf("none")>=0){
         sf.areaRoots=[]; sf.areaExcluded=[]; sf.areas=["none"];
@@ -18218,7 +18405,6 @@ function setSafetyAnswer(field,value){
   }else if(field==="areaRemove"){
     var rj=sf.areaRoots.indexOf(value);
     if(rj>=0) sf.areaRoots.splice(rj,1);
-    else if(sf.areaExcluded.indexOf(value)<0) sf.areaExcluded.push(value);
     sf.areas=coveredAreas(sf);
     if(!sf.areaRoots.length||sf.areas.indexOf("none")>=0){
       sf.areaRoots=[]; sf.areaExcluded=[]; sf.areas=["none"];
@@ -18239,38 +18425,63 @@ function setSafetyAnswer(field,value){
   refreshChips(); renderPlan(); renderSummaryText(); renderWeekly();
   renderSafetyPage();
 }
+var planBannerOpen=false;
 function conflictBannerHtml(a,context){
   var title=a.level>=3?"安全優先：先降階":a.level===2?"需要安全確認":
     !a.confirmed?"課表前設定":a.selected.length>1?"多目標分主次":"依身體狀況微調";
-  var body=a.summary||selectedGoalNames().join("、");
+  var body=context==="plan"?
+    (a.level>=2?"依身體狀況先降階安排，安全優先":
+     !a.confirmed?"先完成設定，再依身體狀況排課":"依今天的身體狀況微調"):
+    (a.summary||selectedGoalNames().join("、"));
   var detail=!a.confirmed?
-    "先確認經驗與時間、哪裡不舒服、疼痛、活動度與平衡，再依結果建議課表。":
+    "先確認經驗與時間、今天狀況（疼痛、活動度與平衡），再依結果建議課表。":
     a.restricted.length?"受限："+a.restricted.join("、")+"。":"次目標降階混入，延後目標排其他天。";
   if(state.mode==="senior")
     detail+=" 扶椅防跌、疼痛就停、慢性病先諮詢醫師。";
+  var action=(!a.confirmed&&context!=="goal"?
+    '<div class="conflict-actions"><button type="button" data-conflict-safety="1">開始設定</button></div>':"");
+  if(context==="plan"){
+    /* 課表頁：長文折疊只留標題，點開才看受限細節，三段課表不被擠裁 */
+    return '<div class="conflict-main"><button type="button" class="conflict-fold-head" '+
+      'data-conflict-fold aria-expanded="'+planBannerOpen+'"><b>'+escHtml(title)+'</b>'+
+      '<span class="fold-chev" aria-hidden="true">'+(planBannerOpen?"▴":"▾")+'</span></button>'+
+      (planBannerOpen?'<div class="conflict-fold-body"><span>'+
+        escHtml(body+"。"+detail)+'</span></div>':"")+'</div>'+action;
+  }
   return '<div class="conflict-main"><b>'+escHtml(title)+'</b><span>'+
-    escHtml(body+"。"+detail)+'</span></div><div class="conflict-actions">'+
-    /* 目標頁按下一步就直接進設定，不再放「開始設定」；課表頁保留捷徑 */
-    (!a.confirmed&&context!=="goal"?'<button type="button" data-conflict-safety="1">開始設定</button>':"")+
-    '</div>';
+    escHtml(body+"。"+detail)+'</span></div>'+action;
 }
 function renderConflictBanners(){
   var a=conflictAnalysis();
   [["goal-conflict","goal"],["plan-conflict","plan"]].forEach(function(pair){
     var el=$(pair[0]); if(!el) return;
-    /* 目標頁下一步直接進經驗與時間／哪裡不舒服，不需要「課表前設定」說明框；
+    /* 目標頁下一步直接進經驗與時間／今天狀況如何，不需要「課表前設定」說明框；
        銀髮安全警語與真正的衝突警告（level>=2 或已確認後的主次說明）保留 */
     var goalPromptOnly=pair[1]==="goal"&&!a.confirmed&&a.level<2&&
       !(state.mode==="senior"&&a.level===0);
-    var show=(a.level>=2||state.mode==="senior"||!a.confirmed)&&!goalPromptOnly;
+    /* 課表頁不放「多目標分主次」框：主次只在標題下一行；安全警告才顯示 */
+    var planPromptOnly=pair[1]==="plan"&&a.level<2&&a.confirmed&&
+      !(state.mode==="senior"&&a.level===0);
+    var show=(a.level>=2||state.mode==="senior"||!a.confirmed)&&
+      !goalPromptOnly&&!planPromptOnly&&currentPage===pair[1];
     el.hidden=!show;
     if(!show){ el.innerHTML=""; return; }
     el.className="conflict-banner level-"+Math.max(1,a.level)+
       (pair[1]==="plan"?" plan-conflict":"");
     el.innerHTML=state.mode==="senior"&&a.level===0?
-      '<div class="conflict-main"><b>銀髮安全</b><span>扶穩固椅子或靠牆防跌；疼痛、頭暈、胸悶立刻停止；慢性病、近期跌倒／手術先諮詢醫師。</span></div>'+
+      (pair[1]==="plan"?
+        '<div class="conflict-main"><button type="button" class="conflict-fold-head" '+
+        'data-conflict-fold aria-expanded="'+planBannerOpen+'"><b>銀髮安全</b>'+
+        '<span class="fold-chev" aria-hidden="true">'+(planBannerOpen?"▴":"▾")+'</span></button>'+
+        (planBannerOpen?'<div class="conflict-fold-body"><span>扶穩固椅子或靠牆防跌；疼痛、頭暈、胸悶立刻停止；慢性病、近期跌倒／手術先諮詢醫師。</span></div>':"")+'</div>'
+        :'<div class="conflict-main"><b>銀髮安全</b><span>扶穩固椅子或靠牆防跌；疼痛、頭暈、胸悶立刻停止；慢性病、近期跌倒／手術先諮詢醫師。</span></div>')+
       '<div class="conflict-actions"><button type="button" data-conflict-disclaimer="1">安全聲明</button></div>':
       conflictBannerHtml(a,pair[1]);
+    Array.prototype.forEach.call(el.querySelectorAll("[data-conflict-fold]"),function(btn){
+      btn.addEventListener("click",function(){
+        planBannerOpen=!planBannerOpen; renderConflictBanners();
+      });
+    });
     Array.prototype.forEach.call(el.querySelectorAll("[data-conflict-safety]"),function(btn){
       btn.addEventListener("click",function(){ openSafetyPage(pair[1]); });
     });
@@ -18412,7 +18623,7 @@ function openPrep(action,returnPage){
     var hasFloor=remainItems.some(function(it){ return isFloorEx(it.id); });
     var equipName={chair:"椅子靠牆放穩",band:"彈力帶備好",
       dumbbell:state.mode==="senior"?"水瓶備好":"啞鈴／水瓶備好"}[state.custom.equipment];
-    $("prep-summary").textContent=modeName+" · "+(analysis.summary||selectedGoalNames().join("、"))+
+    $("prep-summary").textContent=modeName+
       " · "+state.custom.minutes+" 分鐘"+
       (hasFloor?" · 含地板動作，先鋪瑜伽墊，或在乾淨地板上進行":"")+
       (equipName?" · "+equipName:"")+
@@ -18615,7 +18826,7 @@ function importBackupData(data){
       if(typeof data.avatar[k]==="string"&&data.avatar[k]) state.avatar[k]=data.avatar[k].slice(0,40);
     });
   }
-  if(isFinite(Number(data.weight))) state.weight=clamp(Math.round(Number(data.weight)),30,200);
+  if(isFinite(Number(data.weight))) state.weight=clamp(Math.round(Number(data.weight)),20,201);
   if(typeof data.voice==="boolean") state.voice=data.voice;
   state.history=hist;
   state.assess=sanitizeAssess(data.assess);
