@@ -7539,6 +7539,42 @@
   /* 相機錯誤：改手動是大出路，不藏在最後一顆小鈕 */
   .cam-error .btn-col #fallback-manual{min-height:60px;font-size:1.12em;font-weight:900}
 
+  /* ===== 冥想頁整理：時間不壓數字、文字只出現一次、呼吸圓填空 ===== */
+  #screen-workout.mind-guided .mini-stats{display:none}
+  #screen-workout.mind-guided .stage .feedback{display:none}
+  #screen-workout.mind-guided .stage .feedback.bad.show{display:flex}
+  #screen-workout.mind-guided .coach-panel{bottom:12px;width:108px;height:154px}
+  #screen-workout.mind-guided .placeholder{place-items:center;text-align:center;
+    padding:clamp(118px,19dvh,160px) 24px clamp(128px,20dvh,175px)}
+  #screen-workout.mind-guided .placeholder .big{font-size:clamp(24px,6vw,34px)}
+  #screen-workout.mind-guided #placeholder-text{max-width:19em;margin:10px auto 0;
+    font-size:.95em;line-height:1.55}
+  body.big-text #screen-workout.mind-guided .breath-circle{width:min(34vw,16dvh,140px)}
+  @media(max-height:660px){
+    #screen-workout.mind-guided .coach-panel{width:92px;height:132px}
+  }
+  .breath-circle{display:none;position:relative}
+  #screen-workout.mind-guided .breath-circle{display:grid;place-items:center;
+    width:min(38vw,19dvh,160px);aspect-ratio:1;margin:18px auto 2px;border-radius:50%;
+    border:2px solid color-mix(in srgb,var(--gold) 75%,transparent);
+    background:radial-gradient(circle,color-mix(in srgb,var(--accent-bright) 26%,transparent),transparent 68%);
+    color:var(--mode-on-deep);font-weight:800;letter-spacing:.35em;text-indent:.35em;
+    animation:breathcycle 10s ease-in-out infinite}
+  @keyframes breathcycle{
+    0%{transform:scale(.74);opacity:.75}
+    40%{transform:scale(1);opacity:1}
+    100%{transform:scale(.74);opacity:.75}}
+  .breath-circle .bc-out{position:absolute;opacity:0;animation:bcout 10s linear infinite}
+  .breath-circle .bc-in{animation:bcin 10s linear infinite}
+  @keyframes bcin{0%,36%{opacity:1}44%,94%{opacity:0}100%{opacity:1}}
+  @keyframes bcout{0%,40%{opacity:0}48%,92%{opacity:1}100%{opacity:0}}
+  #screen-workout.mind-guided .reps-num{font-size:clamp(46px,8dvh,72px);white-space:nowrap}
+  @media (prefers-reduced-motion:reduce){
+    #screen-workout.mind-guided .breath-circle,
+    .breath-circle .bc-in,.breath-circle .bc-out{animation:none}
+    .breath-circle .bc-out{display:none}
+  }
+
 </style>
 </head>
 <body data-mode="general">
@@ -8303,6 +8339,7 @@
         <div class="placeholder" id="stage-placeholder">
           <div>
             <div class="big" id="placeholder-title">準備中…</div>
+            <div class="breath-circle" aria-hidden="true"><span class="bc-in">吸氣</span><span class="bc-out">吐氣</span></div>
             <div id="placeholder-text">正在啟動相機與姿勢偵測</div>
           </div>
         </div>
@@ -17694,7 +17731,7 @@ function speakSlow(text){
   try{
     speechSynthesis.cancel();
     var u=new SpeechSynthesisUtterance(text);
-    u.lang="zh-TW"; u.rate=0.82; u.pitch=0.95;
+    u.lang="zh-TW"; u.rate=0.78; u.pitch=0.92;
     speechSynthesis.speak(u);
   }catch(e){}
 }
@@ -17792,7 +17829,7 @@ function applyMindVolume(){
 /* 432 底音：108／216／432 泛音列＋微 detune 拍頻，慢速呼吸起伏 */
 function startDrone(level){
   if(!ensureMindAudio()) return;
-  var now=audioCtx.currentTime, target=0.14*level;
+  var now=audioCtx.currentTime, target=0.055*level; /* 432 極輕，只當底 */
   if(!mindAudio.droneNodes){
     var parts=[[108,0.32],[216,0.30],[432,0.40],[432*1.0016,0.10],[864,0.05]];
     var nodes=parts.map(function(pt){
@@ -17802,37 +17839,37 @@ function startDrone(level){
       return o;
     });
     var lfo=audioCtx.createOscillator(), lfoGain=audioCtx.createGain();
-    lfo.type="sine"; lfo.frequency.value=0.07; lfoGain.gain.value=0.02*level;
+    lfo.type="sine"; lfo.frequency.value=0.045; lfoGain.gain.value=0.008*level;
     lfo.connect(lfoGain); lfoGain.connect(mindAudio.droneGain.gain); lfo.start();
     mindAudio.droneNodes={oscs:nodes,lfo:lfo,lfoGain:lfoGain};
   }else{
-    mindAudio.droneNodes.lfoGain.gain.setTargetAtTime(0.02*level,now,1.2);
+    mindAudio.droneNodes.lfoGain.gain.setTargetAtTime(0.008*level,now,3);
   }
   mindAudio.droneGain.gain.cancelScheduledValues(now);
-  mindAudio.droneGain.gain.setTargetAtTime(target,now,1.4); /* 緩慢淡入 */
+  mindAudio.droneGain.gain.setTargetAtTime(target,now,4.5); /* 慢起：約十幾秒才浮出來 */
 }
 function stopDrone(){
   if(!audioCtx||!mindAudio.droneNodes) return;
   var nodes=mindAudio.droneNodes; mindAudio.droneNodes=null;
   var now=audioCtx.currentTime;
   mindAudio.droneGain.gain.cancelScheduledValues(now);
-  mindAudio.droneGain.gain.setTargetAtTime(0,now,0.7);
+  mindAudio.droneGain.gain.setTargetAtTime(0,now,2.2);
   setTimeout(function(){
     nodes.oscs.forEach(function(o){ try{ o.stop(); }catch(e){} });
     try{ nodes.lfo.stop(); }catch(e){}
-  },2600);
+  },7000);
 }
 /* 頌缽一擊：非諧和泛音列，各泛音不同衰減，基音雙振盪拍頻微顫；
    加一點短促敲擊噪聲（原創合成，不取樣任何錄音） */
 function strikeBowl(at,strength,fundamental){
   if(!audioCtx||!mindAudio.bowlGain) return;
-  var partials=[[1,1,11],[2.02,0.55,8],[2.74,0.38,6.5],
-    [3.76,0.24,4.5],[5.43,0.13,3],[6.79,0.07,2]];
+  var partials=[[1,1,24],[2.02,0.5,18],[2.74,0.34,14],
+    [3.76,0.2,9.5],[5.43,0.1,6],[6.79,0.05,4]]; /* 基音尾音 20 秒以上 */
   partials.forEach(function(pt,i){
     var o=audioCtx.createOscillator(), g=audioCtx.createGain();
     o.type="sine";
     o.frequency.value=fundamental*pt[0]*(1+(Math.random()-0.5)*0.0015);
-    var peak=0.42*strength*pt[1], attack=at+0.012+i*0.004;
+    var peak=0.3*strength*pt[1], attack=at+0.035+i*0.006;
     g.gain.setValueAtTime(0.0001,at);
     g.gain.exponentialRampToValueAtTime(Math.max(peak,0.0002),attack);
     g.gain.exponentialRampToValueAtTime(0.0001,at+pt[2]);
@@ -17849,14 +17886,14 @@ function strikeBowl(at,strength,fundamental){
     }
   });
   try{
-    var len=Math.floor(audioCtx.sampleRate*0.06);
+    var len=Math.floor(audioCtx.sampleRate*0.04);
     var buf=audioCtx.createBuffer(1,len,audioCtx.sampleRate);
     var d=buf.getChannelData(0);
     for(var i2=0;i2<len;i2++) d[i2]=(Math.random()*2-1)*(1-i2/len);
     var src=audioCtx.createBufferSource(); src.buffer=buf;
     var bp=audioCtx.createBiquadFilter(); bp.type="bandpass";
-    bp.frequency.value=1800; bp.Q.value=0.8;
-    var ng=audioCtx.createGain(); ng.gain.value=0.05*strength;
+    bp.frequency.value=1200; bp.Q.value=0.8;
+    var ng=audioCtx.createGain(); ng.gain.value=0.018*strength;
     src.connect(bp); bp.connect(ng); ng.connect(mindAudio.bowlGain);
     src.start(at);
   }catch(e){}
@@ -17871,11 +17908,11 @@ function mindSoundTick(){
   }
   while(mindAudio.nextStrikeAt<=now+0.35){
     var at=Math.max(now+0.02,mindAudio.nextStrikeAt);
-    var strength=r.breath?(mindAudio.strikeIdx%2===0?1:0.55):0.9;
+    var strength=r.breath?0.65:0.85;
     strikeBowl(at,strength,r.fundamental);
-    /* 呼吸標記：吸氣敲一聲，4 秒後吐氣輕敲，6 秒後下一次吸氣 */
-    mindAudio.nextStrikeAt=at+(r.breath
-      ?(mindAudio.strikeIdx%2===0?4:6):r.strikeEvery);
+    /* 呼吸段不每口敲：兩次呼吸（吸 4 吐 6 ×2）才輕敲一聲，
+       節奏交給呼吸圓與語音，缽聲只作段落標記 */
+    mindAudio.nextStrikeAt=at+(r.breath?20:r.strikeEvery);
     mindAudio.strikeIdx++;
   }
 }
@@ -17896,27 +17933,27 @@ function mindSoundContextFor(exId,segment){
 function resolveMindSound(ctx){
   var pref=mindSoundPref();
   var breathId=BREATH_SOUND_IDS.indexOf(ctx.exId)>=0;
-  var bowl=false,drone=false,level=0.8,every=18;
+  var bowl=false,drone=false,level=0.8,every=45;
   var fundamental=ctx.subject==="yoga"?196:216;
   if(pref.mode==="bowl") bowl=true;
   else if(pref.mode==="drone") drone=true;
   else if(pref.mode==="both"){ bowl=true; drone=true; }
   else if(pref.mode==="off"){ /* 全關 */ }
   else{ /* 自動：依科目與段落 */
-    if(ctx.subject==="meditation"){ bowl=true; drone=true; level=0.8; every=24; }
+    if(ctx.subject==="meditation"){ bowl=true; drone=true; level=0.8; every=48; }
     else if(ctx.subject==="yoga"){
       if(ctx.segment==="mindopen"||ctx.segment==="mindclose") bowl=true;
       /* 瑜珈主練習不放背景音，緩和段才進頌缽 */
     }else if(ctx.subject==="pilates"){
       if(ctx.segment==="mindopen") bowl=true; /* 呼吸安頓：頌缽標記呼吸 */
-      else if(ctx.segment==="mindclose"){ bowl=true; drone=true; level=0.45; every=20; }
+      else if(ctx.segment==="mindclose"){ bowl=true; drone=true; level=0.45; every=42; }
       else{ drone=true; level=0.45; } /* 專注段：432 輕底音 */
     }
   }
   if(pref.mode!=="auto"){
     level=ctx.subject==="pilates"?0.55:0.8;
-    every=ctx.subject==="meditation"?24:
-      (ctx.subject==="yoga"&&ctx.segment==="mindclose")?18:16;
+    every=ctx.subject==="meditation"?48:
+      (ctx.subject==="yoga"&&ctx.segment==="mindclose")?42:40;
   }
   var breath=bowl&&breathId;
   var label=bowl&&drone?"頌缽＋432":
@@ -17974,9 +18011,31 @@ function pauseMindSound(on){
   mindAudio.bgGain.gain.cancelScheduledValues(now);
   mindAudio.bgGain.gain.setTargetAtTime(on?0:1,now,0.4);
   if(!on&&mindAudio.resolved&&mindAudio.resolved.bowl){
-    mindAudio.strikeIdx=0; mindAudio.nextStrikeAt=now+0.6;
+    mindAudio.strikeIdx=0; mindAudio.nextStrikeAt=now+4;
     if(!mindAudio.timer) mindAudio.timer=setInterval(mindSoundTick,250);
   }
+}
+/* 結尾三缽漸弱：間隔拉開、力道遞減，432 同時慢慢退掉 */
+function closingBells(){
+  var bowlOn=mindAudio.resolved&&mindAudio.resolved.bowl;
+  if(!ensureMindAudio()||mindSoundPref().mode==="off"||!bowlOn){
+    stopMindSound(); return; /* 選 432 或關閉：不敲缽，只讓底音淡出 */ }
+  if(mindAudio.timer){ clearInterval(mindAudio.timer); mindAudio.timer=null; }
+  mindAudio.active=false; mindAudio.paused=false;
+  var fund=(mindAudio.resolved&&mindAudio.resolved.fundamental)||216;
+  mindAudio.context=null; mindAudio.resolved=null;
+  var now=audioCtx.currentTime;
+  mindAudio.bgGain.gain.cancelScheduledValues(now);
+  mindAudio.bgGain.gain.setValueAtTime(1,now);
+  strikeBowl(now+0.2,0.8,fund);
+  strikeBowl(now+7,0.55,fund);
+  strikeBowl(now+14,0.34,fund);
+  stopDrone();
+  setTimeout(function(){
+    if(!mindAudio.active&&audioCtx&&mindAudio.bgGain)
+      mindAudio.bgGain.gain.setTargetAtTime(0,audioCtx.currentTime,2.5);
+  },20000);
+  syncMindSoundUI();
 }
 /* 準備頁／詳情頁點選時先聽一下：頌缽敲一聲、432 底音放幾秒 */
 function previewMindSound(){
@@ -17987,7 +18046,7 @@ function previewMindSound(){
   mindAudio.bgGain.gain.cancelScheduledValues(now);
   mindAudio.bgGain.gain.setTargetAtTime(
     mindSoundPref().mode==="off"?0:1,now,0.3);
-  if(resolved.bowl) strikeBowl(now+0.05,0.9,resolved.fundamental);
+  if(resolved.bowl) strikeBowl(now+0.05,0.75,resolved.fundamental);
   if(resolved.drone) startDrone(resolved.droneLevel); else stopDrone();
   if(mindAudio.previewTimer) clearTimeout(mindAudio.previewTimer);
   mindAudio.previewTimer=setTimeout(function(){
@@ -18144,14 +18203,15 @@ function newSession(manual){
   /* 特大字 HUD：短標籤保留目標；長標籤只留段落＋動作名（目標在計次區），避免裁切 */
   var hudShort=((state.planContext&&state.planContext.segment)
     ?segDisplayName(segmentDef(state.planContext.segment))+" · ":"")+ex.name;
-  var hudFull=hudShort+" · 目標 "+state.target+" "+ex.unit+
+  var hudFull=hudShort+(session.guided?" · "+fmtTime(state.target)
+    :" · 目標 "+state.target+" "+ex.unit)+
     (session.side?"（左右各 "+session.side.per[0]+"／"+session.side.per[1]+" 秒）":"");
   $("hud-exercise").textContent=(state.bigText&&hudFull.length>20)?hudShort:hudFull;
   $("hud-mode").textContent=session.guided?"語音引導":manual?"手動計次":"相機計次";
   $("quality-panel").style.display=manual||session.guided?"none":"block";
   $("btn-switch-manual").style.display=manual||session.guided?"none":"";
   syncTierButtons();
-  $("w-reps-label").textContent=session.guided?"放鬆秒數 / 目標":
+  $("w-reps-label").textContent=session.guided?"放鬆時間 / 目標":
     ex.unit==="秒"?"撐住秒數 / 目標":"次數 / 目標";
   $("btn-undo").textContent=ex.unit==="秒"?"減少 1 秒":"減一次";
   $("reps-overlay").classList.toggle("side-on",!!session.side);
@@ -18171,7 +18231,7 @@ function newSession(manual){
   syncVoiceUI();
   $("btn-pause").textContent="暫停";
   setFeedback(session.guided
-    ?"坐穩，自然呼吸；不舒服、焦慮升高或頭暈，隨時停下睜眼"
+    ?"坐穩，自然呼吸"
     :manual
     ?(session.side
       ?"先做左側，停留 "+session.side.per[0]+" 秒，時間到會提醒換邊"
@@ -18183,15 +18243,17 @@ function newSession(manual){
   session.timer=setInterval(tick,250);
   startCoach(); /* 相機與手動模式都同步示範 */
   if(session.guided){
-    var script=MIND_SCRIPTS[ex.id]||[];
-    if(script.length){ speakSlow(script[0][1]); session.scriptIdx=1; }
+    /* 開場先靜默：缽聲進來、尾音展開後，語音才輕輕進來 */
+    session.openSilence=state.target>=120?10:Math.max(4,state.target*0.08);
+    session.scriptIdx=0;
+    session.nextScriptAt=session.openSilence+4;
   }
   /* 背景音依科目／段落自動切換（手動選擇則照選的播） */
   var msCtx=mindSoundContextFor(ex.id,
     state.planContext&&state.planContext.segment);
   $("mind-sound-workout").hidden=!msCtx;
   if(msCtx){ state.mindUiContext=msCtx;
-    applyMindSound(msCtx,{delay:session.guided?1.2:0.7}); }
+    applyMindSound(msCtx,{delay:session.guided?(session.openSilence||10):6}); }
   else stopMindSound();
 }
 function elapsedSec(){
@@ -18222,10 +18284,16 @@ function tick(){
       if(session.guided){
         var script=MIND_SCRIPTS[session.ex.id]||[];
         var frac=session.target?session.holdSec/session.target:1;
-        while(session.scriptIdx<script.length&&
-              frac>=script[session.scriptIdx][0]){
+        /* 語音之間留白：上一句講完至少靜默約 20 秒才下一句
+           （收尾句不受限，確保在結束前講到） */
+        if(frac>=0.92&&session.scriptIdx<script.length-1)
+          session.scriptIdx=script.length-1; /* 收尾只留最後一句，不連珠炮 */
+        if(session.scriptIdx<script.length&&
+           frac>=script[session.scriptIdx][0]&&
+           (session.holdSec>=(session.nextScriptAt||0)||frac>=0.92)){
           speakSlow(script[session.scriptIdx][1]);
           session.scriptIdx++;
+          session.nextScriptAt=session.holdSec+26;
         }
       }
       if(s&&s.idx===0&&session.holdSec>=s.per[0]){
@@ -18286,8 +18354,10 @@ function updateWorkoutUI(sec){
     }
   }else{
     ov.classList.remove("side-on","switching");
-    $("w-reps").textContent=session.reps+" / "+session.target;
-    $("w-reps-label").textContent=session.guided?"放鬆秒數 / 目標":
+    $("w-reps").textContent=session.guided
+      ?fmtTime(session.reps)+" / "+fmtTime(session.target)
+      :session.reps+" / "+session.target;
+    $("w-reps-label").textContent=session.guided?"放鬆時間 / 目標":
       session.ex.unit==="秒"?"撐住秒數 / 目標":"次數 / 目標";
   }
   $("w-time").textContent=fmtTime(sec);
@@ -18573,8 +18643,8 @@ function finishSession(reached){
   state.resultBaseText=ex.name+" · 目標 "+session.target+" "+ex.unit+
     (session.side?"（左 "+session.side.per[0]+" 秒＋右 "+session.side.per[1]+" 秒）":"");
   $("result-exercise").textContent=state.resultBaseText;
-  $("r-reps").textContent=reps;
-  $("r-reps-label").textContent=wasGuided?"放鬆秒數":
+  $("r-reps").textContent=wasGuided?fmtTime(reps):reps;
+  $("r-reps-label").textContent=wasGuided?"放鬆時間":
     ex.unit==="秒"?"撐住秒數":"完成次數";
   $("r-time").textContent=fmtTime(sec);
   $("r-kcal").textContent=kcal.toFixed(1);
@@ -18640,7 +18710,8 @@ function finishSession(reached){
   }
   session=null;
   if(nextMsCtx){ state.mindUiContext=nextMsCtx;
-    applyMindSound(nextMsCtx,{delay:1.0}); }
+    applyMindSound(nextMsCtx,{delay:8}); /* 段落之間先靜默，再進缽聲 */ }
+  else if(wasGuided&&!record.pain) closingBells();
   else stopMindSound();
   showScreen("result");
   startRestCoach(); /* 休息呼吸＋下一動作預告 */
@@ -19596,7 +19667,7 @@ function startManualSession(){
   $("placeholder-title").textContent=isMindGuidedId(state.exercise.id)?
     "坐穩，聽語音":"跟著示範做";
   $("placeholder-text").textContent=isMindGuidedId(state.exercise.id)?
-    "不開相機。自然呼吸，不用力吸、不閉氣；不舒服、焦慮升高或頭暈，隨時停下睜眼。"
+    "自然呼吸，不用力吸、不閉氣；不舒服或頭暈，隨時停下睜眼。"
     :isSideStretchId(state.exercise.id)
     ?"左右換邊計時：先左側，時間到會提醒換邊，兩邊都完成才結束"
     :state.exercise.unit==="秒"
