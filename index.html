@@ -3687,7 +3687,7 @@
   }
 
   /* ===== 可學四項：直接開始／準備圖頁／紀錄備份／特大字體 ===== */
-  .app-top-actions{flex:none;display:flex;align-items:center;gap:8px}
+  .app-top-actions{flex:none;display:flex;align-items:center;gap:6px}
   #font-toggle{flex:none;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);
     border-radius:999px;padding:7px 13px;font-weight:900;min-height:40px;white-space:nowrap}
   #font-toggle[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
@@ -4847,7 +4847,7 @@
     body.big-text .plate-stage{
       width:min(100vw,940px,calc((100dvh - 248px)/.72));margin-top:12px}
     body.big-text .plate-dots{margin-top:12px}
-    body.big-text .app-top{gap:8px}
+    body.big-text .app-top{gap:6px}
     body.big-text .app-top-actions{gap:6px}
     body.big-text #theme-toggle{min-height:50px;min-width:50px}
     /* 內頁頂欄三顆鈕＋標題：標題可縮、按鈕不裁字 */
@@ -7211,6 +7211,134 @@
   .ex-card .meta{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .plan-note-fold.open .plan-why-more{margin:8px 14px 14px;flex:none}
 
+  /* ===== 特大字／銀髮版面防崩（2026-12-13 截圖修正）=====
+     崩壞根源：特大字把「橫向一列排不下」的列（頂欄、控制列、
+     篩選膠囊）也等比放大，於是按鈕換行變圓、標籤重疊、底部
+     按鈕被裁、警語佔半屏。原則：操作型按鈕永遠不換行；橫向
+     擁擠的列字級用 vw 上限鎖住（一列完整排完）；內文、計次
+     大字與主按鈕維持特大；警語改短句小卡（文案同步縮短）。 */
+
+  /* ---- 全域：操作型按鈕不換行、不被壓扁 ---- */
+  .btn,.back,.top-pill,.hub-nav button,.detail-tabs button,.tab-row button,
+  .consult-nav .nav-btn,.lib-chip,.guide-chip,.demo-tools button,
+  .coach-controls button,.tier-seg button,.pain-area-options button,
+  .top-action,.lib-pager button{white-space:nowrap}
+  .back{flex:none}
+
+  /* ---- 頂欄：標題完整、模式膠囊可縮、動作鈕不擠 ---- */
+  .app-top{gap:6px}
+  .app-top-brand{flex:1;min-width:0}
+  .app-top-brand>div{min-width:0}
+  .app-top .ttl,body.big-text .app-top .ttl,body.senior .app-top .ttl{
+    flex:none;font-size:.9em}
+  .app-top .kicker,body.big-text .app-top .kicker,
+  body.senior .app-top .kicker{flex:0 1 auto;min-width:0;overflow:hidden;
+    text-overflow:ellipsis;font-size:.72em;letter-spacing:0;padding:3px 7px}
+  .app-top-actions{flex:none;display:flex;align-items:center;gap:6px}
+  .top-action,body.big-text .top-action,body.senior .top-action{
+    flex:none;font-size:.84em;padding:8px 10px;min-height:42px}
+  #theme-toggle,body.big-text #theme-toggle,body.senior #theme-toggle{
+    flex:none;width:42px;height:42px;min-height:42px}
+
+  /* ---- 運動頁頂列：返回＋語音＋鏡頭＋控制一列排完 ---- */
+  .workout-top{gap:6px}
+  .workout-top .back,body.big-text #screen-workout .workout-top .back,
+  body.senior #screen-workout .workout-top .back{
+    padding:6px 13px;min-height:44px;font-size:min(1em,4.7vw)}
+  .workout-top-actions{gap:6px;min-width:0}
+  .top-pill,body.big-text #screen-workout .workout-top .top-pill,
+  body.senior #screen-workout .workout-top .top-pill{
+    padding:7px 11px;min-height:44px;gap:5px;
+    font-size:min(.95em,4.5vw)}
+  .top-pill svg{width:17px;height:17px}
+  @media(max-width:340px){.top-pill svg{display:none}}
+
+  /* ---- 運動頁舞台標籤：不重疊、不裁切 ---- */
+  .hud{gap:6px}
+  .hud .pill{min-width:0;overflow:hidden;text-overflow:ellipsis;
+    white-space:nowrap;font-size:.86em;padding:5px 12px}
+  #hud-mode{flex:none}
+  .angle-toggle{min-height:42px;padding:6px 13px;font-size:.92em}
+  #angle-wrap{max-width:calc(100% - 24px)}
+  /* 相機狀態在指標標籤上方一列，寬度避開右下教練小窗 */
+  #screen-workout .cam-status{bottom:64px;left:10px;
+    max-width:min(52%,300px);white-space:nowrap;overflow:hidden;
+    text-overflow:ellipsis;font-size:.85em;padding:5px 12px}
+
+  /* ---- 警語／提醒：短句小卡，不佔半屏（銀髮仍比一般大） ---- */
+  #screen-workout .feedback{font-size:clamp(18px,2.9dvh,24px);
+    min-height:52px;padding:10px 16px;line-height:1.35}
+  #screen-workout .feedback.bad{font-size:clamp(17px,2.6dvh,22px);
+    min-height:50px}
+  body.senior #screen-workout .feedback{
+    font-size:clamp(20px,3.2dvh,26px);min-height:58px}
+  body.senior #screen-workout .feedback.bad{
+    font-size:clamp(18px,2.9dvh,23px);min-height:54px}
+
+  /* ---- 運動頁底部控制：四鈕完整一屏 ---- */
+  #screen-workout .controls{grid-template-columns:.9fr 1fr 1fr 1.35fr;gap:7px}
+  #screen-workout .controls .btn,
+  body.big-text #screen-workout .controls .btn{
+    padding:14px 4px;letter-spacing:.02em;min-height:56px;
+    font-size:min(1.02em,4.6vw)}
+
+  /* ---- 詳情頁：示範完整可見、姿勢標籤不被卡片壓住 ---- */
+  @media(max-width:859px){
+    #screen-detail .detail-grid{min-height:0}
+    #screen-detail .detail-left{min-height:0}
+    #screen-detail .demo-box{flex:1 1 auto;min-height:176px}
+    #screen-detail #detail-guide{flex:none;position:relative;z-index:1}
+    #screen-detail .detail-right{flex:0 1 auto;min-height:0;
+      overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+    #screen-detail .demo-tools{gap:6px;max-width:46%}
+    #screen-detail .demo-tools button,
+    #screen-detail .demo-tools #demo-joints,
+    body.big-text #screen-detail .demo-tools button,
+    body.senior #screen-detail .demo-tools button,
+    body.big-text #screen-detail .demo-tools #demo-joints,
+    body.senior #screen-detail .demo-tools #demo-joints{
+      min-height:40px;padding:6px 13px;font-size:.88em}
+    #screen-detail .demo-box{container-type:size}
+    #screen-detail .demo-rhythm-pill{font-size:.8em;padding:6px 12px;
+      left:10px;right:auto;max-width:calc(100% - 20px);text-align:left}
+    @container (max-height:195px){
+      #screen-detail .demo-rhythm-pill{max-width:calc(100% - 160px)}}
+    body.big-text #screen-detail #detail-title,
+    body.senior #screen-detail #detail-title{
+      font-size:clamp(24px,4dvh,32px)}
+    body.big-text #screen-detail .stepper .val,
+    body.senior #screen-detail .stepper .val{font-size:2.15em}
+    body.big-text #screen-detail .est .stat .v,
+    body.senior #screen-detail .est .stat .v{font-size:1.12em}
+    body.big-text #screen-detail .detail-right,
+    body.senior #screen-detail .detail-right{padding:11px 15px 10px}
+    body.big-text #screen-detail .toggle-row,
+    body.senior #screen-detail .toggle-row{margin-top:8px;padding-top:8px}
+    body.big-text .guide-chip,body.senior .guide-chip{
+      font-size:.92em;padding:6px 12px}
+    body.big-text .guide-chip svg,body.senior .guide-chip svg{
+      width:19px;height:19px}
+    #screen-detail .detail-tabs button{min-height:42px;
+      padding:7px 4px;font-size:.95em}
+    #screen-detail .detail-foot .btn{min-height:54px}
+  }
+
+  /* ---- 動作庫：篩選膠囊換行排完、卡片文字不裁、翻頁不重疊 ---- */
+  body.big-text .lib-chip-row,body.senior .lib-chip-row{flex-wrap:wrap}
+  body.big-text .lib-chip-row .lib-chip,
+  body.senior .lib-chip-row .lib-chip{
+    font-size:.74em;padding:5px 6px;min-height:36px}
+  body.big-text .lib-map,body.senior .lib-map{width:30px}
+  .ex-card{min-width:0}
+  .ex-card .t{min-width:0}
+  .ex-card .meta,.ex-card .meta span{white-space:normal;
+    overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+  .lib-pager{flex-wrap:nowrap;gap:8px}
+  .lib-pager button{font-size:.82em;padding:7px 10px;min-height:40px}
+  .lib-pager .pg{font-size:.82em;white-space:nowrap}
+  .q-cell .k{font-size:.8em;white-space:nowrap}
+  .q-cell .v{font-size:.95em}
+
 </style>
 </head>
 <body data-mode="general">
@@ -7870,7 +7998,7 @@
             <button type="button" id="demo-joints" aria-pressed="true">關節點：開</button>
             <button type="button" id="demo-view" aria-pressed="false" aria-label="示範檢視，點按切換循環、慢速、起始姿勢定格、到位姿勢定格">示範：循環</button>
           </div>
-          <div class="demo-rhythm-pill"><span id="demo-avatar-name">汪教練</span>示範 · <span id="demo-rhythm"></span></div>
+          <div class="demo-rhythm-pill"><span id="demo-avatar-name">汪教練</span> · <span id="demo-rhythm"></span></div>
         </div>
         <div class="guide-row" id="detail-guide" role="note" aria-label="姿勢與器材用法"></div>
         <div class="fold txt cues-card">
@@ -8037,7 +8165,7 @@
       <button class="btn" id="btn-pause">暫停</button>
       <button class="btn" id="btn-undo">減一次</button>
       <button class="btn warn-btn" id="btn-pain">不舒服</button>
-      <button class="btn warn-btn" id="btn-finish">結束，看摘要</button>
+      <button class="btn warn-btn" id="btn-finish">結束摘要</button>
     </div>
     <div class="pain-sheet" id="pain-sheet" hidden role="dialog" aria-modal="true" aria-labelledby="pain-sheet-title">
       <div class="pain-sheet-card">
@@ -8053,7 +8181,7 @@
         <button class="btn primary" id="pain-sheet-stop">停止這一組，自動調整後面</button>
         <div class="pain-sheet-row">
           <button class="btn" id="pain-sheet-rest">先休息一下</button>
-          <button class="btn" id="pain-sheet-cancel">取消，繼續運動</button>
+          <button class="btn" id="pain-sheet-cancel">取消，繼續</button>
         </div>
       </div>
     </div>
@@ -10828,10 +10956,12 @@ function drawAvatar(ctx,w,h,id,t,opts){
   var av=state.avatar;
   ctx.clearRect(0,0,w,h);
   var p=posePoints(id,t,opts.equip||state.custom.equipment);
-  /* 大頭比例下仍留邊距，耳朵與舉高手不被裁切；zoom 供替身預覽放大教練（深蹲姿勢窄，可安全放大） */
-  var unit=opts.zoom?Math.min(w*1.08*opts.zoom,h*0.96):Math.min(w*1.08,h*0.9);
+  /* 大頭比例下仍留邊距，耳朵與舉高手不被裁切；zoom 供替身預覽放大教練（深蹲姿勢窄，可安全放大）
+     padBottom：詳情頁示範底部有節奏列，教練整體上移、腳不被蓋住 */
+  var hh=h-(opts.padBottom||0);
+  var unit=opts.zoom?Math.min(w*1.08*opts.zoom,hh*0.96):Math.min(w*1.08,hh*0.9);
   function X(pt){ return w/2+(pt[0]-0.5)*unit; }
-  function Y(pt){ return h/2+(pt[1]-0.55)*unit; }
+  function Y(pt){ return hh/2+(pt[1]-0.55)*unit; }
   function pt(k){ return [X(p[k]),Y(p[k])]; }
   var buildF=av.build==="slim"?0.78:av.build==="strong"?1.32:1;
   var limbW=Math.max(5,unit*0.047*buildF); /* 短手短腳、圓潤四肢 */
@@ -15096,7 +15226,7 @@ var EQUIP_OF={
 };
 function equipOf(id){ return EQUIP_OF[id]||["none"]; }
 var LIB_POSTURES=[{id:"all",name:"全部姿勢"},{id:"stand",name:"站姿"},
-  {id:"seat",name:"坐姿"},{id:"floor",name:"地板 · 需瑜伽墊"}];
+  {id:"seat",name:"坐姿"},{id:"floor",name:"地板・瑜伽墊"}];
 var libPart="all", libEquip="all", libPosture="all";
 function libFiltered(){
   return EXERCISES.filter(function(ex){
@@ -16922,7 +17052,7 @@ function startDemo(id){
     var cyc=now/cycle, flip=(isSideStretchId(id)||isAltSideId(id))&&Math.floor(cyc)%2===1;
     var phase=demoView==="start"?0.02:demoView==="peak"?0.5:cyc%1;
     if(demoView==="start"||demoView==="peak") flip=false;
-    drawAvatar(f.ctx,f.w,f.h,id,phase,{dark:true,detail:true,joints:true,clean:true,
+    drawAvatar(f.ctx,f.w,f.h,id,phase,{dark:true,detail:true,joints:true,clean:true,padBottom:54,
       equip:state.detailEquip||state.custom.equipment,
       mirror:flip,sideLabel:isSideStretchId(id)?(flip?"右側":"左側"):null});
   }
@@ -17412,7 +17542,7 @@ function startSideSwitch(){
   session.feedbackHoldUntil=Date.now()+SIDE_SWITCH_SEC*1000+600;
   beep(990); setTimeout(function(){ beep(990); },240);
   speak("時間到，換邊。換右側，準備好就停留",true);
-  setFeedback("左側完成，換邊！換右側，準備好自動開始計時",false);
+  setFeedback("左側完成，換右側",false);
   flashStage("switch-flash");
   updateWorkoutUI(elapsedSec());
 }
@@ -17690,14 +17820,14 @@ $("pain-sheet-stop").addEventListener("click",function(){
 $("pain-sheet-rest").addEventListener("click",function(){
   $("pain-sheet").hidden=true;
   stopWaveWatch(); /* 不舒服休息中不啟用揮手繼續，按按鈕再繼續 */
-  setFeedback("先休息、坐下緩一緩。疼痛持續或頭暈胸悶就停止訓練，並諮詢專業人員。",true);
+  setFeedback("先休息坐下。疼痛或頭暈持續，請諮詢專業人員。",true);
 });
 $("pain-sheet-cancel").addEventListener("click",function(){
   $("pain-sheet").hidden=true;
   if(session&&session.paused){
     stopWaveWatch();
     resumeSession();
-    setFeedback("繼續！不舒服就再按「不舒服」停下來。",false);
+    setFeedback("繼續！不舒服就按「不舒服」",false);
   }
 });
 $("workout-back").addEventListener("click",function(){
@@ -18273,7 +18403,7 @@ function showCamError(info,opts){
   $("flip-camera-error").style.display=opts.model?"none":"";
   $("cam-error").classList.add("show");
   refreshCamDiag();
-  setFeedback(opts.model?"相機畫面正常，動作偵測還沒準備好":"相機無法開啟，可以照下方步驟處理，或改用手動計次",true);
+  setFeedback(opts.model?"相機正常，偵測還沒準備好":"相機無法開啟，可改手動計次",true);
 }
 function hideCamError(){ $("cam-error").classList.remove("show"); }
 function createPose(){
@@ -18493,7 +18623,7 @@ function startPoseLoop(){
         poseBusy=false;
         if(session&&++session.sendErrors>3&&!camModelFailed){
           camModelFailed=true; camModelReady=false; poseRestarting=true;
-          setCamStatus("相機正常 · 動作偵測中斷",true);
+          setCamStatus("偵測中斷",true);
           showCamError({name:"ModelLoadError",title:"相機已開啟，但動作偵測中斷了。",
             text:"你的畫面在上方，動作偵測連續出錯，可能是裝置效能不足或資料沒載入完整。恢復前不會自動計次。",
             steps:["切換成「流暢」模式再試，或按「重新啟動動作偵測」。",
@@ -18506,20 +18636,20 @@ function startPoseLoop(){
 }
 /* 模型獨立載入：失敗只影響計次，不關相機、不遮預覽 */
 function ensureModel(gen){
-  setCamStatus("相機已開啟 · 動作偵測準備中…");
+  setCamStatus("偵測準備中…");
   return loadMediaPipe().then(function(){ return createPose(); }).then(function(){
     if(gen!==camGen) return;
     camModelReady=true; camModelFailed=false; poseRestarting=false;
     if(session) session.sendErrors=0;
     hideCamError();
-    setCamStatus("相機已開啟 · 動作偵測就緒");
-    setFeedback("校準：依「"+judgeOf(state.exercise).camera+"」站穩靜止一下，拍到"+judgeOf(state.exercise).need+"就可以，不用全身入鏡",false);
+    setCamStatus("相機就緒");
+    setFeedback("校準："+judgeOf(state.exercise).camera+"站穩，拍到"+judgeOf(state.exercise).need+"就好",false);
     speak(angleInfo(state.exercise).speak,true); /* 開始前語音提示站位角度 */
     startPoseLoop();
   }).catch(function(err){
     if(gen!==camGen) return;
     camModelReady=false; camModelFailed=true;
-    setCamStatus("相機已開啟 · 動作偵測啟動失敗",true);
+    setCamStatus("偵測啟動失敗",true);
     showCamError(cameraErrorInfo(
       err&&err.name==="ModelLoadError"?err:{name:"ModelLoadError",message:(err&&err.message)||""}),
       {keepPreview:true,model:true});
@@ -18571,7 +18701,7 @@ function startCameraSession(reuseStream){
       $("stage-placeholder").style.display="none";
       $("btn-flip-camera").style.display="";
       updateFlipButton();
-      setCamStatus("相機已開啟 · 動作偵測就緒");
+      setCamStatus("相機就緒");
       var ang=angleInfo(state.exercise);
       setFeedback("校準："+ang.label+"拍，拍到"+judgeOf(state.exercise).need+"、站穩靜止一下就可以",false);
       speak(ang.speak,true);
@@ -18622,7 +18752,7 @@ function resumeCamera(){
     closing.then(function(){ if(gen===camGen) ensureModel(gen); });
     return;
   }
-  if(camStream){ setCamStatus("相機已開啟 · 動作偵測就緒"); startPoseLoop(); return; }
+  if(camStream){ setCamStatus("相機就緒"); startPoseLoop(); return; }
   var camPromise=acquireCameraSafe(); /* 同步呼叫，不等畫面更新 */
   $("stage-placeholder").style.display="grid";
   $("placeholder-title").textContent="準備中…";
@@ -18725,7 +18855,7 @@ function flipCamera(){
       setFeedback("已切換到"+targetName+"鏡頭，站回畫面中繼續",false);
       speak("已切換"+targetName+"鏡頭",true);
     }else{
-      setCamStatus("這台裝置只有一個鏡頭，畫面相同 · 動作偵測"+(camModelReady?"就緒":"準備中"),true);
+      setCamStatus("只有一個鏡頭"+(camModelReady?"就緒":"準備中"),true);
       setFeedback("這台裝置只有一個鏡頭，畫面維持不變",true);
     }
     restartDetectionAfterFlip(gen);
@@ -19105,13 +19235,13 @@ function setModelTier(tier){
     resumeCamera();
   }else if(session&&!session.manual&&camStream&&window.Pose&&poseTier!==tier){
     poseRestarting=true;
-    setCamStatus("相機已開啟 · 切換偵測模式…");
+    setCamStatus("切換偵測模式…");
     setFeedback("切換偵測模式…",false);
     createPose().then(function(){
       poseRestarting=false;
       camModelReady=true; camModelFailed=false;
       hideCamError();
-      setCamStatus("相機已開啟 · 動作偵測就緒");
+      setCamStatus("相機就緒");
       startPoseLoop();
       if(session){
         session.fps=null; session.fpsSince=Date.now(); session.sendErrors=0;
@@ -19124,7 +19254,7 @@ function setModelTier(tier){
     }).catch(function(err){
       poseRestarting=false;
       camModelReady=false; camModelFailed=true;
-      setCamStatus("相機已開啟 · 動作偵測啟動失敗",true);
+      setCamStatus("偵測啟動失敗",true);
       showCamError(cameraErrorInfo(
         err&&err.name==="ModelLoadError"?err:{name:"ModelLoadError",message:(err&&err.message)||""}),
         {keepPreview:true,model:true});
@@ -19650,9 +19780,9 @@ function finishCalibration(partial,quality){
   resetSmoother(session.smoother);
   var floor=["plank","pushup","bridge","sideplank","bearhold","bridgeadv","inclinepush","pikepush","climber","superman","deadbug","birddog","catcow","russiantwist","hip9090","cooldown"].indexOf(session.ex.id)>=0;
   if(partial){
-    setFeedback("好，先這樣開始！拍到"+judgeOf(session.ex).need+"就會計次，往後一點會更準",false);
+    setFeedback("開始！拍到"+judgeOf(session.ex).need+"就會計次",false);
   }else{
-    setFeedback("校準完成！"+(floor?"請到起始姿勢，姿勢到位才開始計時／計次":"開始，依提示做動作"),false);
+    setFeedback("校準完成！"+(floor?"到起始姿勢就開始":"開始，依提示做動作"),false);
   }
   speak("校準完成，開始",true);
   session.feedbackHoldUntil=Date.now()+1600;
@@ -19666,7 +19796,7 @@ function processCalibration(lm,wlm,quality,now){
   if(Date.now()-c.startedWall>6000){ finishCalibration(true,quality); return; }
   if(!quality.gateOk){
     c.status="waiting"; c.stillSince=null; c.samples=[]; c.progress=0;
-    setFeedback("校準：現在拍到"+quality.coverage+"，再讓"+jinfo.need+"入鏡、站穩一下就好，不用全身入鏡",true);
+    setFeedback("校準：再讓"+jinfo.need+"入鏡，站穩一下",true);
     return;
   }
   /* 姿勢檢查只看拍得到的部位：上半身、下半身或單邊都可以校準；
@@ -19679,7 +19809,7 @@ function processCalibration(lm,wlm,quality,now){
      &&(!hipSeen||!ankSeen||lm[23].y<Math.max(lm[27].y,lm[28].y)-0.03);
   if(!postureOk){
     c.status="waiting"; c.stillSince=null; c.samples=[]; c.progress=0;
-    setFeedback("校準：先擺好起始姿勢（"+jinfo.camera+"），靜止一下建立你的基準",false);
+    setFeedback("校準：擺好起始姿勢，靜止一下",false);
     return;
   }
   var moved=1, moves=[];
@@ -19736,7 +19866,7 @@ function onPoseResults(results){
     session.grace=false;
     session.phase="lowconf";
     session.qualityInfo=null;
-    setFeedback("看不到你：站到畫面中間一點，拍到"+judgeOf(session.ex).need+"就可以，不用全身入鏡",true);
+    setFeedback("看不到你：站中間一點，拍到"+judgeOf(session.ex).need+"就好",true);
     updateQualityUI();
     return;
   }
