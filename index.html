@@ -3557,6 +3557,12 @@
     opacity:.42;scroll-snap-align:center;transition:opacity .15s}
   .swap-wheel .swap-opt.sel{opacity:1}
   .swap-wheel .swap-opt .so-name{font-size:1.12em}
+  /* 推薦星級：劑量下方，依星級排序，星越多越推薦 */
+  .swap-opt .so-right{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:1px}
+  .so-stars{font-size:.8em;letter-spacing:1.5px;line-height:1.15;white-space:nowrap}
+  .so-stars .on{color:var(--accent)}
+  .so-stars .off{color:var(--muted);opacity:.45}
+  .swap-wheel .swap-opt.sel .so-stars{font-size:.88em}
   .swap-band{position:absolute;left:0;right:0;top:112px;height:56px;pointer-events:none;
     border:2px solid var(--accent);border-radius:14px;
     background:color-mix(in srgb,var(--accent-soft) 42%,transparent)}
@@ -5206,6 +5212,57 @@
   /* 全收時清單不用捲，拿掉底部漸層遮罩，緩和塊完整可見 */
   .plan-list:not(:has(.macro-group.open)){padding-bottom:2px;
     -webkit-mask-image:none;mask-image:none}
+
+  /* ===== 單項動作放大：中間欄位只剩這一張卡，其他大標／小段／動作都不出現；
+     按「縮小」回到上一層（小段的動作清單） ===== */
+  .plan-list.focus{padding-bottom:2px;overflow:hidden;
+    -webkit-mask-image:none;mask-image:none}
+  .plan-list.focus .macro-group:not(.has-focus),
+  .plan-list.focus .seg-group:not(.has-focus),
+  .plan-list.focus .plan-item:not(.open),
+  .plan-list.focus .macro-head,
+  .plan-list.focus .seg-head{display:none}
+  .plan-list.focus .macro-group.has-focus,
+  .plan-list.focus .seg-group.has-focus{flex:1 1 auto;min-height:0;margin-left:0}
+  .plan-list.focus .macro-body,
+  .plan-list.focus .seg-body{flex:1 1 auto;min-height:0;margin-left:0}
+  .plan-list.focus .plan-item.open{position:relative;flex:1 1 auto;min-height:0;
+    padding:22px 20px 18px;border-radius:24px;justify-content:flex-start}
+  .plan-list.focus .plan-main{padding-right:92px;align-items:flex-start;flex-wrap:wrap}
+  .plan-list.focus .plan-item .order{width:52px;height:52px;border-radius:16px;font-size:1.25em}
+  .plan-list.focus .plan-item .t{font-size:clamp(22px,6.2vw,30px);line-height:1.18;
+    white-space:normal;overflow:visible;text-overflow:clip}
+  /* 劑量移到標題下方，長動作名不用跟劑量和縮小鈕擠同一行 */
+  .plan-list.focus .plan-dose{flex:1 0 100%;margin-left:62px;
+    font-size:1.18em;padding-top:3px}
+  .plan-list.focus .plan-chev{display:none}
+  .plan-list.focus .plan-detail{flex:1 1 auto;min-height:0;overflow-y:auto;
+    overscroll-behavior:contain;scrollbar-width:thin;margin-top:16px;padding-top:16px;
+    font-size:1.06em}
+  .plan-list.focus .plan-detail .d,
+  .plan-list.focus .plan-detail .why{line-height:1.6}
+  .plan-list.focus .plan-detail .why{display:block;-webkit-line-clamp:none;margin-top:8px}
+  .plan-list.focus .plan-tools{gap:9px;padding-top:16px}
+  .plan-list.focus .plan-tools button{min-height:46px;padding:9px 17px;font-size:.98em}
+  .plan-shrink{position:absolute;top:16px;right:16px;z-index:2;
+    display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 16px;
+    border:1.5px solid var(--line);border-radius:999px;background:var(--panel);
+    color:var(--ink);font-weight:900;font-size:.98em;cursor:pointer}
+  .plan-shrink svg{width:17px;height:17px;flex:none}
+  .plan-shrink:active{transform:scale(.97)}
+  @media (prefers-reduced-motion:reduce){.plan-shrink:active{transform:none}}
+  /* 換替代動作後自動順排的簡短原因，只出現在放大卡裡 */
+  .swap-note{margin:0 0 12px;padding:10px 13px;border-radius:14px;font-size:.95em;
+    background:var(--accent-soft);color:var(--ink);font-weight:700;line-height:1.5}
+  body.big-text .plan-list.focus .plan-item .t{font-size:clamp(24px,6.8vw,32px)}
+  body.big-text .plan-list.focus .plan-main{padding-right:98px}
+  body.big-text .plan-shrink{min-height:50px;font-size:1em}
+  @media(max-height:720px){
+    .plan-list.focus .plan-item.open{padding:16px 16px 14px}
+    .plan-list.focus .plan-item .t{font-size:clamp(21px,5.8vw,27px)}
+    .plan-list.focus .plan-item .order{width:44px;height:44px}
+    .plan-list.focus .plan-detail{margin-top:11px;padding-top:11px}
+  }
 
   /* ===== 課表頭部放大：標題、訓練目標膠囊、數字都大一級 =====
      三大塊折收後上方有版面，頭部用大字；中段清單自己滑動，
@@ -10387,7 +10444,9 @@ function selectSwapWheel(idx,scroll){
   });
   if(scroll) list.scrollTo({top:swapWheelIdx*swapItemH(),behavior:"smooth"});
   var opt=swapWheelOpts[swapWheelIdx];
-  $("swap-confirm").textContent=opt.id?"換成「"+opt.name+"」":"還原原本動作";
+  $("swap-confirm").textContent=opt.id?
+    "換成「"+opt.name+"」"+(opt.stars?" "+opt.stars+"★":""):
+    "還原原本動作";
 }
 function renderSwapList(){
   var slot=swapSlot, items=buildCustomPlan(), item=items[slot];
@@ -10397,47 +10456,70 @@ function renderSwapList(){
   swapWheelOpts=[];
   if(state.custom.overrides[slot])
     swapWheelOpts.push({id:"",name:"還原原本動作",badge:"還原",dose:"",sub:""});
-  /* 推薦替代：不適替代優先 → 同段落 → 同動作模式；排除已在課表／刺激不適部位者 */
-  var rec=[], seen={};
-  var pushRec=function(id,badge){
-    if(seen[id]||id===item.id||inPlan[id]) return;
-    var ex=exById(id); if(!ex||sc.excluded[id]) return;
-    seen[id]=true; rec.push({ex:ex,badge:badge});
-  };
+  /* 替代選項依邏輯排序：不適替代、同模式／同肌群、同段落、推拉不失衡、
+     器材合適優先；和後面兩項同肌群連續疲勞、單腳連續負荷的往後排。
+     已在課表／刺激不適部位者不進轉盤。 */
+  var limitBadge={};
   state.custom.limits.forEach(function(id){
     var r=limitRule(id); if(!r) return;
-    r.replace.forEach(function(exId){ pushRec(exId,r.label+"替代"); });
+    r.replace.forEach(function(exId){
+      if(!limitBadge[exId]) limitBadge[exId]=r.label+"替代";
+    });
   });
-  segmentPool(item.segment||segmentOfItem(item))
-    .slice().sort(function(a,b){
-      return ((sc.scores[b]||0)+phaseBonus(item.phase,b))-((sc.scores[a]||0)+phaseBonus(item.phase,a));
-    })
-    .forEach(function(id){ pushRec(id,"同段落"); });
+  var pool=segmentPool(item.segment||segmentOfItem(item));
+  var mainAfter=items.filter(function(it,i){
+    return i>slot&&MAIN_SEGS[it.segment];
+  }).slice(0,2);
+  var candScore=function(id){
+    var s=(sc.scores[id]||0)+phaseBonus(item.phase,id);
+    var pi=pool.indexOf(id); if(pi>=0) s+=12-pi;
+    if(limitBadge[id]) s+=10;
+    if(familyOfEx(id)===familyOfEx(item.id)) s+=7;
+    if(partOfEx(id)===partOfEx(item.id)) s+=3;
+    if(ppOfEx(id)&&ppOfEx(id)===ppOfEx(item.id)) s+=4; /* 推換推、拉換拉，平衡不變 */
+    if(equipFitEx(id)) s+=3; else s-=7;
+    mainAfter.forEach(function(it){
+      if(familyOfEx(id)===familyOfEx(it.id)&&intensityRank(id)>=2) s-=6;
+      if(uniLegEx(id)&&uniLegEx(it.id)) s-=3;
+    });
+    if(intensityRank(id)>=3&&mainAfter.length&&
+        intensityRank(mainAfter[0].id)>=3) s-=4;
+    return s;
+  };
+  var skipped=0, cands=[];
   EXERCISES.forEach(function(ex){
-    if(patternOf(ex.id)===patternOf(item.id)) pushRec(ex.id,"同模式");
-  });
-  rec.slice(0,8).forEach(function(r){
-    swapWheelOpts.push({id:r.ex.id,name:r.ex.name,badge:r.badge,
-      dose:swapDosePreview(item,slot,r.ex),
-      sub:plainText(r.ex.muscle)+" · "+r.ex.level});
-  });
-  /* 動作庫其餘可換動作接在推薦後面；已在課表／已避開者不進轉盤 */
-  var skipped=0;
-  EXERCISES.forEach(function(ex){
-    if(seen[ex.id]) return;
-    var reason=ex.id===item.id?"目前動作":inPlan[ex.id]?"已在課表中":excludedReasonFor(ex.id,sc);
+    var reason=ex.id===item.id?"目前動作":inPlan[ex.id]?"已在課表中":
+      excludedReasonFor(ex.id,sc);
     if(reason){ skipped++; return; }
-    swapWheelOpts.push({id:ex.id,name:ex.name,badge:plainText(patternOf(ex.id)),
-      dose:swapDosePreview(item,slot,ex),
-      sub:plainText(ex.muscle)+" · "+ex.level});
+    cands.push({ex:ex,score:candScore(ex.id),
+      stars:swapStars(item,ex.id,pool,mainAfter,!!limitBadge[ex.id])});
+  });
+  /* 依推薦星級排序，同星再依邏輯總分 */
+  cands.sort(function(a,b){
+    return (b.stars-a.stars)||(b.score-a.score);
+  });
+  cands.forEach(function(c,idx){
+    var id=c.ex.id;
+    var badge=idx<8?(limitBadge[id]||
+      (familyOfEx(id)===familyOfEx(item.id)?"同模式":
+       partOfEx(id)===partOfEx(item.id)?"同肌群":
+       pool.indexOf(id)>=0?"同段落":plainText(patternOf(id))))
+      :plainText(patternOf(id));
+    swapWheelOpts.push({id:id,name:c.ex.name,badge:badge,stars:c.stars,
+      dose:swapDosePreview(item,slot,c.ex),
+      sub:plainText(c.ex.muscle)+" · "+c.ex.level});
   });
   var list=$("swap-list");
   list.innerHTML=swapWheelOpts.length?swapWheelOpts.map(function(o,i){
-    return '<button class="swap-opt" data-swap-idx="'+i+'" role="option" aria-selected="false">'+
+    return '<button class="swap-opt" data-swap-idx="'+i+'" role="option" aria-selected="false"'+
+      (o.stars?' aria-label="'+escHtml(o.name)+'，推薦 '+o.stars+' 星，'+
+        escHtml(o.badge)+(o.dose?'，'+escHtml(o.dose):"")+'"':"")+'>'+
       '<span class="so-main"><span class="so-name">'+escHtml(o.name)+'</span>'+
       (o.sub?'<span class="so-sub">'+escHtml(o.sub)+'</span>':"")+'</span>'+
       '<span class="so-badge">'+escHtml(o.badge)+'</span>'+
-      (o.dose?'<span class="so-dose num">'+escHtml(o.dose)+'</span>':"")+'</button>';
+      '<span class="so-right">'+
+      (o.dose?'<span class="so-dose num">'+escHtml(o.dose)+'</span>':"")+
+      (o.stars?starsHtml(o.stars):"")+'</span></button>';
   }).join(""):'<p class="swap-empty">目前沒有可換的替代動作。</p>';
   $("swap-wheel-hint").textContent=skipped?"已避開 "+skipped+" 個":"";
   Array.prototype.forEach.call(list.querySelectorAll("[data-swap-idx]"),function(btn){
@@ -10476,6 +10558,249 @@ function openSwapPicker(slot){
   renderSwapList();
 }
 function closeSwapPicker(){ $("swap-sheet").hidden=true; swapSlot=-1; }
+
+/* ===== 換替代動作的順排邏輯 =====
+   換掉一個動作後，後面排列要配合新動作重新檢查：肌群重複、推拉平衡、
+   疲勞順序（同肌群／高強度連續）、左右邊（單腳連續負荷）、器材、不適部位。
+   有衝突就自動調整後面的動作（最多 3 項，不整份課表亂改），原因簡短顯示在放大卡。
+   動作預演與緩和伸展也一起配合新動作。 */
+var MAIN_SEGS={power:1,lower:1,push:1,pull:1,single:1,core:1,conditioning:1};
+function partOfEx(id){ return (typeof PART_OF!=="undefined"&&PART_OF[id])||"core"; }
+/* 動作家族：同家族＝同肌群主要負荷，連續排容易先疲勞 */
+function familyOfEx(id){
+  var p=patternOf(id);
+  if(p.indexOf("單腳蹲")>=0||p==="蹲") return "squat";
+  if(p.indexOf("髖鉸鏈")>=0) return "hinge";
+  if(p==="推") return "push";
+  if(p==="拉") return "pull";
+  if(p.indexOf("抗")===0) return "core";
+  if(p.indexOf("爆發")>=0||p.indexOf("體能")>=0) return "power";
+  if(p.indexOf("單腳")>=0) return "single";
+  if(p.indexOf("側向")>=0) return "lateral";
+  if(p==="攜帶") return "carry";
+  if(p.indexOf("旋轉")>=0) return "rotate";
+  return p;
+}
+function ppOfEx(id){
+  var f=familyOfEx(id);
+  return f==="push"?"push":f==="pull"?"pull":null;
+}
+var UNI_LEG={lunge:1,splitsquat:1,bulgarian:1,reverselunge:1,laterallunge:1,
+  stepup:1,slrdl:1,bridgeadv:1,balance:1,heeltotoe:1,chairlegraise:1,skater:1};
+function uniLegEx(id){ return !!UNI_LEG[id]; }
+function intensityRank(id){
+  var ex=exById(id);
+  return !ex?1:ex.level==="高強度"?3:ex.level==="中強度"?2:1;
+}
+/* 器材合不合目前選擇：徒手可做、或需要的那樣正是選的器材，才算合 */
+function equipFitEx(id){
+  var eq=(typeof equipOf==="function")?equipOf(id):["none"];
+  if(!eq.length) return true; /* 毛巾等家用品不算器材限制 */
+  return eq.indexOf("none")>=0||eq.indexOf(state.custom.equipment)>=0;
+}
+function equipNeedName(id){
+  var eq=(typeof equipOf==="function")?equipOf(id):["none"];
+  if(!eq.length||eq.indexOf("none")>=0) return "";
+  var names={chair:"椅子",band:"彈力帶",dumbbell:"水瓶／啞鈴"};
+  return eq.map(function(e){ return names[e]||e; }).join("或");
+}
+/* 推薦星級（1–5 星）：肌群契合（同家族／同部位）、段落角色、推拉平衡、
+   器材合不合、不適替代、難度接近程度、對後面排列的影響（同肌群連續疲勞、
+   單腳連續負荷、高強度接高強度扣分）。清單依星級排序，同星再依總分。 */
+function swapStars(item,id,pool,mainAfter,isLimitReplace){
+  var p=30;
+  if(familyOfEx(id)===familyOfEx(item.id)) p+=25;
+  else if(partOfEx(id)===partOfEx(item.id)) p+=15;
+  var pi=pool.indexOf(id);
+  if(pi>=0) p+=Math.max(0,15-pi);
+  if(ppOfEx(item.id)&&ppOfEx(id)===ppOfEx(item.id)) p+=8;
+  else if(ppOfEx(item.id)&&ppOfEx(id)) p-=8; /* 推換拉／拉換推，平衡被打亂 */
+  if(equipFitEx(id)) p+=10;
+  else if(equipNeedName(id)==="椅子") p+=2; /* 椅子是家用品，扣分輕一點 */
+  else p-=12;
+  if(isLimitReplace) p+=10; /* 不適部位的建議替代 */
+  var dd=Math.abs(intensityRank(id)-intensityRank(item.id));
+  p+=dd===0?12:dd===1?6:0; /* 難度越接近原動作分越高 */
+  (mainAfter||[]).forEach(function(it){
+    if(familyOfEx(id)===familyOfEx(it.id)&&intensityRank(id)>=2) p-=12;
+    if(uniLegEx(id)&&uniLegEx(it.id)) p-=6;
+  });
+  if(intensityRank(id)>=3&&mainAfter&&mainAfter.length&&
+      intensityRank(mainAfter[0].id)>=3) p-=6;
+  return p>=82?5:p>=66?4:p>=50?3:p>=36?2:1;
+}
+function starsHtml(stars){
+  var on="",off="",i;
+  for(i=0;i<stars;i++) on+="★";
+  for(i=stars;i<5;i++) off+="☆";
+  return '<span class="so-stars" aria-hidden="true"><span class="on">'+on+
+    '</span><span class="off">'+off+"</span></span>";
+}
+/* 沒套用任何換動作時的原始課表 id（位置對齊），自動調整回到原始動作時不留微調標記 */
+function basePlanIds(){
+  var saved=state.custom.overrides;
+  state.custom.overrides={};
+  var ids=buildCustomPlan().map(function(it){ return it.id; });
+  state.custom.overrides=saved;
+  return ids;
+}
+function applyAutoOverride(j,id,baseIds){
+  if(baseIds&&baseIds[j]===id) delete state.custom.overrides[j];
+  else state.custom.overrides[j]=id;
+  planAutoAdj[j]=true;
+}
+/* 幫後面某一項挑替代：同段落優先，避開不適／已在課表／器材不合，
+   再依前後項的肌群、左右邊、強度扣分，避免換完又跟鄰居衝突 */
+function pickRebalanceCandidate(items,j,opts){
+  opts=opts||{};
+  var sc=customScores(), used={};
+  items.forEach(function(it,k){ if(k!==j) used[it.id]=true; });
+  var pool=segmentPool(items[j].segment||segmentOfItem(items[j]));
+  var prevMain=null,nextMain=null,k;
+  for(k=j-1;k>=0;k--) if(MAIN_SEGS[items[k].segment]){ prevMain=items[k]; break; }
+  for(k=j+1;k<items.length;k++) if(MAIN_SEGS[items[k].segment]){ nextMain=items[k]; break; }
+  var best=null,bestScore=-1e9;
+  EXERCISES.forEach(function(ex){
+    var id=ex.id;
+    if(used[id]||sc.excluded[id]) return;
+    if(partOfEx(id)==="mobility") return; /* 主訓練不換成伸展／活動度 */
+    if(!equipFitEx(id)) return;
+    if(opts.needPP&&ppOfEx(id)!==opts.needPP) return;
+    if(opts.avoidFamily&&familyOfEx(id)===opts.avoidFamily) return;
+    if(opts.avoidUniLeg&&uniLegEx(id)) return;
+    if(opts.maxIntensity&&intensityRank(id)>opts.maxIntensity) return;
+    var s=(sc.scores[id]||0), pi=pool.indexOf(id);
+    if(pi>=0) s+=14-pi; /* 同段落角色優先，段落標題才對得上 */
+    if(partOfEx(id)===partOfEx(items[j].id)) s+=3;
+    if(prevMain){
+      if(familyOfEx(id)===familyOfEx(prevMain.id)) s-=9;
+      if(partOfEx(id)===partOfEx(prevMain.id)) s-=3;
+      if(uniLegEx(id)&&uniLegEx(prevMain.id)) s-=5;
+      if(intensityRank(id)>=3&&intensityRank(prevMain.id)>=3) s-=6;
+    }
+    if(nextMain&&familyOfEx(id)===familyOfEx(nextMain.id)) s-=6;
+    if(s>bestScore){ bestScore=s; best=id; }
+  });
+  return best;
+}
+function rebalanceAfterSwap(slot,oldId){
+  var notes=[]; planAutoAdj={};
+  var baseIds=basePlanIds();
+  var items=buildCustomPlan(), cur=items[slot];
+  if(!cur) return notes;
+  var newId=cur.id;
+  /* 1) 動作預演配合新動作：預演的是新動作的輕量版，不是舊動作 */
+  items.forEach(function(it,i){
+    if(it.segment!=="rehearsal"||i===slot) return;
+    if(it.rehearsalOf!==oldId&&it.rehearsalOf!==newId) return;
+    var want=REHEARSAL_OF[newId]||newId;
+    if(it.id===want) return;
+    var usedElse=function(id){
+      return items.some(function(o,k){ return k!==i&&o.id===id; });
+    };
+    if(usedElse(want)&&want!==newId) want=newId;
+    if(usedElse(want)) return;
+    applyAutoOverride(i,want,baseIds);
+    notes.push("預演改成「"+exById(want).name+"」輕量版，先熟悉新動作");
+  });
+  items=buildCustomPlan(); cur=items[slot]; newId=cur.id;
+  var changedFamily=familyOfEx(newId)!==familyOfEx(oldId);
+  var becameUni=uniLegEx(newId)&&!uniLegEx(oldId);
+  var becameHigh=intensityRank(newId)>=3&&intensityRank(oldId)<3;
+  /* 器材：新動作需要沒選的器材就明說，後面自動調整只挑器材合適的 */
+  var need=equipNeedName(newId);
+  if(need&&!equipFitEx(newId))
+    notes.push("「"+exById(newId).name+"」需要"+need+"，後面不再加需要器材的動作");
+  /* 2) 後面主訓練逐項檢查：重複、不適、同肌群連續疲勞、單腳連續、高強度連續 */
+  for(var round=0;round<3;round++){
+    items=buildCustomPlan(); cur=items[slot];
+    var mainIdx=[];
+    items.forEach(function(it,i){ if(MAIN_SEGS[it.segment]) mainIdx.push(i); });
+    var slotMainPos=mainIdx.indexOf(slot), sc=customScores(), acted=false;
+    for(var m=0;m<mainIdx.length&&!acted;m++){
+      var j=mainIdx[m];
+      if(j<=slot) continue;
+      var it=items[j], dist=slotMainPos>=0?m-slotMainPos:99;
+      var reason="",opts=null;
+      if(sc.excluded[it.id]){ reason="刺激不適部位"; opts={}; }
+      else if(mainIdx.some(function(k){ return k<j&&items[k].id===it.id; })){
+        reason="和前面動作重複"; opts={};
+      }
+      else if(changedFamily&&dist<=2&&familyOfEx(it.id)===familyOfEx(newId)&&
+          intensityRank(it.id)>=2&&intensityRank(newId)>=2){
+        reason="同肌群連續疲勞"; opts={avoidFamily:familyOfEx(newId)};
+      }
+      else if(becameUni&&dist<=2&&uniLegEx(it.id)&&intensityRank(it.id)>=2){
+        reason="單腳連續負荷，左右邊容易先累";
+        opts={avoidUniLeg:true,avoidFamily:familyOfEx(newId)};
+      }
+      else if(becameHigh&&dist===1&&intensityRank(it.id)>=3){
+        reason="高強度接高強度，疲勞順序太擠"; opts={maxIntensity:2};
+      }
+      if(!reason) continue;
+      var cand=pickRebalanceCandidate(items,j,opts);
+      if(!cand||cand===it.id) continue;
+      applyAutoOverride(j,cand,baseIds);
+      notes.push("後面的「"+exById(it.id).name+"」換成「"+exById(cand).name+
+        "」（"+reason+"）");
+      acted=true;
+    }
+    if(acted) continue;
+    /* 3) 推拉平衡：換完推拉差到 2 以上、且是這次換動作造成的，才調整後面一項 */
+    var push=0,pull=0;
+    mainIdx.forEach(function(k){
+      var pp=ppOfEx(items[k].id);
+      if(pp==="push") push++; else if(pp==="pull") pull++;
+    });
+    var majority=push-pull>=2?"push":pull-push>=2?"pull":null;
+    if(majority&&ppOfEx(newId)===majority&&ppOfEx(oldId)!==majority){
+      var needPP=majority==="push"?"pull":"push", target=-1, m2, j2;
+      /* 先找後面角色較彈性的段落（核心／體能／單腳），沒有再找多數邊的段落 */
+      for(m2=0;m2<mainIdx.length;m2++){
+        j2=mainIdx[m2];
+        if(j2>slot&&["core","conditioning","single"].indexOf(items[j2].segment)>=0){
+          target=j2; break;
+        }
+      }
+      if(target<0) for(m2=0;m2<mainIdx.length;m2++){
+        j2=mainIdx[m2];
+        if(j2>slot&&ppOfEx(items[j2].id)===majority){ target=j2; break; }
+      }
+      if(target>=0){
+        var cand2=pickRebalanceCandidate(items,target,{needPP:needPP});
+        if(cand2&&cand2!==items[target].id){
+          notes.push("推拉平衡：後面的「"+exById(items[target].id).name+"」換成「"+
+            exById(cand2).name+"」，"+(needPP==="pull"?"補背部拉力":"補推力"));
+          applyAutoOverride(target,cand2,baseIds);
+          acted=true;
+        }
+      }
+      if(!acted)
+        notes.push((majority==="push"?"推比拉多":"拉比推多")+
+          "，後面沒有可調整的一項，先照這樣排");
+    }
+    if(!acted) break;
+  }
+  /* 4) 緩和伸展配合新動作練到的部位 */
+  items=buildCustomPlan();
+  var wantStretch={push:"cheststretch",pull:"latstretch",squat:"quadstretch",
+    hinge:"hamstretch",lateral:"calfstretch",single:"hipflexorstretch",
+    core:"hipflexorstretch",power:"quadstretch",
+    carry:"hipflexorstretch"}[familyOfEx(newId)];
+  if(wantStretch&&changedFamily){
+    var stretchIdx=[];
+    items.forEach(function(it,i){
+      if(i>slot&&it.segment==="cooldown"&&it.id!=="cooldown") stretchIdx.push(i);
+    });
+    var hasWant=items.some(function(it){ return it.id===wantStretch; });
+    if(stretchIdx.length&&!hasWant&&!customScores().excluded[wantStretch]){
+      var sj=stretchIdx[stretchIdx.length-1];
+      applyAutoOverride(sj,wantStretch,baseIds);
+      notes.push("緩和伸展改成「"+exById(wantStretch).name+"」，配合新動作練到的部位");
+    }
+  }
+  return notes;
+}
 
 /* ================= 首頁渲染 ================= */
 function fittSummary(items,totals){
@@ -10615,9 +10940,12 @@ function renderAvoidedFold(items){
   $("avoided-body").innerHTML=html;
   wrap.style.display="";
 }
-var planOpen=-1; /* 課表折收：一次只展開一個動作的細節，預設全收 */
-var planSegOpen={}; /* 小段折疊：預設全收，點小段標題才展開單項動作，之後記住使用者開關 */
-var planMacroOpen={}; /* 大標折疊：熱身／主運動／緩和，預設全收，點大標才展開小段 */
+var planOpen=-1; /* 單項放大：點動作後中間欄位只剩這一張卡，按縮小回到上一層；-1＝沒放大 */
+var planSegOpen={}; /* 小段折疊：一次只開一個小段，點別的小段前一個自動收折 */
+var planMacroOpen={}; /* 大標折疊：熱身／主運動／緩和一次只開一個，點別的大標前一個自動收折 */
+var planSwapNote=""; /* 換替代動作後順排檢查的簡短原因，顯示在放大卡裡 */
+var planAutoAdj={}; /* 換動作後被自動順排調整的後面位置，標「已順排」讓使用者看得出來 */
+function resetPlanFocus(){ planOpen=-1; planSwapNote=""; planAutoAdj={}; }
 /* 小段歸到哪個大標：暖身＋活動度＋動作預演＝熱身，緩和收操＝緩和，其餘＝主運動 */
 function macroOfSeg(seg){
   if(seg==="warmup"||seg==="mobility"||seg==="rehearsal") return "warm";
@@ -10678,6 +11006,15 @@ function renderPlan(flash){
   var clockSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" '+
     'stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/>'+
     '<path d="M12 7.5V12l3.2 2"/></svg>';
+  /* 放大狀態只在所屬大標與小段都開著時成立；課表重組後對不上就回到清單 */
+  if(planOpen>=items.length) planOpen=-1;
+  var focusSeg=planOpen>=0?segOfIndex[planOpen]:null;
+  if(focusSeg&&(!planSegOpen[focusSeg.id]||!planMacroOpen[focusSeg.macro])){
+    planOpen=-1; focusSeg=null;
+  }
+  var shrinkSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" '+
+    'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+
+    '<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>';
   items.forEach(function(it,i){
     var grp=segOfIndex[i];
     if(grp.items[0]===i){
@@ -10685,7 +11022,8 @@ function renderPlan(flash){
       if(mg.segs[0]===grp){
         var macroOpen=!!planMacroOpen[mg.id];
         var macroMin=mg.min;
-        html+='<div class="macro-group'+(macroOpen?" open":"")+'">'+
+        html+='<div class="macro-group'+(macroOpen?" open":"")+
+          (focusSeg&&focusSeg.macro===mg.id?" has-focus":"")+'">'+
           '<button class="macro-head" data-macro-toggle="'+mg.id+'" aria-expanded="'+macroOpen+'">'+
           '<span class="macro-ic" aria-hidden="true">'+chipSvg(MACRO_ICONS[mg.id])+'</span>'+
           '<b>'+escHtml(MACRO_LABELS[mg.id])+'</b>'+
@@ -10695,7 +11033,8 @@ function renderPlan(flash){
       }
       var def=segmentDef(grp.id), segOpen=!!planSegOpen[grp.id];
       var segMin=grp.min;
-      html+='<div class="seg-group'+(segOpen?" open":"")+'">'+
+      html+='<div class="seg-group'+(segOpen?" open":"")+
+        (focusSeg&&focusSeg===grp?" has-focus":"")+'">'+
         '<button class="seg-head" data-seg-toggle="'+grp.id+'" aria-expanded="'+segOpen+'">'+
         '<b>'+escHtml(segDisplayName(def))+'</b>'+
         '<span class="seg-time num" aria-label="約 '+segMin+' 分鐘">'+clockSvg+segMin+' 分</span>'+
@@ -10712,15 +11051,20 @@ function renderPlan(flash){
     var setsCap=Math.min(state.mode==="senior"?3:5,
       analysis.level>0?analysis.caps.maxSets:99);
     html+='<div class="plan-item'+(open?" open":"")+'">'+
+      (open?'<button type="button" class="plan-shrink" data-plan-shrink '+
+        'aria-label="縮小，回到上一層">'+shrinkSvg+'縮小</button>':"")+
       '<button class="plan-main" data-plan-toggle="'+i+'" aria-expanded="'+open+'" '+
-        'aria-label="'+escHtml(ex.name)+'，'+it.sets+" 組 × "+it.target+" "+ex.unit+'，點開看細節">'+
+        'aria-label="'+escHtml(ex.name)+'，'+it.sets+" 組 × "+it.target+" "+ex.unit+
+        (open?'，點一下縮小回上一層':'，點開放大看細節')+'">'+
       '<span class="order num '+intensityClass(ex.level)+'" title="'+ex.level+'">'+(i+1)+'</span>'+
       '<span class="grow"><span class="t">'+escHtml(plainText(ex.name))+'</span></span>'+
       '<span class="plan-dose num">'+it.sets+" 組 × "+it.target+" "+ex.unit+'</span>'+
       '<span class="plan-chev" aria-hidden="true">▾</span></button>'+
       '<div class="plan-detail">'+
+      (open&&planSwapNote?'<p class="swap-note" role="status">'+escHtml(planSwapNote)+'</p>':"")+
       '<div class="meta-tags"><span class="phase-tag">'+escHtml(plainText(it.phaseLabel))+'</span>'+
-      (edited?'<span class="edited-tag">已微調</span>':"")+
+      (planAutoAdj[i]?'<span class="edited-tag">已順排</span>':
+        edited?'<span class="edited-tag">已微調</span>':"")+
       '<span class="pattern-tag">'+escHtml(plainText(it.scRole||""))+' · '+escHtml(plainText(it.pattern||patternOf(it.id)))+'</span>'+
       intensityTag(ex)+'<span class="domain-tag">'+escHtml(plainText(it.domain))+'</span></div>'+
       '<span class="d">'+escHtml(plainText(d))+'</span>'+
@@ -10740,17 +11084,32 @@ function renderPlan(flash){
     }
   });
   $("plan-list").innerHTML=html;
+  $("plan-list").classList.toggle("focus",planOpen>=0);
+  if(planOpen>=0) $("plan-list").scrollTop=0;
   Array.prototype.forEach.call($("plan-list").querySelectorAll("[data-macro-toggle]"),function(btn){
     btn.addEventListener("click",function(){
-      var id=btn.getAttribute("data-macro-toggle");
-      planMacroOpen[id]=!planMacroOpen[id];
+      var id=btn.getAttribute("data-macro-toggle"), wasOpen=!!planMacroOpen[id];
+      /* 一次只開一個大標：點另一個，前一個自動收折；點已開的就收起來 */
+      planMacroOpen={};
+      if(!wasOpen) planMacroOpen[id]=true;
+      planOpen=-1; planSwapNote="";
       renderPlan();
     });
   });
   Array.prototype.forEach.call($("plan-list").querySelectorAll("[data-seg-toggle]"),function(btn){
     btn.addEventListener("click",function(){
-      var id=btn.getAttribute("data-seg-toggle");
-      planSegOpen[id]=!planSegOpen[id];
+      var id=btn.getAttribute("data-seg-toggle"), wasOpen=!!planSegOpen[id];
+      /* 小段同理：一次只開一個，點別的小段前一個自動收折 */
+      planSegOpen={};
+      if(!wasOpen) planSegOpen[id]=true;
+      planOpen=-1; planSwapNote="";
+      renderPlan();
+    });
+  });
+  Array.prototype.forEach.call($("plan-list").querySelectorAll("[data-plan-shrink]"),function(btn){
+    btn.addEventListener("click",function(){
+      /* 縮小回到上一層：大標與小段維持開著，只收起放大卡 */
+      planOpen=-1; planSwapNote="";
       renderPlan();
     });
   });
@@ -10772,7 +11131,9 @@ function renderPlan(flash){
   Array.prototype.forEach.call($("plan-list").querySelectorAll("[data-plan-toggle]"),function(btn){
     btn.addEventListener("click",function(){
       var i=parseInt(btn.getAttribute("data-plan-toggle"),10);
+      /* 點單項動作放大成整張卡；再點標題＝縮小回上一層 */
       planOpen=(planOpen===i)?-1:i;
+      if(planOpen<0) planSwapNote="";
       renderPlan();
     });
   });
@@ -10819,6 +11180,7 @@ function renderPlan(flash){
       var slot=parseInt(btn.getAttribute("data-plan-reset"),10);
       delete state.custom.overrides[slot]; delete state.custom.targetAdj[slot];
       delete state.custom.setsAdj[slot]; delete state.custom.restAdj[slot];
+      delete planAutoAdj[slot];
       renderPlan(true); renderSummaryText();
     });
   });
@@ -11772,6 +12134,7 @@ function onCustomChange(){
   state.settingsTouched=true;
   /* 設定一改就完全重新組課表：清掉手動換動作／微調，避免舊選擇蓋住新設定 */
   state.custom.overrides={}; state.custom.targetAdj={}; state.custom.setsAdj={}; state.custom.restAdj={};
+  resetPlanFocus();
   clampSetsToTime(); /* 分鐘／目標／程度改變後，組數夾回估時合理區間 */
   refreshChips(); renderPlan(true); renderLibrary(); renderSummaryText(true); renderWeekly();
 }
@@ -12130,6 +12493,7 @@ function setMode(mode,opts){
   if(typeof stopAssessCamera==="function") stopAssessCamera();
   state.mode=mode;
   state.custom=state.profiles[mode];
+  resetPlanFocus(); /* 換模式課表重組，放大卡位置對不上就回清單 */
   document.body.setAttribute("data-mode",mode);
   document.body.classList.toggle("senior",mode==="senior");
   document.body.classList.toggle("custom",mode==="custom");
@@ -16661,6 +17025,7 @@ function setSafetyAnswer(field,value){
   }
   syncSafetyToLimits();
   c.overrides={}; c.targetAdj={}; c.setsAdj={}; c.restAdj={};
+  resetPlanFocus();
   refreshChips(); renderPlan(); renderSummaryText(); renderWeekly();
   renderSafetyPage();
 }
@@ -17124,14 +17489,24 @@ $("swap-confirm").addEventListener("click",function(){
   var opt=swapWheelOpts[swapWheelIdx];
   if(!opt||swapSlot<0) return;
   var slot=swapSlot;
+  var before=buildCustomPlan()[slot], oldId=before?before.id:"";
   if(opt.id) state.custom.overrides[slot]=opt.id;
   else delete state.custom.overrides[slot];
   delete state.custom.targetAdj[slot];
   closeSwapPicker();
+  /* 換完重新檢查後面排列（肌群／推拉／疲勞／左右邊／器材／不適），
+     有衝突自動調整後面動作，原因簡短顯示在放大卡 */
+  var notes=rebalanceAfterSwap(slot,oldId);
+  planSwapNote=notes.length?
+    "已檢查後面排列："+notes.join("；")+"。":
+    "後面排列已檢查，不用再調整。";
   planOpen=slot;
-  /* 換完直接展開該動作：所屬大標與小段一併打開，不然細節藏在折疊裡看不到 */
+  /* 換完回到該動作的放大卡：所屬大標與小段一併打開（互斥，只開這一組） */
   var swapSeg=(buildPlan()[slot]||{}).segment;
-  if(swapSeg){ planSegOpen[swapSeg]=true; planMacroOpen[macroOfSeg(swapSeg)]=true; }
+  if(swapSeg){
+    planSegOpen={}; planSegOpen[swapSeg]=true;
+    planMacroOpen={}; planMacroOpen[macroOfSeg(swapSeg)]=true;
+  }
   renderPlan(true); renderSummaryText(true);
 });
 renderPlan();
