@@ -4617,9 +4617,11 @@
       width:min(100vw,940px,calc((100dvh - 195px)/.72));margin-top:6px}
     .plate-title{font-size:clamp(26px,7vw,36px)}
     .plate-title::after{margin-top:8px}}
+  /* 唱片機式正常滑動：六項等距橫移、直立不傾斜，位置只由距離決定，
+     任何一項（包含瑜珈冥想）都不額外推開或拉近鄰居，滑速全程一致 */
   .plate-hole{left:50%;top:50%;width:64cqw;height:64cqw;
     transform:translate(-50%,-50%) translateX(calc(var(--x,0)*1cqw))
-      scale(var(--s,1)) rotate(calc(var(--x,0)*-.1deg));
+      scale(var(--s,1));
     will-change:transform}
   .plate-hole .hole-inner,.plate-hole[data-off="1"] .hole-inner,
   .plate-hole[data-off="2"] .hole-inner,
@@ -4909,15 +4911,7 @@
     .office-row,.office-row .office-check,.office-detail-row{transition:none}
     .office-row.paint-hit{transform:none}
   }
-  /* 首頁槓片阻尼感：滑動經過每格，中央片輕卡頓縮放一下 */
-  @keyframes plateDetent{
-    0%{transform:scale(1)}35%{transform:scale(.945)}
-    70%{transform:scale(1.018)}100%{transform:scale(1)}}
-  .plate-stage.detent .plate-hole[data-off="0"] .hole-inner{
-    animation:plateDetent .19s ease-out}
-  @media(prefers-reduced-motion:reduce){
-    .plate-stage.detent .plate-hole[data-off="0"] .hole-inner{animation:none}
-  }
+  /* 首頁滑動不做格點卡頓動畫：跟手橫移、放開慣性吸附，節奏全程一致 */
 
   /* 專項九格：任何寬度都完整 3×3，圖示在上、短名在下，一頁看完 */
   #group-sport .chips.sport-grid{grid-template-columns:repeat(3,1fr);gap:8px}
@@ -5779,14 +5773,15 @@
   /* 移除槓片厚邊、唱片凹槽與圓盤邊框，不留任何圓圈背景 */
   .plate-hole.mc-mind .hole-inner::before,
   .plate-hole.mc-mind .hole-inner::after{display:none}
-  /* 靜坐人形做大成 Logo 本體，名稱排在圖下方；選中時 Logo 帶一層柔光 */
+  /* 靜坐人形做大成 Logo 本體，名稱排在圖下方；放大倍率由 layoutPlate
+     依它離中央的距離連續給（--mind-scale），滑動途中就平順長大，
+     不等選定後才彈跳放大；左右槓片只淡化、不移位（見 layoutPlate） */
   .plate-hole.mc-mind .mc-badge{top:-1%;width:49cqw;height:49cqw;max-width:84%;filter:none;
-    transform:translateX(-50%) scale(.94);transform-origin:50% 46%;
-    transition:transform .5s cubic-bezier(.34,1.3,.5,1),filter .4s ease}
+    transform:translateX(-50%) scale(var(--mind-scale,.94));transform-origin:50% 46%;
+    transition:filter .4s ease}
   .plate-hole.mc-mind .mc-badge svg{width:100%;height:100%}
-  /* 選中時 Logo 明顯放大置中（左右槓片同時退到邊緣淡化，見 layoutPlate） */
+  /* 選中時 Logo 帶一層柔光（放大已由 --mind-scale 連續完成） */
   .plate-hole.mc-mind[aria-pressed="true"] .mc-badge{
-    transform:translateX(-50%) scale(1.14);
     filter:drop-shadow(0 1cqw 2.4cqw rgba(119,101,143,.45))}
   @media (prefers-reduced-motion:reduce){
     .plate-hole.mc-mind .mc-badge{transition:none}}
@@ -15254,7 +15249,7 @@ function initBuilder(){
 
 
 /* 唱片機式橫向槓片列（圓形循環）：六片獨立槓片照強度由輕到重左→右，
-   中央選中最大完整、左右露出約半片；左右滑跟手指走、放開吸附置中，
+   中央選中最大完整、左右露出約半片；左右滑 1:1 跟手指走、放開帶慣性吸附置中，
    點左右半片／箭頭也可切換。25 再往左滑接回 5、5 往右滑接回 25，
    永遠轉得動、不卡底。每片位置用循環偏移算，繞到最外側在看不見處接回。 */
 var PLATE_ORDER=["office","mind","senior","assess","general","custom"];
@@ -15283,9 +15278,9 @@ function plateNoise(ctx,t0,dur,freq,gain){
   src.start(t0); src.stop(t0+dur+0.02);
 }
 function plateTick(){
+  /* 經過每一格只有輕聲，不震動、不卡頓，滑動手感保持順暢 */
   var ctx=plateAudio(); if(!ctx) return;
-  plateNoise(ctx,ctx.currentTime,0.03,2600,0.045);
-  if(navigator.vibrate) try{ navigator.vibrate(18); }catch(e){}
+  plateNoise(ctx,ctx.currentTime,0.03,2600,0.04);
 }
 function plateSettle(){
   var ctx=plateAudio();
@@ -15312,20 +15307,25 @@ function plateWrapOffset(p){
   return p;
 }
 function layoutPlate(settled){
-  /* 瑜珈冥想不是槓片、沒有圓盤：它越接近中央，左右槓片越往邊緣退、
-     縮小並淡化，給 Logo 留白不被排擠；滑離時平順回復原本節奏 */
+  /* 唱片機式等距滑動：六項位置與大小只由離中央的距離決定，全程同一套
+     節奏，不因瑜珈冥想接近中央就把左右槓片硬拉開——那會讓鄰居的移動
+     速度跟手指不一致，滑起來怪。瑜珈冥想置中時，左右槓片留在原本
+     間距、只淡化給 Logo 留白；Logo 本身依距離連續放大。 */
   var mindClose=Math.max(0,1-Math.abs(plateWrapOffset(platePos-PLATE_ORDER.indexOf("mind"))));
   PLATE_ORDER.forEach(function(m,i){
     var el=plateEl(m); if(!el) return;
     var p=plateWrapOffset(i-platePos),ap=Math.abs(p);
-    var retreat=m==="mind"?0:mindClose*Math.min(ap,1);
-    el.style.setProperty("--x",(p*40*(1+retreat*0.5)).toFixed(2));
-    el.style.setProperty("--s",(1-Math.min(ap,1)*0.32-Math.max(ap-1,0)*0.18-retreat*0.16).toFixed(3));
+    el.style.setProperty("--x",(p*40).toFixed(2));
+    el.style.setProperty("--s",(1-Math.min(ap,1)*0.32-Math.max(ap-1,0)*0.18).toFixed(3));
+    if(m==="mind")
+      el.style.setProperty("--mind-scale",(0.94+0.20*(1-Math.min(ap,1))).toFixed(3));
     el.style.zIndex=String(20-Math.round(ap*4));
     var dim=Math.min(ap,1);
-    el.style.opacity=(1-retreat*0.48).toFixed(3);
-    el.style.filter="brightness("+(1-dim*0.08-retreat*0.06).toFixed(3)+") saturate("+
-      (1-dim*0.12-retreat*0.35).toFixed(3)+") drop-shadow(0 1.4cqw 1.8cqw rgba(20,24,22,.32))";
+    /* 只有緊鄰瑜珈冥想的左右兩片淡化（ap 約 1 時最淡），位置不動 */
+    var fade=m==="mind"?0:mindClose*0.42*Math.max(0,1-Math.abs(ap-1));
+    el.style.opacity=(1-fade).toFixed(3);
+    el.style.filter="brightness("+(1-dim*0.08).toFixed(3)+") saturate("+
+      (1-dim*0.12-fade*0.5).toFixed(3)+") drop-shadow(0 1.4cqw 1.8cqw rgba(20,24,22,.32))";
     el.tabIndex=ap>1.5?-1:0;
     /* 最外側兩片停穩時完全在畫面外：隱藏不進無障礙／Tab 順序，
        滑動中仍顯示，讓它從邊緣滑進來 */
@@ -15351,7 +15351,7 @@ function syncPlateOffsets(centerIdx){
     dot.classList.toggle("on",i===centerIdx);
   });
 }
-function animatePlateTo(target,onSettle){
+function animatePlateTo(target,onSettle,velocity){
   var stage=$("plate-stage"); if(!stage) return;
   if(plateAnim){ cancelAnimationFrame(plateAnim); plateAnim=null; }
   var from=platePos;
@@ -15362,26 +15362,33 @@ function animatePlateTo(target,onSettle){
     setPlatePos(target,true); normalizePlatePos();
     if(onSettle) onSettle(); return;
   }
-  var t0=null,dur=Math.min(720,340+Math.abs(target-from)*240);
+  var dist=target-from,ad=Math.abs(dist);
+  /* 吸附動畫用 easeOutCubic（不回彈、不過衝）；手指放開時帶著速度，
+     動畫時長依放開速度反推，讓起始速度接得上手指，不會頓一下 */
+  var dur;
+  if(velocity&&Math.sign(velocity)===Math.sign(dist)&&Math.abs(velocity)>0.8)
+    dur=Math.min(620,Math.max(200,3000*ad/Math.abs(velocity)));
+  else
+    dur=Math.min(560,280+ad*140);
+  var t0=null;
   function step(ts){
     if(!t0) t0=ts;
     var k=Math.min(1,(ts-t0)/dur);
-    /* easeOutBack：帶重量地滑過去、輕微過衝再彈回停穩（回彈約 0.04 格） */
-    var u=k-1,e=1+2.0*u*u*u+1.0*u*u;
-    setPlatePos(from+(target-from)*e);
+    var e=1-Math.pow(1-k,3);
+    setPlatePos(from+dist*e);
     if(k<1) plateAnim=requestAnimationFrame(step);
     else { plateAnim=null; setPlatePos(target,true); normalizePlatePos();
       if(onSettle) onSettle(); }
   }
   plateAnim=requestAnimationFrame(step);
 }
-function rotatePlateTo(mode,onSettle){
+function rotatePlateTo(mode,onSettle,velocity){
   var idx=PLATE_ORDER.indexOf(mode);
   if(idx<0) return;
   plateMode=mode;
   syncPlateOffsets(idx);
   var n=PLATE_ORDER.length;
-  animatePlateTo(idx+n*Math.round((platePos-idx)/n),onSettle);
+  animatePlateTo(idx+n*Math.round((platePos-idx)/n),onSettle,velocity);
 }
 function stepPlate(dir){
   plateAudio(); /* 在使用者手勢當下先喚醒音訊，停穩時才出得了聲 */
@@ -15395,30 +15402,9 @@ function stepPlate(dir){
   var prev=$("plate-prev"),next=$("plate-next");
   if(prev) prev.addEventListener("click",function(){ stepPlate(-1); });
   if(next) next.addEventListener("click",function(){ stepPlate(1); });
-  var drag=null,suppressClick=false,dragTarget=null,dragRaf=null,dragLastTs=0;
-  var plateReduceMotion=window.matchMedia&&
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  function plateDetentPulse(){
-    if(plateReduceMotion) return;
-    stage.classList.remove("detent");
-    void stage.offsetWidth; /* 重啟動畫，每格都卡頓一下 */
-    stage.classList.add("detent");
-  }
-  function dragLoop(ts){
-    if(!drag){ dragRaf=null; return; }
-    var dt=dragLastTs?Math.min(50,ts-dragLastTs):16;
-    dragLastTs=ts;
-    var diff=dragTarget-platePos;
-    if(Math.abs(diff)>0.0004){
-      /* 阻尼跟隨：手指先走、槓片帶重量落後追上（時間常數約 55ms） */
-      setPlatePos(platePos+diff*(1-Math.exp(-dt/55)));
-      var n=PLATE_ORDER.length;
-      syncPlateOffsets(((Math.round(platePos)%n)+n)%n);
-      var cell=Math.round(platePos);
-      if(cell!==drag.cell){ drag.cell=cell; plateTick(); plateDetentPulse(); }
-    }
-    dragRaf=requestAnimationFrame(dragLoop);
-  }
+  /* 正常滑動手感：拖曳 1:1 跟手（不阻尼落後、不做格點黏滯），
+     放開依手指速度帶慣性投影，再吸附到最近一格置中 */
+  var drag=null,suppressClick=false;
   stage.addEventListener("click",function(e){
     if(suppressClick){ e.preventDefault(); e.stopPropagation(); suppressClick=false; }
   },true);
@@ -15446,9 +15432,11 @@ function stepPlate(dir){
       tapBtn.id.replace("mode-","")):null;
     tapWasCenter=!!tapMode&&tapMode===plateMode;
     tapMoved=false;
-    drag={id:e.pointerId,x:e.clientX,pos:platePos,t:Date.now(),moved:false,
-      idx:PLATE_ORDER.indexOf(plateMode),cell:Math.round(platePos)};
-    dragTarget=platePos;
+    /* 一格的像素寬＝舞台寬的 40%（與 layoutPlate 的等距 40cqw 相同），
+       手指移多少、整列就移多少，1:1 跟手 */
+    drag={id:e.pointerId,x:e.clientX,pos:platePos,moved:false,
+      stepPx:Math.max(70,stage.clientWidth*0.40),
+      cell:Math.round(platePos),samples:[{t:e.timeStamp,pos:platePos}]};
     stage.classList.add("dragging");
   });
   stage.addEventListener("pointermove",function(e){
@@ -15459,43 +15447,43 @@ function stepPlate(dir){
       try{ stage.setPointerCapture(drag.id); }catch(err){}
     }
     if(!drag.moved) return;
-    var stepPx=Math.max(70,stage.clientWidth*0.40);
-    var raw=drag.pos-dx/stepPx;
-    /* 格點阻力：靠近每一格中心變慢黏住、離開格點加速滑出，輕卡頓感 */
-    dragTarget=raw-Math.sin(raw*Math.PI*2)/(Math.PI*2)*0.20;
-    if(plateReduceMotion||!window.requestAnimationFrame){
-      setPlatePos(dragTarget);
-      var n0=PLATE_ORDER.length;
-      syncPlateOffsets(((Math.round(dragTarget)%n0)+n0)%n0);
-      var cell0=Math.round(dragTarget);
-      if(cell0!==drag.cell){ drag.cell=cell0; plateTick(); }
-      return;
-    }
-    if(!dragRaf){ dragLastTs=0; dragRaf=requestAnimationFrame(dragLoop); }
+    var raw=drag.pos-dx/drag.stepPx;
+    setPlatePos(raw);
+    var n=PLATE_ORDER.length;
+    syncPlateOffsets(((Math.round(raw)%n)+n)%n);
+    var cell=Math.round(raw);
+    if(cell!==drag.cell){ drag.cell=cell; plateTick(); }
+    drag.samples.push({t:e.timeStamp,pos:raw});
+    while(drag.samples.length>2&&e.timeStamp-drag.samples[0].t>120)
+      drag.samples.shift();
   });
   function endDrag(e){
     if(!drag||e.pointerId!==drag.id) return;
-    var dx=e.clientX-drag.x,dt=Date.now()-drag.t,startIdx=drag.idx;
-    var wasMoved=drag.moved;
-    var releasePos=(dragTarget==null?platePos:dragTarget);
+    var wasMoved=drag.moved,samples=drag.samples;
     drag=null;
-    if(dragRaf){ cancelAnimationFrame(dragRaf); dragRaf=null; }
     stage.classList.remove("dragging");
-    stage.classList.remove("detent");
     if(!wasMoved) return;
     suppressClick=true;
     setTimeout(function(){ suppressClick=false; },400);
-    var stepPx=Math.max(70,stage.clientWidth*0.40);
-    var idx;
-    if(Math.abs(dx)>24&&dt<280&&Math.abs(dx)<stepPx*0.55){
-      idx=startIdx+(dx<0?1:-1);
-    }else{
-      idx=Math.round(releasePos); /* 以手指放開位置為準，槓片再彈性追上停穩 */
+    /* 放開速度（格／秒）：取最後約 100ms 的移動；手指停住才放開
+       （最後樣本太舊）就沒有慣性，直接吸附最近一格 */
+    var velocity=0,last=samples[samples.length-1];
+    if(last&&e.timeStamp-last.t<80){
+      var first=samples[0];
+      for(var i=samples.length-1;i>=0;i--){
+        if(e.timeStamp-samples[i].t<=100) first=samples[i]; else break;
+      }
+      var dt=(last.t-first.t)/1000;
+      if(dt>0.016) velocity=(last.pos-first.pos)/dt;
     }
+    velocity=Math.max(-7,Math.min(7,velocity));
+    if(Math.abs(velocity)<0.35) velocity=0;
+    /* 慣性投影：以放開速度自然滑行約 0.16 秒的距離，吸附到那一格 */
+    var idx=Math.round(platePos+velocity*0.16);
     var n=PLATE_ORDER.length;
-    idx=((idx%n)+n)%n;
-    if(PLATE_ORDER[idx]!==plateMode) setMode(PLATE_ORDER[idx],{settle:true});
-    else rotatePlateTo(plateMode);
+    var mode=PLATE_ORDER[((idx%n)+n)%n];
+    if(mode!==plateMode) setMode(mode,{settle:true,velocity:velocity});
+    else animatePlateTo(idx,null,velocity);
   }
   stage.addEventListener("pointerup",endDrag);
   stage.addEventListener("pointercancel",endDrag);
@@ -15527,7 +15515,8 @@ function setMode(mode,opts){
       if(typeof syncVoiceUI==="function") syncVoiceUI(); }
   }
   var plateChanged=plateMode!==mode;
-  rotatePlateTo(mode,(opts&&opts.settle&&plateChanged)?plateSettle:null);
+  rotatePlateTo(mode,(opts&&opts.settle&&plateChanged)?plateSettle:null,
+    opts&&opts.velocity);
   if(mode==="office"){
     /* 久坐放鬆：先選取（金圈勾選＋今日卡切換），按底部開始才進伸展頁 */
     state.officeMode=true; state.assessMode=false;
