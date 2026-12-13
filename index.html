@@ -5679,6 +5679,44 @@
     .guide-chip{font-size:.9em;padding:6px 11px}
     .posture-tag{padding:2px 7px}
   }
+
+  /* ===== 一屏完整：人體圖改 flex 收縮填剩餘高度 =====
+     原本固定 height:55dvh／47dvh，App 外殼吃掉上下空間時總高超過一屏，
+     又被 overflow:hidden 鎖住無法捲，開始按鈕被裁在畫面外。
+     改比照首頁院徽：標題／開關／標籤／按鈕固定，人體圖吃剩餘高度自動縮小，
+     任何螢幕高度（含特大字、標籤多列）都完整看得到，不需捲動。 */
+  .page[data-page="office"] .page-body{gap:7px}
+  .page[data-page="office"] .page-head{margin:0}
+  .office-quick{flex:none}
+  .office-map{flex:1 1 auto;min-height:0;width:100%;gap:6px}
+  .office-map .body-view-toggle{flex:none;margin:0}
+  .body-map.office-body-map,body.big-text .body-map.office-body-map{
+    flex:1 1 auto;min-height:0;height:auto;width:100%;max-width:100%}
+  .office-labels{flex:none;margin-top:0}
+  .office-ctas{flex:none}
+  /* 今天狀況如何：同一套收縮邏輯。無疼痛／其他與正背面切換併同一列省一列高度；
+     人體圖填剩餘空間，選了部位多出疼痛／恢復／諮詢列時圖先縮小，
+     真的塞不下才捲（導覽列固定在底部，下一步永遠看得到）。 */
+  .page[data-page="safety"] .page-body{gap:7px}
+  .page[data-page="safety"] .page-head{margin:0}
+  .page[data-page="safety"] .page-head p:empty{display:none}
+  .page[data-page="safety"] .area-grid{display:flex;flex-direction:column;
+    flex:1 1 auto;min-height:296px;gap:6px}
+  .area-top-row{display:flex;gap:7px;align-items:stretch;flex:none}
+  .area-top-row .area-quick-row{flex:1;min-width:0;margin:0}
+  .area-top-row .body-view-toggle{flex:none;margin:0}
+  .area-top-row .body-view-toggle button{padding:6px 18px}
+  .page[data-page="safety"] .body-map,body.big-text .page[data-page="safety"] .body-map{
+    flex:1 1 auto;min-height:0;height:auto;width:100%;max-width:100%}
+  .page[data-page="safety"] .area-labels{flex:none;margin-top:0}
+  .safety-slider .ss-top .slider-head{min-height:50px}
+  body.big-text .safety-slider .ss-top .slider-head{min-height:56px}
+  body.big-text .safety-group.compact .safety-options button{
+    font-size:.86em;padding:6px 1px;letter-spacing:0}
+  @media(max-width:430px){
+    .area-top-row .body-view-toggle button{padding:6px 13px}
+    .page[data-page="safety"] .area-grid{min-height:272px}
+  }
 </style>
 </head>
 <body data-mode="general">
@@ -5852,7 +5890,7 @@
            也可選無疼痛；疼痛／活動度／平衡同頁確認 -->
       <div class="page" data-page="safety">
         <div class="page-body top">
-          <div class="page-head"><h2>今天狀況如何？</h2><p id="safety-sub">可多選</p></div>
+          <div class="page-head"><h2>今天狀況如何？</h2><p id="safety-sub"></p></div>
           <div class="area-grid" id="area-grid" role="group"
             aria-label="不舒服部位，點人體圖多選，也可選無疼痛"></div>
           <div class="safety-groups" id="safety-groups"></div>
@@ -18411,8 +18449,8 @@ function renderAreaPicker(){
         return '<button type="button" class="area-label" data-area-remove="'+id+
           '" aria-label="移除'+escHtml(areaLabel(id))+'">'+escHtml(areaLabel(id))+' ✕</button>';
       }).join("")+'</div>':"";
-  $("area-grid").innerHTML='<div class="area-quick-row">'+quick+'</div>'+
-    bodyViewToggleHtml(safetyView,"data-body-view")+
+  $("area-grid").innerHTML='<div class="area-top-row"><div class="area-quick-row">'+quick+'</div>'+
+    bodyViewToggleHtml(safetyView,"data-body-view")+'</div>'+
     '<svg class="body-map" viewBox="14 0 172 316" role="group" '+
     'aria-label="人體'+(safetyView==="back"?"背面":"正面")+'，點不舒服的部位可多選">'+
     bodyFigureSvg(safetyView==="back",{areas:zoneRoots})+'</svg>'+labels;
@@ -18465,7 +18503,7 @@ function renderSafetyPage(){
   if(sp) sp.classList.toggle("has-injury",!noInjury&&
     sf.areas.some(function(x){ return x!=="balance"&&x!=="other"; }));
   $("safety-sub").textContent=state.mode==="senior"?
-    "扶椅防跌 · 疼痛就停 · 慢性病先諮詢醫師":"可多選";
+    "扶椅防跌 · 疼痛就停 · 慢性病先諮詢醫師":"";
   renderAreaPicker();
   var groups="";
   /* 疼痛 0–10 滑桿：無疼痛時收起停用，選部位後展開；數字＋程度＋顏色同步 */
