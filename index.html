@@ -7366,6 +7366,92 @@
   #quit-end{width:100%;min-height:52px;margin-top:12px;background:transparent;
     border-color:transparent;box-shadow:none;color:var(--warn);font-weight:700}
 
+  /* ===== 流程優化：運動中最少點擊、評估留到運動後 =====
+     休息頁中途組（rest-slim）：只留完成一句＋倒數＋下一組＋大按鈕，
+     評分環／統計／說明／吃力全收起，只留「不舒服」小入口。
+     最後一組或異常（rest-review）：吃力＋疼痛合併一列小選擇，
+     說明與下次建議折疊收起。 */
+  #screen-result .review-row{display:flex;align-items:stretch;gap:8px}
+  #screen-result .review-row .rpe-options{flex:1;min-width:0;display:block}
+  #screen-result .review-row .rpe-options .slider-head{min-height:54px;padding:8px 12px}
+  #screen-result .review-row .pain-options{flex:none;margin-top:0;flex-wrap:nowrap;gap:6px}
+  #screen-result .review-row .pain-options button{min-height:54px;padding:6px 13px;white-space:nowrap}
+  body.senior #screen-result .review-row .pain-options button{min-height:60px}
+  #screen-result #rpe-explain-fold,#screen-result #progression-fold{margin-top:7px}
+  /* 揮手小窗改橫條：小預覽＋提示，不再佔半屏 */
+  #screen-result .rest-wave{display:flex;align-items:center;gap:12px;text-align:left;
+    width:100%;max-width:none;margin-top:8px;padding:8px 12px}
+  #screen-result .rest-wave video{width:118px;flex:none;margin:0}
+  #screen-result .rest-wave-hint{flex:1;min-width:0;margin-top:0;font-size:.98em}
+  #screen-result .rest-wave[hidden]{display:none}
+  /* 休息呼吸條跟著主題底色走，淺色模式文字也要讀得清 */
+  #screen-result .rest-coach .rest-text{color:var(--ink)}
+  #screen-result .rest-coach .rest-text b{color:var(--accent)}
+  #screen-result .rest-coach .rest-text small{color:var(--muted)}
+  /* 中途組精簡態 */
+  #screen-result.rest-slim .score-ring,
+  #screen-result.rest-slim .stats,
+  #screen-result.rest-slim .result-note-fold,
+  #screen-result.rest-slim .rpe-options,
+  #screen-result.rest-slim #progression-fold,
+  #screen-result.rest-slim #rpe-explain-fold{display:none}
+  #screen-result.rest-slim .result-scroll{justify-content:center;gap:2px}
+  #screen-result.rest-slim .verdict{font-size:1.3em}
+  #screen-result.rest-slim .rest-timer{width:100%;max-width:none;margin-top:10px;padding:16px 18px 14px}
+  #screen-result.rest-slim .rest-timer-num{font-size:clamp(68px,15dvh,104px)}
+  #screen-result.rest-slim .rest-timer-next{font-size:1.12em;color:var(--ink)}
+  #screen-result.rest-slim .result-mid{margin-top:8px}
+  #screen-result.rest-slim .rest-coach canvas{width:64px;height:64px}
+  #screen-result.rest-slim .rpe-box{background:transparent;padding:2px 0 0}
+  #screen-result.rest-slim .review-row{justify-content:center}
+  #screen-result.rest-slim #pain-no{display:none}
+  #screen-result.rest-slim:has(#pain-area:not([hidden])) #pain-no{display:block}
+  #screen-result.rest-slim .pain-options{width:auto}
+  #screen-result.rest-slim .pain-options button{flex:none;background:transparent;border-color:transparent;
+    color:var(--muted);font-weight:700;min-height:44px;padding:6px 22px}
+  #screen-result.rest-slim .pain-options button[aria-pressed="true"]{
+    background:var(--warn);border-color:var(--warn);color:#fff}
+  @media(max-height:660px){
+    #screen-result.rest-slim .rest-timer-num{font-size:clamp(54px,13dvh,80px)}
+    #screen-result.rest-slim .rest-coach canvas{width:52px;height:52px}
+    #screen-result .rest-wave video{width:96px}
+  }
+  /* 異常但還有下一組：倒數與回顧列優先，評分環收起、說明移到最後 */
+  #screen-result.rest-review.rest-has-next .score-ring{display:none}
+  #screen-result.rest-review.rest-has-next .result-note-fold{order:9}
+  #screen-result.rest-review.rest-has-next .rest-coach canvas{width:64px;height:64px}
+  body.big-text #screen-result.rest-slim .rest-timer-num{font-size:clamp(60px,13dvh,92px)}
+  body.big-text #screen-result .review-row{flex-wrap:wrap}
+  body.big-text #screen-result .review-row .rpe-options{flex:1 1 100%}
+  body.big-text #screen-result .review-row .pain-options{flex:1}
+  body.big-text #screen-result .review-row .pain-options button{flex:1}
+
+  /* 相機頁：次數最大、示範小窗、狀態異常才出現，正常時畫面乾淨 */
+  #screen-workout .reps-num{font-size:clamp(64px,11.5dvh,108px)}
+  @media(max-width:640px){
+    #screen-workout .reps-num{font-size:clamp(56px,10.5dvh,84px)}
+    #screen-workout .coach-panel{width:128px;height:184px}
+    #screen-workout .workout-split.coach-small .coach-panel{width:100px;height:148px}
+  }
+  body.big-text #screen-workout .reps-num{font-size:clamp(60px,11dvh,96px)}
+  #hud-mode{display:none}
+  #screen-workout .mini-stats .mini-stat:nth-child(n+2){display:none}
+  #screen-workout .coach-panel .coach-head #coach-name{display:none}
+  /* 提示條改畫面內浮層，正常時不出現、不佔高度，相機畫面更大 */
+  #screen-workout .stage .feedback{position:absolute;left:12px;right:12px;bottom:12px;z-index:8;
+    margin:0;min-height:0;padding:11px 16px;border-radius:18px;
+    font-size:clamp(17px,2.6dvh,22px);display:none;pointer-events:none}
+  #screen-workout .stage .feedback.show{display:flex}
+  body.senior #screen-workout .stage .feedback{font-size:clamp(20px,3.2dvh,27px)}
+  body.big-text #screen-workout .stage .feedback{font-size:clamp(18px,2.8dvh,24px);min-height:0}
+  /* 角度指標收進「控制」抽屜，運動中不佔畫面 */
+  #workout-more #angle-wrap{position:static;display:block;margin-top:10px!important}
+  #workout-more .angle-toggle{border:1.5px solid var(--line);background:var(--panel);
+    color:var(--ink);border-radius:999px}
+  #workout-more .angle-detail{margin-top:8px}
+  #workout-more .angle-bar{background:var(--panel2)}
+  #workout-more .angle-pill{background:var(--panel2);color:var(--ink)}
+
 </style>
 </head>
 <body data-mode="general">
@@ -8126,13 +8212,7 @@
           <div class="mini-stat"><span>評分</span><b class="num" id="w-score">–</b></div>
         </div>
         <div class="cam-status" id="cam-status" role="status"></div>
-        <div id="angle-wrap">
-          <button class="angle-toggle" id="angle-toggle" aria-expanded="false"><span id="angle-label">關節角度</span><span class="fold-chev" aria-hidden="true">▾</span></button>
-          <div class="angle-detail">
-            <div class="angle-bar"><i id="angle-fill"></i></div>
-            <span class="angle-pill num" id="angle-val">–</span>
-          </div>
-        </div>
+        <div class="feedback" id="feedback" role="status"></div>
       </div>
       <div class="coach-panel" id="coach-panel">
         <div class="coach-head"><span id="coach-name">汪教練</span><span class="phase-pill" id="coach-phase">示範：起始姿勢</span></div>
@@ -8171,6 +8251,13 @@
         <button id="btn-skip-calib">跳過校準</button>
         <button id="btn-switch-manual">手動計次（保留進度）</button>
       </div>
+      <div id="angle-wrap">
+        <button class="angle-toggle" id="angle-toggle" aria-expanded="false"><span id="angle-label">關節角度</span><span class="fold-chev" aria-hidden="true">▾</span></button>
+        <div class="angle-detail">
+          <div class="angle-bar"><i id="angle-fill"></i></div>
+          <span class="angle-pill num" id="angle-val">–</span>
+        </div>
+      </div>
     </div>
     </div>
 
@@ -8183,8 +8270,6 @@
         <button class="btn" id="fallback-manual">改用手動計次</button>
       </div>
     </div>
-
-    <div class="feedback" id="feedback"></div>
 
     <button class="btn primary big-count" id="manual-count" style="display:none">完成一次 ＋1</button>
 
@@ -8254,12 +8339,12 @@
         <div class="rest-text" id="rest-text"></div>
       </div>
       <div class="rpe-box">
-        <h3>這一組有多吃力？</h3>
-        <div class="fold txt"><button class="fold-head" data-txt-fold aria-expanded="false"><span>吃力程度</span><span class="fold-chev" aria-hidden="true">▾</span></button><div class="fold-body">1＝非常輕鬆，5＝中等、能說話但不能唱歌，8＝很吃力、只能說短句，10＝接近極限。</div></div>
-        <div class="rpe-options" id="rpe-options" role="group" aria-label="吃力程度"></div>
-        <div class="pain-options" role="group" aria-label="是否有疼痛">
-          <button id="pain-no" aria-pressed="true">沒有疼痛</button>
-          <button id="pain-yes" aria-pressed="false">有疼痛／不適</button>
+        <div class="review-row">
+          <div class="rpe-options" id="rpe-options" role="group" aria-label="吃力程度"></div>
+          <div class="pain-options" role="group" aria-label="是否有疼痛">
+            <button id="pain-no" aria-pressed="true" aria-label="沒有疼痛">無疼痛</button>
+            <button id="pain-yes" aria-pressed="false" aria-label="有疼痛或不適">有疼痛</button>
+          </div>
         </div>
         <div class="pain-area" id="pain-area" hidden>
           <div class="pain-area-options" role="group" aria-label="不舒服的部位">
@@ -8272,6 +8357,7 @@
           <p class="pain-adapt-note" id="pain-adapt-note" role="status"></p>
         </div>
         <div class="fold txt" id="progression-fold"><button class="fold-head" data-txt-fold aria-expanded="false"><span>下次建議</span><span class="fold-chev" aria-hidden="true">▾</span></button><div class="fold-body"><p class="progression" id="progression-note">選完後，會依完成度、動作評分與疼痛反應，提供下一次的建議。</p></div></div>
+        <div class="fold txt" id="rpe-explain-fold"><button class="fold-head" data-txt-fold aria-expanded="false"><span>吃力程度說明</span><span class="fold-chev" aria-hidden="true">▾</span></button><div class="fold-body">1＝非常輕鬆，5＝中等、能說話但不能唱歌，8＝很吃力、只能說短句，10＝接近極限。</div></div>
       </div>
       </div>
       </div><!-- /result-scroll -->
@@ -17766,12 +17852,17 @@ function updateWorkoutUI(sec){
   var sc=avgScore();
   $("w-score").textContent=session.guided?"語音":session.manual?"手動":(sc==null?"–":sc);
 }
+/* 運動中畫面保持乾淨：正常階段提示不佔畫面（次數＋示範就夠），
+   只有異常（要糾正／看不到人）或重要轉折（校準、換邊、暫停、達成）
+   才浮出提示條；語音提醒照常。 */
+var FEEDBACK_KEEP=/目標達成|已暫停|校準|換右側|右側開始|左側開始|左側完成|開始！|相機已開啟|已跳過校準|切換|有看到揮手|回到左側|坐穩|準備好就開始|先做左側|繼續/;
 function setFeedback(text,bad){
   var changed=!session||session.feedback!==text;
   if(session){ session.feedback=text; session.feedbackBad=!!bad; }
   var el=$("feedback");
   el.textContent=text;
   el.classList.toggle("bad",!!bad);
+  el.classList.toggle("show",!!text&&(!!bad||FEEDBACK_KEEP.test(text)));
   $("stage").classList.toggle("bad-feedback",!!bad);
   /* 站在 2 公尺外看不清小字：姿勢要糾正時用語音唸短句（節流，避免連珠炮） */
   if(changed&&bad) speak(text.split(/[：，。]/)[0]);
@@ -18060,6 +18151,16 @@ function finishSession(reached){
       :"評分依每次動作的幅度計算。");
   if(wasGuided) $("r-kcal").textContent="—";
   refreshResultNextButton();
+  /* 流程優化：運動中不問問題。中途組休息頁只留倒數＋下一組＋大按鈕
+     （疼痛入口保留小按鈕）；吃力評估只在最後一組／單組，或異常
+     （有疼痛、評分低、完成不到一半）時才出現，留到運動後一次回顧。 */
+  var isLastSet=!state.queue||state.queuePos>=state.queue.length-1;
+  var abnormal=record.pain||(score!=null&&score<60)||reps<session.target/2;
+  var askReview=isLastSet||abnormal;
+  $("screen-result").classList.toggle("rest-slim",!askReview);
+  $("screen-result").classList.toggle("rest-review",askReview);
+  $("screen-result").classList.toggle("rest-has-next",!isLastSet);
+  $("pain-yes").textContent=askReview?"有疼痛":"不舒服";
   var rpeVal=$("rpe-value"); if(rpeVal) rpeVal.textContent="未選";
   var rpeSlider=$("rpe-slider"); if(rpeSlider) rpeSlider.value=1;
   if(typeof closeSliderAfterSelect==="function") closeSliderAfterSelect("rpe",false);
@@ -18374,7 +18475,10 @@ function loadMediaPipe(){
 }
 function setCamStatus(text,bad){
   var el=$("cam-status");
-  if(!text){ el.classList.remove("show"); el.textContent=""; return; }
+  /* 正常就緒不顯示，畫面只留次數與示範；準備中／異常才出現 */
+  if(!text||(!bad&&/就緒$/.test(text))){
+    el.classList.remove("show"); el.textContent=""; return;
+  }
   el.textContent=text;
   el.classList.add("show");
   el.classList.toggle("bad",!!bad);
