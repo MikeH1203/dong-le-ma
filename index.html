@@ -6150,6 +6150,93 @@
   .plate-stage .plate-hole.mc-mind .plate-stars{top:calc(50% + 19.8cqw)}
   body.big-text .plate-stage .plate-hole.mc-mind .plate-stars{
     top:calc(50% + 19.6cqw)}
+
+  /* ===== 三步精簡流程 =====
+     1 選模式＋開始（安全聲明併進開始鈕，大字確認）
+     2 一頁設定完：目標大圖示＋經驗／強度／時間三列收合滑桿
+     3 身體狀況＋課表同頁：人體圖縮小在課表上方，預設沒不舒服
+     久坐放鬆／瑜珈冥想／動作檢測維持各自流程，不套這套版面。 */
+  /* 安全確認：大字三行先行，細節折疊在下 */
+  .safety-sheet-card .safety-big{margin:2px 0 10px;font-size:clamp(26px,6.4vw,36px);
+    font-weight:900;line-height:1.35;letter-spacing:-.01em}
+  .safety-sheet-card .safety-big span{display:block}
+  .safety-sheet-card .safety-big .warn-word{color:var(--warn,#c2452d)}
+  .safety-sheet-card details{margin-top:6px}
+  .safety-sheet-card summary{cursor:pointer;font-weight:800;color:var(--muted);
+    padding:8px 0;list-style:none}
+  .safety-sheet-card summary::-webkit-details-marker{display:none}
+  .safety-sheet-card summary::after{content:" ▾";font-size:.85em}
+  .safety-sheet-card details[open] summary::after{content:" ▴"}
+  #safety-sheet-close{min-height:60px;font-size:1.14em;font-weight:900}
+  body.big-text #safety-sheet-close{min-height:66px}
+  /* 第 2 步設定頁：目標格彈性列高填滿剩餘空間，三列滑桿收合只露數值，
+     整頁一屏看完、不裁切；展開一列滑桿時目標格自動縮小讓位 */
+  .page[data-page="goal"] .page-body{gap:9px;justify-content:flex-start}
+  .page[data-page="goal"] .page-head{flex:none;margin:0}
+  .page[data-page="goal"] #group-goal{flex:1 1 auto;min-height:0;display:flex}
+  .page[data-page="goal"] #group-goal .group{flex:1;min-height:0;display:flex;
+    flex-direction:column}
+  .page[data-page="goal"] #group-goal .glabel{display:none}
+  .page[data-page="goal"] #group-goal .chips{flex:1;min-height:0;
+    grid-auto-rows:minmax(0,1fr)}
+  .page[data-page="goal"] #group-goal .chip{min-height:0;height:100%}
+  body[data-mode="mind"] .page[data-page="goal"] #group-goal .chip{min-height:0}
+  #setup-sliders{flex:none;display:flex;flex-direction:column;gap:7px}
+  #setup-sliders:empty{display:none}
+  #setup-sliders .consult-slider{margin:0}
+  .page[data-page="goal"] .goal-actions{flex:none}
+  .page[data-page="goal"] .conflict-banner{flex:none}
+  @media(max-width:759px){
+    .page[data-page="goal"] .page-body{gap:7px}
+    #setup-sliders{gap:6px}
+  }
+  /* 第 3 步課表頁身體狀況條：收合時只一列，展開人體圖縮小＋評估列，
+     課表清單在下方自動縮小，開始鈕永遠可見 */
+  .plan-safety{flex:none;margin-bottom:8px;border:1px solid var(--hairline);
+    border-radius:16px;background:var(--panel);box-shadow:var(--shadow-sm);
+    overflow:hidden}
+  .plan-safety[hidden]{display:none}
+  .plan-safety-head{width:100%;display:flex;align-items:center;gap:10px;
+    min-height:52px;padding:8px 14px;background:none;border:0;color:var(--ink);
+    font:inherit;text-align:left;cursor:pointer}
+  body.big-text .plan-safety-head{min-height:58px}
+  .plan-safety-head .ps-q{font-weight:900;font-size:1.02em;white-space:nowrap}
+  .plan-safety-head .ps-status{flex:1;min-width:0;color:var(--muted);
+    font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .plan-safety-head .ps-status.has-issue{color:var(--warn,#c2452d)}
+  .plan-safety-head .ps-chev{flex:none;color:var(--muted);font-size:.85em;
+    transition:transform .28s var(--ease)}
+  .plan-safety.open .ps-chev{transform:rotate(180deg)}
+  .plan-safety-body{padding:2px 12px 12px;max-height:min(320px,42dvh);
+    overflow-y:auto;overscroll-behavior:contain}
+  body.big-text .plan-safety-body{max-height:min(300px,40dvh)}
+  .plan-safety-body[hidden]{display:none}
+  .plan-safety-body .area-grid{display:flex;flex-direction:column;gap:6px;
+    min-height:0}
+  .plan-safety-body .area-top-row{align-items:center}
+  .plan-safety-body .area-quick,
+  .plan-safety-body .body-view-toggle button{min-height:44px;padding:6px 10px}
+  .plan-safety-body .area-quick{white-space:nowrap;font-size:.94em}
+  .plan-safety-body .body-map{height:min(27dvh,215px);width:100%;
+    max-width:100%;flex:none}
+  body.big-text .plan-safety-body .body-map{height:min(25dvh,200px)}
+  .plan-safety-body .safety-groups{margin-top:8px}
+  .plan-safety-body .safety-slider .ss-top .slider-head{min-height:46px}
+  /* 展開身體狀況時壓縮周邊：課表段落變薄列、開始鈕永遠可見，不裁切 */
+  .page[data-page="plan"].safety-open .plan-alert,
+  .page[data-page="plan"].safety-open .plan-goals,
+  .page[data-page="plan"].safety-open #plan-total,
+  .page[data-page="plan"].safety-open .plan-secondary{display:none}
+  .page[data-page="plan"].safety-open .plan-list{gap:5px;min-height:0}
+  .page[data-page="plan"].safety-open .plan-head{margin-bottom:4px}
+  @media(min-width:760px){
+    .plan-safety-body{display:grid;grid-template-columns:minmax(220px,300px) 1fr;
+      gap:14px;align-items:start;max-height:52dvh}
+    .plan-safety-body[hidden]{display:none}
+    .plan-safety-body .body-map{height:min(38dvh,320px)}
+    .plan-safety-body .safety-groups{margin-top:0}
+    .plan-safety-body .safety-result{grid-column:1/-1}
+  }
 </style>
 </head>
 <body data-mode="general">
@@ -6310,7 +6397,6 @@
             <button type="button" class="plate-step" id="plate-next" aria-label="下一個模式，強度較高"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
           </div>
           <div class="plate-dots" id="plate-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i class="on"></i><i></i></div>
-          <div class="home-safety"><span class="home-safety-warn">扶椅防跌 · 疼痛就停 · 慢性病先諮詢醫師</span><button type="button" class="home-safety-check" id="home-safety-open" aria-haspopup="dialog" aria-label="安全聲明"><span class="home-safety-box" aria-hidden="true">✓</span><span>安全聲明</span><span class="home-safety-chev" aria-hidden="true">▾</span></button></div>
           <div class="today-strip">
             <div class="ts-progress">
               <div class="ts-label"><span>今日進度</span><b class="num" id="ts-count">0／– 組</b></div>
@@ -6352,6 +6438,8 @@
           <div class="page-head"><h2 id="builder-title">依訓練目標安排課表</h2><p id="builder-sub"></p></div>
           <div class="hide-label" id="group-goal"></div>
           <div class="conflict-banner" id="goal-conflict" hidden></div>
+          <!-- 經驗／強度／時間三列收合滑桿（瑜珈冥想維持原分頁，滑桿移回經驗頁） -->
+          <div id="setup-sliders"></div>
           <div class="goal-actions">
             <button type="button" class="advanced-link" id="goal-advanced">更多設定</button>
           </div>
@@ -6567,6 +6655,17 @@
         <p id="plan-total"><span id="plan-metrics"></span><button type="button" class="plan-weight-chip" id="plan-weight"
           aria-label="設定體重，用來估算熱量">體重 <b id="plan-weight-val">設定 ✎</b></button></p>
       </div>
+      <!-- 身體狀況與課表同頁：預設沒不舒服，有需要才展開點部位，
+           改了課表立刻重排避開；瑜珈冥想維持原安全頁，不顯示這條 -->
+      <div class="plan-safety" id="plan-safety" hidden>
+        <button type="button" class="plan-safety-head" id="plan-safety-toggle"
+          aria-expanded="false" aria-controls="plan-safety-body">
+          <span class="ps-q">今天哪裡不舒服？</span>
+          <span class="ps-status" id="plan-safety-status">沒不舒服</span>
+          <span class="ps-chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="plan-safety-body" id="plan-safety-body" hidden></div>
+      </div>
       <div class="plan-alert" id="plan-alert" hidden></div>
       <div class="plan-list" id="plan-list"></div>
       <div class="start-plan">
@@ -6777,15 +6876,19 @@
 
   <div class="safety-sheet" id="safety-sheet" hidden role="dialog" aria-modal="true" aria-labelledby="safety-sheet-title">
     <div class="safety-sheet-card">
-      <h2 id="safety-sheet-title">安全聲明</h2>
-      <p><b>銀髮與平衡不佳者：</b>全程在穩固椅子或牆邊練習，椅子靠牆放穩、不要用有輪子的椅子；地面保持乾燥、清除雜物，穿防滑鞋，避免快速轉身與無扶持單腳動作，必要時請家人陪同。</p>
-      <ul>
-        <li>出現疼痛、頭暈、胸悶、呼吸異常、麻木或無力時，立刻停止並坐下休息。</li>
-        <li>有慢性病、心血管疾病、骨質疏鬆、近期手術或跌倒，或正在服藥，開始前先諮詢醫師或物理治療師。</li>
-        <li>傷後恢復先確認受傷部位、疼痛程度與是否已獲專業許可；未確認前只做低衝擊、減量版本。</li>
-      </ul>
-      <p>本頁課表、動作檢測與相機量測為一般運動與自我評估參考，<b>不是醫療診斷、治療或復健處方</b>，也不能取代醫師、物理治療師或合格運動專業人員的評估。自我評估與相機估算可能有誤差，請依自身感受保守調整；不確定是否適合時，先諮詢專業人員再開始。</p>
-      <button type="button" class="btn primary" id="safety-sheet-close">已閱讀</button>
+      <h2 id="safety-sheet-title" hidden>安全聲明</h2>
+      <p class="safety-big" id="safety-big"></p>
+      <details>
+        <summary>安全聲明全文</summary>
+        <p><b>銀髮與平衡不佳者：</b>全程在穩固椅子或牆邊練習，椅子靠牆放穩、不要用有輪子的椅子；地面保持乾燥、清除雜物，穿防滑鞋，避免快速轉身與無扶持單腳動作，必要時請家人陪同。</p>
+        <ul>
+          <li>出現疼痛、頭暈、胸悶、呼吸異常、麻木或無力時，立刻停止並坐下休息。</li>
+          <li>有慢性病、心血管疾病、骨質疏鬆、近期手術或跌倒，或正在服藥，開始前先諮詢醫師或物理治療師。</li>
+          <li>傷後恢復先確認受傷部位、疼痛程度與是否已獲專業許可；未確認前只做低衝擊、減量版本。</li>
+        </ul>
+        <p>本頁課表、動作檢測與相機量測為一般運動與自我評估參考，<b>不是醫療診斷、治療或復健處方</b>，也不能取代醫師、物理治療師或合格運動專業人員的評估。自我評估與相機估算可能有誤差，請依自身感受保守調整；不確定是否適合時，先諮詢專業人員再開始。</p>
+      </details>
+      <button type="button" class="btn primary" id="safety-sheet-close">知道了，開始 →</button>
     </div>
   </div>
 
@@ -14878,7 +14981,8 @@ function renderBuilder(){
   $("group-sport").innerHTML=state.mode==="custom"?sportPickerHtml():"";
   $("group-goal").innerHTML=groupHtml(cfg.labels.goal,
     cfg.goals.map(function(g){ return {id:g.id,name:goalDisplayName(g),phrase:g.phrase}; }),"goal");
-  $("group-level").innerHTML=consultStopSliderHtml("level","運動經驗",cfg.levels,
+  $("group-level").innerHTML=consultStopSliderHtml("level",
+    state.mode==="senior"?"活動能力":"運動經驗",cfg.levels,
     cfg.levels.map(function(o){ return o.id; }).indexOf(state.custom.level),"stars");
   $("group-intensity").innerHTML=consultStopSliderHtml("intensity","強度",
     cfg.intensities,cfg.intensities.map(function(o){ return o.id; }).indexOf(state.custom.intensity),"flames");
@@ -19915,6 +20019,7 @@ function confirmAvatar(){
     showPage(ret.page||"more");
   }else{
     showScreen("home");
+    if(typeof confirmPlanSafety==="function"){ confirmPlanSafety(); renderPlan(); }
     showPage("plan");
   }
 }
@@ -19938,19 +20043,70 @@ function consultSteps(){
       steps.push("customsport");
   }
   steps.push("goal");
-  /* 課表前必經兩頁：先經驗／強度／時間三列滑桿，再「今天狀況如何」，
-     確認後才建議課表。器材／教練只在更多設定出現。 */
-  if(state.advancedSetup){
-    if(state.mode==="custom"&&state.custom.sport==="golf") steps.push("golf");
-    steps.push("level","safety","body","avatar");
-  }else{
+  /* 三步精簡：設定一頁（目標＋經驗／強度／時間）→ 課表頁上方身體狀況。
+     瑜珈冥想維持原分頁（經驗頁＋安全頁）；器材／教練只在更多設定出現。 */
+  if(state.mode==="mind"){
     steps.push("level","safety");
+    if(state.advancedSetup) steps.push("body","avatar");
+  }else if(state.advancedSetup){
+    if(state.mode==="custom"&&state.custom.sport==="golf") steps.push("golf");
+    steps.push("body","avatar");
   }
+  steps.push("plan");
   return steps;
 }
 function isConsultPage(name){
   if(name==="avatar"&&avatarFromHub) return false;
   return CONSULT_PAGES.indexOf(name)>=0;
+}
+/* 三步流程共用同一套元件、搬移節點不複製：
+   經驗／強度／時間滑桿在設定頁（瑜珈冥想搬回經驗頁），
+   身體狀況（人體圖＋評估列）在課表頁上方（瑜珈冥想搬回安全頁） */
+var planSafetyOpen=false;
+function placeSetupSliders(name){
+  var target=null;
+  if(name==="goal"&&state.mode!=="mind") target=$("setup-sliders");
+  else if(name==="goal"||name==="level")
+    target=document.querySelector('.page[data-page="level"] .page-body');
+  if(!target) return;
+  ["group-level","group-intensity","group-minutes"].forEach(function(id){
+    var el=$(id); if(el) target.appendChild(el);
+  });
+}
+function syncPlanSafetyOpen(){
+  var strip=$("plan-safety"), body=$("plan-safety-body"), btn=$("plan-safety-toggle");
+  if(!strip||!body||!btn) return;
+  strip.classList.toggle("open",planSafetyOpen);
+  body.hidden=!planSafetyOpen;
+  btn.setAttribute("aria-expanded",planSafetyOpen?"true":"false");
+  var page=document.querySelector('.page[data-page="plan"]');
+  if(page) page.classList.toggle("safety-open",planSafetyOpen);
+}
+function placeSafetyNodes(name){
+  var ids=["area-grid","safety-groups","safety-result"];
+  if(name==="plan"){
+    var show=state.mode!=="mind"&&!state.officeMode&&!state.assessMode;
+    var strip=$("plan-safety");
+    if(strip) strip.hidden=!show;
+    if(show){
+      var body=$("plan-safety-body");
+      ids.forEach(function(id){ var el=$(id); if(el&&body) body.appendChild(el); });
+      syncPlanSafetyOpen();
+    }
+  }else if(name==="safety"){
+    var home=document.querySelector('.page[data-page="safety"] .page-body');
+    if(home) ids.forEach(function(id){ var el=$(id); if(el) home.appendChild(el); });
+  }
+}
+/* 設定頁下一步＝確認：經驗帶入安全評估、預設沒不舒服直接成立，
+   課表頁改身體狀況時即時再確認，不卡開始鈕 */
+function confirmPlanSafety(){
+  if(state.mode==="mind") return;
+  var sf=ensureSafety(state.custom);
+  if(state.mode==="senior") sf.activity=state.custom.level;
+  else sf.experience=state.custom.level;
+  syncSafetyToLimits();
+  if(safetyComplete()) sf.confirmedKey=safetySelectionKey();
 }
 function showPage(name){
   if(typeof collapseAllSliders==="function") collapseAllSliders();
@@ -19959,6 +20115,8 @@ function showPage(name){
   Array.prototype.forEach.call(document.querySelectorAll("#screen-home .page"),function(p){
     p.classList.toggle("active",p.getAttribute("data-page")===name);
   });
+  placeSetupSliders(name);
+  placeSafetyNodes(name);
   var consult=isConsultPage(name);
   $("consult-nav").style.display=consult?"flex":"none";
   $("hub-nav").style.display=consult?"none":"flex";
@@ -19986,7 +20144,7 @@ function showPage(name){
       name==="assess"?"開始檢測 →":name==="assess-test"?"下一項 →":
       name==="assess-report"?"回到模式選擇 →":
       name==="safety"?(safetyComplete()?"確認，依此排課 →":"先選完上面幾項"):
-      
+      name==="goal"&&state.mode!=="mind"&&!state.advancedSetup?"看今天的課表 →":
       name==="golf"?"下一步（可略過）→":"下一步 →";
     /* 檢測逐項／報告頁有自己的按鈕，隱藏諮詢導覽避免重複 */
     if(name==="assess-test"||name==="assess-report"){
@@ -20021,9 +20179,10 @@ function showPage(name){
   if(name==="avatar") updateAvatarConfirmLabel();
   if(name==="goal"||name==="plan") renderConflictBanners();
   if(name==="safety") renderSafetyPage();
-  /* 首頁開始要先點安全聲明打勾，未勾禁用 */
-  if(name==="welcome") $("consult-next").disabled=!safetyAgreed;
-  else if(name!=="safety") $("consult-next").disabled=false;
+  if(name==="plan"&&state.mode!=="mind"&&!state.officeMode&&!state.assessMode)
+    renderSafetyPage();
+  /* 安全聲明併進開始鈕：按開始才跳大字確認，不再先勾選 */
+  if(name!=="safety") $("consult-next").disabled=false;
   /* 替身頁已有大顆「確定」按鈕，諮詢流程不再重複放「看我的課表」 */
   /* 替身頁有大顆「確定」、檢測頁有頁內「開始檢測」，底部不再重複主按鈕 */
   $("consult-next").style.display=((name==="avatar"||name==="assess")&&consult)?"none":"";
@@ -20034,30 +20193,23 @@ function updateConsultSummary(){
   try{ el.textContent=selectionText(); }catch(e){ el.textContent=""; }
 }
 var safetyReturnPage=null;
-var safetyAgreed=false; /* 首頁安全聲明：點開看完、收起來才打勾，本次開啟期間有效 */
+var safetyAgreed=false; /* 安全聲明併進開始鈕：按開始跳大字確認，知道了才進下一步，本次開啟期間記住 */
+var safetyPendingStart=false;
 function syncHomeStartGate(){
-  var row=document.querySelector(".home-safety");
-  if(row) row.classList.toggle("agreed",safetyAgreed);
-  var btn=$("home-safety-open");
-  if(btn) btn.setAttribute("aria-label",safetyAgreed?"安全聲明，已打勾":"安全聲明");
-  if(currentPage==="welcome") $("consult-next").disabled=!safetyAgreed;
+  if(currentPage==="welcome") $("consult-next").disabled=false;
 }
 function openSafetyPage(returnPage){
   safetyReturnPage=returnPage||null;
   showScreen("home");
+  if(state.mode!=="mind"){ showPage("goal"); return; }
   var sf=ensureSafety(state.custom);
   var expDone=state.mode==="senior"?sf.activity:sf.experience;
   showPage(expDone?"safety":"level");
 }
 function consultNext(){
   if(currentPage==="welcome"&&!safetyAgreed){
-    /* 中央槓片點兩下也一樣要先打勾；閃一下勾選框指給使用者看 */
-    var row=document.querySelector(".home-safety");
-    if(row){
-      row.classList.remove("need-agree"); void row.offsetWidth;
-      row.classList.add("need-agree");
-      setTimeout(function(){ row.classList.remove("need-agree"); },1300);
-    }
+    /* 中央槓片點兩下也一樣：先跳大字安全確認，知道了直接進下一步 */
+    openSafetySheet(true);
     return;
   }
   if(currentPage==="level"){
@@ -20089,8 +20241,15 @@ function consultNext(){
     if(currentPage==="assess-report"){ showPage("welcome"); return; }
   }
   var steps=consultSteps(), idx=steps.indexOf(currentPage);
-  if(idx<0||idx>=steps.length-1){ avatarFromHub=false; avatarReturn=null; showPage("plan"); return; }
+  if(idx<0||idx>=steps.length-1){
+    avatarFromHub=false; avatarReturn=null;
+    confirmPlanSafety(); renderPlan(); renderSummaryText(); renderWeekly();
+    showPage("plan"); return;
+  }
   if(steps[idx+1]==="avatar"){ avatarFromHub=false; avatarReturn=null; }
+  if(steps[idx+1]==="plan"){
+    confirmPlanSafety(); renderPlan(); renderSummaryText(); renderWeekly();
+  }
   showPage(steps[idx+1]);
 }
 function consultBack(){
@@ -20344,6 +20503,7 @@ function renderSafetyPage(){
       }
       sf2.confirmedKey="";
       syncSafetyToLimits();
+      if(currentPage==="plan") confirmPlanSafety();
       renderPlan(); renderSummaryText();
     });
     input.addEventListener("change",function(){
@@ -20362,9 +20522,26 @@ function renderSafetyPage(){
   /* 「今天這樣排」長文字框已移除，頁面只留圖、滑桿與確認 */
   var result=$("safety-result");
   result.innerHTML=""; result.hidden=true;
-  var next=$("consult-next");
-  next.disabled=!safetyComplete();
-  next.textContent=safetyComplete()?"確認，依此排課 →":"先選完上面幾項";
+  if(currentPage==="safety"){
+    var next=$("consult-next");
+    next.disabled=!safetyComplete();
+    next.textContent=safetyComplete()?"確認，依此排課 →":"先選完上面幾項";
+  }
+  /* 課表頁身體狀況條：收合時一眼看到目前狀態 */
+  var status=$("plan-safety-status");
+  if(status){
+    var parts=sf.areaRoots.map(function(id){ return areaLabel(id); });
+    if(sf.painScore>0) parts.push("疼痛 "+sf.painScore);
+    if(sf.mobility==="stiff") parts.push("活動度有些受限");
+    if(sf.mobility==="limited") parts.push("活動度明顯受限");
+    if(sf.mobility==="unknown") parts.push("活動度不確定");
+    if(sf.balance==="wobbly") parts.push("平衡有些不穩");
+    if(sf.balance==="support") parts.push("平衡需扶持");
+    if(sf.balance==="unknown") parts.push("平衡不確定");
+    if(sf.floor==="no") parts.push("不方便躺地板");
+    status.textContent=parts.length?parts.join(" · "):"沒不舒服";
+    status.classList.toggle("has-issue",parts.length>0);
+  }
   updateConsultSummary();
 }
 function setSafetyAnswer(field,value){
@@ -20402,6 +20579,8 @@ function setSafetyAnswer(field,value){
     if((field==="activity"&&state.mode==="senior")||field==="experience") c.level=value;
   }
   syncSafetyToLimits();
+  /* 課表頁上改身體狀況＝即時確認，課表立刻重排、不再多一道確認頁 */
+  if(currentPage==="plan") confirmPlanSafety();
   c.overrides={}; c.targetAdj={}; c.setsAdj={}; c.restAdj={};
   resetPlanFocus();
   refreshChips(); renderPlan(); renderSummaryText(); renderWeekly();
@@ -20459,8 +20638,11 @@ function renderConflictBanners(){
     var el=$(pair[0]); if(!el) return;
     /* 目標頁下一步直接進經驗與時間／今天狀況如何，不需要「課表前設定」說明框；
        銀髮安全警語與真正的衝突警告（level>=2 或已確認後的主次說明）保留 */
-    var goalPromptOnly=!a.confirmed&&a.level<2&&
-      !(state.mode==="senior"&&a.level===0);
+    var goalPromptOnly=(!a.confirmed&&a.level<2&&
+      !(state.mode==="senior"&&a.level===0))||
+      /* 設定一頁版面留給目標與滑桿：銀髮安全已在開始確認與課表頁呈現，
+         這裡只留真正的衝突警告 */
+      (state.mode!=="mind"&&a.level<2);
     var show=(a.level>=2||state.mode==="senior"||!a.confirmed)&&
       !goalPromptOnly&&currentPage===pair[1];
     el.hidden=!show;
@@ -20512,16 +20694,44 @@ function returnFromAssessment(){
   showScreen("home");
   showPage(ret.page||"goal");
 }
-function openSafetySheet(){
-  var sheet=$("safety-sheet"); if(sheet) sheet.hidden=false;
+function openSafetySheet(fromStart){
+  var sheet=$("safety-sheet"); if(!sheet) return;
+  safetyPendingStart=fromStart===true;
+  var lines=state.officeMode?["坐穩再開始","疼痛就停","頭暈先休息"]:
+    state.assessMode?["站穩再開始","疼痛就停","身邊留扶持"]:
+    state.mode==="senior"?["扶好椅子","疼痛就停","慢性病先諮詢醫師"]:
+    state.mode==="mind"?["疼痛、頭暈就停","不勉強幅度","慢性病先諮詢醫師"]:
+    ["疼痛就停","頭暈、胸悶先休息","慢性病先諮詢醫師"];
+  var big=$("safety-big");
+  if(big) big.innerHTML=lines.map(function(t,i){
+    return '<span'+(i===1?' class="warn-word"':"")+">"+escHtml(t)+"</span>";
+  }).join("");
+  var close=$("safety-sheet-close");
+  if(close) close.textContent=safetyPendingStart?"知道了，開始 →":"知道了";
+  sheet.hidden=false;
+  if(close) close.focus({preventScroll:true});
 }
 function closeSafetySheet(){
   var sheet=$("safety-sheet");
   if(!sheet||sheet.hidden) return;
   sheet.hidden=true;
-  /* 聲明收起來就打勾，首頁開始鈕解鎖，可進行下一步 */
   safetyAgreed=true;
   syncHomeStartGate();
+  if(safetyPendingStart){
+    safetyPendingStart=false;
+    consultNext();
+  }
+}
+function dismissSafetySheet(){
+  var sheet=$("safety-sheet");
+  if(!sheet||sheet.hidden) return;
+  if(safetyPendingStart){
+    /* 開始前按背景／Esc＝取消，不當作已確認 */
+    safetyPendingStart=false;
+    sheet.hidden=true;
+    return;
+  }
+  closeSafetySheet();
 }
 function initPagedUI(){
   $("avatar-confirm").addEventListener("click",confirmAvatar);
@@ -20887,17 +21097,21 @@ function openAdvancedSetup(){
 }
 function initLearnedFeatures(){
   var ga=$("goal-advanced"); if(ga) ga.addEventListener("click",openAdvancedSetup);
-  var homeSafetyOpen=$("home-safety-open");
-  if(homeSafetyOpen) homeSafetyOpen.addEventListener("click",openSafetySheet);
   syncHomeStartGate();
+  var planSafetyToggle=$("plan-safety-toggle");
+  if(planSafetyToggle) planSafetyToggle.addEventListener("click",function(){
+    planSafetyOpen=!planSafetyOpen;
+    syncPlanSafetyOpen();
+    if(planSafetyOpen) renderSafetyPage();
+  });
   var safetyClose=$("safety-sheet-close");
   if(safetyClose) safetyClose.addEventListener("click",closeSafetySheet);
   var safetySheet=$("safety-sheet");
   if(safetySheet) safetySheet.addEventListener("click",function(ev){
-    if(ev.target===safetySheet) closeSafetySheet();
+    if(ev.target===safetySheet) dismissSafetySheet();
   });
   document.addEventListener("keydown",function(ev){
-    if(ev.key==="Escape") closeSafetySheet();
+    if(ev.key==="Escape") dismissSafetySheet();
   });
   var reportReturn=$("report-return");
   if(reportReturn) reportReturn.addEventListener("click",returnFromAssessment);
