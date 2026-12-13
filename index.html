@@ -6912,6 +6912,302 @@
   .ex-card .d{font-size:.82em}
   .fold.txt .fold-body{line-height:1.65}
   .safety-sheet-card,.pain-sheet-card{border-radius:24px}
+
+  /* ===== 全站美感／直覺／簡潔全面修正（2026-12-13） =====
+     原則：淺色面＋模式色點綴、字少而大、圖示先行；
+     專業／警語／彈窗／折頁同一套圓角、留白、行距與主行動層級。
+     內頁不放 Logo（只留首頁字標與 favicon／縮圖）。 */
+
+  /* ---- 內頁去 Logo：頂欄只留文字與功能 ---- */
+  .app-top .top-logo,.top-brand{display:none!important}
+  .app-top{align-items:center;gap:10px}
+  .app-top-brand{min-width:0;flex:1}
+  .app-top-brand>div{display:flex;align-items:center;gap:8px;min-width:0}
+  .app-top .ttl{order:0;font-size:1.02em;font-weight:800;letter-spacing:.04em;white-space:nowrap}
+  .app-top .kicker{order:1;flex:none;max-width:none;overflow:visible;text-overflow:clip;
+    padding:3px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);
+    font-size:.8em;font-weight:800;letter-spacing:.06em;white-space:nowrap}
+  body[data-page="welcome"] .app-top .ttl{display:none}
+  .detail-top,.workout-top{gap:10px}
+
+  /* ---- 基礎面：中性底、白卡、髮絲線、柔影 ---- */
+  :root{--bg:#f5f3ee;--panel:#fffefa;--panel2:#efeae0;--ink:#23211c;
+    --muted:#6d675c;--line:#e3ddd0;--hairline:rgba(35,33,28,.10);
+    --shadow-sm:0 1px 2px rgba(35,33,28,.05),0 6px 18px rgba(35,33,28,.06);
+    --shadow-md:0 2px 6px rgba(35,33,28,.06),0 16px 36px rgba(35,33,28,.10);
+    --shadow-lg:0 8px 20px rgba(35,33,28,.10),0 30px 60px rgba(35,33,28,.16)}
+  html[data-theme="dark"]{--bg:#121110;--panel:#1c1b18;--panel2:#26241f;
+    --ink:#f2efe7;--muted:#b3ab9c;--line:#35322b;--hairline:rgba(255,255,255,.10)}
+  body{background:var(--bg)}
+  .card,.fold,.chip,.btn,.menu-list button,.menu-list .menu-row,
+  .consult-slider,.plan-item,.ex-card,.weekly-day,.stat,.detail-right,
+  .assess-quick-item,.prep-chip{border:1px solid var(--hairline);
+    background:var(--panel);box-shadow:var(--shadow-sm)}
+  .card{border-radius:22px}
+  button:focus-visible,a:focus-visible,input:focus-visible{
+    outline:3px solid color-mix(in srgb,var(--accent) 55%,transparent);outline-offset:2px}
+
+  /* ---- 字級層次：標題清楚、內文好讀、標籤退後 ---- */
+  .page-head h2,.plan-head h2,.section-head h2{font-size:1.62em;line-height:1.22;
+    font-weight:800;letter-spacing:.01em;color:var(--ink)}
+  .page-head p,.plan-head p,.card .sub{font-size:.94em;line-height:1.55;color:var(--muted)}
+  .btn{border-radius:16px;font-weight:800;letter-spacing:.03em}
+  .btn.primary,.consult-nav .nav-btn.primary,#start-plan,.ts-start,#safety-sheet-close{
+    border-radius:17px;color:#fff;
+    background-image:linear-gradient(160deg,
+      color-mix(in srgb,var(--accent) 88%,#fff 8%),var(--accent) 58%,
+      color-mix(in srgb,var(--mode-deep) 72%,var(--accent)));
+    box-shadow:0 10px 24px color-mix(in srgb,var(--accent) 28%,transparent),
+      inset 0 1px 0 rgba(255,255,255,.28)}
+  html[data-theme="dark"] .btn.primary,html[data-theme="dark"] #start-plan,
+  html[data-theme="dark"] .consult-nav .nav-btn.primary,
+  html[data-theme="dark"] .ts-start,html[data-theme="dark"] #safety-sheet-close{color:var(--accent-ink)}
+
+  /* ---- 選項卡：選中改淺色面＋模式色框，不再整塊深色 ---- */
+  .chip{border-radius:18px;color:var(--ink)}
+  .chip .chip-ic{background:var(--accent-soft);color:var(--accent)}
+  .chip[aria-pressed="true"]:not([data-group="intensity"]):not([data-group="limits"]){
+    background-image:none;background-color:var(--accent-soft);
+    border:1.5px solid var(--accent);color:var(--ink);
+    box-shadow:0 8px 20px color-mix(in srgb,var(--accent) 18%,transparent)}
+  .chip[aria-pressed="true"] .chip-ic{background:var(--accent);color:#fff}
+  html[data-theme="dark"] .chip[aria-pressed="true"] .chip-ic{color:var(--accent-ink)}
+  .chip small{color:var(--muted)}
+  .glabel,.builder .glabel{font-size:1.02em;font-weight:800;color:var(--ink)}
+  .advanced-link{color:var(--accent);font-weight:800;text-underline-offset:4px}
+
+  /* ---- 折頁／專業內容：短句好讀、展開不裁切 ---- */
+  .fold{border-radius:18px;overflow:hidden}
+  .fold-head{min-height:56px;padding:13px 16px;font-size:1em;font-weight:800;
+    color:var(--ink);gap:10px}
+  .fold-chev{flex:none;width:28px;height:28px;display:grid;place-items:center;
+    border-radius:50%;background:var(--accent-soft);color:var(--accent);font-size:.8em}
+  .fold-body,.fold.txt .fold-body{padding:2px 16px 16px;font-size:.97em;
+    line-height:1.72;color:color-mix(in srgb,var(--ink) 88%,var(--muted))}
+  .fold-body p{margin:.42em 0}
+  .fold-body p:first-child{margin-top:0}
+  .fold-body ul{margin:.3em 0;padding-left:1.15em}
+  .fold-body li{margin:.32em 0}
+  .fold-body a{color:var(--accent);font-weight:700;text-underline-offset:3px}
+  .fold-body b{color:var(--ink)}
+  .warn-fold{background:color-mix(in srgb,var(--warn-soft) 55%,var(--panel))}
+  .warn-fold .fold-head{color:color-mix(in srgb,var(--warn) 82%,var(--ink))}
+  .warn-fold .fold-chev{background:var(--warn-soft);color:var(--warn)}
+  .tab-row{background:var(--panel2);border:1px solid var(--hairline);
+    border-radius:999px;padding:4px;gap:4px}
+  .tab-row button,.detail-tabs button{border-radius:999px;color:var(--muted);font-weight:800}
+  .tab-row button[aria-pressed="true"],.detail-tabs button[aria-pressed="true"]{
+    background:var(--panel);color:var(--accent);box-shadow:var(--shadow-sm)}
+
+  /* ---- 首頁：字標一行不換行、槓片星星退後 ---- */
+  .plate-title{flex-wrap:wrap;justify-content:center;align-items:center;
+    font-size:clamp(38px,10.5vw,52px);line-height:1.18;
+    letter-spacing:.05em;text-indent:0;gap:.1em .18em}
+  body.big-text .plate-title,body.senior .plate-title{font-size:clamp(38px,10.5vw,52px)}
+  .brand-mark{width:1.02em;height:1.02em}
+  .brand-word{letter-spacing:.07em;white-space:nowrap}
+  .plate-title::after{flex:0 0 100%;height:4px;margin-top:.12em;
+    background:linear-gradient(90deg,var(--accent),var(--accent-bright))
+      center/52px 4px no-repeat}
+  .plate-stars{opacity:.5}
+  .plate-hole .mc-check{width:6.2cqw;height:6.2cqw}
+  .plate-hole.mc-office{--q1:#c8bba0;--q2:#97876a;--metal:#b7a888;
+    --glow:rgba(180,162,126,.55)}
+  .plate-hole.mc-office b,.plate-hole.mc-office .mc-badge{color:#fffaf0}
+  /* 瑜珈：補回紫色槓片面，人物金線置中，側邊也看得見 */
+  .plate-hole.mc-mind .hole-inner,.plate-hole.mc-mind[aria-pressed="true"] .hole-inner{
+    background:radial-gradient(circle at 50% 32%,#8d79ab,#6b5789 58%,#4c3f63 100%);
+    box-shadow:inset 0 0 0 .5cqw rgba(24,18,36,.55),
+      inset 0 0 0 1cqw rgba(203,189,151,.65),
+      inset 0 1.8cqw 2.4cqw rgba(255,255,255,.16),
+      inset 0 -3.2cqw 4cqw rgba(0,0,0,.42),
+      0 2.2cqw 4.2cqw rgba(24,18,36,.34)}
+  .plate-hole.mc-mind[aria-pressed="true"] .hole-inner{
+    box-shadow:inset 0 0 0 .5cqw rgba(24,18,36,.5),
+      inset 0 0 0 1.05cqw rgba(230,216,175,.9),
+      inset 0 1.8cqw 2.4cqw rgba(255,255,255,.18),
+      inset 0 -3.2cqw 4cqw rgba(0,0,0,.38),
+      0 0 7cqw rgba(183,164,211,.75),0 2.8cqw 5cqw rgba(24,18,36,.4)}
+  .plate-hole.mc-mind .mc-badge{top:8%;width:38cqw;height:38cqw}
+  .plate-hole.mc-mind b{top:calc(50% + 15.5cqw);color:#f6f0ff}
+  .plate-hole.mc-mind .plate-stars{top:calc(50% + 18.5cqw);color:#e8dcff}
+  body.big-text .plate-hole.mc-mind b{top:calc(50% + 15cqw)}
+
+  /* ---- 諮詢頁：內容置中、圖示放大、列高一致 ---- */
+  .page-body{gap:11px}
+  .consult-slider{border-radius:18px}
+  .slider-head{min-height:58px}
+  #group-sport .chip .chip-ic,.page[data-page="goal"] .chip .chip-ic{flex:none}
+  .avatar-preview{border-radius:22px}
+  .avatar-preview .cap small{display:none}
+  #avatar-controls .fold-head{min-height:52px}
+
+  /* ---- 課表：三段改淺色卡，圖示＋名稱＋分鐘一眼看懂 ---- */
+  .macro-head,.seg-head{background-image:none;background-color:var(--panel);
+    color:var(--ink);border:1px solid var(--hairline);border-radius:20px;
+    box-shadow:var(--shadow-sm);min-height:88px;padding:14px 16px}
+  .macro-group.open .macro-head,.seg-group.open .seg-head{
+    border-color:var(--accent);background-color:var(--accent-soft)}
+  .macro-ic{background:var(--accent-soft);color:var(--accent);
+    box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 22%,transparent)}
+  .macro-head b,.seg-head b{color:var(--ink);letter-spacing:.03em}
+  .macro-head .seg-sum,.seg-head .seg-sum{color:var(--muted);font-weight:700}
+  .plan-metric b{font-size:1.5em;color:var(--ink)}
+  .plan-metric small{color:var(--muted);font-weight:700}
+  .plan-goals{background:var(--accent-soft);color:var(--accent);border-radius:999px}
+  .plan-item{border-radius:16px}
+  .plan-item .t{color:var(--ink);font-weight:800}
+  .plan-item .d,.plan-item .why{color:var(--muted);line-height:1.55}
+  .plan-note-fold.open{border:1px solid var(--hairline);border-radius:18px;background:var(--panel)}
+  .plan-note-fold .fold-body{max-height:32dvh;overflow-y:auto;padding:14px 16px 6px}
+  .plan-safety{border-radius:18px;border:1px solid var(--hairline);background:var(--panel)}
+
+  /* ---- 動作庫：篩選收斂、卡片文字不裁切 ---- */
+  .lib-map{width:36px;opacity:.75}
+  .lib-chip{min-height:36px;padding:5px 11px;border-radius:999px;font-weight:700}
+  .lib-chip[aria-pressed="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+  html[data-theme="dark"] .lib-chip[aria-pressed="true"]{color:var(--accent-ink)}
+  .ex-grid{gap:10px}
+  .ex-card{border-radius:18px;padding:10px 11px;gap:3px;text-align:left}
+  .ex-card .t{font-size:1.02em;line-height:1.35;flex-wrap:wrap}
+  .ex-card .t span:last-child{font-size:.74em;margin-left:auto;white-space:nowrap}
+  .ex-card .d,.ex-card .meta{font-size:.84em;line-height:1.45;color:var(--muted);
+    white-space:normal;overflow:visible}
+  .lib-pager button{border-radius:999px;font-weight:800}
+
+  /* ---- 本週／紀錄／更多：統一淺色卡 ---- */
+  .weekly-day{background:var(--panel);background-image:none;border-radius:18px;
+    min-height:82px;padding:13px 14px;justify-content:center;gap:3px}
+  .weekly-day b{font-size:1.12em;color:var(--ink)}
+  .weekly-day span{font-size:.95em;line-height:1.45;color:var(--muted)}
+  .weekly-day.wk-plan,.weekly-day.wk-easy,.weekly-day.wk-rest{background:var(--panel);background-image:none}
+  .weekly-day.wk-plan b,.weekly-day.wk-easy b{color:var(--ink)}
+  .weekly-day.wk-rest{opacity:.78}
+  .weekly-day.wk-today{background:var(--accent-soft);outline:1.5px solid var(--accent);outline-offset:-1.5px}
+  .weekly-day.wk-today b{color:var(--accent)}
+  .page[data-page="record"] .record-grid>.card:first-child{
+    background:var(--panel);color:var(--ink);border:1px solid var(--hairline)}
+  .page[data-page="record"] .stat{background:var(--panel2);border:0;border-radius:16px}
+  .page[data-page="record"] .stat .v{color:var(--ink)}
+  .page[data-page="record"] .stat .k{color:var(--muted)}
+  .page[data-page="record"] .record-grid>.card:first-child .fold{background:var(--panel)}
+  .page[data-page="record"] .record-grid>.card:first-child .fold-head{color:var(--ink)}
+  .page[data-page="record"] .record-grid>.card:first-child .fold-body{color:var(--muted)}
+  .hist-empty{color:var(--muted);text-align:center;padding:18px 0}
+  .menu-list{gap:8px}
+  .menu-list button,.menu-list .menu-row{min-height:62px;padding:11px 15px;border-radius:18px}
+  .menu-ic{background:var(--accent-soft);color:var(--accent);border-radius:14px}
+  .menu-list .arr{color:var(--muted)}
+
+  /* ---- 檢測／報告 ---- */
+  .assess-quick-item{border-radius:18px;padding:12px 14px}
+  .assess-quick-item .no{background:var(--accent-soft);color:var(--accent);font-weight:900}
+  .assess-quick-item b{font-size:1.05em;color:var(--ink)}
+  .report-verdict{font-size:1.2em;line-height:1.55;font-weight:800;color:var(--ink)}
+  .report-verdict-sub{font-size:.96em;line-height:1.65;color:var(--muted)}
+  .report-sec{border-radius:20px}
+
+  /* ---- 久坐人體圖：選中部位對比拉開 ---- */
+  .body-map .zone{fill:var(--panel2);stroke:var(--hairline)}
+  .body-map .zone.on,.body-map.office-body-map .zone.on{fill:var(--accent)}
+  .office-labels button{border-radius:999px;font-weight:800}
+
+  /* ---- 準備／詳情／運動／結算 ---- */
+  .prep-art{border-radius:24px}
+  .prep-chip{border-radius:16px;font-weight:800;color:var(--ink)}
+  .prep-chip svg{color:var(--accent)}
+  #detail-sub{font-size:.9em;color:var(--muted);white-space:nowrap;
+    overflow:hidden;text-overflow:ellipsis}
+  .demo-box,.stage,.coach-panel{border-radius:22px}
+  .demo-tools button{border-radius:999px;font-weight:800;
+    background:color-mix(in srgb,var(--panel) 88%,transparent);color:var(--ink);
+    border:1px solid var(--hairline);backdrop-filter:blur(8px)}
+  .guide-chip{background:var(--accent-soft);color:var(--accent);border-radius:999px;font-weight:800}
+  .detail-right{border-radius:20px}
+  .placeholder .big{font-size:1.7em;font-weight:900;line-height:1.3}
+  #placeholder-text{font-size:.98em;line-height:1.6;opacity:.88;max-width:20em;margin:6px auto 0}
+  .mini-stat{border-radius:14px}
+  .feedback{border-radius:16px;font-weight:800}
+  .controls .btn{border-radius:16px}
+  #btn-finish{background:var(--panel);color:var(--ink);border:1px solid var(--hairline)}
+  .result-hero{border-radius:24px}
+  .verdict{font-size:1.35em;font-weight:900;color:var(--ink)}
+  .rest-timer{background:var(--accent-soft);border:1px solid
+    color-mix(in srgb,var(--accent) 26%,transparent);border-radius:20px}
+  .rest-timer-num{color:var(--ink)}
+  .rest-coach{background:var(--panel2);border-radius:20px;color:var(--ink)}
+  .rest-text{color:var(--ink);line-height:1.6}
+  .rpe-box h3{color:var(--ink)}
+  .pain-area-options button{border-radius:999px;font-weight:800;min-height:48px}
+  .pain-area-options button[aria-pressed="true"]{background:var(--accent-soft);
+    border-color:var(--accent);color:var(--ink)}
+
+  /* ---- 彈窗／警語：同一套底部卡 ---- */
+  .safety-sheet,.pain-sheet{background:rgba(24,22,18,.44);
+    backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+  .safety-sheet-card,.pain-sheet-card,.ws-card,.swap-card{
+    background:var(--panel);color:var(--ink);border:1px solid var(--hairline);
+    border-radius:26px;box-shadow:var(--shadow-lg);
+    padding:22px 20px calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .safety-sheet-card .safety-big{font-size:1.28em;line-height:1.5;font-weight:900;
+    letter-spacing:.02em;margin:0 0 12px;color:var(--ink)}
+  .safety-sheet-card .safety-big span{display:block}
+  .safety-sheet-card .safety-big span+span{margin-top:.18em}
+  .safety-sheet-card summary{font-size:.92em;font-weight:800;color:var(--accent);padding:10px 0}
+  .safety-sheet-card details p,.safety-sheet-card details li{
+    font-size:.97em;line-height:1.7;color:color-mix(in srgb,var(--ink) 88%,var(--muted))}
+  .safety-sheet-card details ul{padding-left:1.15em;margin:.3em 0}
+  .pain-sheet-card h3{font-size:1.3em;font-weight:900;color:var(--ink);margin:0 0 6px}
+  .pain-sheet-card p{font-size:.98em;line-height:1.65;color:var(--muted);margin:0 0 14px}
+  .pain-area-options{display:flex;flex-wrap:wrap;gap:8px}
+  .pain-area-options button{flex:1 1 28%}
+  .pain-area-options button[data-workout-pain="balance"],
+  .pain-area-options button[data-pain-area="balance"]{flex:1 1 52%}
+  #pain-sheet-stop{width:100%;margin-top:14px;min-height:56px}
+  .ws-head b,.swap-head h3{font-size:1.2em;font-weight:900;color:var(--ink)}
+  .ws-hint,.swap-head p,.swap-wheel-hint{font-size:.9em;line-height:1.55;color:var(--muted)}
+  .cam-error{border-radius:20px;line-height:1.65}
+  .quality-panel,.coach-controls{border-radius:18px}
+
+  /* ---- 特大字／銀髮：比例不崩、不裁切 ---- */
+  body.big-text .fold-head,body.senior .fold-head{min-height:60px}
+  body.big-text .macro-head,body.senior .macro-head{min-height:96px}
+  body.big-text .menu-list button,body.big-text .menu-list .menu-row{min-height:68px}
+  body.big-text .ex-card .t{font-size:1em}
+  @media(max-width:420px){
+    .page-head h2,.plan-head h2{font-size:1.5em}
+    .macro-head,.seg-head{min-height:80px;padding:12px 14px}
+    .safety-sheet-card,.pain-sheet-card{padding-left:18px;padding-right:18px}}
+  @media(min-width:760px){
+    .safety-sheet-card,.pain-sheet-card,.ws-card,.swap-card{max-width:560px;margin-inline:auto}}
+
+  .macro-txt{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0;flex:1;text-align:left}
+  .macro-names{font-size:.88em;font-weight:600;color:var(--muted);line-height:1.4;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+
+  /* 首頁標題水平置中（無 Logo 後版面平衡） */
+  .plate-title{width:100%;margin-inline:auto;text-align:center;justify-content:center}
+  .crest-col{align-items:center}
+  /* 為什麼這樣排展開：課表段落先收起，說明完整看完不壓扁卡片 */
+  .page[data-page="plan"]:has(.plan-note-fold.open) .plan-list{display:none}
+  .page[data-page="plan"]:has(.plan-note-fold.open) .plan-note-fold{flex:1;min-height:0;display:flex;flex-direction:column}
+  .page[data-page="plan"]:has(.plan-note-fold.open) .plan-note-fold .fold-body{flex:1;min-height:0;max-height:none;overflow-y:auto}
+
+  /* 專業折頁展開佔大半頁，內文少捲動 */
+  .page[data-page="reference"] .fold-group>.fold,
+  .page[data-page="info"] .fold-group>.fold{flex:1 1 0;min-height:48px}
+  .page[data-page="reference"] .fold-group>.fold.open,
+  .page[data-page="info"] .fold-group>.fold.open{flex:4.2 1 0}
+  .page[data-page="reference"] .fold-head,
+  .page[data-page="info"] .fold-head{min-height:48px;padding:10px 16px}
+  /* 動作庫篩選一列排完 */
+  .lib-map{width:30px}
+  .lib-chip{padding:4px 7px;min-height:34px;font-size:.86em}
+  .lib-chip-row{gap:4px;flex-wrap:nowrap}
+  .lib-chip-row .lib-chip{white-space:nowrap}
+  .ex-card .meta{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .plan-note-fold.open .plan-why-more{margin:8px 14px 14px;flex:none}
+
 </style>
 </head>
 <body data-mode="general">
@@ -6920,7 +7216,7 @@
   <!-- ================= HOME：健身諮詢分頁流程 ================= -->
   <section class="screen active" id="screen-home">
     <div class="app-top">
-      <div class="app-top-brand"><span class="top-logo" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle class="logo-ring" cx="48" cy="32" r="13" stroke-width="5.5"/><circle class="logo-hub" cx="48" cy="32" r="2.8"/><path class="logo-run" d="M4 16H17M2 24H14" stroke-width="4.6"/><circle class="logo-head" cx="32" cy="9" r="5"/><path class="logo-run" d="M31 16L25 33" stroke-width="5.8"/><path class="logo-run" d="M29 21L16 32M30 20L39 26L36 18" stroke-width="4.8"/><path class="logo-run" d="M25 33L37 40L34 54M25 33L14 43L5 52" stroke-width="5.4"/></svg></span><div><div class="kicker" id="top-kicker">1 / 6</div><div class="ttl" id="top-title">動了嗎？</div></div></div>
+      <div class="app-top-brand"><div><div class="kicker" id="top-kicker">1 / 6</div><div class="ttl" id="top-title">動了嗎？</div></div></div>
       <div class="app-top-actions"><button id="theme-toggle" type="button" aria-label="切換夜間模式" aria-pressed="false" title="日間／夜間"><svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg><svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.2 5.2l1.7 1.7M17.1 17.1l1.7 1.7M18.8 5.2l-1.7 1.7M6.9 17.1l-1.7 1.7"/></svg></button><button class="top-action" id="top-action">看今日課表</button></div>
     </div>
     <div class="progress-track" id="progress-track"><i id="progress-fill"></i></div>
@@ -6951,7 +7247,7 @@
             <p class="today-done" id="today-done">尚未開始</p>
           </aside>
           <div class="crest-col">
-          <h2 class="plate-title" aria-label="動了嗎？"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle class="logo-ring" cx="48" cy="32" r="13" stroke-width="5.5"/><circle class="logo-hub" cx="48" cy="32" r="2.8"/><path class="logo-run" d="M4 16H17M2 24H14" stroke-width="4.6"/><circle class="logo-head" cx="32" cy="9" r="5"/><path class="logo-run" d="M31 16L25 33" stroke-width="5.8"/><path class="logo-run" d="M29 21L16 32M30 20L39 26L36 18" stroke-width="4.8"/><path class="logo-run" d="M25 33L37 40L34 54M25 33L14 43L5 52" stroke-width="5.4"/></svg></span><span class="brand-word" aria-hidden="true"><span class="bw bw1">動</span><span class="bw bw2">了</span><span class="bw bw3">嗎</span><span class="q">？</span></span></h2>
+          <h2 class="plate-title" aria-label="動了嗎？"><span class="brand-word" aria-hidden="true"><span class="bw bw1">動</span><span class="bw bw2">了</span><span class="bw bw3">嗎</span><span class="q">？</span></span></h2>
           <div class="plate-stage" id="plate-stage">
             <div class="plate-holes" role="group" aria-label="模式選擇：照強度由輕到重由左到右排列，左右滑動或點選左右模式切換，中央模式點兩下開始">
             <button id="office-entry" class="plate-hole mc-office" style="--x:80;--s:.515" data-off="2" aria-pressed="false" aria-label="久坐放鬆，強度一星，坐姿伸展，選取後按開始進入">
@@ -7426,7 +7722,7 @@
         <p class="sub" id="weekly-sub"></p>
         <div class="weekly-grid" id="weekly-grid"></div>
         <div class="fold txt"><button class="fold-head" data-txt-fold aria-expanded="false"><span>一週總計與提醒</span><span class="fold-chev" aria-hidden="true">▾</span></button><div class="fold-body" id="weekly-note"></div></div>
-        <div class="fold txt"><button class="fold-head" data-txt-fold aria-expanded="false"><span>恢復：睡眠與營養</span><span class="fold-chev" aria-hidden="true">▾</span></button><div class="fold-body"><p>恢復也是訓練的一部分：恢復日做低強度有氧、活動度訓練、伸展與放鬆，不勉強訓練。</p><p>睡眠盡量充足（多數成人約 7–9 小時），睡前減少螢幕使用與咖啡因；每餐都要有蛋白質（蛋、魚、肉、豆製品、乳製品），水分少量、多次補充，訓練後先吃正餐再考慮營養補充品。</p><p>留意身體反應：睡眠不佳、痠痛明顯或精神不濟時，將強度降低一級或改為恢復日；連續幾次訓練 RPE 明顯變高，就安排減量週。每 4–6 週依完成度、平衡與活動度反應調整下一週期。</p></div></div>
+        <div class="fold txt"><button class="fold-head" data-txt-fold aria-expanded="false"><span>恢復：睡眠與營養</span><span class="fold-chev" aria-hidden="true">▾</span></button><div class="fold-body"><ul><li>恢復日：輕鬆有氧、活動度、伸展，不勉強。</li><li>睡眠約 7–9 小時；每餐有蛋白質，水少量多次喝。</li><li>睡不好、痠痛明顯或精神不濟：降一級強度，或改休息。</li></ul></div></div>
       </section>
     </div>
 
@@ -7484,52 +7780,37 @@
         <div class="reference-grid fold-group" data-fold-group>
           <div class="fold txt">
             <button class="fold-head" data-txt-fold aria-expanded="false"><span>高爾夫訓練原則</span><span class="fold-chev" aria-hidden="true">▾</span></button>
-            <div class="fold-body"><p>先理解身體，再理解揮桿：活動度、穩定度、肌力與爆發力影響旋轉與力量傳遞；髖、脊椎等旋轉中心受限時，身體可能用其他部位代償。因此高爾夫課表先做身體自我檢查，再優先安排較弱的環節。</p></div>
+            <div class="fold-body"><p>先看身體，再練揮桿。</p><ul><li>活動度、穩定度、肌力、爆發力，都會影響旋轉與力量。</li><li>髖或脊椎轉不動，身體會用其他部位幫忙。</li><li>先自我檢查，再優先練較弱的地方。</li></ul></div>
           </div>
           <div class="fold txt">
             <button class="fold-head" data-txt-fold aria-expanded="false"><span>一般運動指引</span><span class="fold-chev" aria-hidden="true">▾</span></button>
-            <div class="fold-body"><p>依頻率、強度、時間、類型、總量與漸進原則安排訓練。成人每週累積 150–300 分鐘中等強度或 75–150 分鐘高強度有氧，並至少 2 天訓練主要肌群；高齡者再加入平衡與柔軟度等多面向訓練。強度可以用說話測試確認：中等強度能說話、但不能唱歌；高強度只能說幾個字。</p></div>
+            <div class="fold-body"><ul><li>有氧：每週 150–300 分鐘中等強度，或 75–150 分鐘高強度。</li><li>肌力：主要部位每週至少 2 天。</li><li>銀髮再加平衡與柔軟度。</li><li>強度看說話：能說話、不能唱歌＝中等；只能說幾個字＝高強度。</li></ul></div>
           </div>
           <div class="fold txt">
             <button class="fold-head" data-txt-fold aria-expanded="false"><span>課程結構與進退階</span><span class="fold-chev" aria-hidden="true">▾</span></button>
-            <div class="fold-body"><p>暖身、主要訓練、緩和分段進行；每個動作都準備進階與退階版本（扶著椅子、縮小幅度、減少次數或增加負荷），安全提示優先於次數。過於費力就退階，姿勢穩定且能輕鬆完成才進階。</p></div>
+            <div class="fold-body"><ul><li>順序：暖身 → 主要訓練 → 緩和。</li><li>太吃力就退階：扶椅子、縮小幅度、減少次數。</li><li>姿勢穩、做得輕鬆，才進階。</li><li>安全優先於次數。</li></ul></div>
           </div>
           <div class="fold txt">
             <button class="fold-head" data-txt-fold aria-expanded="false"><span>肌力與體能規劃</span><span class="fold-chev" aria-hidden="true">▾</span></button>
-            <div class="fold-body"><p>先做需求分析（專項需求、經驗程度、器材、身體限制），再依動作模式排課——蹲、髖鉸鏈、推、拉、單腳、旋轉、抗旋轉、負重行走，避免只訓練單一模式。</p>
-            <p>單次課表順序：活動度準備 → 爆發力（未疲勞時）→ 主要肌力 → 輔助動作 → 核心／負重行走 → 體能訓練 → 緩和。強度以 RPE（自覺用力程度 1–10）與 RIR（還能再做幾下）管理，不做到力竭；離心收縮放慢、底端等長停留以訓練控制，雙邊動作打好基礎後再進單邊動作改善左右差異。</p>
-            <p>週期化：一週分為強度日、技術日、恢復日；漸進式超負荷一次只增加一個變項，每累積 3 週增加訓練量、第 4 週以減量週（deload）降低總量與強度讓身體恢復。專項模式完整呈現，一般模式簡化，高齡模式只保留安全與日常功能用語。</p>
-            <p>以測試建立基準（動作檢測、平衡秒數、動作評分），訓練中留意吃力程度、完成量與身體反應，週期分為累積、強化、減量與測試；爆發力與主要動作看速度品質——速度明顯下降就停止該組，不以疲勞換取次數。</p>
-            <p>評估、訓練、恢復整合：暖身準備分為輕量有氧提高體溫、活動度、啟動、動作預演，訓練重視動作技能品質，結尾做緩和收操，休息日恢復（伸展、放鬆、睡眠與營養提醒），再依重測結果調整。滾筒等軟組織放鬆不在課表內，有器材可自行安排。</p></div>
+            <div class="fold-body"><ul><li>先看需求：專項、經驗、器材、身體限制。</li><li>動作種類輪流練：蹲、折髖、推、拉、單腳、旋轉、核心穩定、負重行走。</li><li>順序：活動度 → 爆發（還沒累時）→ 主要肌力 → 輔助 → 核心 → 體能 → 緩和。</li><li>強度看吃力程度，不做到完全沒力；放下時慢慢來，底端停一下。</li><li>一週分強度日、活動日、恢復日；一次只增加一項，累積 3 週後安排 1 週輕鬆週。</li><li>速度明顯變慢，就停止這一組，不用疲勞換次數。</li></ul></div>
           </div>
           <div class="fold txt">
             <button class="fold-head" data-txt-fold aria-expanded="false"><span>課表段落結構</span><span class="fold-chev" aria-hidden="true">▾</span></button>
-            <div class="fold-body"><p>先暖身（全身暖身＋活動度），主要運動分段進行（下肢→推→拉／背→單腳→核心→體能訓練），最後緩和伸展。每段有明確段落標題與轉場提示，課表頁以段落大標題折疊呈現，運動流程依段落進行並顯示目前段落。</p></div>
+            <div class="fold-body"><p>暖身 → 主要運動（腿 → 推 → 背 → 單腳 → 核心 → 體能）→ 緩和伸展。</p><p>課表頁點段落標題，就能展開看動作。</p></div>
           </div>
           <div class="fold txt">
             <button class="fold-head" data-txt-fold aria-expanded="false"><span>依據與範圍</span><span class="fold-chev" aria-hidden="true">▾</span></button>
             <div class="fold-body">
-            <p>課表為原創編排，參考下列國際組織公開原則的簡化應用，不是這些組織的認證、背書或正式課程，也不是醫療診斷：</p>
-            <p><b>ACSM</b>（美國運動醫學會）：頻率、強度、時間、類型、總量、模式與漸進（FITT-VP）；主要肌群每週至少 2 天、有氧分散累積、高齡者多面向訓練（有氧＋肌力＋平衡＋柔軟度）、伸展停留與說話測試。<a href="https://acsm.org/wp-content/uploads/2026/03/Pronouncement-ppt-deck_resistance-training-ps.pdf" target="_blank" rel="noopener">ACSM 肌力訓練立場聲明簡報</a>、<a href="https://acsm.org/older-adults-strength-training/" target="_blank" rel="noopener">ACSM 高齡肌力</a></p>
-            <p><b>AFAA</b>（美國體適能協會）：課程分為暖身準備、主要訓練、緩和轉場，依目標排序並準備進階與退階版本。<a href="https://blog.afaa.com/how-to-design-group-fitness-programs?hs_amp=true" target="_blank" rel="noopener">AFAA 團體課程設計</a></p>
-            <p><b>TPI</b>（Titleist Performance Institute）：高爾夫先看身體活動能力與穩定度，再談力量與爆發力；本頁六項為身體自我評估，不是 TPI 正式檢測或 fitness handicap。<a href="https://www.mytpi.com/articles/swing/what-you-can-learn-from-me-and-my-golfs-assessment-at-tpi" target="_blank" rel="noopener">TPI 評估說明</a></p>
-            <p><b>EXOS／IUSCA</b>：需求分析、動作模式、評估、訓練、恢復與週期安排概念；本頁只提供單次課表與一週範例，不保存跨週紀錄、不自動追蹤負荷或安排減量週，週期節奏請依身體反應自行調整。滾筒等軟組織放鬆不在課表內。<a href="https://www.teamexos.com/education/on-site-phase-1" target="_blank" rel="noopener">EXOS 課程結構</a>、<a href="https://www.iusca.org/level4" target="_blank" rel="noopener">IUSCA Level 4</a></p>
-            <p>徒手、水瓶與彈力帶無法換算 %1RM，強度以自覺用力程度（RPE）、保留次數（RIR）與說話測試管理；姿勢走樣或速度明顯下降就停止該組。</p>
-            <p><b>瑜珈冥想</b>：瑜珈參考 Yoga Alliance RYT 標準與 Scope of Practice 的公開原則（不傷害、依程度教學、不做醫療宣稱）；皮拉提斯參考 Pilates Method Alliance 與 NPCP／NCPT 墊上原則（呼吸、控制、核心穩定、漸進與個別調整）；整體劑量與安全參考 ACSM 神經肌肉／柔軟度原則。冥想結構參考 MBSR 正念減壓的身體掃描、靜坐呼吸與正念伸展概念，證據與安全邊界參考美國 NCCIH 冥想與正念說明。引導詞與序列皆為原創，不抄教材文字與序列，不宣稱治療焦慮、憂鬱或失眠；不舒服、焦慮升高或頭暈可隨時停下睜眼，嚴重困擾建議尋求專業協助。</p>
-            <p>ACSM、AFAA、TPI、EXOS、IUSCA、Yoga Alliance、Pilates Method Alliance、NPCP／NCPT、MBSR、NCCIH 等名稱為各組織所有，本頁僅標示參考來源，不代表合作、認證或背書；課表文字與編排為原創撰寫，未複製各組織教材原文。</p>
-            </div>
+            <p>課表為原創編排，只參考下列組織的公開原則，<b>不是認證、背書或正式課程，也不是醫療診斷</b>。</p><ul><li><b>ACSM</b>：頻率、強度、時間、類型、總量、漸進；主要部位每週至少 2 天，銀髮加平衡與柔軟度。<a href="https://acsm.org/wp-content/uploads/2026/03/Pronouncement-ppt-deck_resistance-training-ps.pdf" target="_blank" rel="noopener">ACSM 肌力訓練立場聲明簡報</a>、<a href="https://acsm.org/older-adults-strength-training/" target="_blank" rel="noopener">ACSM 高齡肌力</a></li><li><b>AFAA</b>：暖身、主要訓練、緩和；每個動作都有進階與退階。<a href="https://blog.afaa.com/how-to-design-group-fitness-programs?hs_amp=true" target="_blank" rel="noopener">AFAA 團體課程設計</a></li><li><b>TPI</b>：高爾夫先看活動度與穩定度。本頁六項是自我評估，不是 TPI 正式檢測。<a href="https://www.mytpi.com/articles/swing/what-you-can-learn-from-me-and-my-golfs-assessment-at-tpi" target="_blank" rel="noopener">TPI 評估說明</a></li><li><b>EXOS／IUSCA</b>：需求、動作種類、評估、訓練、恢復。本頁只有單次課表與一週範例，不追蹤跨週負荷。<a href="https://www.teamexos.com/education/on-site-phase-1" target="_blank" rel="noopener">EXOS 課程結構</a>、<a href="https://www.iusca.org/level4" target="_blank" rel="noopener">IUSCA Level 4</a></li><li>徒手、水瓶、彈力帶無法換算重量百分比，強度看吃力程度與說話測試；姿勢走樣或速度變慢就停止這一組。</li><li><b>瑜珈冥想</b>：參考 Yoga Alliance、Pilates Method Alliance、NPCP／NCPT、MBSR 與 NCCIH 的公開原則；引導詞與序列為原創，不宣稱治療焦慮、憂鬱或失眠。不舒服就停下睜眼，嚴重困擾請尋求專業協助。</li></ul><p>各組織名稱為其所有，本頁僅標示參考來源，不代表合作、認證或背書；文字與編排為原創，未複製教材原文。</p></div>
           </div>
           <div class="fold txt">
             <button class="fold-head" data-txt-fold aria-expanded="false"><span>素材與授權</span><span class="fold-chev" aria-hidden="true">▾</span></button>
             <div class="fold-body">
-            <p>示範為原創 AI 示意動畫（程式繪製的虛擬教練與骨架），不是真人影片，也未使用任何真人照片、影片或第三方圖庫素材；圖示與院徽圖騰皆為本頁自繪 SVG。動作名稱為運動領域通用名稱。</p>
-            <p>字型：Noto Sans TC 與 Archivo，經 Google Fonts 載入，皆為 SIL Open Font License 1.1，可免費商用與嵌入（不得單獨販售字型檔）。<a href="https://fontsource.org/fonts/noto-sans-tc/about" target="_blank" rel="noopener">Noto Sans TC 授權</a>、<a href="https://fontsource.org/fonts/archivo/about" target="_blank" rel="noopener">Archivo 授權</a></p>
-            <p>姿勢偵測：Google MediaPipe Pose（@mediapipe/pose），Apache License 2.0，可商用；相機影像只在本機處理、不上傳。地板動作遮擋較多，瑜珈冥想的相機判定會放寬並保留手動完成；冥想不開相機。<a href="https://www.jsdelivr.com/package/npm/@mediapipe/pose?tab=stats" target="_blank" rel="noopener">MediaPipe Pose 套件與授權</a></p>
-            </div>
+            <ul><li>示範是原創 AI 示意動畫，不是真人影片；沒用真人照片或第三方圖庫，圖示皆自繪。</li><li>字型 Noto Sans TC、Archivo：SIL OFL 1.1，可免費商用。<a href="https://fontsource.org/fonts/noto-sans-tc/about" target="_blank" rel="noopener">Noto Sans TC 授權</a>、<a href="https://fontsource.org/fonts/archivo/about" target="_blank" rel="noopener">Archivo 授權</a></li><li>姿勢偵測 MediaPipe Pose：Apache 2.0，可商用；相機影像只在本機處理、不上傳。<a href="https://www.jsdelivr.com/package/npm/@mediapipe/pose?tab=stats" target="_blank" rel="noopener">MediaPipe Pose 套件與授權</a></li></ul></div>
           </div>
           <div class="fold txt warn-fold">
             <button class="fold-head" data-txt-fold aria-expanded="false"><span>安全提醒</span><span class="fold-chev" aria-hidden="true">▾</span></button>
-            <div class="fold-body"><p>銀髮與平衡不佳者請全程扶著穩固椅子或靠牆，椅子靠牆放穩、不要用有輪子的椅子；地面保持乾燥、清除雜物、穿防滑鞋，避免快速轉身與無扶持單腳動作，必要時請人陪同。出現疼痛、頭暈、胸悶、呼吸異常、麻木或無力時，立刻停止並坐下休息。</p><p>有慢性病、心血管疾病、骨質疏鬆、近期手術或跌倒，或正在服藥，開始前先諮詢醫師或物理治療師。傷後恢復先確認部位、疼痛程度與專業許可，未確認前只做低衝擊、減量版本。</p><p>這是一般運動與自我評估參考，不是醫療診斷、治療或復健處方；自評與相機估算有誤差，不能取代專業評估。</p></div>
+            <div class="fold-body"><ul><li><b>扶穩再做：</b>銀髮與平衡不佳者全程扶穩固椅子或靠牆；椅子靠牆放穩、不用有輪子的椅子，地面乾燥、穿防滑鞋，必要時請人陪同。</li><li><b>不舒服就停：</b>疼痛、頭暈、胸悶、呼吸異常、麻木或無力，立刻停止並坐下休息。</li><li><b>先問專業：</b>有慢性病、心血管疾病、骨質疏鬆、近期手術或跌倒，或正在服藥，開始前先諮詢醫師或物理治療師。傷後未確認前，只做低衝擊、減量版本。</li></ul><p>這是一般運動與自我評估參考，不是醫療診斷、治療或復健處方；自評與相機估算有誤差，不能取代專業評估。</p></div>
           </div>
         </div>
       </div>
@@ -7555,13 +7836,13 @@
       <p class="safety-big" id="safety-big"></p>
       <details>
         <summary>安全聲明全文</summary>
-        <p><b>銀髮與平衡不佳者：</b>全程在穩固椅子或牆邊練習，椅子靠牆放穩、不要用有輪子的椅子；地面保持乾燥、清除雜物，穿防滑鞋，避免快速轉身與無扶持單腳動作，必要時請家人陪同。</p>
+        <p><b>銀髮與平衡不佳者：</b>全程扶穩固椅子或靠牆。椅子靠牆放穩、不用有輪子的椅子；地面乾燥、清除雜物、穿防滑鞋，必要時請家人陪同。</p>
         <ul>
-          <li>出現疼痛、頭暈、胸悶、呼吸異常、麻木或無力時，立刻停止並坐下休息。</li>
-          <li>有慢性病、心血管疾病、骨質疏鬆、近期手術或跌倒，或正在服藥，開始前先諮詢醫師或物理治療師。</li>
-          <li>傷後恢復先確認受傷部位、疼痛程度與是否已獲專業許可；未確認前只做低衝擊、減量版本。</li>
+          <li>疼痛、頭暈、胸悶、呼吸異常、麻木或無力：立刻停止，坐下休息。</li>
+          <li>有慢性病、心血管疾病、骨質疏鬆、近期手術或跌倒，或正在服藥：開始前先諮詢醫師或物理治療師。</li>
+          <li>傷後先確認部位、疼痛與專業許可；未確認前只做低衝擊、減量版本。</li>
         </ul>
-        <p>本頁課表、動作檢測與相機量測為一般運動與自我評估參考，<b>不是醫療診斷、治療或復健處方</b>，也不能取代醫師、物理治療師或合格運動專業人員的評估。自我評估與相機估算可能有誤差，請依自身感受保守調整；不確定是否適合時，先諮詢專業人員再開始。</p>
+        <p>課表、檢測與相機量測只是一般運動與自我評估參考，<b>不是醫療診斷、治療或復健處方</b>，不能取代專業評估。估算可能有誤差，請依自身感受保守調整；不確定是否適合，先諮詢專業人員。</p>
       </details>
       <button type="button" class="btn primary" id="safety-sheet-close">知道了，開始 →</button>
     </div>
@@ -7572,7 +7853,7 @@
     <div class="detail-top">
       <button class="back" id="detail-back">← 返回</button>
       <div class="queue-banner" id="queue-banner"></div>
-      <div class="top-brand" aria-label="動了嗎？"><span class="top-logo" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle class="logo-ring" cx="48" cy="32" r="13" stroke-width="5.5"/><circle class="logo-hub" cx="48" cy="32" r="2.8"/><path class="logo-run" d="M4 16H17M2 24H14" stroke-width="4.6"/><circle class="logo-head" cx="32" cy="9" r="5"/><path class="logo-run" d="M31 16L25 33" stroke-width="5.8"/><path class="logo-run" d="M29 21L16 32M30 20L39 26L36 18" stroke-width="4.8"/><path class="logo-run" d="M25 33L37 40L34 54M25 33L14 43L5 52" stroke-width="5.4"/></svg></span><span class="tb-word" aria-hidden="true">動了嗎<span class="q">？</span></span></div>
+      
     </div>
     <div class="detail-head">
       <h2 id="detail-title"></h2>
@@ -7650,7 +7931,7 @@
   <section class="screen" id="screen-workout">
     <div class="workout-top">
       <button class="back" id="workout-back">← 返回</button>
-      <div class="top-brand" aria-label="動了嗎？"><span class="top-logo" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle class="logo-ring" cx="48" cy="32" r="13" stroke-width="5.5"/><circle class="logo-hub" cx="48" cy="32" r="2.8"/><path class="logo-run" d="M4 16H17M2 24H14" stroke-width="4.6"/><circle class="logo-head" cx="32" cy="9" r="5"/><path class="logo-run" d="M31 16L25 33" stroke-width="5.8"/><path class="logo-run" d="M29 21L16 32M30 20L39 26L36 18" stroke-width="4.8"/><path class="logo-run" d="M25 33L37 40L34 54M25 33L14 43L5 52" stroke-width="5.4"/></svg></span><span class="tb-word" aria-hidden="true">動了嗎<span class="q">？</span></span></div>
+      
       <div class="workout-top-actions">
         <button class="top-pill" id="voice-btn" aria-pressed="true" aria-label="語音提示開關">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor" stroke="none"/><path d="M15.5 9.5a4 4 0 0 1 0 5M18 7a7.5 7.5 0 0 1 0 10"/></svg>
@@ -7757,8 +8038,8 @@
     </div>
     <div class="pain-sheet" id="pain-sheet" hidden role="dialog" aria-modal="true" aria-labelledby="pain-sheet-title">
       <div class="pain-sheet-card">
-        <h3 id="pain-sheet-title">今天狀況如何？先停下來</h3>
-        <p>疼痛、頭暈或胸悶就停下；若持續或加劇，請諮詢醫師或物理治療師。</p>
+        <h3 id="pain-sheet-title">先停下來</h3>
+        <p>哪裡不舒服？疼痛、頭暈或胸悶先休息；持續不適，請諮詢醫師。</p>
         <div class="pain-area-options" role="group" aria-label="不舒服的部位">
           <button data-workout-pain="knee" aria-pressed="false">膝</button>
           <button data-workout-pain="back" aria-pressed="false">腰</button>
@@ -7766,7 +8047,7 @@
           <button data-workout-pain="balance" aria-pressed="false">平衡不穩／頭暈</button>
           <button data-workout-pain="other" aria-pressed="false">其他</button>
         </div>
-        <button class="btn primary" id="pain-sheet-stop">停止這一組，後續自動調整</button>
+        <button class="btn primary" id="pain-sheet-stop">停止這一組，自動調整後面</button>
         <div class="pain-sheet-row">
           <button class="btn" id="pain-sheet-rest">先休息一下</button>
           <button class="btn" id="pain-sheet-cancel">取消，繼續運動</button>
@@ -12690,7 +12971,8 @@ function prescriptionExplain(items){
     var src=gid==="yoga"?"編排原則參考 Yoga Alliance RYT 標準與 Scope of Practice（不傷害、依程度教學、不做醫療宣稱）與 ACSM 神經肌肉／柔軟度原則；只標參考來源，非認證、非背書，序列與文字為原創。":
       gid==="pilates"?"編排原則參考 Pilates Method Alliance 與 NPCP／NCPT 墊上原則（呼吸、控制、核心穩定、漸進與個別調整）與 ACSM 神經肌肉／柔軟度原則；只標參考來源，非認證、非背書，序列與文字為原創。":
       "結構參考 MBSR 正念減壓的身體掃描、靜坐呼吸與正念伸展概念，證據與安全邊界參考美國 NCCIH 冥想與正念說明；只標參考來源，非認證、非背書，引導詞為原創。";
-    return {text:why+" "+src+" "+conflictText(analysis0),
+    return {shortText:why+" 參考公開原則，非認證、非背書。",
+      text:why+" "+src+" "+conflictText(analysis0),
       mainNames:items.map(function(it){ return exById(it.id).name; }).join("、"),
       shortDose:gid==="meditation"?"語音引導、自然呼吸，隨時可睜眼停下。":"慢速、自然呼吸，疼痛或頭暈就停。",
       doseText:why+" "+src};
@@ -12715,7 +12997,7 @@ function prescriptionExplain(items){
       Math.min.apply(null,mainRests)+" 秒":
       Math.min.apply(null,mainRests)+"–"+Math.max.apply(null,mainRests)+" 秒"):
     dose.restMain+" 秒";
-  return {text:text,
+  return {shortText:tpl.why,text:text,
     mainNames:main.map(function(it){ return exById(it.id).name; }).join("、"),
     shortDose:"主項每項 "+(main.length?Math.max.apply(null,main.map(function(it){return it.sets;})):dose.setsMain)+
       " 組、輔助／核心／體能段依時間 1–2 組、主項休息 "+restText+
@@ -14534,8 +14816,15 @@ function renderPlan(flash){
           '<button class="macro-head" data-macro-toggle="'+mg.id+'" aria-expanded="'+macroOpen+'">'+
           '<span class="macro-ic" aria-hidden="true">'+chipSvg(
             state.mode==="mind"&&mg.id==="main"?CHIP_ICONS.seatedMind:MACRO_ICONS[mg.id])+'</span>'+
-          '<b>'+escHtml(state.mode==="mind"?
+          '<span class="macro-txt"><b>'+escHtml(state.mode==="mind"?
             {warm:"安頓",main:"練習",cool:"收尾"}[mg.id]:MACRO_LABELS[mg.id])+'</b>'+
+          '<span class="macro-names">'+escHtml((function(){
+            var seen={},names=[];
+            mg.segs.forEach(function(s){ s.items.forEach(function(idx){
+              var nm=plainText(exById(items[idx].id).name);
+              if(!seen[nm]){seen[nm]=1;names.push(nm);} }); });
+            return names.slice(0,3).join("、")+(names.length>3?" 等 "+names.length+" 項":"");
+          })())+'</span></span>'+
           '<span class="macro-time num" aria-label="約 '+macroMin+' 分鐘">'+clockSvg+macroMin+' 分</span>'+
           '<span class="macro-chev" aria-hidden="true">▾</span></button>'+
           '<div class="macro-body">';
@@ -14647,8 +14936,9 @@ function renderPlan(flash){
   }
   renderAvoidedFold(items);
   var rxInfo=prescriptionExplain(items);
-  $("start-plan-note").innerHTML="<p>"+escHtml(rxInfo.text)+"</p>"+
-    "<p>主要動作："+escHtml(plainText(rxInfo.mainNames))+"。"+escHtml(rxInfo.shortDose)+"</p>"+
+  $("start-plan-note").innerHTML="<p>"+escHtml(plainText(rxInfo.shortText||rxInfo.text))+"</p>"+
+    "<p>主要動作："+escHtml(plainText(rxInfo.mainNames))+"。</p>"+
+    "<p>"+escHtml(plainText(rxInfo.shortDose))+"</p>"+
     (state.mode==="senior"?"<p>平衡動作扶椅子，頭暈、胸悶或疼痛立刻休息。</p>":"");
   var whyMore=$("plan-why-more");
   if(whyMore) whyMore.onclick=function(){ showPage("info"); };
@@ -16492,7 +16782,7 @@ function openDetail(id,opts){
     banner.classList.remove("show"); banner.textContent="";
   }
   $("detail-title").textContent=ex.name;
-  var sub=(ex.muscle.indexOf(patternOf(ex.id))>=0?[plainText(ex.muscle)]:[plainText(patternOf(ex.id)),plainText(ex.muscle)]);
+  var sub=[plainText(ex.muscle).split("、")[0]];
   sub.push(ex.level);
   sub.push(POSTURE_LABEL[postureOf(ex.id,state.detailEquip)]+(isFloorEx(ex.id,state.detailEquip)?" · 需瑜伽墊":""));
   if(opts&&opts.pose==="站姿") sub.push("需起立");
@@ -18477,7 +18767,7 @@ function startManualSession(){
     ?"左右換邊計時：先左側，時間到會提醒換邊，兩邊都完成才結束"
     :state.exercise.unit==="秒"
     ?"撐住姿勢，計時會自動跑；撐不住就按結束"
-    :"做完一次，按下面的「完成一次 ＋1」。";
+    :"做完一次，按 ＋1。";
   if(!isMindGuidedId(state.exercise.id)) speak("開始",true);
 }
 $("start-camera").addEventListener("click",function(){ startCameraSession(false); });
