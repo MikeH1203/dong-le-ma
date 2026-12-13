@@ -5241,6 +5241,86 @@
     .plan-metric b{font-size:28px}
     #start-plan{min-height:56px;height:56px}
   }
+
+  /* ===== 動作庫：部位 × 器材雙篩選＋人體部位圖（原創繪製） =====
+     概念參考動作資料庫常見的「先選肌群、再選器材」找法，圖與文字皆自繪原創 */
+  .lib-filters{flex:none;display:flex;gap:12px;align-items:center;margin:0 0 10px}
+  .lib-map{flex:none;width:56px}
+  .lib-map svg{width:100%;height:auto;display:block}
+  .lib-map .base{fill:var(--panel2);stroke:var(--line);stroke-width:1.4}
+  .lib-map .z{fill:var(--accent);opacity:0;transition:opacity .18s ease}
+  .lib-map .z-heart{fill:var(--gold)}
+  .lib-map .z-joints{fill:var(--gold)}
+  .lib-map[data-part="all"] .z{opacity:.22}
+  .lib-map[data-part="all"] .z-heart,.lib-map[data-part="all"] .z-joints{opacity:0}
+  .lib-map[data-part="legs"] .z-legs{opacity:.92}
+  .lib-map[data-part="upper"] .z-upper{opacity:.92}
+  .lib-map[data-part="core"] .z-core{opacity:.92}
+  .lib-map[data-part="cardio"] .z{opacity:.3}
+  .lib-map[data-part="cardio"] .z-heart{opacity:1}
+  .lib-map[data-part="cardio"] .z-joints{opacity:0}
+  .lib-map[data-part="mobility"] .z{opacity:.16}
+  .lib-map[data-part="mobility"] .z-joints{opacity:1}
+  .lib-map[data-part="mobility"] .z-heart{opacity:0}
+  @media (prefers-reduced-motion:reduce){.lib-map .z{transition:none}}
+  .lib-filter-rows{flex:1;min-width:0;display:flex;flex-direction:column;gap:7px}
+  .lib-chip-row{display:flex;flex-wrap:wrap;gap:6px}
+  .lib-chip{border:1.5px solid var(--line);background:var(--panel);color:var(--muted);
+    border-radius:999px;padding:6px 14px;font-weight:900;min-height:40px;font-size:.96em;
+    line-height:1.2;white-space:nowrap}
+  .lib-chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  .lib-chip-row.equip .lib-chip{background:var(--panel2);font-size:.92em;min-height:38px}
+  .lib-chip-row.equip .lib-chip[aria-pressed="true"]{background:var(--accent-soft);
+    border-color:var(--accent);color:var(--accent)}
+  .lib-empty{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;
+    justify-content:center;gap:14px;color:var(--muted);font-weight:800;font-size:1.05em}
+  .lib-empty[hidden]{display:none}
+  .lib-empty button{border:1.5px solid var(--accent);background:var(--accent-soft);color:var(--accent);
+    border-radius:999px;padding:8px 22px;font-weight:900;min-height:46px}
+  @media(max-width:759px){
+    .lib-map{width:46px}
+    .lib-filters{gap:9px;margin-bottom:8px}
+    .lib-chip{padding:6px 12px}
+  }
+  body.senior .lib-chip{min-height:48px}
+  body.senior .lib-chip-row.equip .lib-chip{min-height:46px}
+  body.big-text .lib-chip{min-height:44px;padding:6px 11px;font-size:.9em}
+  body.big-text .lib-chip-row.equip .lib-chip{min-height:42px;font-size:.86em}
+  body.big-text .lib-map{width:44px}
+  body.big-text .lib-filter-rows{gap:6px}
+  /* 詳情：主練／也練到部位標籤＋輕鬆版／挑戰版 */
+  .muscle-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 10px}
+  .muscle-k{font-size:.82em;font-weight:900;color:var(--muted);letter-spacing:.08em}
+  .muscle-chip{border:1.5px solid var(--line);background:var(--panel2);color:var(--ink);
+    border-radius:999px;padding:3px 12px;font-weight:800;font-size:.92em;line-height:1.35}
+  .muscle-chip.main{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  .prog-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px}
+  .prog-row:empty{display:none}
+  .prog-row button{display:flex;flex-direction:column;align-items:flex-start;gap:1px;text-align:left;
+    border:1.5px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:14px;
+    padding:9px 14px;min-height:52px}
+  .prog-row button small{color:var(--accent);font-weight:900;font-size:.8em;letter-spacing:.1em}
+  .prog-row button b{font-size:1em;line-height:1.3}
+  .prog-row button.only{grid-column:1/-1}
+  /* 示範檢視切換（循環／慢速／定格）與關節點同款 */
+  #screen-detail .demo-tools #demo-view{position:static;min-height:44px;
+    border:1.5px solid rgba(255,255,255,.35);background:rgba(10,8,6,.52);color:#f5f0e6}
+  #screen-detail .demo-tools #demo-view[aria-pressed="true"]{
+    background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  body.senior #screen-detail .demo-tools #demo-view,
+  body.big-text #screen-detail .demo-tools #demo-view{min-height:48px}
+  @media(max-height:720px){
+    #screen-detail .demo-tools #demo-view{min-height:40px;padding:6px 14px}
+  }
+  @media(max-width:859px){
+    #screen-detail[data-tab="cues"] .demo-tools #demo-view,
+    #screen-detail[data-tab="judge"] .demo-tools #demo-view{
+      min-height:40px;padding:6px 13px;font-size:.9em}
+  }
+  .lib-pager button{white-space:nowrap}
+  .lib-pager .pg{white-space:nowrap}
+  body.big-text .lib-pager{gap:8px}
+  body.big-text .lib-pager button{padding:7px 14px}
 </style>
 </head>
 <body data-mode="general">
@@ -5654,7 +5734,39 @@
     <!-- 動作庫 -->
     <div class="page" data-page="library">
       <div class="page-head lib-head"><div><h2>動作庫</h2></div><button type="button" class="joints-toggle" id="lib-joints" aria-pressed="true">關節點：開</button></div>
+      <div class="lib-filters">
+        <div class="lib-map" id="lib-map" data-part="all" aria-hidden="true">
+          <svg viewBox="0 0 64 116" aria-hidden="true">
+            <circle class="base" cx="32" cy="11" r="7.5"/>
+            <rect class="base" x="10" y="26" width="8" height="36" rx="4" transform="rotate(10 14 26)"/>
+            <rect class="base" x="46" y="26" width="8" height="36" rx="4" transform="rotate(-10 50 26)"/>
+            <path class="base" d="M21 22 Q32 18 43 22 L44 44 L20 44 Z"/>
+            <rect class="base" x="21.5" y="45" width="21" height="15" rx="5"/>
+            <rect class="base" x="21" y="61" width="9.5" height="46" rx="4.5"/>
+            <rect class="base" x="33.5" y="61" width="9.5" height="46" rx="4.5"/>
+            <rect class="z z-upper" x="10" y="26" width="8" height="36" rx="4" transform="rotate(10 14 26)"/>
+            <rect class="z z-upper" x="46" y="26" width="8" height="36" rx="4" transform="rotate(-10 50 26)"/>
+            <path class="z z-upper" d="M21 22 Q32 18 43 22 L44 44 L20 44 Z"/>
+            <rect class="z z-core" x="21.5" y="45" width="21" height="15" rx="5"/>
+            <rect class="z z-legs" x="21" y="61" width="9.5" height="46" rx="4.5"/>
+            <rect class="z z-legs" x="33.5" y="61" width="9.5" height="46" rx="4.5"/>
+            <path class="z z-heart" d="M32 41 C26 35 24 31 27 28.5 C29.5 26.5 32 28 32 30 C32 28 34.5 26.5 37 28.5 C40 31 38 35 32 41 Z"/>
+            <g class="z z-joints">
+              <circle cx="15" cy="30" r="2.7"/><circle cx="49" cy="30" r="2.7"/>
+              <circle cx="11" cy="58" r="2.7"/><circle cx="53" cy="58" r="2.7"/>
+              <circle cx="26" cy="64" r="2.7"/><circle cx="38" cy="64" r="2.7"/>
+              <circle cx="26" cy="84" r="2.7"/><circle cx="38" cy="84" r="2.7"/>
+              <circle cx="26" cy="106" r="2.7"/><circle cx="38" cy="106" r="2.7"/>
+            </g>
+          </svg>
+        </div>
+        <div class="lib-filter-rows">
+          <div class="lib-chip-row" id="lib-part-row" role="group" aria-label="依部位篩選動作"></div>
+          <div class="lib-chip-row equip" id="lib-equip-row" role="group" aria-label="依器材篩選動作"></div>
+        </div>
+      </div>
       <div class="ex-grid" id="ex-grid"></div>
+      <div class="lib-empty" id="lib-empty" hidden><span>沒有符合的動作</span><button type="button" id="lib-reset">看全部</button></div>
       <div class="lib-pager">
         <button id="lib-prev">← 上一頁</button><span class="pg num" id="lib-page-label">1 / 3</span><button id="lib-next">下一頁 →</button>
       </div>
@@ -5817,12 +5929,15 @@
           <div class="demo-tools">
             <button type="button" class="detail-avatar-btn" id="demo-change-avatar">換造型</button>
             <button type="button" id="demo-joints" aria-pressed="true">關節點：開</button>
+            <button type="button" id="demo-view" aria-pressed="false" aria-label="示範檢視，點按切換循環、慢速、起始定格、到位定格">示範：循環</button>
           </div>
           <div class="demo-rhythm-pill"><span id="demo-avatar-name">汪教練</span>示範 · <span id="demo-rhythm"></span></div>
         </div>
         <div class="fold txt cues-card">
           <button class="fold-head" data-txt-fold aria-expanded="false"><span>動作說明與要點</span><span class="fold-chev" aria-hidden="true">▾</span></button>
           <div class="fold-body">
+            <div class="muscle-row" id="detail-muscles"></div>
+            <div class="prog-row" id="detail-prog"></div>
             <div id="detail-desc"></div>
             <ol class="cues" id="detail-cues"></ol>
             <div class="note" id="detail-note"></div>
@@ -10752,9 +10867,99 @@ function openQueueCurrent(){
     segment:it.segment,rest:it.rest,rpe:it.rpe,tempo:it.tempo,pose:it.pose
   });
 }
+/* ================= 動作庫分類：部位（主練）× 器材 =================
+   參考動作資料庫「肌群＋器材」找動作的概念；分類依本頁每個動作的
+   主練部位與說明文字實際提到的器材原創標記，不複製任何外部資料。
+   器材標籤＝這個動作能用該器材做（含加阻力／扶持版本），徒手＝不需器材。 */
+var LIB_PARTS=[{id:"all",name:"全部"},{id:"legs",name:"腿臀"},{id:"upper",name:"上肢"},
+  {id:"core",name:"核心"},{id:"cardio",name:"心肺"},{id:"mobility",name:"伸展"}];
+var LIB_EQUIPS=[{id:"all",name:"不限器材"},{id:"none",name:"徒手"},{id:"chair",name:"椅子"},
+  {id:"band",name:"彈力帶"},{id:"dumbbell",name:"水瓶"}];
+var PART_OF={
+  squat:"legs",chair:"legs",knee:"legs",calf:"legs",lunge:"legs",bridge:"legs",
+  sidestep:"legs",balance:"legs",slrdl:"legs",splitsquat:"legs",bulgarian:"legs",
+  wallsit:"legs",bridgeadv:"legs",goodmorning:"legs",reverselunge:"legs",
+  laterallunge:"legs",stepup:"legs",sitstand:"legs",heeltotoe:"legs",
+  chairlegraise:"legs",skater:"legs",
+  pushup:"upper",inclinepush:"upper",pikepush:"upper",shoulderpress:"upper",
+  row:"upper",towelrow:"upper",superman:"upper",
+  plank:"core",antirot:"core",carry:"core",deadbug:"core",birddog:"core",
+  sideplank:"core",bearhold:"core",woodchop:"core",russiantwist:"core",rotpower:"core",
+  jack:"cardio",highknee:"cardio",climber:"cardio",burpee:"cardio",
+  thoracic:"mobility",hiprot:"mobility",catcow:"mobility",seatcatcow:"mobility",
+  wgs:"mobility",hip9090:"mobility",quadstretch:"mobility",hamstretch:"mobility",
+  seathamstretch:"mobility",glutestretch:"mobility",hipflexorstretch:"mobility",
+  calfstretch:"mobility",adductorstretch:"mobility",cheststretch:"mobility",
+  shoulderstretch:"mobility",latstretch:"mobility",neckstretch:"mobility",
+  wriststretch:"mobility",cooldown:"mobility"
+};
+var EQUIP_OF={
+  squat:["none","chair","band","dumbbell"],chair:["chair","band","dumbbell"],
+  knee:["none","chair","band","dumbbell"],calf:["none","chair","band","dumbbell"],
+  lunge:["none","chair","band","dumbbell"],bridge:["none","chair","band","dumbbell"],
+  sidestep:["none","chair","band","dumbbell"],pushup:["none","chair","band"],
+  balance:["none","chair"],highknee:["none","chair"],
+  row:["band","dumbbell"],antirot:["none","band","dumbbell"],
+  carry:["dumbbell"],woodchop:["dumbbell"],shoulderpress:["none","dumbbell"],
+  towelrow:[],sitstand:["chair"],bulgarian:["chair"],inclinepush:["chair"],
+  stepup:["chair"],chairlegraise:["chair"],seatcatcow:["chair"],
+  seathamstretch:["chair"],glutestretch:["chair"],cheststretch:["chair"],
+  thoracic:["none","chair"],heeltotoe:["none","chair"],quadstretch:["none","chair"],
+  hipflexorstretch:["none","chair"],adductorstretch:["none","chair"],
+  calfstretch:["none","chair"],slrdl:["none","chair"],reverselunge:["none","chair"],
+  splitsquat:["none","chair"]
+};
+function equipOf(id){ return EQUIP_OF[id]||["none"]; }
+var libPart="all", libEquip="all";
+function libFiltered(){
+  return EXERCISES.filter(function(ex){
+    if(libPart!=="all"&&PART_OF[ex.id]!==libPart) return false;
+    if(libEquip!=="all"&&equipOf(ex.id).indexOf(libEquip)<0) return false;
+    return true;
+  });
+}
+function renderLibFilters(){
+  var partRow=$("lib-part-row"), equipRow=$("lib-equip-row");
+  if(!partRow||!equipRow) return;
+  if(!partRow.children.length){
+    partRow.innerHTML=LIB_PARTS.map(function(o){
+      return '<button type="button" class="lib-chip" data-lib-part="'+o.id+'" aria-pressed="false">'+o.name+'</button>';
+    }).join("");
+    equipRow.innerHTML=LIB_EQUIPS.map(function(o){
+      return '<button type="button" class="lib-chip" data-lib-equip="'+o.id+'" aria-pressed="false"'+
+        (o.id==="dumbbell"?' aria-label="啞鈴或水瓶"':"")+'>'+o.name+'</button>';
+    }).join("");
+    Array.prototype.forEach.call(partRow.querySelectorAll("[data-lib-part]"),function(b){
+      b.addEventListener("click",function(){
+        libPart=b.getAttribute("data-lib-part"); libPage=0; renderLibrary();
+      });
+    });
+    Array.prototype.forEach.call(equipRow.querySelectorAll("[data-lib-equip]"),function(b){
+      b.addEventListener("click",function(){
+        libEquip=b.getAttribute("data-lib-equip"); libPage=0; renderLibrary();
+      });
+    });
+    var reset=$("lib-reset");
+    if(reset) reset.addEventListener("click",function(){
+      libPart="all"; libEquip="all"; libPage=0; renderLibrary();
+    });
+  }
+  Array.prototype.forEach.call(partRow.querySelectorAll("[data-lib-part]"),function(b){
+    b.setAttribute("aria-pressed",b.getAttribute("data-lib-part")===libPart?"true":"false");
+  });
+  Array.prototype.forEach.call(equipRow.querySelectorAll("[data-lib-equip]"),function(b){
+    b.setAttribute("aria-pressed",b.getAttribute("data-lib-equip")===libEquip?"true":"false");
+  });
+  var map=$("lib-map"); if(map) map.setAttribute("data-part",libPart);
+}
+function primaryMuscle(ex){
+  return plainText(ex.muscle.split("、")[0].replace(/（[^）]*）/g,""));
+}
 function renderLibrary(){
+  renderLibFilters();
   var html="";
-  EXERCISES.forEach(function(ex){
+  var list=libFiltered();
+  list.forEach(function(ex){
     var tgt=targetFor(ex), sec=estSeconds(ex,tgt);
     var tag = intensityTag(ex);
     if(state.mode==="senior" && !ex.seniorOk) tag='<span class="tag hot">高齡慎選</span>'+tag;
@@ -10764,10 +10969,12 @@ function renderLibrary(){
       escHtml(ex.name+"，"+patternOf(ex.id)+"，"+ex.muscle)+'">'+
       '<canvas data-anim="'+ex.id+'" aria-hidden="true"></canvas>'+
       '<span class="t">'+ex.name+tag+'</span>'+
-      '<span class="meta"><span>'+tgt+' '+ex.unit+' · '+fmtTime(sec)+'</span></span>'+
+      '<span class="meta"><span>'+escHtml(primaryMuscle(ex))+' · '+tgt+' '+ex.unit+'</span></span>'+
       '</button>';
   });
   $("ex-grid").innerHTML=html;
+  $("ex-grid").style.display=list.length?"":"none";
+  var libEmpty=$("lib-empty"); if(libEmpty) libEmpty.hidden=list.length>0;
   cardCanvases=[];
   Array.prototype.forEach.call($("ex-grid").querySelectorAll("canvas[data-anim]"),function(el,i){
     cardCanvases.push({el:el,id:el.getAttribute("data-anim"),phase:i*0.13});
@@ -11947,6 +12154,51 @@ $("start-plan").addEventListener("click",function(){ openPrep({kind:"plan",fromI
 
 /* ================= 詳情頁 ================= */
 var demoAnim=null;
+/* 主練／也練到：muscle 第一個是主練部位，其餘是輔助部位 */
+var PROG_OF={
+  squat:{easy:"chair",hard:"bulgarian"},chair:{easy:"sitstand",hard:"squat"},
+  sitstand:{hard:"chair"},pushup:{easy:"inclinepush",hard:"pikepush"},
+  inclinepush:{hard:"pushup"},pikepush:{easy:"pushup"},
+  bridge:{hard:"bridgeadv"},bridgeadv:{easy:"bridge"},
+  knee:{hard:"highknee"},highknee:{easy:"knee"},
+  sidestep:{hard:"skater"},skater:{easy:"sidestep"},
+  splitsquat:{easy:"reverselunge",hard:"bulgarian"},bulgarian:{easy:"splitsquat"},
+  reverselunge:{hard:"lunge"},lunge:{easy:"reverselunge",hard:"splitsquat"},
+  laterallunge:{easy:"sidestep"},plank:{easy:"deadbug",hard:"sideplank"},
+  deadbug:{hard:"bearhold"},sideplank:{easy:"plank"},bearhold:{easy:"deadbug"},
+  row:{easy:"towelrow"},towelrow:{hard:"row"},
+  jack:{easy:"sidestep",hard:"burpee"},burpee:{easy:"jack"},climber:{easy:"deadbug"},
+  balance:{easy:"heeltotoe"},heeltotoe:{hard:"balance"},
+  calf:{hard:"stepup"},stepup:{easy:"chair"},
+  wallsit:{easy:"chair",hard:"squat"},goodmorning:{hard:"slrdl"},slrdl:{easy:"goodmorning"},
+  shoulderpress:{easy:"inclinepush"},superman:{easy:"birddog"},birddog:{hard:"superman"},
+  woodchop:{easy:"russiantwist"},russiantwist:{hard:"woodchop"},
+  antirot:{easy:"plank"},rotpower:{easy:"woodchop"},carry:{easy:"knee"},
+  chairlegraise:{easy:"sidestep"}
+};
+function renderDetailMuscles(ex){
+  var parts=ex.muscle.split("、").map(function(m){ return plainText(m.trim()); });
+  var html='<span class="muscle-k">主練</span><span class="muscle-chip main">'+escHtml(parts[0])+'</span>';
+  if(parts.length>1){
+    html+='<span class="muscle-k">也練到</span>'+parts.slice(1).map(function(m){
+      return '<span class="muscle-chip">'+escHtml(m)+'</span>';
+    }).join("");
+  }
+  $("detail-muscles").innerHTML=html;
+  /* 輕鬆版／挑戰版：課表進行中不跳走（會打斷佇列），只在自由瀏覽時顯示 */
+  var prog=$("detail-prog"), rel=PROG_OF[ex.id];
+  if(!rel||state.planContext){ prog.innerHTML=""; return; }
+  var btns=[];
+  if(rel.easy&&exById(rel.easy)) btns.push({k:"輕鬆版",id:rel.easy});
+  if(rel.hard&&exById(rel.hard)) btns.push({k:"挑戰版",id:rel.hard});
+  prog.innerHTML=btns.map(function(b){
+    return '<button type="button" data-prog="'+b.id+'"'+(btns.length===1?' class="only"':"")+
+      '><small>'+b.k+'</small><b>'+escHtml(exById(b.id).name)+' →</b></button>';
+  }).join("");
+  Array.prototype.forEach.call(prog.querySelectorAll("[data-prog]"),function(b){
+    b.addEventListener("click",function(){ openDetail(b.getAttribute("data-prog")); });
+  });
+}
 function openDetail(id,opts){
   var ex=exById(id); state.exercise=ex;
   state.planContext=(opts&&opts.queue)?opts:null;
@@ -11988,6 +12240,8 @@ function openDetail(id,opts){
     return '<li><span class="n num">'+(i+1)+'</span><span>'+escHtml(plainText(c))+'</span></li>';
   }).join("");
    $("detail-note").textContent=plainText(ex.note);
+  renderDetailMuscles(ex);
+  setDemoView("loop");
   /* 每次進詳情回到「目標」分頁、折疊全收，先看到示範與開始按鈕 */
   $("screen-detail").setAttribute("data-tab","settings");
   Array.prototype.forEach.call(document.querySelectorAll("[data-detail-tab]"),function(b){
@@ -12066,23 +12320,43 @@ $("workout-more-btn").addEventListener("click",function(){
   this.textContent=open?"收合":"控制";
 });
 $("detail-back").addEventListener("click",function(){ stopDemo(); showScreen("home"); showPage(state.queue?"plan":(state.officeMode?"office":"library")); });
+/* 示範檢視：循環 → 慢速 → 起始定格 → 到位定格，點按輪替；
+   定格讓使用者對照教練的起訖姿勢（t=0 起始、t=0.5 到位，與階段標籤一致） */
+var demoView="loop";
+var DEMO_VIEWS=[{id:"loop",name:"示範：循環"},{id:"slow",name:"示範：慢速"},
+  {id:"start",name:"示範：起始定格"},{id:"peak",name:"示範：到位定格"}];
+function setDemoView(v){
+  demoView=v;
+  var btn=$("demo-view"); if(!btn) return;
+  var def=DEMO_VIEWS.filter(function(o){ return o.id===v; })[0]||DEMO_VIEWS[0];
+  btn.textContent=def.name;
+  btn.setAttribute("aria-pressed",v!=="loop"?"true":"false");
+}
 function startDemo(id){
   stopDemo();
   var cv=$("demo-canvas");
   var info=demoInfo(id);
   $("demo-rhythm").textContent=info.rhythm.replace(" · 時間到提醒換邊","");
   syncAvatarLabels();
-  var cycle=demoCycleSec(exById(id))*1000;
+  var cycle=demoCycleSec(exById(id))*1000*(demoView==="slow"?2.2:1);
   function frame(now){
     demoAnim=requestAnimationFrame(frame);
     if(!$("screen-detail").classList.contains("active")) return;
     var f=fitCanvas(cv); if(!f) return;
     var cyc=now/cycle, flip=(isSideStretchId(id)||isAltSideId(id))&&Math.floor(cyc)%2===1;
-    drawAvatar(f.ctx,f.w,f.h,id,cyc%1,{dark:true,detail:true,joints:true,clean:true,
+    var phase=demoView==="start"?0.02:demoView==="peak"?0.5:cyc%1;
+    if(demoView==="start"||demoView==="peak") flip=false;
+    drawAvatar(f.ctx,f.w,f.h,id,phase,{dark:true,detail:true,joints:true,clean:true,
       mirror:flip,sideLabel:isSideStretchId(id)?(flip?"右邊":"左邊"):null});
   }
   demoAnim=requestAnimationFrame(frame);
 }
+$("demo-view").addEventListener("click",function(){
+  var idx=DEMO_VIEWS.map(function(o){ return o.id; }).indexOf(demoView);
+  setDemoView(DEMO_VIEWS[(idx+1)%DEMO_VIEWS.length].id);
+  if(state.exercise&&$("screen-detail").classList.contains("active"))
+    startDemo(state.exercise.id);
+});
 $("demo-change-avatar").addEventListener("click",function(){
   stopDemo();
   showScreen("home");
@@ -16183,7 +16457,8 @@ function consultBack(){
   var steps=consultSteps(), idx=steps.indexOf(currentPage);
   if(idx>0) showPage(steps[idx-1]);
 }
-function libPerPage(){ return window.innerWidth<760?6:9; }
+function libPerPage(){ if(window.innerWidth>=760) return 9;
+  return document.body.classList.contains("big-text")?4:6; }
 function applyLibraryPage(){
   var cards=$("ex-grid").children, per=libPerPage();
   var pages=Math.max(1,Math.ceil(cards.length/per));
@@ -16191,7 +16466,7 @@ function applyLibraryPage(){
   for(var i=0;i<cards.length;i++){
     cards[i].style.display=(i>=libPage*per&&i<(libPage+1)*per)?"":"none";
   }
-  $("lib-page-label").textContent=(libPage+1)+" / "+pages;
+  $("lib-page-label").textContent=(libPage+1)+" / "+pages+" · "+cards.length+" 個";
   $("lib-prev").disabled=libPage<=0;
   $("lib-next").disabled=libPage>=pages-1;
 }
