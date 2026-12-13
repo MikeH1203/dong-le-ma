@@ -6836,8 +6836,9 @@
      字標雙關：動／了／嗎依序錯開上下浮動、問號跟著跳，
      字本身就在動。浮動節奏與幅度依模式強度星星（頁尾 script
      驅動）：星多快而大（專項 5★ 最活潑），星少緩而小，
-     久坐 1★／瑜珈 1.5★ 近乎靜止；切換模式平滑過渡，
-     減少動態時全部靜止。 */
+     瑜珈 1.5★ 近乎靜止；久坐 1★ 改伸展感：四字從中心緩緩
+     向左右拉開、字形微微橫向拉寬，停一下再收回。切換模式
+     平滑過渡，減少動態時全部靜止。 */
   .plate-title{display:flex;flex-wrap:wrap;align-items:center;
     justify-content:center;gap:.14em .26em;
     letter-spacing:0;text-indent:0;padding-top:.10em}
@@ -7005,9 +7006,10 @@
   body.big-text .plate-title,body.senior .plate-title{font-size:clamp(38px,10.5vw,52px)}
   .brand-mark{width:1.02em;height:1.02em}
   .brand-word{letter-spacing:.07em;white-space:nowrap}
+  /* 底線跟著久坐伸展一起拉長（--title-stretch 由頁尾 script 驅動） */
   .plate-title::after{flex:0 0 100%;height:4px;margin-top:.12em;
     background:linear-gradient(90deg,var(--accent),var(--accent-bright))
-      center/52px 4px no-repeat}
+      center/calc(52px + var(--title-stretch,0)*36px) 4px no-repeat}
   .plate-stars{opacity:.5}
   .plate-hole .mc-check{width:6.2cqw;height:6.2cqw}
   .plate-hole.mc-office{--q1:#c8bba0;--q2:#97876a;--metal:#b7a888;
@@ -22208,22 +22210,28 @@ requestAnimationFrame(animateCards);
 </script>
 <script>
 /* 「動了嗎？」浮動依模式強度星星：星多節奏快、幅度大；
-   星少緩慢小幅，久坐（1★）／瑜珈（1.5★）近乎靜止。
-   切換模式時幅度與節奏平滑過渡（相位連續，不跳格）。 */
+   星少緩慢小幅，瑜珈（1.5★）近乎靜止。
+   久坐放鬆（1★，偏伸展）改左右拉開：四字從中心緩緩向兩側
+   拉開、字形微微橫向拉寬並向外微傾，停一下再收回，
+   像伸展一口氣；底線跟著拉長。切換模式時平滑過渡
+   （相位連續、伸展量漸入漸出，不跳格）。 */
 (function(){
   var word=document.querySelector(".plate-title .brand-word");
   if(!word) return;
+  var title=word.parentElement;
   var letters=word.querySelectorAll(".bw");
   var q=word.querySelector(".q");
   if(!letters.length) return;
-  /* mode:[週期秒,幅度em] 依星等 久坐1★ 瑜珈1.5★ 銀髮2★ 檢測3★ 一般4★ 專項5★ */
-  var P={office:[9,.007],mind:[6.5,.015],senior:[4.2,.03],
+  /* mode:[週期秒,上下幅度em] 依星等 久坐1★(伸展週期) 瑜珈1.5★ 銀髮2★ 檢測3★ 一般4★ 專項5★ */
+  var P={office:[5.6,0],mind:[6.5,.015],senior:[4.2,.03],
          assess:[2.6,.052],general:[1.7,.078],custom:[1.15,.105]};
   var tilt=[-1.1,0,.7];
+  var spread=[-1.5,-.5,.5]; /* 各字離中心距離（單位）：拉開時往外移 */
   var mq=window.matchMedia?window.matchMedia("(prefers-reduced-motion: reduce)"):null;
   function target(){
-    var p=P[document.body.getAttribute("data-mode")]||P.general;
-    return {freq:1/p[0],amp:p[1]};
+    var mode=document.body.getAttribute("data-mode");
+    var p=P[mode]||P.general;
+    return {freq:1/p[0],amp:p[1],stretch:mode==="office"?1:0};
   }
   var cur=target(),phase=0,last=0,raf=0;
   function frame(now){
@@ -22235,16 +22243,28 @@ requestAnimationFrame(animateCards);
     var t=target(),k=1-Math.exp(-dt/.45); /* 時間常數 .45s 平滑過渡 */
     cur.freq+=(t.freq-cur.freq)*k;
     cur.amp+=(t.amp-cur.amp)*k;
+    cur.stretch+=(t.stretch-cur.stretch)*(1-Math.exp(-dt/.6));
     phase+=Math.PI*2*cur.freq*dt;
     var sway=Math.min(cur.amp/.055,1.9); /* 傾斜跟著幅度：靜態模式站直 */
+    /* 伸展量 0→1→0：smoothstep 讓拉到最開與收回時各停一下 */
+    var raw=.5-.5*Math.cos(phase);
+    var s=raw*raw*(3-2*raw)*cur.stretch;
+    if(title) title.style.setProperty("--title-stretch",s.toFixed(3));
+    var sx=1+.11*s, sy=1-.025*s; /* 字形被左右拉寬、微微壓扁 */
     for(var i=0;i<letters.length;i++){
-      var y=-.03-cur.amp*Math.sin(phase-i*.62);
-      letters[i].style.transform="translateY("+y.toFixed(4)+"em) rotate("+
-        ((tilt[i]||0)*sway).toFixed(3)+"deg)";
+      var u=spread[i]||0;
+      var x=u*.08*s;
+      var y=-.03-cur.amp*Math.sin(phase-i*.62)+.012*s;
+      letters[i].style.transform="translate("+x.toFixed(4)+"em,"+y.toFixed(4)+
+        "em) rotate("+((tilt[i]||0)*sway+u*.55*s).toFixed(3)+
+        "deg) scale("+sx.toFixed(4)+","+sy.toFixed(4)+")";
     }
     if(q){
-      var qy=-.05-cur.amp*1.4*Math.sin(phase-1.86);
-      q.style.transform="translateY("+qy.toFixed(4)+"em)";
+      var qx=1.5*.08*s;
+      var qy=-.05-cur.amp*1.4*Math.sin(phase-1.86)+.012*s;
+      q.style.transform="translate("+qx.toFixed(4)+"em,"+qy.toFixed(4)+
+        "em) rotate("+(1.5*.55*s).toFixed(3)+
+        "deg) scale("+sx.toFixed(4)+","+sy.toFixed(4)+")";
     }
   }
   function start(){ if(!raf){last=0;raf=requestAnimationFrame(frame);} }
@@ -22252,6 +22272,7 @@ requestAnimationFrame(animateCards);
     if(raf) cancelAnimationFrame(raf); raf=0;
     for(var i=0;i<letters.length;i++) letters[i].style.transform="";
     if(q) q.style.transform="";
+    if(title) title.style.removeProperty("--title-stretch");
   }
   function sync(){ if(mq&&mq.matches) stop(); else start(); }
   if(mq&&mq.addEventListener) mq.addEventListener("change",sync);
