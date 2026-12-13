@@ -6,8 +6,8 @@
 <meta name="color-scheme" content="light dark" />
 <meta name="theme-color" id="meta-theme-color" content="#f4f2ec" />
 <script>document.documentElement.dataset.theme=(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";</script>
-<!-- 專屬 Logo（原創）：缺口槓片環＋脈搏折線收成問號、軸孔當問號的點 -->
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2714%27%20fill%3D%27%230b1510%27%2F%3E%3Cpath%20d%3D%27M50.1%2017.8A23%2023%200%201%200%2050.1%2046.2%27%20fill%3D%27none%27%20stroke%3D%27%23eef4ee%27%20stroke-width%3D%277%27%20stroke-linecap%3D%27round%27%2F%3E%3Cpath%20d%3D%27M23%2024C23%2017.5%2028.5%2013.8%2034%2015c6%201.3%208.5%207.5%204.8%2012C36.3%2030%2033%2031.3%2033%2035l-3.7%204.5h7.5%27%20fill%3D%27none%27%20stroke%3D%27%232bd98f%27%20stroke-width%3D%275.6%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%2F%3E%3Ccircle%20cx%3D%2733%27%20cy%3D%2747%27%20r%3D%273.8%27%20fill%3D%27%232bd98f%27%2F%3E%3C%2Fsvg%3E" />
+<!-- 專屬 Logo（原創）：傾斜缺口槓片環＋播放鍵＋速度線，只放首頁與 favicon -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2714%27%20fill%3D%27%230b1510%27%2F%3E%3Cg%20transform%3D%27rotate%28-8%2032%2032%29%27%3E%3Cpolygon%20points%3D%271%2C18%2015%2C18%2012%2C23%201%2C23%27%20fill%3D%27%232bd98f%27%2F%3E%3Cpolygon%20points%3D%270%2C29.5%2015.5%2C29.5%2012.5%2C34.5%200%2C34.5%27%20fill%3D%27%232bd98f%27%2F%3E%3Cpolygon%20points%3D%273%2C41%2014%2C41%2011%2C46%203%2C46%27%20fill%3D%27%232bd98f%27%2F%3E%3Cpath%20d%3D%27M52.2%2017.4A19%2019%200%201%200%2057.2%2040%27%20fill%3D%27none%27%20stroke%3D%27%23eef4ee%27%20stroke-width%3D%279%27%2F%3E%3Cpolygon%20points%3D%2734%2C22%2034%2C42%2050%2C32%27%20fill%3D%27%232bd98f%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" />
 <title>動了嗎？</title>
 <meta name="description" content="選好模式，開始訓練。依你的身體狀況，排今天的課表。" />
 <meta property="og:title" content="動了嗎？" />
@@ -6824,12 +6824,13 @@
   .stat .v,.today-metric b{font-weight:800;letter-spacing:-.01em}
   .rest-timer-num,.big-count{font-weight:900;letter-spacing:-.02em}
 
-  /* ===== 專屬 Logo＋律動字標（定版） =====
-     Logo 原創自繪：缺口槓片環（右側開口＝動起來的方向），
-     中央脈搏折線收成問號、軸孔圓點當問號的點——「動了嗎？」一眼讀完。
-     環走主色、問號走目前模式色，換模式 Logo 跟著換色，像活的。
-     字標：三字基線微波浪（動沉、了揚、嗎回穩）＋問號放大上提，
-     進場逐字輕落、問號之後緩慢呼吸；幅度都壓在精品範圍，不花俏。 */
+  /* ===== 專屬 Logo＋浮動字標（只放首頁，內頁不加） =====
+     Logo 原創自繪，三方向評估後選「槓片播放鍵」：粗獷切角的缺口
+     槓片環＝健身、中央播放三角＝開始、左側速度線＝動，整體傾斜
+     -8° 帶衝勁；一眼讀完「開始動」，小尺寸 favicon 也清楚。
+     環走主色、播放鍵與速度線走目前模式色，換模式跟著換色。
+     字標雙關：動／了／嗎依序錯開上下浮動、問號跟著跳，
+     字本身就在動；幅度輕微，減少動態時全部靜止。 */
   .plate-title{display:flex;flex-wrap:wrap;align-items:center;
     justify-content:center;gap:.14em .26em;
     letter-spacing:0;text-indent:0;padding-top:.10em}
@@ -6837,36 +6838,34 @@
     border-radius:0;opacity:1;
     background:linear-gradient(90deg,var(--accent),var(--accent-bright))
       center/52px 4px no-repeat}
-  .brand-mark{flex:none;width:1.12em;height:1.12em;display:block;
+  .brand-mark{flex:none;width:1.15em;height:1.15em;display:block;
     filter:drop-shadow(0 .045em .07em rgba(10,18,14,.20));
     animation:brand-in .7s cubic-bezier(.22,1,.36,1) both}
   .brand-mark svg{width:100%;height:100%;display:block;overflow:visible}
   .brand-mark .logo-ring{stroke:var(--ink);transition:stroke .3s ease}
-  .brand-mark .logo-q{stroke:var(--accent);transition:stroke .3s ease}
-  .brand-mark .logo-dot{fill:var(--accent);transition:fill .3s ease;
-    transform-origin:33px 47px;
-    animation:logo-dot .45s .30s cubic-bezier(.34,1.56,.64,1) both}
-  @keyframes brand-in{from{opacity:0;transform:translateY(.12em) rotate(-7deg)}
+  .brand-mark .logo-play,.brand-mark .logo-speed{
+    fill:var(--accent);transition:fill .3s ease}
+  @keyframes brand-in{from{opacity:0;transform:translateX(-.20em) rotate(-14deg)}
     to{opacity:1;transform:none}}
-  @keyframes logo-dot{from{opacity:0;transform:scale(.2)}
-    to{opacity:1;transform:scale(1)}}
   .brand-word{display:inline-flex;align-items:baseline;letter-spacing:.10em}
   .brand-word .bw{display:inline-block;
-    animation:bw-in .6s cubic-bezier(.22,1,.36,1) both}
-  .brand-word .bw1{transform:translateY(.018em) rotate(-1.1deg);
-    animation-delay:.05s}
-  .brand-word .bw2{transform:translateY(-.048em);animation-delay:.14s}
-  .brand-word .bw3{transform:translateY(.010em) rotate(.7deg);
-    animation-delay:.23s}
+    animation:bw-in .6s cubic-bezier(.22,1,.36,1) both,
+      bw-float 1.7s ease-in-out infinite;
+    animation-fill-mode:both,both}
+  .brand-word .bw1{--tilt:-1.1deg;animation-delay:.05s,.80s}
+  .brand-word .bw2{--tilt:0deg;animation-delay:.14s,.98s}
+  .brand-word .bw3{--tilt:.7deg;animation-delay:.23s,1.16s}
   @keyframes bw-in{from{opacity:0;translate:0 .16em}to{opacity:1;translate:0 0}}
+  @keyframes bw-float{0%,100%{transform:translateY(.015em) rotate(var(--tilt,0deg))}
+    50%{transform:translateY(-.095em) rotate(var(--tilt,0deg))}}
   .plate-title .q{display:inline-block;margin-left:-.02em;
-    font-size:1.10em;line-height:1;transform:translateY(-.055em);
-    animation:q-breathe 2.8s ease-in-out 1.1s infinite}
-  @keyframes q-breathe{0%,100%{transform:translateY(-.055em)}
-    50%{transform:translateY(-.105em)}}
+    font-size:1.10em;line-height:1;transform:translateY(-.03em);
+    animation:q-hop 1.7s ease-in-out 1.34s infinite;
+    animation-fill-mode:both}
+  @keyframes q-hop{0%,100%{transform:translateY(-.03em)}
+    50%{transform:translateY(-.17em)}}
   @media (prefers-reduced-motion:reduce){
-    .brand-mark,.brand-mark .logo-q,.brand-mark .logo-dot,
-    .brand-word .bw,.plate-title .q{animation:none}}
+    .brand-mark,.brand-word .bw,.plate-title .q{animation:none}}
 </style>
 </head>
 <body data-mode="general">
@@ -6906,7 +6905,7 @@
             <p class="today-done" id="today-done">尚未開始</p>
           </aside>
           <div class="crest-col">
-          <h2 class="plate-title" aria-label="動了嗎？"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="logo-ring" d="M50.1 17.8A23 23 0 1 0 50.1 46.2" stroke-width="7"/><path class="logo-q" d="M23 24C23 17.5 28.5 13.8 34 15c6 1.3 8.5 7.5 4.8 12C36.3 30 33 31.3 33 35l-3.7 4.5h7.5" stroke-width="5.6"/><circle class="logo-dot" cx="33" cy="47" r="3.8" stroke="none"/></svg></span><span class="brand-word" aria-hidden="true"><span class="bw bw1">動</span><span class="bw bw2">了</span><span class="bw bw3">嗎</span><span class="q">？</span></span></h2>
+          <h2 class="plate-title" aria-label="動了嗎？"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><g transform="rotate(-8 32 32)"><polygon class="logo-speed" points="1,18 15,18 12,23 1,23"/><polygon class="logo-speed" points="0,29.5 15.5,29.5 12.5,34.5 0,34.5"/><polygon class="logo-speed" points="3,41 14,41 11,46 3,46"/><path class="logo-ring" d="M52.2 17.4A19 19 0 1 0 57.2 40" stroke-width="9"/><polygon class="logo-play" points="34,22 34,42 50,32"/></g></svg></span><span class="brand-word" aria-hidden="true"><span class="bw bw1">動</span><span class="bw bw2">了</span><span class="bw bw3">嗎</span><span class="q">？</span></span></h2>
           <div class="plate-stage" id="plate-stage">
             <div class="plate-holes" role="group" aria-label="模式選擇：照強度由輕到重由左到右排列，左右滑動或點選左右模式切換，中央模式點兩下開始">
             <button id="office-entry" class="plate-hole mc-office" style="--x:80;--s:.515" data-off="2" aria-pressed="false" aria-label="久坐放鬆，強度一星，坐姿伸展，選取後按開始進入">
