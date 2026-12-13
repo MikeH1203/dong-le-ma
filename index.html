@@ -4911,7 +4911,8 @@
     .office-row,.office-row .office-check,.office-detail-row{transition:none}
     .office-row.paint-hit{transform:none}
   }
-  /* 首頁滑動不做格點卡頓動畫：跟手橫移、放開慣性吸附，節奏全程一致 */
+  /* 首頁滑動不做格點卡頓動畫：等距橫移不拉開鄰居，拖曳帶輕微阻尼
+     平滑、放開弱慣性慢慢吸附，一次最多進一格，節奏穩穩的 */
 
   /* 專項九格：任何寬度都完整 3×3，圖示在上、短名在下，一頁看完 */
   #group-sport .chips.sport-grid{grid-template-columns:repeat(3,1fr);gap:8px}
@@ -15249,7 +15250,7 @@ function initBuilder(){
 
 
 /* 唱片機式橫向槓片列（圓形循環）：六片獨立槓片照強度由輕到重左→右，
-   中央選中最大完整、左右露出約半片；左右滑 1:1 跟手指走、放開帶慣性吸附置中，
+   中央選中最大完整、左右露出約半片；左右滑跟手帶輕微阻尼、一次最多進一格、放開弱慣性慢慢吸附置中，
    點左右半片／箭頭也可切換。25 再往左滑接回 5、5 往右滑接回 25，
    永遠轉得動、不卡底。每片位置用循環偏移算，繞到最外側在看不見處接回。 */
 var PLATE_ORDER=["office","mind","senior","assess","general","custom"];
@@ -15363,18 +15364,15 @@ function animatePlateTo(target,onSettle,velocity){
     if(onSettle) onSettle(); return;
   }
   var dist=target-from,ad=Math.abs(dist);
-  /* 吸附動畫用 easeOutCubic（不回彈、不過衝）；手指放開時帶著速度，
-     動畫時長依放開速度反推，讓起始速度接得上手指，不會頓一下 */
-  var dur;
-  if(velocity&&Math.sign(velocity)===Math.sign(dist)&&Math.abs(velocity)>0.8)
-    dur=Math.min(620,Math.max(200,3000*ad/Math.abs(velocity)));
-  else
-    dur=Math.min(560,280+ad*140);
+  /* 穩穩吸附：不論放開時甩多快，動畫都固定約 340–450ms ease-out
+     （easeOutQuad 起步不衝、不回彈、不過衝），不被甩速帶著飛；
+     距離越短時長越短，但不快過這個節奏。velocity 只用來決定落點。 */
+  var dur=340+110*Math.min(ad,1);
   var t0=null;
   function step(ts){
     if(!t0) t0=ts;
     var k=Math.min(1,(ts-t0)/dur);
-    var e=1-Math.pow(1-k,3);
+    var e=1-Math.pow(1-k,2);
     setPlatePos(from+dist*e);
     if(k<1) plateAnim=requestAnimationFrame(step);
     else { plateAnim=null; setPlatePos(target,true); normalizePlatePos();
@@ -15402,9 +15400,29 @@ function stepPlate(dir){
   var prev=$("plate-prev"),next=$("plate-next");
   if(prev) prev.addEventListener("click",function(){ stepPlate(-1); });
   if(next) next.addEventListener("click",function(){ stepPlate(1); });
-  /* 正常滑動手感：拖曳 1:1 跟手（不阻尼落後、不做格點黏滯），
-     放開依手指速度帶慣性投影，再吸附到最近一格置中 */
-  var drag=null,suppressClick=false;
+  /* 穩穩滑、帶阻尼：拖曳跟手但顯示位置以約 42ms 時間常數平滑追
+     手指（重槓片的阻尼感，不落後太多）；一次滑動最多進一格，
+     超過一格只剩橡皮筋餘量，不把槓片往旁邊硬拉；放開慣性弱、
+     摩擦大，快速甩動也只進一格，再慢慢吸附置中。 */
+  var drag=null,suppressClick=false,dragRaf=null;
+  function stopDragSmoothing(){
+    if(dragRaf){ cancelAnimationFrame(dragRaf); dragRaf=null; }
+  }
+  function dragStep(ts){
+    dragRaf=null;
+    if(!drag||!drag.moved) return;
+    var dt=drag.lastTs?Math.min(50,ts-drag.lastTs):16.7;
+    drag.lastTs=ts;
+    var alpha=drag.reduce?1:1-Math.exp(-dt/42);
+    var next=platePos+(drag.target-platePos)*alpha;
+    if(Math.abs(drag.target-next)<0.001) next=drag.target;
+    setPlatePos(next);
+    var n=PLATE_ORDER.length;
+    syncPlateOffsets(((Math.round(next)%n)+n)%n);
+    var cell=Math.round(next);
+    if(cell!==drag.cell){ drag.cell=cell; plateTick(); }
+    if(next!==drag.target) dragRaf=requestAnimationFrame(dragStep);
+  }
   stage.addEventListener("click",function(e){
     if(suppressClick){ e.preventDefault(); e.stopPropagation(); suppressClick=false; }
   },true);
@@ -15426,15 +15444,19 @@ function stepPlate(dir){
   stage.addEventListener("pointerdown",function(e){
     if(e.target.closest&&e.target.closest(".plate-step")) return;
     if(plateAnim){ cancelAnimationFrame(plateAnim); plateAnim=null; }
+    stopDragSmoothing();
     plateAudio();
     var tapBtn=e.target.closest?e.target.closest(".plate-hole"):null;
     tapMode=tapBtn?(tapBtn.id==="office-entry"?"office":
       tapBtn.id.replace("mode-","")):null;
     tapWasCenter=!!tapMode&&tapMode===plateMode;
     tapMoved=false;
-    /* 一格的像素寬＝舞台寬的 40%（與 layoutPlate 的等距 40cqw 相同），
-       手指移多少、整列就移多少，1:1 跟手 */
-    drag={id:e.pointerId,x:e.clientX,pos:platePos,moved:false,
+    /* 一格的像素寬＝舞台寬的 40%（與 layoutPlate 的等距 40cqw 相同）；
+       手指位置是目標，顯示位置帶阻尼平滑追上（見 dragStep） */
+    drag={id:e.pointerId,x:e.clientX,pos:platePos,target:platePos,
+      moved:false,startCell:Math.round(platePos),lastTs:0,
+      reduce:!!(window.matchMedia&&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches),
       stepPx:Math.max(70,stage.clientWidth*0.40),
       cell:Math.round(platePos),samples:[{t:e.timeStamp,pos:platePos}]};
     stage.classList.add("dragging");
@@ -15448,18 +15470,22 @@ function stepPlate(dir){
     }
     if(!drag.moved) return;
     var raw=drag.pos-dx/drag.stepPx;
-    setPlatePos(raw);
-    var n=PLATE_ORDER.length;
-    syncPlateOffsets(((Math.round(raw)%n)+n)%n);
-    var cell=Math.round(raw);
-    if(cell!==drag.cell){ drag.cell=cell; plateTick(); }
+    /* 一次滑動最多一格：超過起點 ±1 格只給 22% 橡皮筋餘量、
+       最多多拉 0.18 格，槓片不被往旁邊硬拖走 */
+    var lo=drag.startCell-1,hi=drag.startCell+1;
+    if(raw<lo) raw=lo+(raw-lo)*0.22;
+    else if(raw>hi) raw=hi+(raw-hi)*0.22;
+    raw=Math.max(lo-0.18,Math.min(hi+0.18,raw));
+    drag.target=raw;
     drag.samples.push({t:e.timeStamp,pos:raw});
     while(drag.samples.length>2&&e.timeStamp-drag.samples[0].t>120)
       drag.samples.shift();
+    if(!dragRaf){ drag.lastTs=0; dragRaf=requestAnimationFrame(dragStep); }
   });
   function endDrag(e){
     if(!drag||e.pointerId!==drag.id) return;
-    var wasMoved=drag.moved,samples=drag.samples;
+    var wasMoved=drag.moved,samples=drag.samples,startCell=drag.startCell;
+    stopDragSmoothing();
     drag=null;
     stage.classList.remove("dragging");
     if(!wasMoved) return;
@@ -15476,10 +15502,16 @@ function stepPlate(dir){
       var dt=(last.t-first.t)/1000;
       if(dt>0.016) velocity=(last.pos-first.pos)/dt;
     }
-    velocity=Math.max(-7,Math.min(7,velocity));
-    if(Math.abs(velocity)<0.35) velocity=0;
-    /* 慣性投影：以放開速度自然滑行約 0.16 秒的距離，吸附到那一格 */
-    var idx=Math.round(platePos+velocity*0.16);
+    /* 慣性速度上限壓低（原 ±7 格/秒太飛）：最多 ±2.4 格/秒 */
+    velocity=Math.max(-2.4,Math.min(2.4,velocity));
+    if(Math.abs(velocity)<0.3) velocity=0;
+    /* 摩擦大：慣性只投影約 0.07 秒的距離（原 0.16 秒）；
+       明確甩動（≥1.1 格/秒）就穩穩進一格，不多飛；
+       落點永遠夾在起點 ±1 格內 */
+    var idx;
+    if(Math.abs(velocity)>=1.1) idx=startCell+Math.sign(velocity);
+    else idx=Math.round(platePos+velocity*0.07);
+    idx=Math.max(startCell-1,Math.min(startCell+1,idx));
     var n=PLATE_ORDER.length;
     var mode=PLATE_ORDER[((idx%n)+n)%n];
     if(mode!==plateMode) setMode(mode,{settle:true,velocity:velocity});
@@ -15493,12 +15525,13 @@ function stepPlate(dir){
     var now=Date.now();
     if(now<wheelLock) return;
     wheelAcc+=(Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY);
-    if(Math.abs(wheelAcc)>=40){
+    if(Math.abs(wheelAcc)>=56){
       stepPlate(wheelAcc>0?1:-1);
-      wheelAcc=0; wheelLock=now+380;
+      wheelAcc=0; wheelLock=now+480;
     }
   },{passive:false});
   stage.addEventListener("keydown",function(e){
+    if(e.repeat) return; /* 按住不連跳：一次按壓穩穩進一格 */
     if(e.key==="ArrowRight"||e.key==="ArrowDown"){ e.preventDefault(); stepPlate(1); }
     else if(e.key==="ArrowLeft"||e.key==="ArrowUp"){ e.preventDefault(); stepPlate(-1); }
   });
