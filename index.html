@@ -5722,13 +5722,60 @@
     .page[data-page="safety"] .area-grid{min-height:272px}
   }
 
-  /* ===== 第六類「瑜珈冥想」：低飽和紫，靜坐人形；只加一色，不增加雜色 ===== */
-  .plate-hole.mc-mind{--q1:#77658f;--q2:#4c3f63;--metal:#cbbd97;--glow:rgba(183,164,211,.9)}
-  .plate-hole.mc-mind .mc-badge{height:13.6cqw}
-  .plate-hole.mc-mind .mc-badge .totem{stroke:#f7efdc;stroke-width:4.4}
-  .plate-hole.mc-mind .mc-badge .totem-dot{fill:#f7efdc}
-  .plate-hole.mc-mind .mc-badge .totem-ray{stroke:#d8c9a3;stroke-width:3.6}
+  /* ===== 第六類「瑜珈冥想」：不用槓片、也不要圓盤——只留大尺寸金線靜坐 Logo
+     與下方名稱；精品 SPA 的安靜質感，圖案全原創，不使用任何品牌圖案。
+     滑動切換、選取勾選與其他模式共用同一套互動，只換這一項的長相。
+     無底盤後線條改依日夜主題取色，淺底用深銅金、深底用亮金，兩邊都看得清。 ===== */
+  .plate-hole.mc-mind{--q1:#77658f;--q2:#4c3f63;--metal:#cbbd97;--glow:rgba(183,164,211,.9);
+    --mind-gold:#8a6d3f;--mind-gold-soft:#a98d5f;--mind-name:#46375e;
+    --mind-fill:rgba(119,101,143,.10)}
+  html[data-theme="dark"] .plate-hole.mc-mind{
+    --mind-gold:#e0c48d;--mind-gold-soft:#e8cf9e;--mind-name:#f3edfa;
+    --mind-fill:rgba(247,239,220,.07)}
+  .plate-hole.mc-mind .plate-hub{display:none} /* 移除鋼圈輪轂與軸孔 */
+  .plate-hole.mc-mind .hole-inner{background:none;box-shadow:none}
+  .plate-hole.mc-mind[aria-pressed="true"] .hole-inner{background:none;box-shadow:none}
+  .plate-hole.mc-mind:focus-visible .hole-inner{box-shadow:none}
+  .plate-hole.mc-mind:focus-visible .mc-badge{
+    filter:drop-shadow(0 0 1.6cqw var(--mind-gold-soft))}
+  /* 移除槓片厚邊、唱片凹槽與圓盤邊框，不留任何圓圈背景 */
+  .plate-hole.mc-mind .hole-inner::before,
+  .plate-hole.mc-mind .hole-inner::after{display:none}
+  /* 靜坐人形做大成 Logo 本體，名稱排在圖下方；選中時 Logo 帶一層柔光 */
+  .plate-hole.mc-mind .mc-badge{top:-1%;width:49cqw;height:49cqw;max-width:84%;filter:none;
+    transform:translateX(-50%) scale(.94);transform-origin:50% 46%;
+    transition:transform .5s cubic-bezier(.34,1.3,.5,1),filter .4s ease}
+  .plate-hole.mc-mind .mc-badge svg{width:100%;height:100%}
+  /* 選中時 Logo 明顯放大置中（左右槓片同時退到邊緣淡化，見 layoutPlate） */
+  .plate-hole.mc-mind[aria-pressed="true"] .mc-badge{
+    transform:translateX(-50%) scale(1.14);
+    filter:drop-shadow(0 1cqw 2.4cqw rgba(119,101,143,.45))}
+  @media (prefers-reduced-motion:reduce){
+    .plate-hole.mc-mind .mc-badge{transition:none}}
+  .plate-hole.mc-mind .mc-badge .mind-line{fill:none;stroke:var(--mind-gold);
+    stroke-width:3.1;stroke-linecap:round;stroke-linejoin:round}
+  .plate-hole.mc-mind .mc-badge .mind-thin{fill:none;stroke:var(--mind-gold-soft);
+    stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
+  .plate-hole.mc-mind .mc-badge .mind-halo{fill:none;stroke:var(--mind-gold-soft);
+    stroke-width:2.1;stroke-linecap:round;opacity:.75}
+  .plate-hole.mc-mind .mc-badge .mind-halo2{fill:none;stroke:var(--mind-gold-soft);
+    stroke-width:1.4;stroke-linecap:round;opacity:.34}
+  .plate-hole.mc-mind .mc-badge .mind-fill{fill:var(--mind-fill);
+    stroke:var(--mind-gold);stroke-width:3.1;stroke-linecap:round;stroke-linejoin:round}
+  .plate-hole.mc-mind .mc-badge .mind-dot{fill:var(--mind-gold);stroke:none}
+  .plate-hole.mc-mind b{top:calc(50% + 17.4cqw);font-size:5.6cqw;font-weight:800;
+    letter-spacing:.22em;text-indent:.22em;color:var(--mind-name);text-shadow:none}
+  body.big-text .plate-hole.mc-mind b{top:calc(50% + 16.8cqw)}
+  /* 強度星星保留：改橫排在名稱左右兩側當小裝飾，不搶 Logo，
+     視覺上明確不是槓片，滑動節奏與其他選項一致 */
+  .plate-hole.mc-mind .plate-stars{display:flex;flex-direction:row;gap:.3cqw;
+    top:calc(50% + 20.2cqw);font-size:2.3cqw;color:var(--mind-gold-soft);
+    opacity:.85;text-shadow:none}
+  .plate-hole.mc-mind .plate-stars.left{left:6.5cqw}
+  .plate-hole.mc-mind .plate-stars.right{right:6.5cqw}
   .plate-hole.mc-mind .plate-stars .half{opacity:.42}
+  body.big-text .plate-hole.mc-mind .plate-stars{top:calc(50% + 20cqw);font-size:2.7cqw}
+  .plate-hole.mc-mind .mc-check{top:1%;right:7%}
   body[data-mode="mind"]{--bg:#f4f1f7;--panel:#fdfbff;--panel2:#e9e2f0;--ink:#292136;
     --muted:#6d617d;--line:#d9cee6;--accent:#67547f;--accent-bright:#806a9b;
     --accent-soft:#ebe4f3;--accent-ink:#ffffff;--gold:#a98d5f;--stage:#211a2d;
@@ -5800,7 +5847,7 @@
           <div class="crest-col">
           <h2 class="plate-title">動了嗎<span class="q">？</span></h2>
           <div class="plate-stage" id="plate-stage">
-            <div class="plate-holes" role="group" aria-label="模式選擇：照強度由輕到重由左到右排列，左右滑動或點選左右模式切換，中央槓片點兩下開始">
+            <div class="plate-holes" role="group" aria-label="模式選擇：照強度由輕到重由左到右排列，左右滑動或點選左右模式切換，中央模式點兩下開始">
             <button id="office-entry" class="plate-hole mc-office" style="--x:80;--s:.5" data-off="2" aria-pressed="false" aria-label="久坐放鬆，強度一星，坐姿伸展，選取後按開始進入">
               <span class="hole-inner">
                 <span class="plate-hub" aria-hidden="true"></span>
@@ -5818,14 +5865,51 @@
             </button>
             <button id="mode-mind" class="plate-hole mc-mind" style="--x:120;--s:.5" data-off="3" aria-pressed="false" aria-label="瑜珈冥想，強度一星半，瑜珈、皮拉提斯、冥想">
               <span class="hole-inner">
-                <span class="plate-hub" aria-hidden="true"></span>
-                <span class="mc-badge" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" stroke-linecap="round" stroke-linejoin="round">
-                <!-- 原創靜坐人形：圓形光暈、盤腿、雙手置膝；精品 SPA 感，不使用任何品牌圖案 -->
-                <circle class="totem-ray" cx="50" cy="43" r="35"/>
-                <circle class="totem-dot" cx="50" cy="24" r="8"/>
-                <path class="totem" d="M50 34 V58 M50 42 L31 63 M50 42 L69 63"/>
-                <path class="totem" d="M29 82 C38 68 62 68 71 82 M25 86 C39 78 61 78 75 86"/>
-                <path class="totem-ray" d="M18 91 H82"/>
+                <span class="mc-badge" aria-hidden="true"><svg viewBox="0 0 200 200" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <!-- 原創金線靜坐 Logo：開口光暈、流暢衣袍曲線、盤腿、雙手置膝、蓮花底座。
+                     精品 SPA 的安靜感，圖案自繪原創，不使用任何品牌圖案 -->
+                <!-- 光暈：兩圈開口圓弧，呼吸感 -->
+                <circle class="mind-halo" cx="100" cy="90" r="77"
+                  stroke-dasharray="428 56" transform="rotate(-52 100 90)"/>
+                <circle class="mind-halo2" cx="100" cy="90" r="68"
+                  stroke-dasharray="352 76" transform="rotate(128 100 90)"/>
+                <!-- 頭與髮髻 -->
+                <circle class="mind-dot" cx="100" cy="27" r="4.6"/>
+                <circle class="mind-line" cx="100" cy="46" r="13.5"/>
+                <path class="mind-thin" d="M88.5 42 C93 35.5 107 35.5 111.5 42"/>
+                <!-- 衣袍軀幹：肩線流暢收向腰際 -->
+                <path class="mind-fill" d="M71 82 C81 70 119 70 129 82
+                  C138 93 140 111 136 130 L64 130 C60 111 62 93 71 82 Z"/>
+                <path class="mind-thin" d="M85 74 L100 97 L115 74"/>
+                <path class="mind-thin" d="M100 97 V127"/>
+                <path class="mind-thin" d="M71 116 C87 124 113 124 129 116"/>
+                <circle class="mind-dot" cx="100" cy="106" r="2.6"/>
+                <!-- 雙臂沿身側垂落，手掌輕放膝上 -->
+                <path class="mind-line" d="M73 86 C57 99 48 115 46 131"/>
+                <path class="mind-line" d="M127 86 C143 99 152 115 154 131"/>
+                <path class="mind-thin" d="M81 94 C68 105 61 118 59 130"/>
+                <path class="mind-thin" d="M119 94 C132 105 139 118 141 130"/>
+                <ellipse class="mind-line" cx="47" cy="135" rx="9.5" ry="4.2" transform="rotate(-16 47 135)"/>
+                <ellipse class="mind-line" cx="153" cy="135" rx="9.5" ry="4.2" transform="rotate(16 153 135)"/>
+                <!-- 盤腿：交疊的腿部曲線 -->
+                <path class="mind-fill" d="M33 147 C51 130 78 137 100 147
+                  C122 137 149 130 167 147 C151 162 125 168 100 168
+                  C75 168 49 162 33 147 Z"/>
+                <path class="mind-thin" d="M47 149 C68 140 90 143 103 154"/>
+                <path class="mind-thin" d="M153 149 C132 140 110 143 97 154"/>
+                <ellipse class="mind-thin" cx="74" cy="156" rx="8" ry="3.6" transform="rotate(-14 74 156)"/>
+                <ellipse class="mind-thin" cx="126" cy="156" rx="8" ry="3.6" transform="rotate(14 126 156)"/>
+                <!-- 蓮花底座：五瓣 -->
+                <path class="mind-line" d="M100 188 C90.5 178.5 90.5 168.5 100 160
+                  C109.5 168.5 109.5 178.5 100 188 Z"/>
+                <path class="mind-line" d="M71 184 C61.5 176.5 59.5 166.5 65 157.5
+                  C75 163.5 79 174 71 184 Z"/>
+                <path class="mind-line" d="M129 184 C138.5 176.5 140.5 166.5 135 157.5
+                  C125 163.5 121 174 129 184 Z"/>
+                <path class="mind-thin" d="M46 178 C36.5 172.5 32.5 163.5 36 154.5
+                  C46 158.5 52 168.5 46 178 Z"/>
+                <path class="mind-thin" d="M154 178 C163.5 172.5 167.5 163.5 164 154.5
+                  C154 158.5 148 168.5 154 178 Z"/>
               </svg></span>
                 <b>瑜珈冥想</b>
                 <span class="plate-stars left" aria-hidden="true"><span aria-hidden="true">★</span><span class="half" aria-hidden="true">★</span></span><span class="plate-stars right" aria-hidden="true"><span aria-hidden="true">★</span><span class="half" aria-hidden="true">★</span></span>
@@ -14423,15 +14507,20 @@ function plateWrapOffset(p){
   return p;
 }
 function layoutPlate(settled){
+  /* 瑜珈冥想不是槓片、沒有圓盤：它越接近中央，左右槓片越往邊緣退、
+     縮小並淡化，給 Logo 留白不被排擠；滑離時平順回復原本節奏 */
+  var mindClose=Math.max(0,1-Math.abs(plateWrapOffset(platePos-PLATE_ORDER.indexOf("mind"))));
   PLATE_ORDER.forEach(function(m,i){
     var el=plateEl(m); if(!el) return;
     var p=plateWrapOffset(i-platePos),ap=Math.abs(p);
-    el.style.setProperty("--x",(p*40).toFixed(2));
-    el.style.setProperty("--s",(1-Math.min(ap,1)*0.32-Math.max(ap-1,0)*0.18).toFixed(3));
+    var retreat=m==="mind"?0:mindClose*Math.min(ap,1);
+    el.style.setProperty("--x",(p*40*(1+retreat*0.5)).toFixed(2));
+    el.style.setProperty("--s",(1-Math.min(ap,1)*0.32-Math.max(ap-1,0)*0.18-retreat*0.16).toFixed(3));
     el.style.zIndex=String(20-Math.round(ap*4));
     var dim=Math.min(ap,1);
-    el.style.filter="brightness("+(1-dim*0.08).toFixed(3)+") saturate("+
-      (1-dim*0.12).toFixed(3)+") drop-shadow(0 1.4cqw 1.8cqw rgba(20,24,22,.32))";
+    el.style.opacity=(1-retreat*0.48).toFixed(3);
+    el.style.filter="brightness("+(1-dim*0.08-retreat*0.06).toFixed(3)+") saturate("+
+      (1-dim*0.12-retreat*0.35).toFixed(3)+") drop-shadow(0 1.4cqw 1.8cqw rgba(20,24,22,.32))";
     el.tabIndex=ap>1.5?-1:0;
     /* 最外側兩片停穩時完全在畫面外：隱藏不進無障礙／Tab 順序，
        滑動中仍顯示，讓它從邊緣滑進來 */
