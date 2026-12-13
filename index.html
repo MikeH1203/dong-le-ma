@@ -6834,7 +6834,10 @@
      換運動主題（一般藍／銀髮綠／專項紅／檢測黃／久坐金灰／
      瑜珈紫）Logo 跟著變色；槓片環走主色，日夜都清楚。
      字標雙關：動／了／嗎依序錯開上下浮動、問號跟著跳，
-     字本身就在動；幅度輕微，減少動態時全部靜止。 */
+     字本身就在動。浮動節奏與幅度依模式強度星星（頁尾 script
+     驅動）：星多快而大（專項 5★ 最活潑），星少緩而小，
+     久坐 1★／瑜珈 1.5★ 近乎靜止；切換模式平滑過渡，
+     減少動態時全部靜止。 */
   .plate-title{display:flex;flex-wrap:wrap;align-items:center;
     justify-content:center;gap:.14em .26em;
     letter-spacing:0;text-indent:0;padding-top:.10em}
@@ -6857,22 +6860,16 @@
   @keyframes brand-in{from{opacity:0;transform:translateX(-.20em)}
     to{opacity:1;transform:none}}
   .brand-word{display:inline-flex;align-items:baseline;letter-spacing:.10em}
+  /* 進場用 translate（與浮動的 transform 分開，互不干擾）；
+     浮動 transform 由頁尾 script 依星等驅動 */
   .brand-word .bw{display:inline-block;
-    animation:bw-in .6s cubic-bezier(.22,1,.36,1) both,
-      bw-float 1.7s ease-in-out infinite;
-    animation-fill-mode:both,both}
-  .brand-word .bw1{--tilt:-1.1deg;animation-delay:.05s,.80s}
-  .brand-word .bw2{--tilt:0deg;animation-delay:.14s,.98s}
-  .brand-word .bw3{--tilt:.7deg;animation-delay:.23s,1.16s}
+    animation:bw-in .6s cubic-bezier(.22,1,.36,1) both}
+  .brand-word .bw1{animation-delay:.05s}
+  .brand-word .bw2{animation-delay:.14s}
+  .brand-word .bw3{animation-delay:.23s}
   @keyframes bw-in{from{opacity:0;translate:0 .16em}to{opacity:1;translate:0 0}}
-  @keyframes bw-float{0%,100%{transform:translateY(.015em) rotate(var(--tilt,0deg))}
-    50%{transform:translateY(-.095em) rotate(var(--tilt,0deg))}}
   .plate-title .q{display:inline-block;margin-left:-.02em;
-    font-size:1.10em;line-height:1;transform:translateY(-.03em);
-    animation:q-hop 1.7s ease-in-out 1.34s infinite;
-    animation-fill-mode:both}
-  @keyframes q-hop{0%,100%{transform:translateY(-.03em)}
-    50%{transform:translateY(-.17em)}}
+    font-size:1.10em;line-height:1;transform:translateY(-.03em)}
   /* 內頁頂欄小 Logo＋「動了嗎？」：與首頁同一圖形、同一模式色 */
   .app-top-brand{display:flex;align-items:center;gap:9px;min-width:0}
   .app-top-brand>div{display:flex;align-items:center;gap:9px;min-width:0}
@@ -22207,6 +22204,58 @@ requestAnimationFrame(animateCards);
   update();
   new MutationObserver(update).observe(document.body,{attributes:true,attributeFilter:["data-mode"]});
   new MutationObserver(update).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+})();
+</script>
+<script>
+/* 「動了嗎？」浮動依模式強度星星：星多節奏快、幅度大；
+   星少緩慢小幅，久坐（1★）／瑜珈（1.5★）近乎靜止。
+   切換模式時幅度與節奏平滑過渡（相位連續，不跳格）。 */
+(function(){
+  var word=document.querySelector(".plate-title .brand-word");
+  if(!word) return;
+  var letters=word.querySelectorAll(".bw");
+  var q=word.querySelector(".q");
+  if(!letters.length) return;
+  /* mode:[週期秒,幅度em] 依星等 久坐1★ 瑜珈1.5★ 銀髮2★ 檢測3★ 一般4★ 專項5★ */
+  var P={office:[9,.007],mind:[6.5,.015],senior:[4.2,.03],
+         assess:[2.6,.052],general:[1.7,.078],custom:[1.15,.105]};
+  var tilt=[-1.1,0,.7];
+  var mq=window.matchMedia?window.matchMedia("(prefers-reduced-motion: reduce)"):null;
+  function target(){
+    var p=P[document.body.getAttribute("data-mode")]||P.general;
+    return {freq:1/p[0],amp:p[1]};
+  }
+  var cur=target(),phase=0,last=0,raf=0;
+  function frame(now){
+    raf=requestAnimationFrame(frame);
+    if(!last){last=now;return;}
+    var dt=Math.min((now-last)/1000,.05); last=now;
+    var page=document.body.getAttribute("data-page");
+    if(page&&page!=="welcome") return; /* 標題不在畫面上就不更新 */
+    var t=target(),k=1-Math.exp(-dt/.45); /* 時間常數 .45s 平滑過渡 */
+    cur.freq+=(t.freq-cur.freq)*k;
+    cur.amp+=(t.amp-cur.amp)*k;
+    phase+=Math.PI*2*cur.freq*dt;
+    var sway=Math.min(cur.amp/.055,1.9); /* 傾斜跟著幅度：靜態模式站直 */
+    for(var i=0;i<letters.length;i++){
+      var y=-.03-cur.amp*Math.sin(phase-i*.62);
+      letters[i].style.transform="translateY("+y.toFixed(4)+"em) rotate("+
+        ((tilt[i]||0)*sway).toFixed(3)+"deg)";
+    }
+    if(q){
+      var qy=-.05-cur.amp*1.4*Math.sin(phase-1.86);
+      q.style.transform="translateY("+qy.toFixed(4)+"em)";
+    }
+  }
+  function start(){ if(!raf){last=0;raf=requestAnimationFrame(frame);} }
+  function stop(){
+    if(raf) cancelAnimationFrame(raf); raf=0;
+    for(var i=0;i<letters.length;i++) letters[i].style.transform="";
+    if(q) q.style.transform="";
+  }
+  function sync(){ if(mq&&mq.matches) stop(); else start(); }
+  if(mq&&mq.addEventListener) mq.addEventListener("change",sync);
+  sync();
 })();
 </script>
 </body>
