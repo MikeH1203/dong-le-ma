@@ -8,6 +8,18 @@
 <script>document.documentElement.dataset.theme=(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";</script>
 <link rel="icon" href="data:," />
 <title>動了嗎？</title>
+<meta name="description" content="選好模式，開始訓練。久坐放鬆、瑜珈冥想、銀髮活力、動作檢測、一般模式、專項體能，依你的身體狀況排課表。" />
+<meta property="og:title" content="動了嗎？" />
+<meta property="og:description" content="選好模式，開始訓練。久坐放鬆、瑜珈冥想、銀髮活力、動作檢測、一般模式、專項體能，依你的身體狀況排課表。" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://mikeh1203.github.io/dong-le-ma/" />
+<meta property="og:image" content="https://mikeh1203.github.io/dong-le-ma/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="動了嗎？" />
+<meta name="twitter:description" content="選好模式，開始訓練。久坐放鬆、瑜珈冥想、銀髮活力、動作檢測、一般模式、專項體能，依你的身體狀況排課表。" />
+<meta name="twitter:image" content="https://mikeh1203.github.io/dong-le-ma/og-image.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800;900&family=Archivo:wght@500;600;700;800;900&display=swap" rel="stylesheet">
@@ -5797,6 +5809,214 @@
   @media (prefers-reduced-motion:reduce){
     .plate-hole.mc-mind .hole-inner{transition:none}
   }
+
+  /* ===== 情境視窗不擠版：條件提示合併一條細橫幅、特大字只放大文字 =====
+     原則：任何橫幅／折疊出現時，先合併成一列、再讓中間區等比縮放，
+     不裁切、不重疊、不截斷；日夜／特大字收進「更多」，頂欄只留
+     模式膠囊＋重新選擇。特大字放大的是字，不是容器間距與最小高度。 */
+  .app-top{padding:0 0 6px;gap:8px}
+  .top-action{min-height:40px;padding:6px 14px}
+  body.big-text button{min-height:48px}
+  body.senior.big-text button{min-height:52px}
+  body.big-text .top-action,body.senior.big-text .top-action{
+    min-height:44px;padding:6px 14px;font-size:.95em}
+  body.big-text .page-head h2{font-size:clamp(27px,7.4vw,35px);line-height:1.15}
+  body.senior.big-text .page-head h2{font-size:clamp(28px,7.8vw,36px)}
+
+  /* 課表頭：標題降一級、目標短標籤不截斷、體重小膠囊與數據同列 */
+  .plan-head{display:block;margin-bottom:8px}
+  .plan-head h2,body.senior .plan-head h2{font-size:clamp(29px,8.4vw,37px);
+    line-height:1.12;letter-spacing:.01em}
+  body.big-text .plan-head h2,body.senior.big-text .plan-head h2{
+    font-size:clamp(28px,8vw,34px)}
+  .plan-goals{display:inline-flex;flex-wrap:wrap;align-items:center;gap:3px 7px;
+    margin:7px 0 0;padding:5px 12px;border-radius:999px;background:var(--accent-soft);
+    color:var(--accent);font-weight:800;font-size:.98em;line-height:1.35;
+    white-space:normal;max-width:100%}
+  .plan-goals b{white-space:nowrap;overflow:visible;text-overflow:clip}
+  .plan-goals .goal-sep{opacity:.55;font-weight:900}
+  .plan-goals:empty{display:none}
+  body.big-text .plan-goals{margin-top:6px;padding:4px 11px;font-size:.92em;gap:2px 6px}
+  #plan-total{display:flex;align-items:center;gap:16px;margin:9px 0 0;flex-wrap:nowrap}
+  #plan-metrics{display:flex;gap:20px;align-items:flex-end;min-width:0}
+  .plan-metric b{font-size:clamp(26px,7vw,34px);line-height:1.05}
+  body.big-text .plan-metric b{font-size:27px}
+  .plan-metric small{margin-top:2px;font-size:.8em}
+  .plan-weight-chip{margin-left:auto;flex:none;display:inline-flex;align-items:center;
+    gap:6px;border:1.5px solid var(--line);background:var(--panel);color:var(--muted);
+    border-radius:999px;padding:6px 13px;min-height:40px;font:inherit;font-weight:800;
+    font-size:.9em;cursor:pointer;white-space:nowrap}
+  .plan-weight-chip b{color:var(--accent);font-weight:900}
+  body.big-text .plan-weight-chip{min-height:44px;padding:5px 12px;font-size:.88em}
+
+  /* 合併細橫幅：安全確認＋已避開同一列，點開才看詳情（內捲，不撐版） */
+  .plan-alert{flex:none;margin:0 0 8px;border:1.5px solid var(--warn);
+    background:var(--warn-soft);border-radius:14px;overflow:hidden}
+  .plan-alert[hidden]{display:none}
+  .plan-alert.level-1{border-color:color-mix(in srgb,var(--gold) 65%,var(--line));
+    background:color-mix(in srgb,var(--gold) 12%,var(--panel))}
+  .plan-alert-head{display:flex;align-items:center;gap:8px;width:100%;border:0;
+    background:none;color:var(--ink);font:inherit;font-weight:900;text-align:left;
+    padding:8px 13px;min-height:44px;cursor:pointer;line-height:1.3}
+  .plan-alert-head .pa-dot{flex:none;width:9px;height:9px;border-radius:50%;
+    background:var(--warn)}
+  .plan-alert.level-1 .pa-dot{background:var(--gold)}
+  .plan-alert-head .pa-title{min-width:0}
+  .plan-alert-head .fold-chev{margin-left:auto;flex:none;color:var(--warn)}
+  .plan-alert-body{max-height:21dvh;overflow-y:auto;overscroll-behavior:contain;
+    padding:0 13px 11px;font-size:.94em;line-height:1.55}
+  .plan-alert-body p{margin:0 0 7px}
+  .plan-alert-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+  .plan-alert-actions button{border:1.5px solid var(--accent);background:var(--panel);
+    color:var(--ink);border-radius:999px;padding:6px 14px;min-height:42px;
+    font-weight:900;white-space:nowrap;cursor:pointer}
+  body.big-text .plan-alert{margin-bottom:7px}
+  body.big-text .plan-alert-head{min-height:48px;padding:7px 12px}
+
+  /* 其他條件橫幅／折疊一併收細：目標頁衝突框、安全提醒折疊 */
+  .conflict-banner{padding:8px 12px;border-radius:14px;gap:8px}
+  .conflict-main b{font-size:.98em;line-height:1.3}
+  .conflict-main span{font-size:.86em;line-height:1.4}
+  .conflict-actions button{min-height:42px;padding:6px 13px}
+  body.big-text .conflict-banner{padding:7px 11px}
+  .fold.txt .fold-head{min-height:44px;padding:8px 13px}
+  body.senior .fold.txt .fold-head{min-height:46px}
+  body.big-text .fold.txt .fold-head{min-height:46px}
+
+  /* 暖身／主要運動／緩和三塊永遠完整可見：
+     全收時三塊等分剩餘高度（可縮到內容下限，不捲動、不遮罩、不裁切）；
+     展開時清單內捲，拿掉底部漸層遮罩，段落不被切掉一截 */
+  .plan-list{flex:1;min-height:0;display:flex;flex-direction:column;gap:7px;
+    overflow-y:auto;overscroll-behavior:contain;padding:0 2px 2px 0;
+    -webkit-mask-image:none;mask-image:none}
+  .plan-list:not(:has(.macro-group.open)){overflow:hidden}
+  .plan-list:not(:has(.macro-group.open)) .macro-group{flex:1 1 0;min-height:0}
+  .plan-list:not(:has(.macro-group.open)) .macro-head{flex:1;min-height:0;height:100%}
+  .macro-head{min-height:58px;padding:10px 15px;border-radius:16px;gap:10px;
+    overflow:hidden}
+  .macro-head b{font-size:1.3em}
+  .plan-list:not(:has(.macro-group.open)) .macro-head b{font-size:1.42em}
+  body.big-text .macro-head{min-height:56px;padding:9px 14px}
+  body.big-text .macro-head b{font-size:1.18em}
+  body.big-text .plan-list:not(:has(.macro-group.open)) .macro-head b{font-size:1.26em}
+  .macro-ic{width:42px;height:42px;border-radius:13px}
+  .macro-ic svg{width:25px;height:25px}
+  .plan-list:not(:has(.macro-group.open)) .macro-ic{width:48px;height:48px}
+  .plan-list:not(:has(.macro-group.open)) .macro-ic svg{width:29px;height:29px}
+  body.big-text .macro-ic{width:40px;height:40px}
+  body.big-text .plan-list:not(:has(.macro-group.open)) .macro-ic{
+    width:44px;height:44px}
+  .seg-head{min-height:46px;padding:8px 13px}
+  body.big-text .seg-head{min-height:48px}
+
+  /* 開始鈕＋一列次要連結（調整課表 · 為什麼這樣排） */
+  .start-plan{flex:none;margin-top:8px}
+  #start-plan{min-height:56px;height:56px;font-size:1.12em}
+  body.senior #start-plan{min-height:58px;height:58px}
+  body.big-text #start-plan{min-height:58px;height:58px;font-size:1.08em}
+  .plan-secondary{display:flex;align-items:center;justify-content:center;gap:2px}
+  #plan-adjust{width:auto}
+  body.senior.big-text .plan-weight-chip{min-height:44px}
+  body.senior.big-text .plan-alert-head{min-height:48px}
+  .plan-alert-head{font-size:.97em}
+  .conflict-banner{align-items:center}
+  .conflict-fold-head{font-size:1em;min-height:42px}
+  .plan-secondary .advanced-link{width:auto;min-height:42px;padding:7px 10px;
+    font-size:.92em}
+  body.big-text .plan-secondary .advanced-link{min-height:44px;font-size:.9em}
+  .plan-secondary-dot{color:var(--muted);font-weight:900}
+  .plan-note-fold{margin-top:0;border:0;background:none}
+  .plan-note-fold.open{border:1.5px solid var(--line);background:var(--panel);
+    margin-top:2px}
+  .plan-note-fold .fold-body{max-height:15dvh;overflow-y:auto;padding:10px 13px 4px}
+  .plan-note-fold .plan-why-more{display:none;margin:2px 13px 11px;min-height:40px}
+  body.senior.big-text .plan-note-fold .plan-why-more{min-height:44px}
+  .plan-note-fold.open .plan-why-more{display:inline-flex;align-items:center}
+
+  /* 底部導覽與「更多」選單：特大字不放大容器 */
+  .hub-nav{margin-top:8px;padding:5px}
+  .hub-nav button{min-height:50px}
+  body.big-text .hub-nav button,body.senior.big-text .hub-nav button{
+    min-height:54px;font-size:.8em;padding:4px 2px}
+  .menu-list{gap:7px}
+  .menu-list button,.menu-list .menu-row{min-height:60px;padding:11px 15px}
+  body.big-text .menu-list button,body.big-text .menu-list .menu-row{
+    min-height:60px;padding:10px 14px}
+
+  /* 小螢幕高度：整頁等比收斂，三塊與開始鈕仍完整入鏡 */
+  @media(max-height:700px){
+    .app-top{padding-bottom:4px}
+    .plan-head{margin-bottom:6px}
+    .plan-head h2,body.senior .plan-head h2{font-size:27px}
+    body.big-text .plan-head h2,body.senior.big-text .plan-head h2{font-size:26px}
+    .plan-goals{margin-top:5px;padding:4px 11px}
+    #plan-total{margin-top:6px}
+    .plan-metric b,body.big-text .plan-metric b{font-size:24px}
+    .plan-alert{margin-bottom:6px}
+    .plan-alert-head{min-height:42px;padding:6px 12px}
+    .plan-list{gap:6px}
+    .macro-head{min-height:50px;padding:8px 13px}
+    .macro-ic,.plan-list:not(:has(.macro-group.open)) .macro-ic,
+    body.big-text .plan-list:not(:has(.macro-group.open)) .macro-ic{
+      width:36px;height:36px;border-radius:11px}
+    .macro-ic svg,.plan-list:not(:has(.macro-group.open)) .macro-ic svg{
+      width:22px;height:22px}
+    #start-plan,body.senior #start-plan,body.big-text #start-plan{
+      min-height:52px;height:52px}
+    .plan-secondary .advanced-link{min-height:38px;padding:5px 9px}
+    .hub-nav button{min-height:46px}
+    body.big-text .hub-nav button,body.senior.big-text .hub-nav button{
+      min-height:48px}
+  }
+  @media(max-height:580px){
+    .plan-head h2,body.senior .plan-head h2{font-size:24px}
+    body.big-text .plan-head h2,body.senior.big-text .plan-head h2{font-size:23px}
+    .plan-goals{font-size:.9em}
+    .plan-metric b,body.big-text .plan-metric b{font-size:21px}
+    .plan-metric small{font-size:.74em}
+    .plan-weight-chip{min-height:36px;padding:4px 11px}
+    .macro-head b{font-size:1.12em}
+    .plan-list:not(:has(.macro-group.open)) .macro-head b{font-size:1.18em}
+    body.big-text .plan-list:not(:has(.macro-group.open)) .macro-head b{
+      font-size:1.1em}
+    .macro-ic,.plan-list:not(:has(.macro-group.open)) .macro-ic,
+    body.big-text .plan-list:not(:has(.macro-group.open)) .macro-ic{
+      width:30px;height:30px;border-radius:10px}
+    .macro-ic svg,.plan-list:not(:has(.macro-group.open)) .macro-ic svg{
+      width:18px;height:18px}
+    #start-plan,body.senior #start-plan,body.big-text #start-plan{
+      min-height:48px;height:48px}
+    .plan-secondary .advanced-link{min-height:34px}
+    .hub-nav{margin-top:6px;padding:4px}
+    .hub-nav button{min-height:42px}
+    body.big-text .hub-nav button,body.senior.big-text .hub-nav button{
+      min-height:44px}
+    .hub-nav button svg{width:18px;height:18px}
+    .menu-list button,.menu-list .menu-row{min-height:50px}
+  }
+  @media(max-height:480px){
+    .plan-head h2,body.senior .plan-head h2,
+    body.big-text .plan-head h2,body.senior.big-text .plan-head h2{font-size:20px}
+    .plan-goals{margin-top:3px;padding:2px 9px;font-size:.85em}
+    #plan-total{margin-top:4px}
+    .plan-metric b,body.big-text .plan-metric b{font-size:18px}
+    .plan-metric small{display:none}
+    .plan-weight-chip{min-height:32px}
+    .plan-alert-head{min-height:36px;padding:4px 11px}
+    body.senior.big-text .plan-alert-head{min-height:38px}
+    .macro-head b{font-size:1em}
+    .macro-ic,.plan-list:not(:has(.macro-group.open)) .macro-ic,
+    body.big-text .plan-list:not(:has(.macro-group.open)) .macro-ic{
+      width:24px;height:24px;border-radius:8px}
+    .macro-ic svg,.plan-list:not(:has(.macro-group.open)) .macro-ic svg{
+      width:15px;height:15px}
+    #start-plan,body.senior #start-plan,body.big-text #start-plan{
+      min-height:44px;height:44px}
+    .plan-secondary .advanced-link{min-height:30px;padding:3px 8px}
+    .hub-nav button{min-height:38px}
+    body.big-text .hub-nav button,body.senior.big-text .hub-nav button{
+      min-height:40px}
+  }
 </style>
 </head>
 <body data-mode="general">
@@ -5806,7 +6026,7 @@
   <section class="screen active" id="screen-home">
     <div class="app-top">
       <div><div class="kicker" id="top-kicker">1 / 6</div><div class="ttl" id="top-title">動了嗎？</div></div>
-      <div class="app-top-actions"><button id="theme-toggle" aria-pressed="false" aria-label="切換夜間模式"><svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg><svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg></button><button id="font-toggle" aria-pressed="false" aria-label="特大字體開關">特大字</button><button class="top-action" id="top-action">看今日課表</button></div>
+      <div class="app-top-actions"><button class="top-action" id="top-action">看今日課表</button></div>
     </div>
     <div class="progress-track" id="progress-track"><i id="progress-fill"></i></div>
 
@@ -6196,17 +6416,21 @@
     <!-- 課表 -->
     <div class="page" data-page="plan">
       <div class="plan-head" id="plan-anchor">
-        <div class="plan-head-main"><h2 id="plan-heading">今日課表</h2><p class="plan-goals" id="plan-goals"></p><p id="plan-total"></p></div>
-        <button type="button" class="plan-weight-top" id="plan-weight"
-          aria-label="設定體重，用來估算熱量"><small>體重</small><b id="plan-weight-val">設定 ✎</b></button>
+        <h2 id="plan-heading">今日課表</h2>
+        <p class="plan-goals" id="plan-goals"></p>
+        <p id="plan-total"><span id="plan-metrics"></span><button type="button" class="plan-weight-chip" id="plan-weight"
+          aria-label="設定體重，用來估算熱量">體重 <b id="plan-weight-val">設定 ✎</b></button></p>
       </div>
-      <div class="conflict-banner plan-conflict" id="plan-conflict" hidden></div>
+      <div class="plan-alert" id="plan-alert" hidden></div>
       <div class="plan-list" id="plan-list"></div>
-      <div class="fold txt warn-fold avoided-fold" id="avoided-fold" style="display:none"><button class="fold-head" data-txt-fold aria-expanded="false"><span id="avoided-title">已依不適避開的動作</span><span class="fold-chev" aria-hidden="true">▾</span></button><div class="fold-body" id="avoided-body"></div></div>
       <div class="start-plan">
         <button class="btn primary" id="start-plan">開始今天的訓練</button>
-        <button type="button" class="advanced-link" id="plan-adjust">調整課表</button>
-        <div class="fold txt plan-note-fold"><button class="fold-head" data-txt-fold aria-expanded="false"><span>為什麼這樣排</span><span class="fold-chev" aria-hidden="true">▾</span></button><div class="fold-body" id="start-plan-note"></div><button type="button" class="plan-why-more" id="plan-why-more">看完整編排說明 →</button></div>
+        <div class="plan-secondary">
+          <button type="button" class="advanced-link" id="plan-adjust">調整課表</button>
+          <span class="plan-secondary-dot" aria-hidden="true">·</span>
+          <button type="button" class="advanced-link" id="plan-why" aria-expanded="false" aria-controls="plan-note-fold">為什麼這樣排</button>
+        </div>
+        <div class="fold txt plan-note-fold" id="plan-note-fold"><div class="fold-body" id="start-plan-note"></div><button type="button" class="plan-why-more" id="plan-why-more">看完整編排說明 →</button></div>
       </div>
     </div>
 
@@ -6322,6 +6546,7 @@
         <div class="page-head"><h2>更多</h2></div>
         <div class="menu-list">
           <div class="menu-row"><span class="menu-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 12 5l7 14M7.8 13.5h8.4"/></svg></span><span class="menu-text"><b>特大字體</b></span><label class="switch"><input type="checkbox" id="more-font-toggle" aria-label="特大字體開關"><span class="track"></span></label></div>
+          <div class="menu-row"><span class="menu-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></span><span class="menu-text"><b>夜間模式</b></span><label class="switch"><input type="checkbox" id="more-theme-toggle" aria-label="夜間模式開關"><span class="track"></span></label></div>
           <button data-goto="avatar"><span class="menu-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20.5c1.4-3.8 4.2-5.7 7.5-5.7s6.1 1.9 7.5 5.7"/></svg></span><span class="menu-text"><b>我的虛擬替身</b></span><span class="arr">→</span></button>
           <button data-goto="info"><span class="menu-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="8.8"/><path d="M12 11v5.2"/><circle cx="12" cy="7.8" r="1.3" fill="currentColor" stroke="none"/></svg></span><span class="menu-text"><b>為什麼這樣排</b></span><span class="arr">→</span></button>
           <button data-goto="reference"><span class="menu-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h12.5v17H6z"/><path d="M6 3.5v17M9.5 8h6M9.5 12h6"/></svg></span><span class="menu-text"><b>訓練原則與安全</b></span><span class="arr">→</span></button>
@@ -8048,6 +8273,19 @@ function goalDisplayName(g){
   return g.name;
 }
 function selectedGoalNames(){ return selectedGoalDefs().map(goalDisplayName); }
+/* 課表目標膠囊用短標籤：長目標名不再被省略號截斷，
+   完整名稱保留在膠囊的 aria-label 與說明頁 */
+var GOAL_SHORT={fall:"防跌",leg:"下肢肌力",walk:"行走耐力",joint:"關節活動",
+  daily:"日常功能",relax:"柔軟放鬆",muscle:"增肌",fatloss:"減脂",
+  mobility:"活動度",balance:"平衡",core:"核心",endurance:"耐力",
+  strength:"肌力",power:"爆發力",cardio:"心肺減脂",recovery:"恢復",
+  yoga:"瑜珈",pilates:"皮拉提斯",meditation:"冥想"};
+function goalShortName(g){
+  if(typeof g==="string") g=findById(MIND_GOALS,g)||findById(goalDefs(),g);
+  if(!g) return "";
+  if(g.id==="recovery"&&state.mode==="custom") return "傷後恢復";
+  return GOAL_SHORT[g.id]||goalDisplayName(g);
+}
 function hasSelectedGoal(id){ return state.custom.goals.indexOf(id)>=0; }
 /* ================= 多目標衝突與安全優先 =================
    多選不是把訓練量相加：先判定衝突，恢復／疼痛／不適優先，
@@ -12792,31 +13030,33 @@ function renderFramework(items,totals){
       "進退階：太吃力就減次數、扶椅、縮小幅度或換低衝擊版本；姿勢穩且輕鬆完成才進階（加次數、組數或負荷，一次一項）。"+
       "每週安排與漸進原則見「本週」與上方週期化說明。");
 }
-/* 課表頁「已避開」折疊：依不適部位列出避開的不適合的動作、原因與替換 */
+/* 課表頁條件提示合併：安全確認＋已避開只佔一條細橫幅，
+   兩邊先把標題與詳情存起來，再由 renderPlanAlert 組成一列 */
+var planAvoided=null; /* {count,html} 或 null */
+var planConflict=null; /* {level,title,detail,action} 或 null */
 function renderAvoidedFold(items){
-  var wrap=$("avoided-fold"); if(!wrap) return;
+  planAvoided=null;
   if(state.mode==="mind"){
     var pool=mindPoolFor(mindGoalId()), excluded=customScores().excluded;
     var avoided=pool.filter(function(id){ return excluded[id]; });
-    if(!avoided.length){ wrap.style.display="none"; return; }
+    if(!avoided.length){ renderPlanAlert(); return; }
     var inPlanM={}; items.forEach(function(it){ inPlanM[it.id]=true; });
     var replaced=[];
     avoided.forEach(function(id){
       var alt=mindAltFor(id,mindGoalId());
       if(alt&&inPlanM[alt]&&replaced.indexOf(alt)<0) replaced.push(alt);
     });
-    $("avoided-title").textContent="已避開 "+avoided.length+" 個動作";
-    $("avoided-body").innerHTML="<p>依今天狀況避開："+
+    planAvoided={count:avoided.length,html:"<p>依今天狀況避開："+
       escHtml(avoided.map(function(id){ return exById(id).name; }).join("、"))+"。"+
       (replaced.length?"課表改排："+escHtml(replaced.map(function(id){
         return exById(id).name; }).join("、"))+"。":"")+
-      "疼痛或頭暈就停；這是一般運動建議，不是醫療診斷。</p>";
-    wrap.style.display="";
+      "疼痛或頭暈就停；這是一般運動建議，不是醫療診斷。</p>"};
+    renderPlanAlert();
     return;
   }
   var limits=state.custom.limits.filter(function(id){ return limitRule(id); });
   var analysis=conflictAnalysis();
-  if(!limits.length&&analysis.level<2){ wrap.style.display="none"; return; }
+  if(!limits.length&&analysis.level<2){ renderPlanAlert(); return; }
   var inPlan={}; items.forEach(function(it){ inPlan[it.id]=true; });
   var totalAvoided={}, html="";
   limits.forEach(function(id){
@@ -12839,9 +13079,52 @@ function renderAvoidedFold(items){
   html+="<p>"+(bodyLimitCount(state.custom)?"整體訓練量已降低一級。":"")+
     "這是一般運動建議、不是醫療診斷；疼痛持續、加劇或頭暈胸悶，請停止並諮詢醫師或物理治療師。</p>";
   var conflictCount=Object.keys(conflictExcludedIds(analysis)).length;
-  $("avoided-title").textContent="已避開 "+Math.max(Object.keys(totalAvoided).length,conflictCount)+" 個動作";
-  $("avoided-body").innerHTML=html;
-  wrap.style.display="";
+  planAvoided={count:Math.max(Object.keys(totalAvoided).length,conflictCount),
+    html:html};
+  renderPlanAlert();
+}
+/* 合併細橫幅：一列標題（安全確認 · 已避開 N 個動作），點開看詳情；
+   詳情在橫幅內捲動，中間三塊只等比縮放、不被撐裁 */
+function renderPlanAlert(){
+  var el=$("plan-alert"); if(!el) return;
+  if(!planConflict&&!planAvoided){
+    el.hidden=true; el.innerHTML=""; return;
+  }
+  /* 細橫幅標題用短版，一列放得下不換行；完整說法在展開詳情裡 */
+  var title=planConflict?planConflict.title
+    .replace("需要安全確認","安全確認").replace("安全優先：先降階","安全優先"):"";
+  if(planAvoided)
+    title+=(title?" · ":"")+"已避開 "+planAvoided.count+" 個";
+  var level=planConflict?Math.max(1,planConflict.level):2;
+  el.hidden=false;
+  el.className="plan-alert level-"+level;
+  el.innerHTML='<button type="button" class="plan-alert-head" data-plan-alert '+
+    'aria-expanded="'+planBannerOpen+'"><span class="pa-dot" aria-hidden="true"></span>'+
+    '<span class="pa-title">'+escHtml(title)+'</span>'+
+    '<span class="fold-chev" aria-hidden="true">'+(planBannerOpen?"▴":"▾")+
+    '</span></button>'+
+    (planBannerOpen?'<div class="plan-alert-body">'+
+      (planConflict&&planConflict.detail?
+        "<p>"+escHtml(planConflict.detail)+"</p>":"")+
+      (planAvoided?planAvoided.html:"")+
+      (planConflict&&planConflict.action?
+        '<div class="plan-alert-actions">'+planConflict.action+"</div>":"")+
+      "</div>":"");
+  var head=el.querySelector("[data-plan-alert]");
+  if(head) head.addEventListener("click",function(){
+    planBannerOpen=!planBannerOpen;
+    if(planBannerOpen){ /* 一次只開一個展開面板，三塊不被雙重擠壓 */
+      var fold=$("plan-note-fold"), why=$("plan-why");
+      if(fold) fold.classList.remove("open");
+      if(why) why.setAttribute("aria-expanded","false");
+    }
+    renderPlanAlert();
+  });
+  Array.prototype.forEach.call(el.querySelectorAll("[data-conflict-safety]"),
+    function(btn){ btn.addEventListener("click",function(){
+      openSafetyPage("plan"); }); });
+  Array.prototype.forEach.call(el.querySelectorAll("[data-conflict-disclaimer]"),
+    function(btn){ btn.addEventListener("click",openSafetySheet); });
 }
 var planOpen=-1; /* 單項放大：點動作後中間欄位只剩這一張卡，按縮小回到上一層；-1＝沒放大 */
 var planSegOpen={}; /* 小段折疊：一次只開一個小段，點別的小段前一個自動收折 */
@@ -12871,18 +13154,25 @@ function renderPlan(flash){
   var goalNames=selectedGoalNames();
   if(state.mode==="mind"){
     $("plan-goals").innerHTML='<span class="goal-label">今天做</span><b>'+
-      escHtml(goalDisplayName(mindGoalId()))+"</b>";
+      escHtml(goalShortName(mindGoalId()))+"</b>";
+    $("plan-goals").setAttribute("aria-label",
+      "今天做"+goalDisplayName(mindGoalId()));
   }else if(analysis.primary){
-    var capsule='<span class="goal-label">訓練目標</span><b>主 '+
-      escHtml(goalDisplayName(analysis.primary))+"</b>";
+    var capsule='<b>主 '+escHtml(goalShortName(analysis.primary))+"</b>";
     if(analysis.secondary.length)
       capsule+='<span class="goal-sep">·</span><b>次 '+
-        escHtml(analysis.secondary.map(goalDisplayName).join("、"))+"</b>";
+        escHtml(analysis.secondary.map(goalShortName).join("、"))+"</b>";
     if(analysis.deferred.length)
       capsule+='<span class="goal-sep">·</span><span>延後 '+
-        escHtml(analysis.deferred.map(goalDisplayName).join("、"))+"</span>";
+        escHtml(analysis.deferred.map(goalShortName).join("、"))+"</span>";
     $("plan-goals").innerHTML=capsule;
-  }else $("plan-goals").innerHTML="";
+    $("plan-goals").setAttribute("aria-label","訓練目標：主 "+
+      goalDisplayName(analysis.primary)+
+      (analysis.secondary.length?"，次 "+
+        analysis.secondary.map(goalDisplayName).join("、"):"")+
+      (analysis.deferred.length?"，延後 "+
+        analysis.deferred.map(goalDisplayName).join("、"):""));
+  }else{ $("plan-goals").innerHTML=""; $("plan-goals").removeAttribute("aria-label"); }
   if(typeof renderConflictBanners==="function") renderConflictBanners();
   renderFramework(items,totals);
   var segGroups=[];
@@ -13039,7 +13329,7 @@ function renderPlan(flash){
   });
   $("plan-list").classList.remove("flash");
   if(flash){ void $("plan-list").offsetWidth; $("plan-list").classList.add("flash"); }
-  $("plan-total").innerHTML=
+  $("plan-metrics").innerHTML=
     '<span class="plan-metric"><b class="num">'+totals.totalSets+'</b><small>組數</small></span>'+
     '<span class="plan-metric"><b class="num">'+fmtTime(totals.totalSec)+'</b><small>時間</small></span>'+
     (state.mode==="mind"?
@@ -19519,6 +19809,7 @@ function setSafetyAnswer(field,value){
   renderSafetyPage();
 }
 var planBannerOpen=false;
+var goalBannerOpen=false;
 function conflictBannerHtml(a,context){
   var title=a.level>=3?"安全優先：先降階":a.level===2?"需要安全確認":
     !a.confirmed?"課表前設定":a.selected.length>1?"多目標分主次":"依身體狀況微調";
@@ -19535,49 +19826,58 @@ function conflictBannerHtml(a,context){
     detail="不做倒立、頸部承重、極端扭轉或閉氣用力；疼痛、頭暈就停。"+
       (mindGoalId()==="meditation"?"冥想不開相機，不舒服可停下睜眼。":"地板動作判定放寬，可手動完成。");
   var action=(!a.confirmed&&context!=="goal"?
-    '<div class="conflict-actions"><button type="button" data-conflict-safety="1">開始設定</button></div>':"");
+    '<button type="button" data-conflict-safety="1">開始設定</button>':"");
   if(context==="plan"){
-    /* 課表頁：長文折疊只留標題，點開才看受限細節，三段課表不被擠裁 */
-    return '<div class="conflict-main"><button type="button" class="conflict-fold-head" '+
-      'data-conflict-fold aria-expanded="'+planBannerOpen+'"><b>'+escHtml(title)+'</b>'+
-      '<span class="fold-chev" aria-hidden="true">'+(planBannerOpen?"▴":"▾")+'</span></button>'+
-      (planBannerOpen?'<div class="conflict-fold-body"><span>'+
-        escHtml(body+"。"+detail)+'</span></div>':"")+'</div>'+action;
+    /* 課表頁不自成一框：存進合併細橫幅，與「已避開」共用一列 */
+    return {level:a.level,title:title,detail:body+"。"+detail,action:action};
   }
-  return '<div class="conflict-main"><b>'+escHtml(title)+'</b><span>'+
-    escHtml(body+"。"+detail)+'</span></div>'+action;
+  /* 目標頁同理：一列細橫幅，點開才看長文，選項卡不被擠小 */
+  return '<div class="conflict-main"><button type="button" class="conflict-fold-head" '+
+    'data-goal-conflict-fold aria-expanded="'+goalBannerOpen+'"><b>'+
+    escHtml(title)+'</b><span class="fold-chev" aria-hidden="true">'+
+    (goalBannerOpen?"▴":"▾")+'</span></button>'+
+    (goalBannerOpen?'<div class="conflict-fold-body"><span>'+
+      escHtml(body+"。"+detail)+'</span></div>':"")+'</div>'+
+    (action?'<div class="conflict-actions">'+action+"</div>":"");
 }
 function renderConflictBanners(){
   var a=conflictAnalysis();
-  [["goal-conflict","goal"],["plan-conflict","plan"]].forEach(function(pair){
+  /* 課表頁：安全提示存進合併細橫幅（與已避開共用一列），不自成大框；
+     不放「多目標分主次」——主次只在標題下的短標籤膠囊 */
+  var planPromptOnly=a.level<2&&a.confirmed&&
+    !(state.mode==="senior"&&a.level===0);
+  var planShow=(a.level>=2||state.mode==="senior"||!a.confirmed)&&
+    !planPromptOnly;
+  planConflict=!planShow?null:
+    state.mode==="senior"&&a.level===0?
+      {level:1,title:"銀髮安全",
+       detail:"扶穩固椅子或靠牆防跌；疼痛、頭暈、胸悶立刻停止；"+
+         "慢性病、近期跌倒／手術先諮詢醫師。",
+       action:'<button type="button" data-conflict-disclaimer="1">安全聲明</button>'}:
+      conflictBannerHtml(a,"plan");
+  renderPlanAlert();
+  [["goal-conflict","goal"]].forEach(function(pair){
     var el=$(pair[0]); if(!el) return;
     /* 目標頁下一步直接進經驗與時間／今天狀況如何，不需要「課表前設定」說明框；
        銀髮安全警語與真正的衝突警告（level>=2 或已確認後的主次說明）保留 */
-    var goalPromptOnly=pair[1]==="goal"&&!a.confirmed&&a.level<2&&
-      !(state.mode==="senior"&&a.level===0);
-    /* 課表頁不放「多目標分主次」框：主次只在標題下一行；安全警告才顯示 */
-    var planPromptOnly=pair[1]==="plan"&&a.level<2&&a.confirmed&&
+    var goalPromptOnly=!a.confirmed&&a.level<2&&
       !(state.mode==="senior"&&a.level===0);
     var show=(a.level>=2||state.mode==="senior"||!a.confirmed)&&
-      !goalPromptOnly&&!planPromptOnly&&currentPage===pair[1];
+      !goalPromptOnly&&currentPage===pair[1];
     el.hidden=!show;
     if(!show){ el.innerHTML=""; return; }
-    el.className="conflict-banner level-"+Math.max(1,a.level)+
-      (pair[1]==="plan"?" plan-conflict":"");
+    el.className="conflict-banner level-"+Math.max(1,a.level);
     el.innerHTML=state.mode==="senior"&&a.level===0?
-      (pair[1]==="plan"?
-        '<div class="conflict-main"><button type="button" class="conflict-fold-head" '+
-        'data-conflict-fold aria-expanded="'+planBannerOpen+'"><b>銀髮安全</b>'+
-        '<span class="fold-chev" aria-hidden="true">'+(planBannerOpen?"▴":"▾")+'</span></button>'+
-        (planBannerOpen?'<div class="conflict-fold-body"><span>扶穩固椅子或靠牆防跌；疼痛、頭暈、胸悶立刻停止；慢性病、近期跌倒／手術先諮詢醫師。</span></div>':"")+'</div>'
-        :'<div class="conflict-main"><b>銀髮安全</b><span>扶穩固椅子或靠牆防跌；疼痛、頭暈、胸悶立刻停止；慢性病、近期跌倒／手術先諮詢醫師。</span></div>')+
+      '<div class="conflict-main"><button type="button" class="conflict-fold-head" '+
+      'data-goal-conflict-fold aria-expanded="'+goalBannerOpen+'"><b>銀髮安全</b>'+
+      '<span class="fold-chev" aria-hidden="true">'+(goalBannerOpen?"▴":"▾")+
+      '</span></button>'+
+      (goalBannerOpen?'<div class="conflict-fold-body"><span>扶穩固椅子或靠牆防跌；疼痛、頭暈、胸悶立刻停止；慢性病、近期跌倒／手術先諮詢醫師。</span></div>':"")+'</div>'+
       '<div class="conflict-actions"><button type="button" data-conflict-disclaimer="1">安全聲明</button></div>':
       conflictBannerHtml(a,pair[1]);
-    Array.prototype.forEach.call(el.querySelectorAll("[data-conflict-fold]"),function(btn){
-      btn.addEventListener("click",function(){
-        planBannerOpen=!planBannerOpen; renderConflictBanners();
-      });
-    });
+    Array.prototype.forEach.call(el.querySelectorAll("[data-goal-conflict-fold]"),
+      function(btn){ btn.addEventListener("click",function(){
+        goalBannerOpen=!goalBannerOpen; renderConflictBanners(); }); });
     Array.prototype.forEach.call(el.querySelectorAll("[data-conflict-safety]"),function(btn){
       btn.addEventListener("click",function(){ openSafetyPage(pair[1]); });
     });
@@ -19791,18 +20091,13 @@ function runPrep(camera){
 function setTheme(t){
   state.theme=(t==="dark")?"dark":"light";
   document.documentElement.dataset.theme=state.theme;
-  var b=$("theme-toggle");
-  if(b){
-    b.setAttribute("aria-pressed",state.theme==="dark"?"true":"false");
-    b.setAttribute("aria-label",state.theme==="dark"?"切換日間模式":"切換夜間模式");
-  }
+  var mt=$("more-theme-toggle"); if(mt) mt.checked=state.theme==="dark";
   var m=$("meta-theme-color");
   if(m) m.setAttribute("content",state.theme==="dark"?"#080a09":"#fafbfa");
 }
 function setBigText(on){
   state.bigText=!!on;
   document.body.classList.toggle("big-text",state.bigText);
-  var t=$("font-toggle"); if(t) t.setAttribute("aria-pressed",state.bigText?"true":"false");
   var m=$("more-font-toggle"); if(m) m.checked=state.bigText;
   if(currentPage==="library"&&typeof applyLibraryPage==="function") applyLibraryPage();
   if(currentPage==="welcome"&&typeof showPage==="function"&&$("screen-home").classList.contains("active")) showPage("welcome");
@@ -19998,6 +20293,14 @@ function initLearnedFeatures(){
   var reportReturn=$("report-return");
   if(reportReturn) reportReturn.addEventListener("click",returnFromAssessment);
   var pa=$("plan-adjust"); if(pa) pa.addEventListener("click",openAdvancedSetup);
+  var pw=$("plan-why");
+  if(pw) pw.addEventListener("click",function(){
+    var fold=$("plan-note-fold"); if(!fold) return;
+    var open=!fold.classList.contains("open");
+    fold.classList.toggle("open",open);
+    pw.setAttribute("aria-expanded",open?"true":"false");
+    if(open&&planBannerOpen){ planBannerOpen=false; renderPlanAlert(); }
+  });
   $("prep-camera").addEventListener("click",function(){ runPrep(true); });
   $("prep-demo").addEventListener("click",function(){ runPrep(false); });
   $("prep-adjust").addEventListener("click",function(){
@@ -20005,9 +20308,9 @@ function initLearnedFeatures(){
     var steps=consultSteps();
     showPage(steps[1]||"goal");
   });
-  $("theme-toggle").addEventListener("click",function(){
+  $("more-theme-toggle").addEventListener("change",function(){
     state.themeManual=true;
-    setTheme(state.theme==="dark"?"light":"dark");
+    setTheme(this.checked?"dark":"light");
   });
   if(window.matchMedia){
     var schemeMq=window.matchMedia("(prefers-color-scheme: dark)");
@@ -20016,7 +20319,6 @@ function initLearnedFeatures(){
     else if(schemeMq.addListener) schemeMq.addListener(onScheme);
   }
   setTheme(state.theme);
-  $("font-toggle").addEventListener("click",function(){ bigTextBeforeSenior=null; setBigText(!state.bigText); });
   $("more-font-toggle").addEventListener("change",function(){ bigTextBeforeSenior=null; setBigText(this.checked); });
   $("backup-export").addEventListener("click",exportBackup);
   $("app-download").addEventListener("click",downloadApp);
