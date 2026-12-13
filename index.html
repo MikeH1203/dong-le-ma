@@ -7339,6 +7339,33 @@
   .q-cell .k{font-size:.8em;white-space:nowrap}
   .q-cell .v{font-size:.95em}
 
+  /* ---- 防誤觸：下一組大按鈕在上、回今日課表退到下層拉開距離 ---- */
+  #screen-result .result-foot{grid-template-columns:1fr;gap:14px}
+  #screen-result #result-again{min-height:64px}
+  #screen-result #result-home{min-height:50px;background:transparent;
+    border-color:transparent;box-shadow:none;color:var(--muted);
+    font-weight:700;font-size:.98em}
+  @media(max-height:660px){
+    #screen-result .result-foot{gap:10px}
+    #screen-result #result-again{min-height:56px}
+    #screen-result #result-home{min-height:44px}}
+
+  /* ---- 結束確認彈窗：繼續運動是大按鈕，確定結束退到下層 ---- */
+  .quit-sheet{position:fixed;inset:0;z-index:80;display:flex;
+    align-items:flex-end;justify-content:center;padding:16px;
+    background:rgba(24,22,18,.44);
+    backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+  .quit-sheet[hidden]{display:none}
+  .quit-card{width:min(520px,100%);background:var(--panel);color:var(--ink);
+    border:1px solid var(--hairline);border-radius:26px;box-shadow:var(--shadow-lg);
+    padding:22px 20px calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    text-align:center}
+  .quit-card h3{font-size:1.35em;font-weight:900;color:var(--ink);margin:0 0 6px}
+  .quit-card p{font-size:.98em;line-height:1.6;color:var(--muted);margin:0 0 16px}
+  #quit-keep{width:100%;min-height:60px;font-size:1.1em;font-weight:900}
+  #quit-end{width:100%;min-height:52px;margin-top:12px;background:transparent;
+    border-color:transparent;box-shadow:none;color:var(--warn);font-weight:700}
+
 </style>
 </head>
 <body data-mode="general">
@@ -8279,6 +8306,16 @@
       </div>
     </div>
   </section>
+
+  <!-- 結束確認：防誤觸離開，進度不遺失 -->
+  <div class="quit-sheet" id="quit-sheet" hidden role="dialog" aria-modal="true" aria-labelledby="quit-title">
+    <div class="quit-card">
+      <h3 id="quit-title">確定結束今天運動？</h3>
+      <p id="quit-sub"></p>
+      <button class="btn primary" id="quit-keep">繼續運動</button>
+      <button class="btn" id="quit-end">確定結束</button>
+    </div>
+  </div>
 
   <div class="weight-sheet" id="weight-sheet" hidden role="dialog" aria-modal="true" aria-label="選擇體重">
     <div class="ws-backdrop" id="ws-backdrop"></div>
@@ -17025,7 +17062,12 @@ $("workout-more-btn").addEventListener("click",function(){
   this.setAttribute("aria-expanded",open?"true":"false");
   this.textContent=open?"收合":"控制";
 });
-$("detail-back").addEventListener("click",function(){ stopDemo(); showScreen("home"); showPage(state.queue?"plan":(state.officeMode?"office":"library")); });
+$("detail-back").addEventListener("click",function(){
+  var leave=function(){ stopDemo(); showScreen("home"); showPage(state.queue?"plan":(state.officeMode?"office":"library")); };
+  if(state.queue&&state.queuePos>0&&state.queuePos<state.queue.length){
+    confirmQuitWorkout("還剩 "+(state.queue.length-state.queuePos)+" 組沒做，已完成的紀錄會保留。",leave);
+  }else leave();
+});
 /* 示範檢視：循環 → 慢速 → 起始定格 → 到位定格，點按輪替；
    定格讓使用者對照教練的起訖姿勢（t=0 起始、t=0.5 到位，與階段標籤一致） */
 var demoView="loop";
@@ -17831,13 +17873,20 @@ $("pain-sheet-cancel").addEventListener("click",function(){
   }
 });
 $("workout-back").addEventListener("click",function(){
-  cancelSpeech();
-  stopCoach();
-  stopCamera();
-  if(session&&session.timer) clearInterval(session.timer);
-  session=null;
-  if(state.queue&&state.planContext) openQueueCurrent();
-  else openDetail(state.exercise.id);
+  var leave=function(){
+    cancelSpeech();
+    stopCoach();
+    stopCamera();
+    if(session&&session.timer) clearInterval(session.timer);
+    session=null;
+    if(state.queue&&state.planContext) openQueueCurrent();
+    else openDetail(state.exercise.id);
+  };
+  var started=(session&&session.reps>0)||(state.queue&&state.queuePos>0);
+  if(!started){ leave(); return; } /* 還沒開始做，離開不遺失進度 */
+  confirmQuitWorkout(state.queue
+    ?"還剩 "+(state.queue.length-state.queuePos)+" 組沒做完（含這一組）。"
+    :"這一組還沒做完，離開不會記錄。",leave);
 });
 
 /* ===== 疼痛適應：選部位後，後續組數自動跳過／替換不適合的動作並降強度 ===== */
@@ -18202,16 +18251,65 @@ $("result-again").addEventListener("click",function(){
     openDetail(state.exercise.id);
   }
 });
+/* ===== 結束確認：所有會中斷進行中運動的離開入口先跳彈窗，防誤觸遺失進度。
+   彈窗期間暫停休息倒數與進行中的一組，按「繼續運動」原地接回。 ===== */
+var quitAction=null, quitRestPausedAt=0, quitResumeSession=false;
+function confirmQuitWorkout(subText,action){
+  quitAction=action;
+  $("quit-sub").textContent=subText;
+  cancelSpeech();
+  quitRestPausedAt=0;
+  if(restTimer.interval){ stopRestTimer(); quitRestPausedAt=Date.now(); }
+  quitResumeSession=false;
+  if(session&&!session.paused){
+    session.paused=true; session.pauseStart=Date.now();
+    $("btn-pause").textContent="繼續";
+    quitResumeSession=true;
+  }
+  $("quit-sheet").hidden=false;
+  $("quit-keep").focus();
+}
+function closeQuitSheet(keepGoing){
+  $("quit-sheet").hidden=true;
+  if(keepGoing){
+    if(quitRestPausedAt&&!restTimer.done&&$("screen-result").classList.contains("active")){
+      restTimer.endsAt+=Date.now()-quitRestPausedAt;
+      if(!$("rest-timer").hidden) restTimer.interval=setInterval(restTimerTick,250);
+      renderRestTimer();
+    }
+    if(quitResumeSession){ stopWaveWatch(); resumeSession(); }
+  }
+  quitRestPausedAt=0; quitResumeSession=false;
+}
+$("quit-keep").addEventListener("click",function(){ quitAction=null; closeQuitSheet(true); });
+$("quit-end").addEventListener("click",function(){
+  var action=quitAction; quitAction=null;
+  closeQuitSheet(false);
+  if(action) action();
+});
+$("quit-sheet").addEventListener("click",function(e){
+  if(e.target===this){ quitAction=null; closeQuitSheet(true); }
+});
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape"&&!$("quit-sheet").hidden){ quitAction=null; closeQuitSheet(true); }
+});
 $("result-home").addEventListener("click",function(){
-  stopRestTimer();
-  stopRestCoach();
-  stopWaveWatch();
-  if(camStream) stopCamera();
-  state.queue=null; state.planContext=null;
-  renderPlan(); /* 疼痛回報新增的限制要即時反映：避開禁忌並顯示已避開折疊 */
-  renderSummaryText();
-  showScreen("home");
-  showPage("plan");
+  var leave=function(){
+    stopRestTimer();
+    stopRestCoach();
+    stopWaveWatch();
+    if(camStream) stopCamera();
+    state.queue=null; state.planContext=null;
+    renderPlan(); /* 疼痛回報新增的限制要即時反映：避開禁忌並顯示已避開折疊 */
+    renderSummaryText();
+    showScreen("home");
+    showPage("plan");
+  };
+  var remain=state.queue?state.queue.length-state.queuePos-1:0;
+  if(state.queue&&remain<=0){ leave(); return; } /* 課表已做完，不用確認 */
+  confirmQuitWorkout(state.queue
+    ?"還剩 "+remain+" 組沒做，已完成的紀錄會保留。"
+    :"已完成的紀錄會保留。",leave);
 });
 
 /* ================= 相機 + MediaPipe 姿勢偵測（本機處理） =================
