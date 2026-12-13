@@ -6707,6 +6707,121 @@
     .safety-sheet-card{padding:18px 20px 16px}
     .safety-sheet-card .safety-big{margin-bottom:10px}
   }
+
+  /* ===== 全站逐頁檢查修正（字級比例＋折頁展開不裁切） =====
+     問題根源：基準字太小、容器被 flex 撐滿，字顯得孤單；
+     折頁展開時父層 overflow:hidden 把內容與按鈕切掉。
+     修法：基準與標題／按鈕一起放大，內容區改「放不下才內捲」，
+     展開的折頁不縮水、不與下方按鈕重疊。 */
+  body{font-size:clamp(15px,1.95dvh,17px);
+    --fs-display:2.7em;--fs-title:1.78em;--fs-head:1.42em;
+    --fs-btn:1.12em;--fs-cta:1.24em;--fs-label:.84em}
+  body.senior{font-size:clamp(16.5px,2.2dvh,19px)}
+  body.big-text{font-size:clamp(18px,2.45dvh,21px)}
+  body.senior.big-text{font-size:clamp(19px,2.55dvh,22px)}
+  /* 對比：次要文字加深（日）／提亮（夜），標題一律主色 */
+  :root{--muted:#5c554a}
+  html[data-theme="dark"]{--muted:#bcb09e}
+  .page-head h2,.plan-head h2,.section-head h2,.card h2,.today-title,
+  .menu-list button b{color:var(--ink)}
+  .page-head p,.plan-head p,.section-head p,.card .sub{font-size:.95em}
+  .today-title{font-size:2.15em}
+  /* 內容區安全網：平常一頁看完，放不下（折頁展開／特大字）才內捲，
+     不再裁切、不再把按鈕推出畫面 */
+  .page-body{overflow-y:auto;overscroll-behavior:contain;
+    justify-content:safe center;scrollbar-width:thin}
+  .tab-panel{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+  .fold.open,.plan-note-fold.open,.safety-fold.open{flex:none}
+  .plan-note-fold .fold-body{max-height:none;overflow:visible}
+  .plan-list:has(.macro-group.open){min-height:200px}
+  .plan-note-fold.open .plan-why-more{position:static;margin-top:8px}
+  .cues-card,.report-sec{flex:none}
+  /* 安全彈窗：全文展開時內文捲動，「知道了」永遠在卡片底部可見 */
+  .safety-sheet-card{display:flex;flex-direction:column}
+  .safety-sheet-card details{overflow-y:auto;min-height:0;
+    overscroll-behavior:contain;scrollbar-width:thin}
+  .safety-sheet-card summary{cursor:pointer;-webkit-tap-highlight-color:transparent}
+  #safety-sheet-close{flex:none}
+  /* 首頁：標題與主按鈕字放大，槓片名稱放大 */
+  .plate-center .plate-name,.plate-center .plate-name-shadow{
+    font-size:15px;letter-spacing:.5px}
+  /* 設定頁：選項卡字放大、選中勾不壓字、更多設定看得見 */
+  .chip{font-size:1.04em}
+  .chip[aria-pressed="true"]{padding-right:38px}
+  /* 展開時清單項目不被壓扁（壓扁會切掉標題一半），改由清單內捲 */
+  .plan-list .macro-group,.seg-head,.macro-head{flex:none}
+  .weekly-grid{flex:none}
+  .weekly-day{min-height:78px}
+  .ex-card .t{font-size:.98em;gap:5px}
+  .ex-card .t>*{min-width:0}
+  .ex-card .t span{white-space:nowrap}
+  .ex-card .t{flex-wrap:nowrap}
+  .ex-card .t span:last-child{font-size:.76em;letter-spacing:-.06em;margin-left:auto}
+  .builder .glabel{font-size:1.12em}
+  .advanced-link{font-size:1em;font-weight:800;text-underline-offset:4px}
+  .plan-secondary .advanced-link{font-size:.98em}
+  /* 課表頁：三塊標題與段落標題放大，目標籤不再迷你 */
+  .macro-head b,body.big-text .macro-head b{font-size:1.45em;letter-spacing:.06em}
+  .plan-list:not(:has(.macro-group.open)) .macro-head b,
+  body.big-text .plan-list:not(:has(.macro-group.open)) .macro-head b{font-size:1.62em}
+  .seg-head b,.macro-head .seg-sum{font-size:1.1em}
+  .today-goal{font-size:1.05em;font-weight:800}
+  .plan-item .t{font-size:1.08em}
+  .plan-detail,.plan-item.open{flex:none}
+  /* 動作庫：篩選與卡片字放大，卡片文字換行不裁切 */
+  .tab-row button,body.big-text .tab-row button{font-size:.98em;padding:9px 14px}
+  .ex-card .d,.ex-card .meta{white-space:normal;overflow:visible;
+    text-overflow:clip;line-height:1.45}
+  .ex-card .t{font-size:1.12em}
+  /* 本週：日卡文字置中放大 */
+  .weekly-day{justify-content:center;gap:3px;padding:14px}
+  .weekly-day b{font-size:1.18em}
+  .weekly-day span{font-size:1em;line-height:1.45}
+  /* 更多：選單字放大加深、列高收斂 */
+  .menu-list button{min-height:64px;padding:14px 18px}
+  .menu-list button b{font-size:1.14em}
+  /* 運動頁：底部按鈕不換行擠壓 */
+  #btn-finish,#pain-sheet-cancel{white-space:nowrap;font-size:.98em;
+    padding-left:10px;padding-right:10px}
+  .coach-controls button{font-size:.98em}
+  /* 報告：結論字收斂到小標級，不壓過頁標題 */
+  .report-verdict{font-size:1.32em;line-height:1.5}
+  /* 底部導覽字放大 */
+  .hub-nav button{font-size:.94em}
+  .top-action{font-size:.96em}
+  /* 桌面：主按鈕不再整幅拉滿，字與按鈕比例回復 */
+  @media(min-width:760px){
+    .consult-nav{max-width:600px;margin-left:auto;margin-right:auto;width:100%}
+    .start-plan,.plan-secondary{max-width:600px;margin-left:auto;margin-right:auto;width:100%}
+  }
+
+  /* ===== 字型精修 =====
+     搭配：Archivo（數字／英文，運動 grotesque 感）＋ Noto Sans TC（中文），
+     兩者皆 SIL OFL 1.1 免費商用。Archivo 無中文字符，逐字自動落到 Noto，
+     所以把 Archivo 放前面，英文與數字走 Archivo、中文走 Noto。
+     字重對比：內文 500、標題 800–900；數字一律等寬對齊不跳動。 */
+  body{
+    font-family:"Archivo","Noto Sans TC",system-ui,-apple-system,
+      "PingFang TC","Microsoft JhengHei",sans-serif;
+    font-weight:500;letter-spacing:.01em;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  .page-head h2,.plan-head h2,.section-head h2,.today-title,.card h2{
+    font-weight:900;letter-spacing:.02em}
+  .plate-title{font-weight:900;letter-spacing:.14em;text-indent:.14em}
+  .macro-head b,.seg-head b{font-weight:900}
+  .btn,.chip,.fold-head,.hub-nav button,.tab-row button{font-weight:800}
+  .btn{letter-spacing:.04em}
+  .fold.txt .fold-body,.safety-sheet-card details p,
+  .safety-sheet-card details li{line-height:1.72}
+  .kicker,.app-top .kicker{letter-spacing:.22em;font-weight:800}
+  /* 數字展示：Archivo 等寬，計時／計次／統計不左右跳 */
+  .stat .v,.today-metric b,.rest-timer-num,.big-count,.score-ring .center .v,
+  .stepper .val,.mini-stat b,.num,.ex-card .meta,.plan-item .dose,
+  input[type="number"],input[type="text"]{
+    font-family:"Archivo","Noto Sans TC",sans-serif;
+    font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+  .stat .v,.today-metric b{font-weight:800;letter-spacing:-.01em}
+  .rest-timer-num,.big-count{font-weight:900;letter-spacing:-.02em}
 </style>
 </head>
 <body data-mode="general">
@@ -15702,7 +15817,7 @@ function weeklyPlan(){
       ["週六","輕鬆日：平衡練習（扶椅）＋輕鬆活動"],
       ["週日","休息"]
     ];
-    return {sub:"本週安排",
+    return {sub:"強度日與恢復日交錯",
       days:days,
       note:"一週總計：肌力 2 天（週一、週四課表）、平衡 3 天（週一、週四課表＋週六）、柔軟度至少 2 天、有氧分散多天累積。散步時間依體力調整，中等強度以能說話、不能唱歌為準；累了就休息，頭暈或疼痛立刻停止，建議有人陪同。恢復日以散步、伸展與放鬆為主，睡眠充足、蛋白質與水分攝取足夠，恢復也是訓練的一部分。連續 3 週逐漸增加訓練量後，第 4 週安排輕鬆週（組數或次數減少、散步縮短）讓身體恢復，每 4–6 週檢視平衡與活動度是否進步。"};
   }
@@ -15717,7 +15832,7 @@ function weeklyPlan(){
         ["週六","技術日 · 有氧 45 分"],
         ["週日","休息"]
       ];
-      return {sub:"本週安排",
+      return {sub:"強度日與恢復日交錯",
         days:days,
         note:"一週總計：有氧約 150–300 分鐘中等強度（或 75–150 分鐘高強度）、主要肌群肌力至少 2 天。恢復日做低強度有氧、活動度訓練與放鬆，不勉強訓練；體重管理還要配合飲食、蛋白質與睡眠，運動量漸進增加。每累積 3 週增加訓練量，第 4 週減量（deload）：總量減少約 30–50%、強度降一級，減量週後依身體反應調整下一週期。"};
     }
@@ -15731,7 +15846,7 @@ function weeklyPlan(){
         ["週六","輕鬆活動"],
         ["週日","休息"]
       ];
-      return {sub:"本週安排",
+      return {sub:"強度日與恢復日交錯",
         days:days,
         note:"一週總計：結構化課表 2–3 次、輕量肌力至少 2 天、有氧以散步分散累積。疼痛加劇就退階或休息，必要時諮詢專業人員。"};
     }
@@ -15744,7 +15859,7 @@ function weeklyPlan(){
       ["週六","體能日 · 有氧 30–45 分"],
       ["週日","休息"]
     ];
-    return {sub:"本週安排",
+    return {sub:"強度日與恢復日交錯",
       days:days,
       note:"一週總計：主要肌群肌力 2–3 天（非連續日）、有氧累積 150–300 分鐘中等強度或 75–150 分鐘高強度（散步、快走都算）。連續兩次輕鬆完成才小幅增加訓練量，一次只調整一個變項。每累積 3 週增加訓練量，第 4 週減量週（deload）：總組數減少約 30–50%、RPE 降 1–2 級、保留更多 RIR。"};
   }
