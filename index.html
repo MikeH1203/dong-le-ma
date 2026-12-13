@@ -6,8 +6,8 @@
 <meta name="color-scheme" content="light dark" />
 <meta name="theme-color" id="meta-theme-color" content="#f4f2ec" />
 <script>document.documentElement.dataset.theme=(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";</script>
-<!-- 專屬 Logo（原創）：傾斜缺口槓片環＋播放鍵＋速度線，只放首頁與 favicon -->
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2714%27%20fill%3D%27%230b1510%27%2F%3E%3Cg%20transform%3D%27rotate%28-8%2032%2032%29%27%3E%3Cpolygon%20points%3D%271%2C18%2015%2C18%2012%2C23%201%2C23%27%20fill%3D%27%232bd98f%27%2F%3E%3Cpolygon%20points%3D%270%2C29.5%2015.5%2C29.5%2012.5%2C34.5%200%2C34.5%27%20fill%3D%27%232bd98f%27%2F%3E%3Cpolygon%20points%3D%273%2C41%2014%2C41%2011%2C46%203%2C46%27%20fill%3D%27%232bd98f%27%2F%3E%3Cpath%20d%3D%27M52.2%2017.4A19%2019%200%201%200%2057.2%2040%27%20fill%3D%27none%27%20stroke%3D%27%23eef4ee%27%20stroke-width%3D%279%27%2F%3E%3Cpolygon%20points%3D%2734%2C22%2034%2C42%2050%2C32%27%20fill%3D%27%232bd98f%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" />
+<!-- 專屬 Logo（原創向量）：「動」字筆畫化作奔跑運動員——重字橫筆作速度線、力字撇筆作軀幹、折筆作前臂，頭為圓點，旁置槓片環；首頁、內頁頂欄與 favicon 共用，跑者顏色跟著目前選的運動主題（模式色）變 -->
+<link rel="icon" id="favicon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23101312%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2248%22%20cy%3D%2232%22%20r%3D%2213%22%20stroke%3D%22%23f2f0e6%22%20stroke-width%3D%225.5%22%2F%3E%3Cpath%20d%3D%22M4%2016H17M2%2024H14%22%20stroke%3D%22%238fb2d4%22%20stroke-width%3D%224.6%22%2F%3E%3Cpath%20d%3D%22M31%2016L25%2033%22%20stroke%3D%22%238fb2d4%22%20stroke-width%3D%225.8%22%2F%3E%3Cpath%20d%3D%22M29%2021L16%2032M30%2020L39%2026L36%2018%22%20stroke%3D%22%238fb2d4%22%20stroke-width%3D%224.8%22%2F%3E%3Cpath%20d%3D%22M25%2033L37%2040L34%2054M25%2033L14%2043L5%2052%22%20stroke%3D%22%238fb2d4%22%20stroke-width%3D%225.4%22%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%2248%22%20cy%3D%2232%22%20r%3D%222.8%22%20fill%3D%22%23f2f0e6%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%229%22%20r%3D%225%22%20fill%3D%22%238fb2d4%22%2F%3E%3C%2Fsvg%3E" />
 <title>動了嗎？</title>
 <meta name="description" content="選好模式，開始訓練。依你的身體狀況，排今天的課表。" />
 <meta property="og:title" content="動了嗎？" />
@@ -6824,11 +6824,13 @@
   .stat .v,.today-metric b{font-weight:800;letter-spacing:-.01em}
   .rest-timer-num,.big-count{font-weight:900;letter-spacing:-.02em}
 
-  /* ===== 專屬 Logo＋浮動字標（只放首頁，內頁不加） =====
-     Logo 原創自繪，三方向評估後選「槓片播放鍵」：粗獷切角的缺口
-     槓片環＝健身、中央播放三角＝開始、左側速度線＝動，整體傾斜
-     -8° 帶衝勁；一眼讀完「開始動」，小尺寸 favicon 也清楚。
-     環走主色、播放鍵與速度線走目前模式色，換模式跟著換色。
+  /* ===== 專屬 Logo＋浮動字標（首頁大版＋內頁頂欄小版） =====
+     Logo 原創向量重繪（使用者選定延伸版）：「動」字筆畫化作奔跑
+     運動員——重字橫筆化作左側速度線、力字撇筆化作前傾軀幹、
+     折筆化作彎曲前臂，手腳皆筆畫、頭為圓點，右旁置槓片環
+     （環＋軸孔）點出健身。跑者走目前模式色（--accent），
+     換運動主題（一般藍／銀髮綠／專項紅／檢測黃／久坐金灰／
+     瑜珈紫）Logo 跟著變色；槓片環走主色，日夜都清楚。
      字標雙關：動／了／嗎依序錯開上下浮動、問號跟著跳，
      字本身就在動；幅度輕微，減少動態時全部靜止。 */
   .plate-title{display:flex;flex-wrap:wrap;align-items:center;
@@ -6838,14 +6840,19 @@
     border-radius:0;opacity:1;
     background:linear-gradient(90deg,var(--accent),var(--accent-bright))
       center/52px 4px no-repeat}
-  .brand-mark{flex:none;width:1.15em;height:1.15em;display:block;
+  .brand-mark{flex:none;width:1.28em;height:1.28em;display:block;
     filter:drop-shadow(0 .045em .07em rgba(10,18,14,.20));
     animation:brand-in .7s cubic-bezier(.22,1,.36,1) both}
-  .brand-mark svg{width:100%;height:100%;display:block;overflow:visible}
-  .brand-mark .logo-ring{stroke:var(--ink);transition:stroke .3s ease}
-  .brand-mark .logo-play,.brand-mark .logo-speed{
+  .brand-mark svg,.top-logo svg{width:100%;height:100%;display:block;overflow:visible}
+  .brand-mark .logo-ring,.top-logo .logo-ring{
+    stroke:var(--ink);transition:stroke .3s ease}
+  .brand-mark .logo-hub,.top-logo .logo-hub{
+    fill:var(--ink);transition:fill .3s ease}
+  .brand-mark .logo-run,.top-logo .logo-run{fill:none;stroke:var(--accent);
+    stroke-linecap:round;stroke-linejoin:round;transition:stroke .3s ease}
+  .brand-mark .logo-head,.top-logo .logo-head{
     fill:var(--accent);transition:fill .3s ease}
-  @keyframes brand-in{from{opacity:0;transform:translateX(-.20em) rotate(-14deg)}
+  @keyframes brand-in{from{opacity:0;transform:translateX(-.20em)}
     to{opacity:1;transform:none}}
   .brand-word{display:inline-flex;align-items:baseline;letter-spacing:.10em}
   .brand-word .bw{display:inline-block;
@@ -6864,8 +6871,47 @@
     animation-fill-mode:both}
   @keyframes q-hop{0%,100%{transform:translateY(-.03em)}
     50%{transform:translateY(-.17em)}}
+  /* 內頁頂欄小 Logo＋「動了嗎？」：與首頁同一圖形、同一模式色 */
+  .app-top-brand{display:flex;align-items:center;gap:9px;min-width:0}
+  .app-top-brand>div{display:flex;align-items:center;gap:9px;min-width:0}
+  .app-top .ttl{display:block;order:-1;white-space:nowrap}
+  body[data-page="welcome"] .app-top .ttl{display:none}
+  .top-logo{flex:none;width:38px;height:38px;display:block}
+  body[data-page="welcome"] .app-top .top-logo{display:none}
+  .top-brand{display:flex;align-items:center;gap:7px;flex:none;margin-left:auto;
+    font-weight:900;font-size:1.02em;letter-spacing:.04em;white-space:nowrap}
+  .top-brand .top-logo{width:30px;height:30px}
+  .top-brand .q{color:var(--accent);transition:color .3s ease}
+  @media(max-width:640px){
+    .top-logo{width:34px;height:34px}
+    .top-brand .top-logo{width:27px;height:27px}
+    .top-brand{font-size:.96em;gap:5px}}
+  @media(max-width:420px){
+    #screen-workout .top-brand .tb-word{display:none}}
   @media (prefers-reduced-motion:reduce){
-    .brand-mark,.brand-word .bw,.plate-title .q{animation:none}}
+    .brand-mark,.brand-word .bw,.plate-title .q{animation:none}
+    .brand-mark .logo-ring,.brand-mark .logo-run,.brand-mark .logo-head,
+    .top-logo .logo-ring,.top-logo .logo-run,.top-logo .logo-head,
+    .top-brand .q{transition:none}}
+
+  /* ===== 全站稽核收斂（美感／直覺／簡潔） =====
+     桌面首頁：舞台高度扣掉標題＋圓點＋開始鈕，標題不再被裁切；
+     動作庫：篩選膠囊收斂、部位圖縮小，高度還給動作示範卡；
+     彈窗／警語／折頁：同一套圓角、留白與主行動層級。 */
+  @media(min-width:760px){
+    .plate-stage{width:min(100vw,860px,calc((100dvh - 322px)/.86))}
+    body.big-text .plate-stage{width:min(100vw,860px,calc((100dvh - 372px)/.86))}}
+  .lib-filters{gap:10px;margin-bottom:8px}
+  .lib-map{width:44px}
+  .lib-filter-rows{gap:5px}
+  .lib-chip-row{gap:5px}
+  .lib-chip{padding:4px 9px;min-height:34px;font-size:.88em}
+  .lib-chip-row.equip .lib-chip{min-height:32px;font-size:.84em}
+  @media(max-width:759px){.lib-map{width:38px}.lib-filters{gap:8px}}
+  .ex-card{gap:2px;padding:10px 11px}
+  .ex-card .d{font-size:.82em}
+  .fold.txt .fold-body{line-height:1.65}
+  .safety-sheet-card,.pain-sheet-card{border-radius:24px}
 </style>
 </head>
 <body data-mode="general">
@@ -6874,7 +6920,7 @@
   <!-- ================= HOME：健身諮詢分頁流程 ================= -->
   <section class="screen active" id="screen-home">
     <div class="app-top">
-      <div><div class="kicker" id="top-kicker">1 / 6</div><div class="ttl" id="top-title">動了嗎？</div></div>
+      <div class="app-top-brand"><span class="top-logo" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle class="logo-ring" cx="48" cy="32" r="13" stroke-width="5.5"/><circle class="logo-hub" cx="48" cy="32" r="2.8"/><path class="logo-run" d="M4 16H17M2 24H14" stroke-width="4.6"/><circle class="logo-head" cx="32" cy="9" r="5"/><path class="logo-run" d="M31 16L25 33" stroke-width="5.8"/><path class="logo-run" d="M29 21L16 32M30 20L39 26L36 18" stroke-width="4.8"/><path class="logo-run" d="M25 33L37 40L34 54M25 33L14 43L5 52" stroke-width="5.4"/></svg></span><div><div class="kicker" id="top-kicker">1 / 6</div><div class="ttl" id="top-title">動了嗎？</div></div></div>
       <div class="app-top-actions"><button id="theme-toggle" type="button" aria-label="切換夜間模式" aria-pressed="false" title="日間／夜間"><svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg><svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.2 5.2l1.7 1.7M17.1 17.1l1.7 1.7M18.8 5.2l-1.7 1.7M6.9 17.1l-1.7 1.7"/></svg></button><button class="top-action" id="top-action">看今日課表</button></div>
     </div>
     <div class="progress-track" id="progress-track"><i id="progress-fill"></i></div>
@@ -6905,7 +6951,7 @@
             <p class="today-done" id="today-done">尚未開始</p>
           </aside>
           <div class="crest-col">
-          <h2 class="plate-title" aria-label="動了嗎？"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><g transform="rotate(-8 32 32)"><polygon class="logo-speed" points="1,18 15,18 12,23 1,23"/><polygon class="logo-speed" points="0,29.5 15.5,29.5 12.5,34.5 0,34.5"/><polygon class="logo-speed" points="3,41 14,41 11,46 3,46"/><path class="logo-ring" d="M52.2 17.4A19 19 0 1 0 57.2 40" stroke-width="9"/><polygon class="logo-play" points="34,22 34,42 50,32"/></g></svg></span><span class="brand-word" aria-hidden="true"><span class="bw bw1">動</span><span class="bw bw2">了</span><span class="bw bw3">嗎</span><span class="q">？</span></span></h2>
+          <h2 class="plate-title" aria-label="動了嗎？"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle class="logo-ring" cx="48" cy="32" r="13" stroke-width="5.5"/><circle class="logo-hub" cx="48" cy="32" r="2.8"/><path class="logo-run" d="M4 16H17M2 24H14" stroke-width="4.6"/><circle class="logo-head" cx="32" cy="9" r="5"/><path class="logo-run" d="M31 16L25 33" stroke-width="5.8"/><path class="logo-run" d="M29 21L16 32M30 20L39 26L36 18" stroke-width="4.8"/><path class="logo-run" d="M25 33L37 40L34 54M25 33L14 43L5 52" stroke-width="5.4"/></svg></span><span class="brand-word" aria-hidden="true"><span class="bw bw1">動</span><span class="bw bw2">了</span><span class="bw bw3">嗎</span><span class="q">？</span></span></h2>
           <div class="plate-stage" id="plate-stage">
             <div class="plate-holes" role="group" aria-label="模式選擇：照強度由輕到重由左到右排列，左右滑動或點選左右模式切換，中央模式點兩下開始">
             <button id="office-entry" class="plate-hole mc-office" style="--x:80;--s:.515" data-off="2" aria-pressed="false" aria-label="久坐放鬆，強度一星，坐姿伸展，選取後按開始進入">
@@ -7526,6 +7572,7 @@
     <div class="detail-top">
       <button class="back" id="detail-back">← 返回</button>
       <div class="queue-banner" id="queue-banner"></div>
+      <div class="top-brand" aria-label="動了嗎？"><span class="top-logo" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle class="logo-ring" cx="48" cy="32" r="13" stroke-width="5.5"/><circle class="logo-hub" cx="48" cy="32" r="2.8"/><path class="logo-run" d="M4 16H17M2 24H14" stroke-width="4.6"/><circle class="logo-head" cx="32" cy="9" r="5"/><path class="logo-run" d="M31 16L25 33" stroke-width="5.8"/><path class="logo-run" d="M29 21L16 32M30 20L39 26L36 18" stroke-width="4.8"/><path class="logo-run" d="M25 33L37 40L34 54M25 33L14 43L5 52" stroke-width="5.4"/></svg></span><span class="tb-word" aria-hidden="true">動了嗎<span class="q">？</span></span></div>
     </div>
     <div class="detail-head">
       <h2 id="detail-title"></h2>
@@ -7603,6 +7650,7 @@
   <section class="screen" id="screen-workout">
     <div class="workout-top">
       <button class="back" id="workout-back">← 返回</button>
+      <div class="top-brand" aria-label="動了嗎？"><span class="top-logo" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle class="logo-ring" cx="48" cy="32" r="13" stroke-width="5.5"/><circle class="logo-hub" cx="48" cy="32" r="2.8"/><path class="logo-run" d="M4 16H17M2 24H14" stroke-width="4.6"/><circle class="logo-head" cx="32" cy="9" r="5"/><path class="logo-run" d="M31 16L25 33" stroke-width="5.8"/><path class="logo-run" d="M29 21L16 32M30 20L39 26L36 18" stroke-width="4.8"/><path class="logo-run" d="M25 33L37 40L34 54M25 33L14 43L5 52" stroke-width="5.4"/></svg></span><span class="tb-word" aria-hidden="true">動了嗎<span class="q">？</span></span></div>
       <div class="workout-top-actions">
         <button class="top-pill" id="voice-btn" aria-pressed="true" aria-label="語音提示開關">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor" stroke="none"/><path d="M15.5 9.5a4 4 0 0 1 0 5M18 7a7.5 7.5 0 0 1 0 10"/></svg>
@@ -21844,6 +21892,30 @@ renderPlan();
 renderLibrary();
 renderSummary();
 requestAnimationFrame(animateCards);
+</script>
+<script>
+/* favicon 跑者顏色跟著目前運動主題（模式色）變 */
+(function(){
+  var link=document.getElementById("favicon");
+  if(!link) return;
+  function update(){
+    var acc=getComputedStyle(document.body).getPropertyValue("--accent-bright").trim()||"#8fb2d4";
+    var svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">'
+      +'<rect width="64" height="64" rx="14" fill="#101312"/>'
+      +'<g fill="none" stroke-linecap="round" stroke-linejoin="round">'
+      +'<circle cx="48" cy="32" r="13" stroke="#f2f0e6" stroke-width="5.5"/>'
+      +'<path d="M4 16H17M2 24H14" stroke="'+acc+'" stroke-width="4.6"/>'
+      +'<path d="M31 16L25 33" stroke="'+acc+'" stroke-width="5.8"/>'
+      +'<path d="M29 21L16 32M30 20L39 26L36 18" stroke="'+acc+'" stroke-width="4.8"/>'
+      +'<path d="M25 33L37 40L34 54M25 33L14 43L5 52" stroke="'+acc+'" stroke-width="5.4"/></g>'
+      +'<circle cx="48" cy="32" r="2.8" fill="#f2f0e6"/>'
+      +'<circle cx="32" cy="9" r="5" fill="'+acc+'"/></svg>';
+    link.href="data:image/svg+xml,"+encodeURIComponent(svg);
+  }
+  update();
+  new MutationObserver(update).observe(document.body,{attributes:true,attributeFilter:["data-mode"]});
+  new MutationObserver(update).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+})();
 </script>
 </body>
 </html>
