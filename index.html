@@ -7575,6 +7575,292 @@
     .breath-circle .bc-out{display:none}
   }
 
+  /* ============================================================
+     全畫面稽核修復（一般／特大字 × 日／夜，逐畫面截圖核對）
+     原則不變：一頁看完、圖為主、字少；修的是覆蓋、裁切、
+     不等高、孤字換行與大片空白，不改流程與內容。
+     ============================================================ */
+
+  /* ---- 首頁：標題／轉盤／指示點均分高度，不再上下大片空白 ---- */
+  .page[data-page="welcome"] .crest-col{height:100%;justify-content:space-evenly}
+  .page[data-page="welcome"] .plate-stage{margin-top:0;margin-bottom:0}
+
+  /* ---- 目標格：名稱不孤字換行（增肌／肌力、預防跌倒／平衡） ---- */
+  .page[data-page="goal"] .chip .chip-main{word-break:keep-all;min-width:0}
+  @media(max-width:430px){
+    .page[data-page="goal"] .chip{padding:10px 12px;gap:9px}
+    .page[data-page="goal"] .chip .chip-ic{width:38px;height:38px}
+    .page[data-page="goal"] .chip .chip-main{font-size:.98em}
+  }
+  body.big-text .page[data-page="goal"] .chip .chip-main{font-size:.96em}
+
+  /* ---- 經驗頁／器材頁：內容垂直置中，不擠在上半頁 ---- */
+  .page[data-page="level"] .page-body,
+  .page[data-page="body"] .page-body{justify-content:center}
+  .page[data-page="body"] #group-equipment .chip{min-height:76px}
+
+  /* ---- 專項格：圖示＋名稱在格內置中，不留格內空白 ---- */
+  #group-sport .chip{align-items:center;justify-content:center}
+
+  /* ---- 課表身體狀況展開：人體圖縮小、評估列看得完，
+         捲動區底緣淡出示意可捲，不像被下一張卡切掉 ---- */
+  .plan-safety-body{max-height:min(400px,50dvh);
+    -webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 26px),transparent);
+    mask-image:linear-gradient(180deg,#000 calc(100% - 26px),transparent)}
+  .plan-safety-body .body-map{height:min(21dvh,175px)}
+  body.big-text .plan-safety-body{max-height:min(380px,48dvh)}
+  body.big-text .plan-safety-body .body-map{height:min(19dvh,160px)}
+  .page[data-page="plan"].safety-open .macro-head,
+  .page[data-page="plan"].safety-open .seg-head{min-height:62px;padding:9px 14px}
+  /* 展開身體狀況時課表段落先收起（改選即時重排，收起後看新課表），
+     不把三段壓成互相重疊的薄條；評估區吃滿剩餘高度 */
+  .page[data-page="plan"].safety-open .plan-list{display:none}
+  .page[data-page="plan"].safety-open .plan-safety{flex:1;min-height:0;
+    display:flex;flex-direction:column}
+  .page[data-page="plan"].safety-open .plan-safety-body{flex:1;min-height:0;
+    max-height:none}
+
+  /* ---- 動作庫：示範圖等高不裁切、標題標籤同列、資訊一行 ---- */
+  .ex-grid{grid-auto-rows:1fr}
+  .ex-card{min-height:0;height:100%}
+  /* 示範圖吃剩餘高度：標題／資訊固定一行，圖等高縮放，
+     矮螢幕（外殼上下吃空間）也不裁標題與資訊 */
+  .ex-card canvas{flex:1 1 auto;width:100%;height:auto;min-height:0}
+  .ex-card .t{flex:none;flex-wrap:nowrap;min-width:0;font-size:1em}
+  .ex-card .t .tag{flex:none;margin-left:auto;white-space:nowrap}
+  .ex-card .meta{flex:none;flex-wrap:nowrap;min-width:0;font-size:.82em}
+  .ex-card .meta span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  body.big-text .ex-card .meta,body.senior .ex-card .meta{font-size:.8em}
+  @media(max-height:720px){
+    .lib-chip{min-height:32px;padding:4px 10px}
+    body.big-text .lib-chip,body.senior .lib-chip{min-height:38px}
+    .lib-filters{margin-bottom:7px}
+    .lib-filter-rows{gap:5px}
+    .lib-map{width:30px}
+  }
+
+  /* ---- 資訊頁分頁籤：特大字也不被裁，四籤均分 ---- */
+  .tab-row{flex-wrap:nowrap}
+  .tab-row button{flex:1 1 0;min-width:0;padding:8px 1px;white-space:nowrap;
+    overflow:hidden;text-overflow:ellipsis;font-size:.92em}
+  body.big-text .tab-row button{font-size:.74em;padding:9px 0}
+
+  /* ---- 本週：週日寬卡改橫列緊湊、文字不孤字換行 ---- */
+  .weekly-day span{word-break:keep-all}
+  @media(max-width:899px){
+    .weekly-grid{grid-template-rows:repeat(3,minmax(0,1fr)) auto}
+    .weekly-grid .weekly-day:last-child{grid-column:1/-1;min-height:54px;
+      flex-direction:row;align-items:center;justify-content:center;gap:10px}
+  }
+
+  /* ---- 紀錄空狀態置中，不留半張空卡 ---- */
+  .hist-empty{display:grid;place-items:center;align-content:center;gap:12px;
+    min-height:150px;padding:18px 8px}
+
+  /* ---- 人體圖：手臂與軀幹同色系，選中色不刺眼 ---- */
+  .body-map .zone.arm{stroke:color-mix(in srgb,var(--panel2) 82%,var(--muted))}
+  .body-map.office-body-map .zone.on{fill:color-mix(in srgb,var(--gold) 52%,var(--panel2))}
+  .body-map.office-body-map .zone.arm.on{fill:none;
+    stroke:color-mix(in srgb,var(--gold) 52%,var(--panel2))}
+
+  /* ---- 高爾夫自評：三選項均分一列不變橢圓、底部鈕不截斷、
+         列多時在卡內捲，不被導覽列蓋住 ---- */
+  .golf-check{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;
+    -webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 22px),transparent);
+    mask-image:linear-gradient(180deg,#000 calc(100% - 22px),transparent)}
+  .check-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+    width:100%;justify-content:stretch}
+  .check-options button{white-space:nowrap;min-width:0;padding:7px 2px;font-size:.9em}
+  body.big-text .check-options button{font-size:.8em;padding:7px 0}
+  .consult-nav .nav-btn{white-space:nowrap}
+  body.big-text .consult-nav .nav-btn.primary{font-size:.94em;padding-left:8px;padding-right:8px}
+
+  /* ---- 檢測報告：捲動區底緣淡出、分數標籤不壓環 ---- */
+  .report-grid{padding-bottom:14px;
+    -webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 24px),transparent);
+    mask-image:linear-gradient(180deg,#000 calc(100% - 24px),transparent)}
+  .score-ring .center .k{margin-top:3px}
+  body.big-text .score-ring .center .v{font-size:1.85em}
+  /* 成績單捲動區底緣淡出，不露被切一半的按鈕邊 */
+  #screen-result .result-scroll{padding-bottom:16px;
+    -webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 24px),transparent);
+    mask-image:linear-gradient(180deg,#000 calc(100% - 24px),transparent)}
+  /* 長動作名＋強度標籤同列不裁切 */
+  .ex-card .t{letter-spacing:0}
+  .ex-card .t .tag{font-size:.68em;padding:2px 6px}
+  /* 控制抽屜打開時提示條先退場，不被抽屜切一半 */
+  #screen-workout:has(#workout-more.open) .stage .feedback{opacity:0}
+
+  /* ---- 詳情：要點分頁可捲看完不半切、冥想副標不截斷、
+         只有一顆開始鈕時整寬、示範說明不截斷 ---- */
+  @media(max-width:859px){
+    #screen-detail[data-tab="cues"] .demo-box{height:23dvh}
+    #screen-detail[data-tab="cues"] .cues-card{flex:1;min-height:0;overflow-y:auto;
+      overscroll-behavior:contain;padding-bottom:16px;
+      -webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 22px),transparent);
+      mask-image:linear-gradient(180deg,#000 calc(100% - 22px),transparent)}
+  }
+  #screen-detail.mind-guided #detail-sub{white-space:normal}
+  .detail-foot:has(#start-manual[style*="none"]) #start-camera{grid-column:1/-1}
+  .demo-cap>span{white-space:normal;overflow:visible;text-overflow:clip}
+
+  /* ---- 運動中：提示條出現時教練小窗上移不被蓋、
+         特大字說明文字避開提示條、手動模式示範放大填空 ---- */
+  #screen-workout .coach-panel{transition:bottom .25s ease}
+  #screen-workout:has(.stage .feedback.show) .coach-panel{bottom:112px}
+  #screen-workout.mind-guided:has(.stage .feedback.bad.show) .coach-panel{bottom:104px}
+  body.big-text #screen-workout .placeholder,
+  body.senior #screen-workout .placeholder{padding-bottom:158px}
+  #screen-workout:has(#stage-placeholder[style*="grid"]) .coach-panel{
+    width:152px;height:218px}
+  #screen-workout:has(#stage-placeholder[style*="grid"]) .stage .placeholder{
+    padding-right:182px}
+  body.big-text #screen-workout:has(#stage-placeholder[style*="grid"]) .stage .placeholder,
+  body.senior #screen-workout:has(#stage-placeholder[style*="grid"]) .stage .placeholder{
+    padding-right:16px}
+  @media (prefers-reduced-motion:reduce){
+    #screen-workout .coach-panel{transition:none}}
+
+  /* ---- 控制抽屜：只蓋舞台，不蓋完成一次與底部控制 ---- */
+  #workout-more{bottom:92px;max-height:calc(100% - 168px);overflow-y:auto}
+  #screen-workout:has(#manual-count[style*="block"]) #workout-more{
+    bottom:168px;max-height:calc(100% - 244px)}
+
+  /* ---- 相機錯誤：不蓋頂欄返回，返回鈕退為小字 ---- */
+  .cam-error{top:56px;border-radius:22px 22px 0 0}
+  .cam-error .cam-error-back{background:transparent;border-color:transparent;
+    box-shadow:none;color:var(--muted);font-weight:700;min-height:46px}
+
+  /* ---- 冥想特大字：時間數字完整不被右緣裁 ---- */
+  body.big-text #screen-workout.mind-guided .reps-num{
+    font-size:clamp(40px,6.5dvh,58px)}
+  #screen-workout.mind-guided .reps-overlay{max-width:calc(100% - 20px)}
+
+  /* ---- 桌面：內容收斂置中，不橫向拉滿 ---- */
+  @media(min-width:900px){
+    .wrap{max-width:880px}
+    .page[data-page="welcome"] .plate-stage{width:min(760px,100%)}
+  }
+
+  /* ===== 混合風翻新 A+B：大留白・大數據・強對比・一次一問 ===== */
+  body{letter-spacing:.01em}
+  .card{border-color:transparent;box-shadow:0 6px 24px rgba(18,33,27,.07);padding:22px 20px}
+  .page h2,.card h2{font-size:1.55em;font-weight:900;letter-spacing:.02em;line-height:1.25}
+  .sub{font-size:1.02em;line-height:1.6}
+  /* 一次一問：主按鈕大、次要退後 */
+  .btn.primary{min-height:62px;font-size:1.16em;font-weight:900;border-radius:18px;letter-spacing:.04em}
+  #consult-next{min-height:64px;font-size:1.18em;font-weight:900;border-radius:18px}
+  #consult-back{min-height:64px;border-radius:18px}
+  .advanced-link,.link-btn{opacity:.75;font-size:.92em}
+  .goal-grid{gap:14px}
+  .goal-opt{min-height:104px;border-radius:20px;padding:16px 12px}
+  .goal-opt b{font-size:1.14em}
+  .chip{min-height:56px;border-radius:16px;font-size:1.02em;padding:10px 14px}
+  .hub-nav button{min-height:58px;font-size:.98em}
+  /* 摺疊箭頭大幅減少：整列可點＋展開底色示意，不再滿屏 ▾ */
+  .fold-chev,.seg-chev,.macro-chev,.plan-chev,.ps-chev{display:none!important}
+  .safety-sheet-card summary::after{content:""}
+  .fold-head{min-height:52px;padding:12px 4px;font-size:1.04em;font-weight:800}
+  .fold.open>.fold-head,.fold:has(>.fold-body.open)>.fold-head{color:var(--accent)}
+  .macro-head,.seg-head{min-height:58px;padding-top:14px;padding-bottom:14px}
+  /* 星星改強度條：名稱下分段條，段數＝強度（瑜珈半段） */
+  .plate-stars.right{display:none}
+  .plate-stars.left{left:50%;top:auto;bottom:9.5cqw;transform:translateX(-50%);
+    flex-direction:row;gap:1.1cqw;font-size:0}
+  .plate-stars.left>span{display:block;width:4.6cqw;height:1.5cqw;border-radius:999px;
+    background:currentColor;opacity:.92;font-size:0;line-height:0}
+  .plate-stars.left>span.half{opacity:.4}
+  body.big-text .plate-stars.left{bottom:8.6cqw}
+  .plate-hole.mc-mind .plate-stars.left{left:50%;bottom:5.2cqw}
+  .plate-hole .plate-stars.right{display:none}
+  .weekly-day{min-height:0;padding:13px 14px}
+  .weekly-grid{gap:10px}
+  .so-stars,.chip-stars{display:inline-flex;gap:3px;vertical-align:middle}
+  .so-stars i,.chip-stars i{display:block;width:15px;height:5px;border-radius:999px;background:var(--line)}
+  .so-stars i.on,.chip-stars i.on{background:var(--accent)}
+  .cs-stars{display:inline-flex;gap:4px;vertical-align:middle}
+  .cs-stars i{display:block;width:20px;height:6px;border-radius:999px;background:var(--line)}
+  .cs-stars i.on{background:var(--accent)}
+  /* 首頁今日任務卡 */
+  .page[data-page="welcome"] .today-strip{display:flex;flex-direction:column;align-items:stretch;gap:8px;border-radius:20px;padding:14px 18px}
+  .ts-head{display:flex;align-items:baseline;gap:10px;min-width:0}
+  .ts-head b{font-size:1.12em;font-weight:900;flex:none}
+  .ts-head span{color:var(--muted);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ts-week{margin-top:8px}
+  .ts-dots{display:flex;gap:6px;margin-top:5px}
+  .ts-dots i{flex:1;height:7px;border-radius:999px;background:var(--panel2)}
+  .ts-dots i.plan{background:var(--accent)}
+  .ts-dots i.easy{background:color-mix(in srgb,var(--accent) 38%,var(--panel2))}
+  .ts-dots i.today{outline:2px solid var(--ink);outline-offset:2px}
+  body[data-page="welcome"] .ts-label>span:first-child{display:inline}
+  /* ===== Modern Sports Science：深森林綠品牌、活力綠正向、提醒橘、淺底 =====
+     六模式色保留為模式識別（槓片與主按鈕跟模式走），品牌色管全站骨架 */
+  :root{--brand:#0d3b2e;--brand-2:#14532d;--vital:#22c55e;--remind:#f97316;--radius:20px}
+  html[data-theme="dark"]{--brand:#7fd8ae;--brand-2:#a7e8c5;--vital:#4ade80;--remind:#fb923c}
+  .card,.goal-opt,.weekly-day,.ex-card,.macro-group,.today-strip{border-radius:20px}
+  .page-body{gap:14px}
+  .hub-nav button[aria-pressed="true"]{color:var(--brand);background:color-mix(in srgb,var(--vital) 16%,var(--panel))}
+  .ts-head b{color:var(--brand)}
+  .ts-bar i{background:var(--vital)}
+  .ts-dots i.plan{background:var(--vital)}
+  .ts-dots i.easy{background:color-mix(in srgb,var(--vital) 40%,var(--panel2))}
+  .load-note{background:color-mix(in srgb,var(--vital) 14%,var(--panel))}
+  .blindspot-note b{color:var(--remind)}
+  .day-ring{position:relative;flex:none;width:52px;height:52px;margin-left:auto;display:grid;place-items:center}
+  .day-ring svg{position:absolute;inset:0;transform:rotate(-90deg)}
+  .day-ring circle{fill:none;stroke-width:5;stroke-linecap:round}
+  .day-ring .dr-bg{stroke:var(--panel2)}
+  .day-ring .dr-arc{stroke:var(--vital);stroke-dasharray:113.1;stroke-dashoffset:113.1;transition:stroke-dashoffset .5s ease}
+  .day-ring b{font-size:.78em;font-weight:900;color:var(--brand)}
+  .ts-head span#ts-task{flex:1}
+  /* 訓練頁動作主角：示範與動作名放大，次要資訊退後 */
+  #hud-exercise{font-size:1.18em;font-weight:900;padding:8px 16px}
+  .placeholder .big{font-size:clamp(30px,5.2dvh,44px);font-weight:900}
+  .coach-panel{border-radius:20px}
+  .mini-stats{opacity:.85}
+  /* 桌面首頁：轉盤讓位給今日任務卡，不被開始鈕遮住 */
+  @media(min-width:760px){
+    .page[data-page="welcome"] .plate-stage{
+      width:min(760px,calc((100dvh - 580px)*1.25))!important}
+    .today-strip{width:min(640px,94vw);padding:10px 16px;gap:5px}
+    .day-ring{width:44px;height:44px}
+  }
+  /* 訓練全屏色＋進度環；休息全屏色＋進度環，兩態一眼分 */
+  #screen-workout{background:linear-gradient(180deg,var(--accent-soft),var(--bg) 46%)}
+  #screen-result{background:linear-gradient(180deg,#dcefe8,var(--bg) 52%)}
+  html[data-theme="dark"] #screen-result{background:linear-gradient(180deg,#123128,var(--bg) 52%)}
+  #screen-report{background:linear-gradient(180deg,#f6ecd4,var(--bg) 52%)}
+  html[data-theme="dark"] #screen-report{background:linear-gradient(180deg,#33270f,var(--bg) 52%)}
+  .reps-overlay{border-radius:26px;padding:16px 22px 14px;background:rgba(5,15,10,.5);top:66px}
+  .reps-num{font-size:clamp(52px,9.5dvh,84px)}
+  .prog-ring{position:absolute;left:50%;top:50%;width:min(calc(100% + 16px),188px);aspect-ratio:1;
+    transform:translate(-50%,-50%) rotate(-90deg);pointer-events:none}
+  .prog-ring circle{fill:none;stroke-width:7;stroke-linecap:round}
+  .prog-ring .pr-bg{stroke:rgba(255,255,255,.22)}
+  .prog-ring .pr-arc{stroke:var(--accent);stroke-dasharray:339.3;stroke-dashoffset:339.3;
+    transition:stroke-dashoffset .45s ease}
+  .rest-ring-wrap{position:relative;display:grid;place-items:center;margin:6px auto 2px;width:196px;height:196px}
+  .rest-ring-wrap .prog-ring{width:196px}
+  .rest-ring-wrap .pr-bg{stroke:var(--panel2)}
+  .rest-timer-num{position:relative;z-index:1;font-size:clamp(56px,10dvh,80px)}
+  .rest-timer-bar{display:none}
+  /* 大數據 */
+  .stats .v{font-size:2.05em;font-weight:900;letter-spacing:-.02em}
+  .score-ring .v{font-size:2.6em;font-weight:900}
+  .plan-minutes,.plan-total-num{font-size:1.5em;font-weight:900}
+  /* 2D 盲區標示＋跨週負荷提示：短、清楚、不嚇人 */
+  .blindspot-note{margin:0 0 10px;padding:12px 14px;border-radius:14px;line-height:1.65;
+    background:var(--warn-soft);color:var(--ink);font-size:.96em}
+  .blindspot-note b{color:var(--warn)}
+  .load-note{margin:12px 2px 0;padding:12px 14px;border-radius:14px;line-height:1.65;
+    background:var(--accent-soft);color:var(--ink);font-size:.96em}
+  /* 安全警語更醒目但不佔屏 */
+  .home-safety-warn,.plan-safety-toggle{font-weight:800}
+  @media(max-height:700px){
+    .goal-opt{min-height:88px}
+    .rest-ring-wrap{width:158px;height:158px}
+    .rest-ring-wrap .prog-ring{width:158px}
+  }
 </style>
 </head>
 <body data-mode="general">
@@ -7735,10 +8021,18 @@
             <button type="button" class="plate-step" id="plate-next" aria-label="下一個模式，強度較高"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
           </div>
           <div class="plate-dots" id="plate-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i class="on"></i><i></i></div>
-          <div class="today-strip">
+          <div class="today-strip" id="today-strip">
+            <div class="ts-head"><b>今日任務</b><span id="ts-task">一般模式 · 10 分鐘</span>
+              <span class="day-ring" role="img" aria-label="今日活動環" id="day-ring">
+                <svg viewBox="0 0 44 44" aria-hidden="true"><circle class="dr-bg" cx="22" cy="22" r="18"/><circle class="dr-arc" id="day-arc" cx="22" cy="22" r="18"/></svg>
+                <b class="num" id="day-pct">0%</b>
+              </span>
+            </div>
             <div class="ts-progress">
               <div class="ts-label"><span>今日進度</span><b class="num" id="ts-count">0／– 組</b></div>
               <div class="ts-bar" role="progressbar" aria-label="今日完成進度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="ts-bar"><i id="ts-fill"></i></div>
+              <div class="ts-label ts-week"><span>本週進度</span><b id="ts-week">規劃 – 天</b></div>
+              <div class="ts-dots" id="ts-dots" aria-hidden="true"></div>
             </div>
           </div>
           </div>
@@ -8099,6 +8393,7 @@
         <h2 id="weekly-title">本週安排</h2>
         <p class="sub" id="weekly-sub"></p>
         <div class="weekly-grid" id="weekly-grid"></div>
+        <p class="load-note" id="weekly-load"></p>
         <div class="fold txt"><button class="fold-head" data-txt-fold aria-expanded="false"><span>一週總計與提醒</span><span class="fold-chev" aria-hidden="true">▾</span></button><div class="fold-body" id="weekly-note"></div></div>
         <div class="fold txt"><button class="fold-head" data-txt-fold aria-expanded="false"><span>恢復：睡眠與營養</span><span class="fold-chev" aria-hidden="true">▾</span></button><div class="fold-body"><ul><li>恢復日：輕鬆有氧、活動度、伸展，不勉強。</li><li>睡眠約 7–9 小時；每餐有蛋白質，水少量多次喝。</li><li>睡不好、痠痛明顯或精神不濟：降一級強度，或改休息。</li></ul></div></div>
       </section>
@@ -8289,6 +8584,7 @@
           </div>
         </div>
         <div class="detail-judge">
+          <p class="blindspot-note"><b>2D 判讀盲區</b>　相機只看平面：膝蓋內夾、軀幹前傾角度、左右出力差看不準。次數可信，姿勢以體感與疼痛為準，不舒服就停。</p>
           <div class="fold txt"><button class="fold-head" data-txt-fold aria-expanded="false"><span>判定依據與角度</span><span class="fold-chev" aria-hidden="true">▾</span></button><div class="fold-body" id="camera-guide"></div></div>
           <div class="fold txt"><button class="fold-head" data-txt-fold aria-expanded="false"><span>相機位置</span><span class="fold-chev" aria-hidden="true">▾</span></button><div class="fold-body" id="camera-place"></div></div>
           <div class="fold txt model-box">
@@ -8348,6 +8644,7 @@
           <span class="pill num" id="hud-mode">相機比對</span>
         </div>
         <div class="reps-overlay" id="reps-overlay" aria-live="off">
+          <svg class="prog-ring" viewBox="0 0 120 120" aria-hidden="true"><circle class="pr-bg" cx="60" cy="60" r="54"/><circle class="pr-arc" id="prog-arc" cx="60" cy="60" r="54"/></svg>
           <div class="side-label" id="side-label" role="status">左側</div>
           <div class="reps-num num" id="w-reps">0 / 0</div>
           <div class="side-bar" aria-hidden="true"><i id="side-bar-fill"></i></div>
@@ -8428,6 +8725,7 @@
         <button class="btn primary" id="fallback-manual">改手動計次，繼續運動 →</button>
         <button class="btn" id="retry-camera">再試一次開啟相機</button>
         <button class="btn" id="flip-camera-error">切換前後鏡頭再試</button>
+        <button class="btn cam-error-back" id="cam-error-back">← 返回動作頁</button>
       </div>
     </div>
 
@@ -8480,7 +8778,10 @@
       </div>
       <div class="rest-timer" id="rest-timer" hidden role="timer" aria-label="休息倒數">
         <div class="rest-timer-label" id="rest-timer-label">休息倒數</div>
-        <div class="rest-timer-num num" id="rest-timer-num">0:00</div>
+        <div class="rest-ring-wrap">
+          <svg class="prog-ring rest" viewBox="0 0 120 120" aria-hidden="true"><circle class="pr-bg" cx="60" cy="60" r="54"/><circle class="pr-arc" id="rest-arc" cx="60" cy="60" r="54"/></svg>
+          <div class="rest-timer-num num" id="rest-timer-num">0:00</div>
+        </div>
         <div class="rest-timer-bar" aria-hidden="true"><i id="rest-timer-fill"></i></div>
         <div class="rest-timer-next" id="rest-timer-next"></div>
         <div class="rest-timer-btns">
@@ -14665,11 +14966,9 @@ function swapStars(item,id,pool,mainAfter,isLimitReplace){
   return p>=82?5:p>=66?4:p>=50?3:p>=36?2:1;
 }
 function starsHtml(stars){
-  var on="",off="",i;
-  for(i=0;i<stars;i++) on+="★";
-  for(i=stars;i<5;i++) off+="☆";
-  return '<span class="so-stars" aria-hidden="true"><span class="on">'+on+
-    '</span><span class="off">'+off+"</span></span>";
+  var s="",i;
+  for(i=0;i<5;i++) s+='<i class="'+(i<stars?"on":"")+'"></i>';
+  return '<span class="so-stars" aria-hidden="true">'+s+"</span>";
 }
 /* 沒套用任何換動作時的原始課表 id（位置對齊），自動調整回到原始動作時不留微調標記 */
 function basePlanIds(){
@@ -15572,7 +15871,8 @@ function renderLibFilters(){
   var map=$("lib-map"); if(map) map.setAttribute("data-part",libPart);
 }
 function primaryMuscle(ex){
-  return plainText(ex.muscle.split("、")[0].replace(/（[^）]*）/g,""));
+  return plainText(ex.muscle.split("、")[0].replace(/（[^）]*）/g,""))
+    .replace("髖部前側","髖前側").replace("髖部後側","髖後側");
 }
 function renderLibrary(){
   renderLibFilters();
@@ -15592,7 +15892,7 @@ function renderLibrary(){
       '<canvas data-anim="'+ex.id+'" aria-hidden="true"></canvas>'+
       '<span class="t">'+ex.name+tag+'</span>'+
       '<span class="meta"><span>'+escHtml(primaryMuscle(ex))+' · '+
-        POSTURE_LABEL[post]+(post==="floor"?" · 需瑜伽墊":"")+' · '+tgt+' '+ex.unit+'</span></span>'+
+        POSTURE_LABEL[post]+' · '+tgt+' '+ex.unit+'</span></span>'+
       '</button>';
   });
   $("ex-grid").innerHTML=html;
@@ -15941,6 +16241,28 @@ function initTodayAdjust(){
   $("ws-done").addEventListener("click",closeWeightWheel);
   $("ws-backdrop").addEventListener("click",closeWeightWheel);
 }
+/* 首頁今日任務：模式·目標·分鐘＋本週規劃天數與今天位置，一眼看完 */
+function syncHomeTask(){
+  var task=$("ts-task"); if(!task) return;
+  var modeName=state.officeMode?"久坐放鬆":state.assessMode?"動作檢測":
+    state.mode==="senior"?"銀髮活力":state.mode==="custom"?"專項體能 · "+sportName():
+    state.mode==="mind"?"瑜珈冥想":"一般模式";
+  var goals=(state.custom&&state.custom.goals||[]).slice(0,2)
+    .map(function(id){ return goalShortName(id); }).filter(Boolean).join("、");
+  task.textContent=modeName+(goals?" · "+goals:"")+
+    (state.officeMode||state.assessMode?"":" · "+state.custom.minutes+" 分鐘");
+  try{
+    var w=weeklyPlan();
+    var planDays=w.days.filter(function(d){ return d[1].indexOf("課表")>=0; }).length;
+    var todayIdx=(new Date().getDay()+6)%7;
+    $("ts-week").textContent="規劃 "+planDays+" 天 · 今天"+w.days[todayIdx][0];
+    $("ts-dots").innerHTML=w.days.map(function(d,i){
+      var cls=d[1].indexOf("課表")>=0?"plan":d[1]==="休息"?"rest":"easy";
+      if(i===todayIdx) cls+=" today";
+      return '<i class="'+cls+'"></i>';
+    }).join("");
+  }catch(e){}
+}
 function setTodayStrip(done,total){
   var c=$("ts-count"), f=$("ts-fill"), bar=$("ts-bar");
   if(!c||!f) return;
@@ -15948,6 +16270,9 @@ function setTodayStrip(done,total){
   c.textContent=done+"／"+total+" 組"+(pct>=100?" · 完成":"");
   f.style.width=pct+"%";
   if(bar) bar.setAttribute("aria-valuenow",pct);
+  var arc=$("day-arc"), pctEl=$("day-pct");
+  if(arc) arc.style.strokeDashoffset=(113.1*(1-pct/100)).toFixed(1);
+  if(pctEl) pctEl.textContent=pct+"%";
 }
 /* ================= 依目標排課：選擇器（三種模式共用） ================= */
 function escHtml(t){ return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
@@ -16102,7 +16427,7 @@ function chipIcon(group,o){
 function chipLevelStars(o){
   var n={beginner:1,support:1,intermediate:2,independent:2,advanced:3,athlete:3,free:3}[o.id]||1;
   var s="";
-  for(var i=1;i<=3;i++) s+=i<=n?"★":'<span class="off">☆</span>';
+  for(var i=1;i<=3;i++) s+='<i class="'+(i<=n?"on":"")+'"></i>';
   return '<span class="chip-stars" aria-hidden="true">'+s+'</span>';
 }
 /* 時間沙漏列：10 分 1 個、20 分 2 個、30 分 3 個、45 分 4 個（15 分 2 個） */
@@ -16222,7 +16547,7 @@ function consultStopSliderHtml(field,label,options,idx,visual){
   var starHtml="";
   if(visual==="stars"||visual===true){
     starHtml='<span class="cs-stars" data-cs-stars aria-hidden="true">';
-    for(var i=0;i<3;i++) starHtml+='<span class="'+(i<=idx?"on":"off")+'">★</span>';
+    for(var i=0;i<3;i++) starHtml+='<i class="'+(i<=idx?"on":"off")+'"></i>';
     starHtml+='</span>';
   }else if(visual==="flames"){
     starHtml='<span class="cs-flames" data-cs-flames aria-hidden="true">';
@@ -16689,6 +17014,11 @@ function renderWeekly(){
       (i===todayIdx?'<em class="today-badge">今天</em>':"")+'</b><span>'+escHtml(plainText(d[1]))+'</span></div>';
   }).join("");
   $("weekly-note").textContent=plainText(w.note);
+  /* 跨週負荷提示：只給原則與本週規劃量，不假裝知道上週實際量 */
+  var planDays=w.days.filter(function(d){ return d[1].indexOf("課表")>=0; }).length;
+  var mins=(state.custom&&state.custom.minutes)||20;
+  $("weekly-load").textContent="跨週加量原則：本週規劃 "+planDays+" 天 × 約 "+mins+
+    " 分鐘。下週總量最多比這週多一成（時間或組數擇一加），連續兩週覺得吃力或疼痛，就退回上一週的量。";
 }
 function onCustomChange(){
   state.settingsTouched=true;
@@ -17524,6 +17854,9 @@ function renderRestTimer(){
   var remain=Math.max(0,Math.ceil((restTimer.endsAt-Date.now())/1000));
   $("rest-timer-num").textContent=fmtTime(remain);
   $("rest-timer-fill").style.width=(restTimer.total>0?clamp(remain/restTimer.total*100,0,100):0)+"%";
+  var rarc=$("rest-arc");
+  if(rarc){ var rp=restTimer.total>0?clamp(remain/restTimer.total,0,1):0;
+    rarc.style.strokeDashoffset=(339.3*(1-rp)).toFixed(1); }
   $("rest-timer-next").textContent=restNextText();
   return remain;
 }
@@ -18360,6 +18693,9 @@ function updateWorkoutUI(sec){
     $("w-reps-label").textContent=session.guided?"放鬆時間 / 目標":
       session.ex.unit==="秒"?"撐住秒數 / 目標":"次數 / 目標";
   }
+  var arc=$("prog-arc");
+  if(arc){ var p=session.target>0?clamp(session.reps/session.target,0,1):0;
+    arc.style.strokeDashoffset=(339.3*(1-p)).toFixed(1); }
   $("w-time").textContent=fmtTime(sec);
   $("w-kcal").textContent=kcalOf(session.ex,sec).toFixed(1);
   var sc=avgScore();
@@ -19672,13 +20008,16 @@ function startManualSession(){
     ?"左右換邊計時：先左側，時間到會提醒換邊，兩邊都完成才結束"
     :state.exercise.unit==="秒"
     ?"撐住姿勢，計時會自動跑；撐不住就按結束"
-    :"做完一次，按 ＋1。";
+    :""; /* 計次方式只在下方提示條講一次，畫面不重複 */
   if(!isMindGuidedId(state.exercise.id)) speak("開始",true);
 }
 $("start-camera").addEventListener("click",function(){ startCameraSession(false); });
 $("start-manual").addEventListener("click",startManualSession);
 $("fallback-manual").addEventListener("click",function(){
   switchToManual("已改用手動計次，時間與已完成次數保留。");
+});
+$("cam-error-back").addEventListener("click",function(){
+  hideCamError(); $("workout-back").click();
 });
 $("btn-switch-manual").addEventListener("click",function(){
   switchToManual("已改用手動計次，時間與已完成次數保留。");
@@ -22004,8 +22343,12 @@ function placeSetupSliders(name){
   else if(name==="goal"||name==="level")
     target=document.querySelector('.page[data-page="level"] .page-body');
   if(!target) return;
+  /* 新手三問：目標＋經驗＋時間。強度預設最輕，收進更多設定（level 頁） */
+  var levelBody=document.querySelector('.page[data-page="level"] .page-body');
   ["group-level","group-intensity","group-minutes"].forEach(function(id){
-    var el=$(id); if(el) target.appendChild(el);
+    var el=$(id); if(!el) return;
+    if(id==="group-intensity"&&target.id==="setup-sliders"&&levelBody) levelBody.appendChild(el);
+    else target.appendChild(el);
   });
 }
 function syncPlanSafetyOpen(){
@@ -22052,6 +22395,7 @@ function showPage(name){
   });
   placeSetupSliders(name);
   placeSafetyNodes(name);
+  if(name==="welcome"&&typeof syncHomeTask==="function") syncHomeTask();
   var consult=isConsultPage(name);
   $("consult-nav").style.display=consult?"flex":"none";
   $("hub-nav").style.display=consult?"none":"flex";
@@ -22204,7 +22548,8 @@ function consultBack(){
   if(idx>0) showPage(steps[idx-1]);
 }
 function libPerPage(){ if(window.innerWidth>=760) return 9;
-  return document.body.classList.contains("big-text")?4:6; }
+  /* 矮螢幕（App 外殼吃上下空間）少放兩張，卡片不擠不裁 */
+  return (document.body.classList.contains("big-text")||window.innerHeight<700)?4:6; }
 function applyLibraryPage(){
   var cards=$("ex-grid").children, per=libPerPage();
   var pages=Math.max(1,Math.ceil(cards.length/per));
@@ -22605,7 +22950,7 @@ function renderConflictBanners(){
   });
   var start=$("start-plan");
   if(start) start.textContent=!a.confirmed?
-    "先完成課表前設定":state.mode==="mind"?"開始瑜珈冥想":"開始今天的訓練";
+    "完成課表前設定 →":state.mode==="mind"?"開始瑜珈冥想":"開始今天的訓練";
 }
 function openAssessment(returnPage){
   assessReturn={mode:state.mode,advancedSetup:state.advancedSetup,
@@ -22713,13 +23058,13 @@ function initPagedUI(){
       showPage(target);
     });
   });
-  Array.prototype.forEach.call(document.querySelectorAll("[data-tab]"),function(btn){
+  Array.prototype.forEach.call(document.querySelectorAll("button[data-tab]"),function(btn){
     btn.addEventListener("click",function(){
       var group=btn.getAttribute("data-tab"), panel=btn.getAttribute("data-panel");
-      Array.prototype.forEach.call(document.querySelectorAll('[data-tab="'+group+'"]'),function(b){
+      Array.prototype.forEach.call(document.querySelectorAll('button[data-tab="'+group+'"]'),function(b){
         b.setAttribute("aria-pressed",b===btn?"true":"false");
       });
-      var page=btn.closest(".page");
+      var page=btn.closest(".page"); if(!page) return;
       Array.prototype.forEach.call(page.querySelectorAll(".tab-panel"),function(p){
         p.classList.toggle("active",p.getAttribute("data-panel")===panel);
       });
@@ -22896,10 +23241,8 @@ function downloadApp(){
     backupStatus("這已是下載版：用瀏覽器開啟並允許相機即可用，動作偵測需連網"); return;
   }
   backupStatus("準備下載中…");
-  fetch(window.location.href,{cache:"no-store"}).then(function(r){
-    if(!r.ok) throw new Error("http "+r.status);
-    return r.text();
-  }).then(function(text){
+  try{
+    var text="<!DOCTYPE html>\n"+document.documentElement.outerHTML;
     if(text.indexOf("getUserMedia")<0||text.indexOf("動了嗎")<0)
       throw new Error("unexpected content");
     var blob=new Blob([text],{type:"text/html;charset=utf-8"});
@@ -22909,9 +23252,9 @@ function downloadApp(){
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(function(){ URL.revokeObjectURL(url); },4000);
     backupStatus("已下載：用瀏覽器開啟檔案並允許相機；動作偵測需連網");
-  }).catch(function(){
+  }catch(e){
     backupStatus("下載沒成功，再試一次");
-  });
+  }
 }
 function sanitizeProfile(mode,src){
   var cur=state.profiles[mode];
@@ -23126,14 +23469,12 @@ function initLearnedFeatures(){
 }
 
 /* ================= 初始化 ================= */
-initPagedUI();
-initBuilder();
-initAssess();
-initOffice();
-initAreaPaint();
-initLearnedFeatures();
-initTodayAdjust();
-renderAvatarDesigner();
+/* 初始化防呆：任一 init 在特定裝置出錯，不拖垮其他按鈕綁定
+   （曾出現運動中途按重新設定無反應，先確保每組事件都綁得上） */
+[initPagedUI,initBuilder,initAssess,initOffice,initAreaPaint,
+ initLearnedFeatures,initTodayAdjust,renderAvatarDesigner].forEach(function(fn){
+  try{ fn(); }catch(e){ if(window.console) console.error(fn.name,e); }
+});
 $("swap-close").addEventListener("click",closeSwapPicker);
 $("swap-backdrop").addEventListener("click",closeSwapPicker);
 $("swap-detail-toggle").addEventListener("click",function(){
