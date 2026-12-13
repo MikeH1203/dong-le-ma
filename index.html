@@ -3729,6 +3729,31 @@
   .prep-chip svg{width:30px;height:30px;color:var(--accent);flex:none}
   .prep-chip svg[hidden]{display:none}
   .prep-ready{flex:none;min-height:62px;font-size:1.16em;border-radius:999px}
+  /* 瑜珈冥想背景音：自動依科目段落，或手動選頌缽／432／兩者／關閉＋音量 */
+  .mind-sound{flex:none;background:var(--panel);border:1px solid var(--line);
+    border-radius:18px;padding:10px 12px}
+  .mind-sound[hidden]{display:none}
+  .ms-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px}
+  .ms-head b{font-weight:900}
+  .ms-now{color:var(--muted);font-weight:800;font-size:.86em;white-space:nowrap;
+    overflow:hidden;text-overflow:ellipsis}
+  .ms-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  .ms-seg button{min-height:42px;padding:7px 4px;font-size:.94em;white-space:nowrap}
+  .ms-vol{display:flex;align-items:center;gap:10px;margin-top:6px;font-weight:900}
+  .ms-vol input{flex:1;min-width:0;height:36px;accent-color:var(--accent)}
+  .ms-vol b{min-width:2.4em;text-align:right}
+  #screen-detail .mind-sound{margin-top:10px;background:var(--panel2);padding:8px 10px}
+  /* 詳情目標頁一頁看完：五鈕一列＋音量，不捲動 */
+  #screen-detail .ms-head{margin-bottom:6px}
+  #screen-detail .ms-seg{grid-template-columns:repeat(5,1fr);gap:4px}
+  #screen-detail .ms-seg button{min-height:40px;font-size:.76em;padding:6px 0;letter-spacing:-.02em}
+  #screen-detail .ms-vol{margin-top:2px}
+  #screen-detail .ms-vol input{height:30px}
+  body.big-text #screen-detail .ms-seg{grid-template-columns:repeat(3,1fr)}
+  body.big-text #screen-detail .ms-seg button{min-height:48px;font-size:.88em}
+  #workout-more .mind-sound{margin-bottom:11px}
+  body.big-text .ms-seg button{min-height:50px;font-size:.88em}
+  body.big-text .ms-now{font-size:.8em}
   .prep-alt{flex:none;display:flex;gap:8px}
   .prep-alt button{flex:1;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);
     border-radius:999px;font-weight:900;min-height:52px;padding:10px 6px;white-space:nowrap}
@@ -7452,6 +7477,68 @@
   #workout-more .angle-bar{background:var(--panel2)}
   #workout-more .angle-pill{background:var(--panel2);color:var(--ink)}
 
+  /* ===== 流程再優化：回訪一鍵／課表開始固定／詳情示範優先／
+     成績單分享／相機看不到人的出路 ===== */
+  /* 回訪：照上次開始是大主鈕，重新設定退為次鈕 */
+  #repeat-start{flex:1.5;min-width:0;display:flex;flex-direction:column;align-items:center;
+    justify-content:center;gap:1px;border:0;border-radius:20px;cursor:pointer;
+    background:var(--accent);color:var(--accent-ink);font-weight:900;
+    min-height:64px;padding:9px 14px;line-height:1.25;white-space:nowrap;
+    box-shadow:0 10px 26px color-mix(in srgb,var(--accent) 36%,transparent)}
+  #repeat-start[hidden]{display:none}
+  #repeat-start .rs-main{font-size:1.18em}
+  #repeat-start small{font-size:.78em;font-weight:800;opacity:.86;
+    max-width:100%;overflow:hidden;text-overflow:ellipsis}
+  #repeat-start:active{transform:scale(.98)}
+  #consult-nav.has-repeat #consult-next{flex:0 0 32%;background:var(--panel);
+    border:1.5px solid var(--line);color:var(--ink);box-shadow:none}
+  #consult-nav.has-repeat .consult-summary{display:none}
+  body.big-text #repeat-start{min-height:70px}
+  body.big-text #repeat-start .rs-main{font-size:1.08em}
+  @media(max-width:420px){
+    #consult-nav.has-repeat{gap:8px}
+    #consult-nav.has-repeat #consult-next{flex-basis:30%;padding:10px 6px}
+    #repeat-start{padding:8px 8px}
+  }
+  /* 課表：開始鈕固定在課表頁底部，清單在它上方捲，展開不擠走 */
+  .page[data-page="plan"] .start-plan{flex:none;margin-top:auto;position:relative;z-index:7;
+    padding-top:9px;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    background:linear-gradient(180deg,transparent,var(--bg) 26%)}
+  .page[data-page="plan"] .plan-list{min-height:0}
+  /* 詳情預設示範頁：手機只看示範＋開始，目標／要點／相機收進分頁 */
+  @media(max-width:859px){
+    #screen-detail[data-tab="demo"] .detail-right,
+    #screen-detail[data-tab="demo"] .cues-card{display:none}
+    #screen-detail[data-tab="demo"] .detail-left{flex:1 1 auto}
+    #screen-detail[data-tab="demo"] .demo-box{flex:1 1 auto;min-height:190px}
+    #screen-detail .detail-tabs button{padding:7px 2px}
+  }
+  /* 成績單：分享主鈕、回課表次鈕、回首頁小字拉開防誤觸 */
+  #screen-report .report-saved{margin:10px 0 0;text-align:center;color:var(--accent);
+    font-weight:900;font-size:.98em}
+  #screen-report .result-foot{grid-template-columns:1.35fr 1fr;gap:10px;margin-top:16px}
+  #screen-report #report-share{min-height:60px;font-size:1.1em;font-weight:900}
+  #screen-report #report-plan{min-height:60px}
+  #screen-report #report-home{grid-column:1/-1;min-height:48px;margin-top:4px;
+    background:transparent;border-color:transparent;box-shadow:none;
+    color:var(--muted);font-weight:700}
+  #screen-report .report-share-status{margin:8px 0 0;min-height:1.3em;text-align:center;
+    color:var(--muted);font-weight:700;font-size:.9em}
+  body.big-text #screen-report #report-share,
+  body.big-text #screen-report #report-plan{min-height:64px}
+  /* 相機看不到人：大按鈕出路浮在畫面上，不用進控制抽屜找 */
+  #no-person-manual{position:absolute;left:12px;right:12px;bottom:88px;z-index:9;
+    min-height:62px;border:0;border-radius:20px;cursor:pointer;
+    background:var(--accent);color:var(--accent-ink);
+    font-size:1.22em;font-weight:900;letter-spacing:.02em;white-space:nowrap;
+    box-shadow:0 14px 34px rgba(0,0,0,.42)}
+  #no-person-manual[hidden]{display:none}
+  #no-person-manual:active{transform:scale(.98)}
+  body.senior #no-person-manual,body.big-text #no-person-manual{min-height:68px}
+  @media(max-height:660px){#no-person-manual{bottom:80px;min-height:56px}}
+  /* 相機錯誤：改手動是大出路，不藏在最後一顆小鈕 */
+  .cam-error .btn-col #fallback-manual{min-height:60px;font-size:1.12em;font-weight:900}
+
 </style>
 </head>
 <body data-mode="general">
@@ -7854,6 +7941,17 @@
           <div class="prep-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M4 12l4-4M4 12l4 4M20 12l-4-4M20 12l-4 4"/></svg><span id="prep-chip-2">退後一點</span></div>
           <div class="prep-chip"><svg id="prep-ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.5 5.5l1.4 1.4M17.1 17.1l1.4 1.4M18.5 5.5l-1.4 1.4M6.9 17.1l-1.4 1.4"/></svg><svg id="prep-ic-chair" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none"><path d="M7 3v10M7 13h11M9 13v8M16 13v8M7 8h8"/></svg><svg id="prep-ic-mat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none"><path d="M3 17.5 8.5 7h12L15 17.5z"/><path d="M3 17.5h12M8.5 7 3 17.5"/></svg><span id="prep-chip-3">光線夠亮</span></div>
         </div>
+        <div class="mind-sound" id="mind-sound-prep" hidden>
+                    <div class="ms-head"><b>背景音</b><span class="ms-now" data-ms-now>依科目自動</span></div>
+                    <div class="tier-seg ms-seg" role="group" aria-label="背景音選擇">
+                      <button type="button" data-ms-mode="auto" aria-pressed="true">自動</button>
+                      <button type="button" data-ms-mode="bowl" aria-pressed="false">頌缽</button>
+                      <button type="button" data-ms-mode="drone" aria-pressed="false">432</button>
+                      <button type="button" data-ms-mode="both" aria-pressed="false">頌缽＋432</button>
+                      <button type="button" data-ms-mode="off" aria-pressed="false">關閉</button>
+                    </div>
+                    <label class="ms-vol"><span>音量</span><input type="range" data-ms-volume min="0" max="100" step="5" value="45" aria-label="背景音音量"><b class="num" data-ms-vol-val>45</b></label>
+                  </div>
         <div class="prep-alt">
           <button id="prep-demo">先看示範</button>
           <button id="prep-adjust">回動作清單</button>
@@ -8063,6 +8161,7 @@
     <footer class="consult-nav" id="consult-nav">
       <button class="nav-btn" id="consult-back">← 上一步</button>
       <div class="consult-summary" id="consult-summary"></div>
+      <button type="button" id="repeat-start" hidden><span class="rs-main">照上次開始 →</span><small id="repeat-sub"></small></button>
       <button class="nav-btn primary" id="consult-next" disabled>下一步 →</button>
     </footer>
     <nav class="hub-nav" id="hub-nav" aria-label="主要分頁" style="display:none">
@@ -8093,7 +8192,7 @@
   </div>
 
   <!-- ================= DETAIL ================= -->
-  <section class="screen" id="screen-detail" data-tab="settings">
+  <section class="screen" id="screen-detail" data-tab="demo">
     <div class="detail-top">
       <button class="back" id="detail-back">← 返回</button>
       <div class="queue-banner" id="queue-banner"></div>
@@ -8141,6 +8240,17 @@
             <span><b>語音提示</b></span>
             <label class="switch"><input type="checkbox" id="voice-toggle" checked><span class="track"></span></label>
           </div>
+          <div class="mind-sound" id="mind-sound-detail" hidden>
+            <div class="ms-head"><b>背景音</b><span class="ms-now" data-ms-now>依科目自動</span></div>
+            <div class="tier-seg ms-seg" role="group" aria-label="背景音選擇">
+              <button type="button" data-ms-mode="auto" aria-pressed="true">自動</button>
+              <button type="button" data-ms-mode="bowl" aria-pressed="false">頌缽</button>
+              <button type="button" data-ms-mode="drone" aria-pressed="false">432</button>
+              <button type="button" data-ms-mode="both" aria-pressed="false">頌缽＋432</button>
+              <button type="button" data-ms-mode="off" aria-pressed="false">關閉</button>
+            </div>
+            <label class="ms-vol"><span>音量</span><input type="range" data-ms-volume min="0" max="100" step="5" value="45" aria-label="背景音音量"><b class="num" data-ms-vol-val>45</b></label>
+          </div>
         </div>
         <div class="detail-judge">
           <div class="fold txt"><button class="fold-head" data-txt-fold aria-expanded="false"><span>判定依據與角度</span><span class="fold-chev" aria-hidden="true">▾</span></button><div class="fold-body" id="camera-guide"></div></div>
@@ -8160,9 +8270,10 @@
       </div>
     </div>
     <div class="detail-tabs" role="group" aria-label="詳情分頁">
-      <button data-detail-tab="settings" aria-pressed="true">目標</button>
-      <button data-detail-tab="cues" aria-pressed="false">動作要點</button>
-      <button data-detail-tab="judge" aria-pressed="false">相機設定</button>
+      <button data-detail-tab="demo" aria-pressed="true">示範</button>
+      <button data-detail-tab="settings" aria-pressed="false">目標</button>
+      <button data-detail-tab="cues" aria-pressed="false">要點</button>
+      <button data-detail-tab="judge" aria-pressed="false">相機</button>
     </div>
     <div class="detail-foot">
       <div class="angle-badge" id="angle-badge" role="note"></div>
@@ -8212,6 +8323,7 @@
           <div class="mini-stat"><span>評分</span><b class="num" id="w-score">–</b></div>
         </div>
         <div class="cam-status" id="cam-status" role="status"></div>
+        <button type="button" id="no-person-manual" hidden>改手動計次 →</button>
         <div class="feedback" id="feedback" role="status"></div>
       </div>
       <div class="coach-panel" id="coach-panel">
@@ -8221,6 +8333,17 @@
       </div>
     </div>
     <div id="workout-more" aria-label="更多控制">
+      <div class="mind-sound" id="mind-sound-workout" hidden>
+            <div class="ms-head"><b>背景音</b><span class="ms-now" data-ms-now>依科目自動</span></div>
+            <div class="tier-seg ms-seg" role="group" aria-label="背景音選擇">
+              <button type="button" data-ms-mode="auto" aria-pressed="true">自動</button>
+              <button type="button" data-ms-mode="bowl" aria-pressed="false">頌缽</button>
+              <button type="button" data-ms-mode="drone" aria-pressed="false">432</button>
+              <button type="button" data-ms-mode="both" aria-pressed="false">頌缽＋432</button>
+              <button type="button" data-ms-mode="off" aria-pressed="false">關閉</button>
+            </div>
+            <label class="ms-vol"><span>音量</span><input type="range" data-ms-volume min="0" max="100" step="5" value="45" aria-label="背景音音量"><b class="num" data-ms-vol-val>45</b></label>
+          </div>
       <div class="coach-controls" role="group" aria-label="替身示範控制">
         <span class="coach-label">替身示範</span>
         <button id="coach-toggle" aria-pressed="true">顯示中</button>
@@ -8265,9 +8388,9 @@
       <b id="cam-error-title">相機無法開啟。</b><span id="cam-error-text">可能是相機權限未開啟，或這台裝置沒有相機。</span>
       <ol id="cam-error-steps"></ol>
       <div class="btn-col">
-        <button class="btn primary" id="retry-camera">再試一次開啟相機</button>
+        <button class="btn primary" id="fallback-manual">改手動計次，繼續運動 →</button>
+        <button class="btn" id="retry-camera">再試一次開啟相機</button>
         <button class="btn" id="flip-camera-error">切換前後鏡頭再試</button>
-        <button class="btn" id="fallback-manual">改用手動計次</button>
       </div>
     </div>
 
@@ -8386,10 +8509,13 @@
         <div class="stat"><div class="v num" id="report-kcal">0</div><div class="k">kcal（估算）</div></div>
         <div class="stat"><div class="v num" id="report-score">—</div><div class="k">動作評分</div></div>
       </div>
+      <p class="report-saved" id="report-saved">✓ 已自動存入紀錄</p>
       <div class="result-foot">
-        <button class="btn primary" id="report-plan">回今日課表</button>
+        <button class="btn primary" id="report-share">分享成績</button>
+        <button class="btn" id="report-plan">回今日課表</button>
         <button class="btn" id="report-home">回首頁</button>
       </div>
+      <p class="report-share-status" id="report-share-status" role="status" aria-live="polite"></p>
     </div>
   </section>
 
@@ -10120,6 +10246,7 @@ function blankProfile(fields){
 var state = {
   mode:"general", weight:65, weightSet:false, exercise:null, target:0, modelTier:"full",
   history:[], voice:true, bigText:false, settingsTouched:false, advancedSetup:false,
+  mindSound:{mode:"auto",volume:45}, mindUiContext:null,
   theme:(document.documentElement.dataset.theme==="dark"?"dark":"light"), themeManual:false,
   /* 各模式各自記住設定；state.custom 永遠指向目前模式的設定檔 */
   profiles:{
@@ -17043,6 +17170,7 @@ function openDetail(id,opts){
   sub.push(POSTURE_LABEL[postureOf(ex.id,state.detailEquip)]+(isFloorEx(ex.id,state.detailEquip)?" · 需瑜伽墊":""));
   if(opts&&opts.pose==="站姿") sub.push("需起立");
   if(opts&&opts.sets>1) sub.push("第 "+opts.setNo+"／"+opts.sets+" 組");
+  sub.push("目標 "+state.target+" "+ex.unit); /* 示範頁也看得到目標，不用切分頁 */
   if(state.mode==="senior"&&!ex.seniorOk) sub.push("不建議高齡者");
   if(isMindGuidedId(ex.id)) sub.push("語音引導 · 不開相機");
   $("detail-sub").textContent=sub.join(" · ");
@@ -17055,9 +17183,9 @@ function openDetail(id,opts){
   renderDetailMuscles(ex);
   setDemoView("loop");
   /* 每次進詳情回到「目標」分頁、折疊全收，先看到示範與開始按鈕 */
-  $("screen-detail").setAttribute("data-tab","settings");
+  $("screen-detail").setAttribute("data-tab","demo");
   Array.prototype.forEach.call(document.querySelectorAll("[data-detail-tab]"),function(b){
-    b.setAttribute("aria-pressed",b.getAttribute("data-detail-tab")==="settings"?"true":"false");
+    b.setAttribute("aria-pressed",b.getAttribute("data-detail-tab")==="demo"?"true":"false");
   });
   Array.prototype.forEach.call(document.querySelectorAll("#screen-detail .fold"),function(f){
     f.classList.remove("open");
@@ -17067,7 +17195,8 @@ function openDetail(id,opts){
   $("camera-guide").innerHTML=guided?
     "<ul><li>語音引導與呼吸節奏，不開相機。</li>"+
     "<li>坐穩或躺好，自然呼吸，不用力吸、不閉氣。</li>"+
-    "<li>不舒服、焦慮升高或頭暈，隨時停下睜眼。</li></ul>":
+    "<li>不舒服、焦慮升高或頭暈，隨時停下睜眼。</li>"+
+    "<li>背景音（頌缽／432）為原創合成，可在「目標」分頁選擇與調整音量。</li></ul>":
     "<ul><li>"+escHtml(judgeLabel(ex))+"：相機觀察"+escHtml(jinfo.basis)+"。</li>"+
     "<li>示範角度："+escHtml(demoInfo(ex.id).angle)+"。</li></ul>";
   $("camera-place").innerHTML=guided?
@@ -17076,8 +17205,12 @@ function openDetail(id,opts){
     "<ul><li>建議鏡頭："+escHtml(jinfo.camera)+"；"+escHtml(jinfo.distance)+"。</li>"+
     "<li>開始後靜止一下校準（約 1 秒），拍到"+escHtml(jinfo.need)+"就可以，不用全身入鏡；頭或腳超出畫面、只拍到一邊也可以開始，往後一點、拍得越多會更準。幅度小一點也會計次。</li>"+
     "<li>手機放約 1.2–2 公尺、鏡頭約與腰同高即可；空間不夠就把手機放低一點，專拍需要的部位。短暫看不清楚不會中斷計次。影像只用來即時計次，不會儲存；瀏覽器詢問時請按「允許」。</li></ul>";
+  state.mindUiContext=mindSoundContextFor(ex.id,
+    state.planContext&&state.planContext.segment);
+  $("mind-sound-detail").hidden=!state.mindUiContext;
+  syncMindSoundUI();
   var judgeTab=document.querySelector('[data-detail-tab="judge"]');
-  if(judgeTab) judgeTab.textContent=guided?"語音引導":"相機設定";
+  if(judgeTab) judgeTab.textContent=guided?"語音":"相機";
   var ang=angleInfo(ex);
   $("angle-badge").innerHTML=angleIconSvg(ang.views)+
     "<span>"+escHtml(ang.label)+"拍</span>"; /* 圖示＋角度，理由收進折疊 */
@@ -17149,7 +17282,7 @@ $("workout-more-btn").addEventListener("click",function(){
   this.textContent=open?"收合":"控制";
 });
 $("detail-back").addEventListener("click",function(){
-  var leave=function(){ stopDemo(); showScreen("home"); showPage(state.queue?"plan":(state.officeMode?"office":"library")); };
+  var leave=function(){ stopMindSound(); stopDemo(); showScreen("home"); showPage(state.queue?"plan":(state.officeMode?"office":"library")); };
   if(state.queue&&state.queuePos>0&&state.queuePos<state.queue.length){
     confirmQuitWorkout("還剩 "+(state.queue.length-state.queuePos)+" 組沒做，已完成的紀錄會保留。",leave);
   }else leave();
@@ -17528,6 +17661,7 @@ function waveStartNext(){
 }
 function resumeSession(){
   if(!session||!session.paused) return;
+  pauseMindSound(false);
   session.pausedMs+=Date.now()-session.pauseStart;
   session.paused=false; session.lastTick=Date.now();
   $("btn-pause").textContent="暫停";
@@ -17612,6 +17746,300 @@ function speak(text,force){
     speechSynthesis.speak(u);
   }catch(e){}
 }
+
+
+/* ===== 瑜珈冥想背景音：Web Audio 原創合成（頌缽泛音長衰減＋432 底音）=====
+   預設「自動」依科目／段落切換：冥想＝頌缽＋432；瑜珈緩和段＝頌缽
+   （主練習不放背景音）；皮拉提斯主練習＝432 輕底音（也可關閉）；
+   呼吸練習以頌缽標記吸 4 秒／吐 6 秒。手動可選頌缽／432／兩者／關閉。
+   只標示聲音種類與頻率，不宣稱任何療效。 */
+var BREATH_SOUND_IDS=["mindbreath","mindfocus","cooldown"];
+var mindAudio={active:false,paused:false,context:null,resolved:null,
+  master:null,bgGain:null,bowlGain:null,droneGain:null,droneNodes:null,
+  timer:null,nextStrikeAt:0,strikeIdx:0,previewTimer:null};
+function mindSoundPref(){
+  if(!state.mindSound) state.mindSound={mode:"auto",volume:45};
+  return state.mindSound;
+}
+function ensureMindAudio(){
+  try{
+    if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state==="suspended") audioCtx.resume();
+    if(!mindAudio.master){
+      var comp=audioCtx.createDynamicsCompressor();
+      comp.threshold.value=-18; comp.knee.value=24; comp.ratio.value=8;
+      comp.attack.value=0.01; comp.release.value=0.4;
+      comp.connect(audioCtx.destination);
+      mindAudio.master=audioCtx.createGain();
+      mindAudio.master.connect(comp);
+      mindAudio.bgGain=audioCtx.createGain(); mindAudio.bgGain.gain.value=1;
+      mindAudio.bgGain.connect(mindAudio.master);
+      mindAudio.bowlGain=audioCtx.createGain(); mindAudio.bowlGain.gain.value=0.5;
+      mindAudio.bowlGain.connect(mindAudio.bgGain);
+      mindAudio.droneGain=audioCtx.createGain(); mindAudio.droneGain.gain.value=0;
+      mindAudio.droneGain.connect(mindAudio.bgGain);
+    }
+    applyMindVolume();
+    return true;
+  }catch(e){ return false; }
+}
+function applyMindVolume(){
+  if(!audioCtx||!mindAudio.master) return;
+  var vol=clamp(mindSoundPref().volume,0,100)/100;
+  mindAudio.master.gain.setTargetAtTime(0.85*Math.pow(vol,1.5),
+    audioCtx.currentTime,0.08);
+}
+/* 432 底音：108／216／432 泛音列＋微 detune 拍頻，慢速呼吸起伏 */
+function startDrone(level){
+  if(!ensureMindAudio()) return;
+  var now=audioCtx.currentTime, target=0.14*level;
+  if(!mindAudio.droneNodes){
+    var parts=[[108,0.32],[216,0.30],[432,0.40],[432*1.0016,0.10],[864,0.05]];
+    var nodes=parts.map(function(pt){
+      var o=audioCtx.createOscillator(), g=audioCtx.createGain();
+      o.type="sine"; o.frequency.value=pt[0]; g.gain.value=pt[1];
+      o.connect(g); g.connect(mindAudio.droneGain); o.start();
+      return o;
+    });
+    var lfo=audioCtx.createOscillator(), lfoGain=audioCtx.createGain();
+    lfo.type="sine"; lfo.frequency.value=0.07; lfoGain.gain.value=0.02*level;
+    lfo.connect(lfoGain); lfoGain.connect(mindAudio.droneGain.gain); lfo.start();
+    mindAudio.droneNodes={oscs:nodes,lfo:lfo,lfoGain:lfoGain};
+  }else{
+    mindAudio.droneNodes.lfoGain.gain.setTargetAtTime(0.02*level,now,1.2);
+  }
+  mindAudio.droneGain.gain.cancelScheduledValues(now);
+  mindAudio.droneGain.gain.setTargetAtTime(target,now,1.4); /* 緩慢淡入 */
+}
+function stopDrone(){
+  if(!audioCtx||!mindAudio.droneNodes) return;
+  var nodes=mindAudio.droneNodes; mindAudio.droneNodes=null;
+  var now=audioCtx.currentTime;
+  mindAudio.droneGain.gain.cancelScheduledValues(now);
+  mindAudio.droneGain.gain.setTargetAtTime(0,now,0.7);
+  setTimeout(function(){
+    nodes.oscs.forEach(function(o){ try{ o.stop(); }catch(e){} });
+    try{ nodes.lfo.stop(); }catch(e){}
+  },2600);
+}
+/* 頌缽一擊：非諧和泛音列，各泛音不同衰減，基音雙振盪拍頻微顫；
+   加一點短促敲擊噪聲（原創合成，不取樣任何錄音） */
+function strikeBowl(at,strength,fundamental){
+  if(!audioCtx||!mindAudio.bowlGain) return;
+  var partials=[[1,1,11],[2.02,0.55,8],[2.74,0.38,6.5],
+    [3.76,0.24,4.5],[5.43,0.13,3],[6.79,0.07,2]];
+  partials.forEach(function(pt,i){
+    var o=audioCtx.createOscillator(), g=audioCtx.createGain();
+    o.type="sine";
+    o.frequency.value=fundamental*pt[0]*(1+(Math.random()-0.5)*0.0015);
+    var peak=0.42*strength*pt[1], attack=at+0.012+i*0.004;
+    g.gain.setValueAtTime(0.0001,at);
+    g.gain.exponentialRampToValueAtTime(Math.max(peak,0.0002),attack);
+    g.gain.exponentialRampToValueAtTime(0.0001,at+pt[2]);
+    o.connect(g); g.connect(mindAudio.bowlGain);
+    o.start(at); o.stop(at+pt[2]+0.1);
+    if(i===0){ /* 基音拍頻：第二顆微高 0.18% */
+      var o2=audioCtx.createOscillator(), g2=audioCtx.createGain();
+      o2.type="sine"; o2.frequency.value=fundamental*1.0018;
+      g2.gain.setValueAtTime(0.0001,at);
+      g2.gain.exponentialRampToValueAtTime(peak*0.5,attack+0.02);
+      g2.gain.exponentialRampToValueAtTime(0.0001,at+pt[2]);
+      o2.connect(g2); g2.connect(mindAudio.bowlGain);
+      o2.start(at); o2.stop(at+pt[2]+0.1);
+    }
+  });
+  try{
+    var len=Math.floor(audioCtx.sampleRate*0.06);
+    var buf=audioCtx.createBuffer(1,len,audioCtx.sampleRate);
+    var d=buf.getChannelData(0);
+    for(var i2=0;i2<len;i2++) d[i2]=(Math.random()*2-1)*(1-i2/len);
+    var src=audioCtx.createBufferSource(); src.buffer=buf;
+    var bp=audioCtx.createBiquadFilter(); bp.type="bandpass";
+    bp.frequency.value=1800; bp.Q.value=0.8;
+    var ng=audioCtx.createGain(); ng.gain.value=0.05*strength;
+    src.connect(bp); bp.connect(ng); ng.connect(mindAudio.bowlGain);
+    src.start(at);
+  }catch(e){}
+}
+function mindSoundTick(){
+  if(!mindAudio.active||mindAudio.paused||!audioCtx) return;
+  var r=mindAudio.resolved;
+  if(!r||!r.bowl) return;
+  var now=audioCtx.currentTime;
+  if(mindAudio.nextStrikeAt<now-1){ /* 分頁被擋住回來：重排，不補敲一串 */
+    mindAudio.strikeIdx=0; mindAudio.nextStrikeAt=now+0.4;
+  }
+  while(mindAudio.nextStrikeAt<=now+0.35){
+    var at=Math.max(now+0.02,mindAudio.nextStrikeAt);
+    var strength=r.breath?(mindAudio.strikeIdx%2===0?1:0.55):0.9;
+    strikeBowl(at,strength,r.fundamental);
+    /* 呼吸標記：吸氣敲一聲，4 秒後吐氣輕敲，6 秒後下一次吸氣 */
+    mindAudio.nextStrikeAt=at+(r.breath
+      ?(mindAudio.strikeIdx%2===0?4:6):r.strikeEvery);
+    mindAudio.strikeIdx++;
+  }
+}
+function mindSoundContextFor(exId,segment){
+  if(!exId) return null;
+  if(state.mode!=="mind"&&!isMindGuidedId(exId)) return null;
+  var subject=state.mode==="mind"?mindGoalId():"meditation";
+  var seg=segment||null;
+  if(!seg){
+    if(exId==="mindbreath") seg="mindopen";
+    else if(["mindrelax","mindstretch","cooldown"].indexOf(exId)>=0||
+      /stretch$/.test(exId)) seg="mindclose";
+    else if(isMindGuidedId(exId)) seg="mindmain";
+    else seg="mindmain";
+  }
+  return {subject:subject,segment:seg,exId:exId};
+}
+function resolveMindSound(ctx){
+  var pref=mindSoundPref();
+  var breathId=BREATH_SOUND_IDS.indexOf(ctx.exId)>=0;
+  var bowl=false,drone=false,level=0.8,every=18;
+  var fundamental=ctx.subject==="yoga"?196:216;
+  if(pref.mode==="bowl") bowl=true;
+  else if(pref.mode==="drone") drone=true;
+  else if(pref.mode==="both"){ bowl=true; drone=true; }
+  else if(pref.mode==="off"){ /* 全關 */ }
+  else{ /* 自動：依科目與段落 */
+    if(ctx.subject==="meditation"){ bowl=true; drone=true; level=0.8; every=24; }
+    else if(ctx.subject==="yoga"){
+      if(ctx.segment==="mindopen"||ctx.segment==="mindclose") bowl=true;
+      /* 瑜珈主練習不放背景音，緩和段才進頌缽 */
+    }else if(ctx.subject==="pilates"){
+      if(ctx.segment==="mindopen") bowl=true; /* 呼吸安頓：頌缽標記呼吸 */
+      else if(ctx.segment==="mindclose"){ bowl=true; drone=true; level=0.45; every=20; }
+      else{ drone=true; level=0.45; } /* 專注段：432 輕底音 */
+    }
+  }
+  if(pref.mode!=="auto"){
+    level=ctx.subject==="pilates"?0.55:0.8;
+    every=ctx.subject==="meditation"?24:
+      (ctx.subject==="yoga"&&ctx.segment==="mindclose")?18:16;
+  }
+  var breath=bowl&&breathId;
+  var label=bowl&&drone?"頌缽＋432":
+    bowl?(breath?"頌缽 · 呼吸節奏":"頌缽"):
+    drone?(level<0.6?"432 輕底音":"432 底音"):"無背景音";
+  return {bowl:bowl,drone:drone,breath:breath,droneLevel:level,
+    strikeEvery:every,fundamental:fundamental,label:label};
+}
+function applyMindSound(ctx,opts){
+  opts=opts||{};
+  if(!ctx){ stopMindSound(); return; }
+  if(!ensureMindAudio()) return;
+  if(mindAudio.previewTimer){ clearTimeout(mindAudio.previewTimer);
+    mindAudio.previewTimer=null; }
+  var resolved=resolveMindSound(ctx), prev=mindAudio.resolved;
+  var changed=!prev||prev.bowl!==resolved.bowl||prev.drone!==resolved.drone||
+    prev.breath!==resolved.breath||prev.fundamental!==resolved.fundamental;
+  mindAudio.context=ctx; mindAudio.resolved=resolved; mindAudio.active=true;
+  if(!opts.keepPaused) mindAudio.paused=false;
+  var now=audioCtx.currentTime;
+  mindAudio.bgGain.gain.cancelScheduledValues(now);
+  /* 手動關閉立刻收尾音；自動切到無背景音段落則讓尾音自然衰減 */
+  mindAudio.bgGain.gain.setTargetAtTime(
+    (mindAudio.paused||mindSoundPref().mode==="off")?0:1,now,0.5);
+  if(resolved.drone) startDrone(resolved.droneLevel); else stopDrone();
+  if(resolved.bowl){
+    if(changed||!mindAudio.timer){
+      mindAudio.strikeIdx=0;
+      mindAudio.nextStrikeAt=now+(opts.delay!=null?opts.delay:0.7);
+    }
+    if(!mindAudio.timer) mindAudio.timer=setInterval(mindSoundTick,250);
+  }else if(mindAudio.timer){
+    clearInterval(mindAudio.timer); mindAudio.timer=null;
+  }
+  syncMindSoundUI();
+}
+function stopMindSound(){
+  if(mindAudio.timer){ clearInterval(mindAudio.timer); mindAudio.timer=null; }
+  if(mindAudio.previewTimer){ clearTimeout(mindAudio.previewTimer);
+    mindAudio.previewTimer=null; }
+  mindAudio.active=false; mindAudio.paused=false;
+  mindAudio.context=null; mindAudio.resolved=null;
+  if(audioCtx&&mindAudio.bgGain){
+    var now=audioCtx.currentTime;
+    mindAudio.bgGain.gain.cancelScheduledValues(now);
+    mindAudio.bgGain.gain.setTargetAtTime(0,now,0.4); /* 尾音緩緩收掉 */
+  }
+  stopDrone();
+  syncMindSoundUI();
+}
+function pauseMindSound(on){
+  if(!mindAudio.active||!audioCtx||!mindAudio.bgGain) return;
+  mindAudio.paused=!!on;
+  var now=audioCtx.currentTime;
+  mindAudio.bgGain.gain.cancelScheduledValues(now);
+  mindAudio.bgGain.gain.setTargetAtTime(on?0:1,now,0.4);
+  if(!on&&mindAudio.resolved&&mindAudio.resolved.bowl){
+    mindAudio.strikeIdx=0; mindAudio.nextStrikeAt=now+0.6;
+    if(!mindAudio.timer) mindAudio.timer=setInterval(mindSoundTick,250);
+  }
+}
+/* 準備頁／詳情頁點選時先聽一下：頌缽敲一聲、432 底音放幾秒 */
+function previewMindSound(){
+  var ctx=state.mindUiContext;
+  if(!ctx||mindAudio.active) return;
+  if(!ensureMindAudio()) return;
+  var resolved=resolveMindSound(ctx), now=audioCtx.currentTime;
+  mindAudio.bgGain.gain.cancelScheduledValues(now);
+  mindAudio.bgGain.gain.setTargetAtTime(
+    mindSoundPref().mode==="off"?0:1,now,0.3);
+  if(resolved.bowl) strikeBowl(now+0.05,0.9,resolved.fundamental);
+  if(resolved.drone) startDrone(resolved.droneLevel); else stopDrone();
+  if(mindAudio.previewTimer) clearTimeout(mindAudio.previewTimer);
+  mindAudio.previewTimer=setTimeout(function(){
+    mindAudio.previewTimer=null;
+    if(!mindAudio.active){ stopDrone();
+      if(audioCtx&&mindAudio.bgGain)
+        mindAudio.bgGain.gain.setTargetAtTime(0,audioCtx.currentTime,0.5);
+    }
+  },4500);
+}
+function syncMindSoundUI(){
+  var pref=mindSoundPref();
+  Array.prototype.forEach.call(document.querySelectorAll("[data-ms-mode]"),
+    function(b){
+      b.setAttribute("aria-pressed",
+        b.getAttribute("data-ms-mode")===pref.mode?"true":"false");
+    });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-ms-volume]"),
+    function(inp){ if(document.activeElement!==inp) inp.value=pref.volume; });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-ms-vol-val]"),
+    function(el){ el.textContent=pref.volume; });
+  var ctx=mindAudio.context||state.mindUiContext;
+  var label=ctx?resolveMindSound(ctx).label:"依科目自動";
+  if(pref.mode==="auto"&&ctx) label="自動 · "+label;
+  Array.prototype.forEach.call(document.querySelectorAll("[data-ms-now]"),
+    function(el){ el.textContent=label; });
+}
+Array.prototype.forEach.call(document.querySelectorAll("[data-ms-mode]"),
+  function(btn){
+    btn.addEventListener("click",function(){
+      mindSoundPref().mode=btn.getAttribute("data-ms-mode");
+      syncMindSoundUI();
+      if(mindAudio.active&&mindAudio.context)
+        applyMindSound(mindAudio.context,
+          {delay:0.25,keepPaused:!!(session&&session.paused)});
+      else previewMindSound();
+    });
+  });
+Array.prototype.forEach.call(document.querySelectorAll("[data-ms-volume]"),
+  function(inp){
+    inp.addEventListener("input",function(){
+      mindSoundPref().volume=clamp(parseInt(inp.value,10)||0,0,100);
+      applyMindVolume(); syncMindSoundUI();
+    });
+    inp.addEventListener("change",function(){
+      if(!mindAudio.active&&mindSoundPref().volume>0) previewMindSound();
+    });
+  });
+document.addEventListener("visibilitychange",function(){
+  if(!document.hidden&&mindAudio.active&&!mindAudio.paused&&
+     audioCtx&&audioCtx.state==="suspended") audioCtx.resume();
+});
 
 /* ================= 運動進行中 ================= */
 /* 放寬判定：達標門檻下修、回到起始姿勢更容易、最短間隔縮短、達標不用停留 */
@@ -17707,7 +18135,7 @@ function newSession(manual){
       baseline:defaultBaseline(),lastPelvis:null,lastShoulder:null},
     fps:null, fpsSince:null, lastResultAt:null, hasWorld:true, qualityInfo:null,
     pelvisTrail:[], prevKin:null, angVelSmooth:null, wristSpeedSmooth:null,
-    lowConfSince:null, lowQualitySince:null, repPenalty:0, lastGoodAt:null, grace:false,
+    lowConfSince:null, lowQualitySince:null, noPersonSince:null, repPenalty:0, lastGoodAt:null, grace:false,
     repPeakAngVel:0, repPeakWrist:0, lastHoldScoreAt:0, sendErrors:0,
     rotFullDeg:16, rotPeakDeg:0, rotAborts:0,
     guided:isMindGuidedId(ex.id), scriptIdx:0
@@ -17736,6 +18164,7 @@ function newSession(manual){
   $("angle-wrap").classList.remove("open");
   $("angle-toggle").setAttribute("aria-expanded","false");
   $("cam-error").classList.remove("show");
+  setNoPersonManual(false);
   $("workout-more").classList.remove("open");
   $("workout-more-btn").setAttribute("aria-expanded","false");
   $("workout-more-btn").textContent="控制";
@@ -17757,6 +18186,13 @@ function newSession(manual){
     var script=MIND_SCRIPTS[ex.id]||[];
     if(script.length){ speakSlow(script[0][1]); session.scriptIdx=1; }
   }
+  /* 背景音依科目／段落自動切換（手動選擇則照選的播） */
+  var msCtx=mindSoundContextFor(ex.id,
+    state.planContext&&state.planContext.segment);
+  $("mind-sound-workout").hidden=!msCtx;
+  if(msCtx){ state.mindUiContext=msCtx;
+    applyMindSound(msCtx,{delay:session.guided?1.2:0.7}); }
+  else stopMindSound();
 }
 function elapsedSec(){
   if(!session) return 0;
@@ -17812,6 +18248,13 @@ function tick(){
       if(s){ beep(990); speak("左右都完成，做得好",true); }
       finishSession(true); return;
     }
+  }
+  if(!session.manual&&!session.guided&&!session.paused&&
+     typeof camStream!=="undefined"&&camStream){
+    if(session.lastResultAt&&performance.now()-session.lastResultAt>5000)
+      setNoPersonManual(true);
+    else if(!session.lastResultAt&&Date.now()-session.startedAt>9000)
+      setNoPersonManual(true);
   }
   updateWorkoutUI(elapsedSec());
 }
@@ -17914,6 +18357,7 @@ $("btn-pause").addEventListener("click",function(){
     resumeSession();
   }else{
     cancelSpeech();
+    pauseMindSound(true);
     session.paused=true; session.pauseStart=Date.now(); this.textContent="繼續";
     if(!session.manual&&camStream&&camModelReady){
       startWaveWatch("paused"); /* 等待繼續時揮手＝繼續，計次中不啟用 */
@@ -17931,6 +18375,7 @@ $("btn-pain").addEventListener("click",function(){
     session.paused=true; session.pauseStart=Date.now();
     $("btn-pause").textContent="繼續";
   }
+  pauseMindSound(true);
   workoutPainArea=null;
   Array.prototype.forEach.call(document.querySelectorAll("[data-workout-pain]"),function(b){
     b.setAttribute("aria-pressed","false");
@@ -17966,6 +18411,7 @@ $("pain-sheet-cancel").addEventListener("click",function(){
 $("workout-back").addEventListener("click",function(){
   var leave=function(){
     cancelSpeech();
+    stopMindSound();
     stopCoach();
     stopCamera();
     if(session&&session.timer) clearInterval(session.timer);
@@ -18096,6 +18542,7 @@ function applyPainArea(area){
 }
 function finishSession(reached){
   if(!session||session.finished) return;
+  setNoPersonManual(false);
   var wasGuided=session.guided;
   cancelSpeech();
   session.finished=true;
@@ -18185,7 +18632,16 @@ function finishSession(reached){
     $("pain-area").hidden=true;
     $("progression-note").textContent="選完後，會依完成度、動作評分與疼痛反應，提供下一次的建議。";
   }
+  /* 背景音：有下一組就先切到下一段的聲音陪休息，沒有就緩緩收掉 */
+  var nextMsCtx=null;
+  if(state.queue&&state.queuePos<state.queue.length-1){
+    var nextIt=state.queue[state.queuePos+1];
+    nextMsCtx=mindSoundContextFor(nextIt.id,nextIt.segment);
+  }
   session=null;
+  if(nextMsCtx){ state.mindUiContext=nextMsCtx;
+    applyMindSound(nextMsCtx,{delay:1.0}); }
+  else stopMindSound();
   showScreen("result");
   startRestCoach(); /* 休息呼吸＋下一動作預告 */
   if(record.pain&&record.painArea){
@@ -18306,6 +18762,7 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-pain-area]"),funct
 });
 /* 完整課表結束的成績單：完成率、時間、組數、kcal 一頁看完 */
 function showReportCard(){
+  stopMindSound();
   var totalSets=state.queue?state.queue.length:0;
   var recs=state.history.filter(function(r){ return r.queueRun!=null&&r.queueRun===state.queueRunId; });
   var doneTarget=0, allTarget=0, sec=0, kcal=0, scoreSum=0, scoreN=0;
@@ -18327,6 +18784,13 @@ function showReportCard(){
   $("report-sets").textContent=recs.length+(totalSets?"／"+totalSets:"");
   $("report-kcal").textContent=kcal.toFixed(0);
   $("report-score").textContent=scoreN?Math.round(scoreSum/scoreN):"—";
+  /* 完成即自動存入紀錄（每組完成時已寫入），不用再按儲存 */
+  renderSummary();
+  captureLastSetup();
+  state.lastReport={kind:state.queueRunKind,rate:rate,sec:sec,
+    sets:recs.length,totalSets:totalSets,kcal:kcal,
+    score:scoreN?Math.round(scoreSum/scoreN):null};
+  $("report-share-status").textContent="";
   showScreen("report");
   speak(state.queueRunKind+"完成，完成率 "+rate+"%。"+cheer,true);
 }
@@ -18335,6 +18799,35 @@ function leaveReport(page){
   renderPlan(); renderSummaryText();
   showScreen("home"); showPage(page);
 }
+function shareReport(){
+  var r=state.lastReport; if(!r) return;
+  var lines=["動了嗎？"+r.kind+"完成！完成率 "+r.rate+"%",
+    "運動 "+fmtTime(r.sec)+" · "+r.sets+(r.totalSets?"/"+r.totalSets:"")+" 組 · 約 "+
+      Math.round(r.kcal)+" kcal"+(r.score!=null?" · 動作評分 "+r.score:"")];
+  var text=lines.join("\n"), status=$("report-share-status");
+  function copied(){ status.textContent="已複製成績，貼上就能分享"; }
+  function download(){
+    var blob=new Blob([text],{type:"text/plain;charset=utf-8"});
+    var url=URL.createObjectURL(blob), a=document.createElement("a");
+    a.href=url; a.download="動了嗎-成績.txt";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); },4000);
+    status.textContent="成績已存成文字檔";
+  }
+  if(navigator.share){
+    navigator.share({title:"動了嗎？成績單",text:text}).then(function(){
+      status.textContent="";
+    }).catch(function(err){
+      if(err&&err.name==="AbortError") return;
+      if(navigator.clipboard&&navigator.clipboard.writeText)
+        navigator.clipboard.writeText(text).then(copied,download);
+      else download();
+    });
+  }else if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(copied,download);
+  }else download();
+}
+$("report-share").addEventListener("click",shareReport);
 $("report-plan").addEventListener("click",function(){ leaveReport("plan"); });
 $("report-home").addEventListener("click",function(){ leaveReport("welcome"); });
 $("result-again").addEventListener("click",function(){
@@ -18354,7 +18847,7 @@ $("result-again").addEventListener("click",function(){
 });
 /* ===== 結束確認：所有會中斷進行中運動的離開入口先跳彈窗，防誤觸遺失進度。
    彈窗期間暫停休息倒數與進行中的一組，按「繼續運動」原地接回。 ===== */
-var quitAction=null, quitRestPausedAt=0, quitResumeSession=false;
+var quitAction=null, quitRestPausedAt=0, quitResumeSession=false, quitPausedSound=false;
 function confirmQuitWorkout(subText,action){
   quitAction=action;
   $("quit-sub").textContent=subText;
@@ -18362,6 +18855,8 @@ function confirmQuitWorkout(subText,action){
   quitRestPausedAt=0;
   if(restTimer.interval){ stopRestTimer(); quitRestPausedAt=Date.now(); }
   quitResumeSession=false;
+  quitPausedSound=!!(mindAudio.active&&!mindAudio.paused);
+  if(quitPausedSound) pauseMindSound(true);
   if(session&&!session.paused){
     session.paused=true; session.pauseStart=Date.now();
     $("btn-pause").textContent="繼續";
@@ -18379,8 +18874,9 @@ function closeQuitSheet(keepGoing){
       renderRestTimer();
     }
     if(quitResumeSession){ stopWaveWatch(); resumeSession(); }
+    else if(quitPausedSound) pauseMindSound(false);
   }
-  quitRestPausedAt=0; quitResumeSession=false;
+  quitRestPausedAt=0; quitResumeSession=false; quitPausedSound=false;
 }
 $("quit-keep").addEventListener("click",function(){ quitAction=null; closeQuitSheet(true); });
 $("quit-end").addEventListener("click",function(){
@@ -18396,6 +18892,7 @@ document.addEventListener("keydown",function(e){
 });
 $("result-home").addEventListener("click",function(){
   var leave=function(){
+    stopMindSound();
     stopRestTimer();
     stopRestCoach();
     stopWaveWatch();
@@ -18602,6 +19099,8 @@ function showCamError(info,opts){
     var li=document.createElement("li"); li.textContent=s; ol.appendChild(li);
   });
   $("retry-camera").textContent=(opts.model&&camStream)?"重新啟動動作偵測":"再試一次開啟相機";
+  $("fallback-manual").textContent=(session&&session.ex.unit==="秒")
+    ?"改手動計時，繼續運動 →":"改手動計次，繼續運動 →";
   $("flip-camera-error").style.display=opts.model?"none":"";
   $("cam-error").classList.add("show");
   refreshCamDiag();
@@ -19463,8 +19962,29 @@ function setModelTier(tier){
     });
   }
 }
+/* 相機看不到人超過 4 秒：畫面浮出大按鈕改手動，不讓人卡在調整位置；
+   人一回來就收起，進度照常保留。 */
+function setNoPersonManual(show){
+  var b=$("no-person-manual"); if(!b) return;
+  if(show&&session) b.textContent=session.ex.unit==="秒"?"改手動計時 →":"改手動計次 →";
+  b.hidden=!show;
+}
+function noteNoPerson(){
+  if(!session||session.manual||session.guided||session.paused||session.finished) return;
+  if(!session.noPersonSince) session.noPersonSince=Date.now();
+  if(Date.now()-session.noPersonSince>=4000) setNoPersonManual(true);
+}
+function clearNoPerson(){
+  if(session) session.noPersonSince=null;
+  setNoPersonManual(false);
+}
+$("no-person-manual").addEventListener("click",function(){
+  clearNoPerson();
+  switchToManual("已改用手動計次，時間與已完成次數保留。");
+});
 function switchToManual(reason){
   if(!session||session.manual) return;
+  clearNoPerson();
   session.manual=true;
   session.phase="manual";
   /* 相機根本沒開起來就改手動時，不把等待權限／讀錯誤訊息的時間算進運動時間 */
@@ -20068,6 +20588,7 @@ function onPoseResults(results){
     session.grace=false;
     session.phase="lowconf";
     session.qualityInfo=null;
+    noteNoPerson();
     setFeedback("看不到你：站中間一點，拍到"+judgeOf(session.ex).need+"就好",true);
     updateQualityUI();
     return;
@@ -20085,6 +20606,7 @@ function onPoseResults(results){
     return vis(lm,i)?[px(lm[i]),py(lm[i])]:null;
   },1);
   if(session.paused){
+    clearNoPerson();
     if(waveWatch.active&&waveWatch.mode==="paused"&&$("pain-sheet").hidden){
       var pev=waveStep(lm,performance.now());
       if(pev) onWaveEvent(pev);
@@ -20120,7 +20642,7 @@ function onPoseResults(results){
      超過才暫停計次；校準等太久就用拍到的部位先開始 */
   if(!quality.gateOk){
     /* 換邊緩衝中人正在移動換姿勢，拍不清楚也不要跳警告蓋掉換邊提示 */
-    if(session.side&&session.side.switching){ updateQualityUI(); return; }
+    if(session.side&&session.side.switching){ clearNoPerson(); updateQualityUI(); return; }
     if(!session.lowConfSince) session.lowConfSince=Date.now();
     var calibDone=session.calib.status==="done"||session.calib.status==="skipped";
     if(calibDone&&session.lastGoodAt&&now-session.lastGoodAt<1800){
@@ -20131,6 +20653,7 @@ function onPoseResults(results){
       finishCalibration(true,quality);
       return;
     }
+    noteNoPerson();
     session.phase=calibDone?"lowconf":"calibrating";
     if(calibDone&&isHoldId(id)) session.phase="ready";
     setFeedback(calibDone
@@ -20142,6 +20665,7 @@ function onPoseResults(results){
   session.lowConfSince=null;
   session.grace=false;
   session.lastGoodAt=now;
+  clearNoPerson();
 
   /* 校準：站立靜止 2 秒建立個人基準 */
   if(session.calib.status==="waiting"||session.calib.status==="collecting"){
@@ -21300,6 +21824,44 @@ function initOffice(){
 
 /* ================= 分頁諮詢流程（一頁完整、不捲動） ================= */
 var currentPage="welcome";
+/* 回訪一鍵：本次開啟期間記住上次完成設定的課表（模式＋目標＋時間），
+   回首頁直接「照上次開始」進準備頁，不重選；要改按「重新設定」。 */
+var lastSetup=null;
+function captureLastSetup(){
+  if(state.officeMode||state.assessMode||!state.profiles[state.mode]) return;
+  var modeName=state.mode==="senior"?"銀髮活力":state.mode==="custom"?"專項體能":
+    state.mode==="mind"?"瑜珈冥想":"一般模式";
+  var goals=state.custom.goals.slice(0,2).map(function(id){ return goalShortName(id); })
+    .filter(function(x){ return !!x; }).join("、");
+  var label=modeName+(state.mode==="custom"?" · "+sportName():"")+
+    (goals?" · "+goals:"")+" · "+state.custom.minutes+" 分鐘";
+  lastSetup={mode:state.mode,label:label,weight:state.weight,weightSet:state.weightSet,
+    advancedSetup:state.advancedSetup,
+    profile:JSON.parse(JSON.stringify(state.custom))};
+}
+function syncRepeatStart(page){
+  var btn=$("repeat-start"), nav=$("consult-nav");
+  if(!btn||!nav) return;
+  var show=page==="welcome"&&!!lastSetup&&!state.officeMode&&!state.assessMode;
+  btn.hidden=!show;
+  nav.classList.toggle("has-repeat",show);
+  if(show){
+    $("repeat-sub").textContent=lastSetup.label;
+    btn.setAttribute("aria-label","照上次開始："+lastSetup.label);
+    $("consult-next").textContent="重新設定";
+  }
+}
+function startRepeat(skipSafety){
+  if(!lastSetup) return;
+  if(!skipSafety&&!safetyAgreed){ openSafetySheet(false,true); return; }
+  var snap=lastSetup;
+  state.profiles[snap.mode]=JSON.parse(JSON.stringify(snap.profile));
+  state.weight=snap.weight; state.weightSet=snap.weightSet;
+  setMode(snap.mode,{settle:true});
+  state.advancedSetup=!!snap.advancedSetup;
+  confirmPlanSafety(); renderPlan(); renderSummaryText(); renderWeekly();
+  openPrep({kind:"plan",fromItem:0},"welcome");
+}
 var avatarFromHub=false;
 var avatarReturn=null; /* 替身頁從哪進來：{kind:"detail"} 或 {kind:"page",page:"more"}；諮詢流程為 null */
 function updateAvatarConfirmLabel(){
@@ -21488,6 +22050,7 @@ function showPage(name){
   /* 替身頁已有大顆「確定」按鈕，諮詢流程不再重複放「看我的課表」 */
   /* 替身頁有大顆「確定」、檢測頁有頁內「開始檢測」，底部不再重複主按鈕 */
   $("consult-next").style.display=((name==="avatar"||name==="assess")&&consult)?"none":"";
+  syncRepeatStart(name);
   updateConsultSummary();
 }
 function updateConsultSummary(){
@@ -21497,6 +22060,7 @@ function updateConsultSummary(){
 var safetyReturnPage=null;
 var safetyAgreed=false; /* 安全聲明併進開始鈕：按開始跳大字確認，知道了才進下一步，本次開啟期間記住 */
 var safetyPendingStart=false;
+var safetyPendingRepeat=false;
 function syncHomeStartGate(){
   if(currentPage==="welcome") $("consult-next").disabled=false;
 }
@@ -21996,9 +22560,10 @@ function returnFromAssessment(){
   showScreen("home");
   showPage(ret.page||"goal");
 }
-function openSafetySheet(fromStart){
+function openSafetySheet(fromStart,fromRepeat){
   var sheet=$("safety-sheet"); if(!sheet) return;
   safetyPendingStart=fromStart===true;
+  safetyPendingRepeat=fromRepeat===true;
   var lines=state.officeMode?["坐穩再開始","疼痛就停","頭暈先休息"]:
     state.assessMode?["站穩再開始","疼痛就停","身邊留扶持"]:
     state.mode==="senior"?["扶好椅子","疼痛就停","慢性病先諮詢醫師"]:
@@ -22009,7 +22574,7 @@ function openSafetySheet(fromStart){
     return '<span'+(i===1?' class="warn-word"':"")+">"+escHtml(t)+"</span>";
   }).join("");
   var close=$("safety-sheet-close");
-  if(close) close.textContent=safetyPendingStart?"知道了，開始 →":"知道了";
+  if(close) close.textContent=(safetyPendingStart||safetyPendingRepeat)?"知道了，開始 →":"知道了";
   sheet.hidden=false;
   if(close) close.focus({preventScroll:true});
 }
@@ -22019,7 +22584,10 @@ function closeSafetySheet(){
   sheet.hidden=true;
   safetyAgreed=true;
   syncHomeStartGate();
-  if(safetyPendingStart){
+  if(safetyPendingRepeat){
+    safetyPendingRepeat=false; safetyPendingStart=false;
+    startRepeat(true);
+  }else if(safetyPendingStart){
     safetyPendingStart=false;
     consultNext();
   }
@@ -22027,9 +22595,9 @@ function closeSafetySheet(){
 function dismissSafetySheet(){
   var sheet=$("safety-sheet");
   if(!sheet||sheet.hidden) return;
-  if(safetyPendingStart){
+  if(safetyPendingStart||safetyPendingRepeat){
     /* 開始前按背景／Esc＝取消，不當作已確認 */
-    safetyPendingStart=false;
+    safetyPendingStart=false; safetyPendingRepeat=false;
     sheet.hidden=true;
     return;
   }
@@ -22038,6 +22606,7 @@ function dismissSafetySheet(){
 function initPagedUI(){
   $("avatar-confirm").addEventListener("click",confirmAvatar);
   $("consult-next").addEventListener("click",consultNext);
+  $("repeat-start").addEventListener("click",function(){ startRepeat(false); });
   $("consult-back").addEventListener("click",consultBack);
   $("top-action").addEventListener("click",function(){
     if(currentPage==="prep"){ showPage(prepReturn||"welcome"); }
@@ -22111,10 +22680,18 @@ function openPrep(action,returnPage){
       return;
     }
   }
+  if(!action||action.kind==="plan") captureLastSetup();
   prepAction=action||{kind:"plan",fromItem:0};
   prepReturn=returnPage||currentPage||"welcome";
   var office=prepAction.kind==="office";
   var mindPrep=!office&&state.mode==="mind";
+  $("mind-sound-prep").hidden=!mindPrep;
+  if(mindPrep){
+    var firstMind=buildCustomPlan()[prepAction.fromItem||0];
+    state.mindUiContext=firstMind?
+      mindSoundContextFor(firstMind.id,firstMind.segment):null;
+    syncMindSoundUI();
+  }
   $("prep-art-stand").style.display=office||mindPrep?"none":"";
   $("prep-art-office").style.display=office?"":"none";
   $("prep-art-mind").style.display=mindPrep?"":"none";
@@ -22222,6 +22799,7 @@ function exportBackup(){
     app:"動了嗎？", version:1,
     exportedAt:new Date().toISOString(),
     mode:state.mode, weight:state.weight, voice:state.voice, bigText:state.bigText, theme:state.theme,
+    mindSound:{mode:mindSoundPref().mode,volume:mindSoundPref().volume},
     profiles:JSON.parse(JSON.stringify(state.profiles)),
     avatar:JSON.parse(JSON.stringify(state.avatar)),
     assess:state.assess&&!state.assess.demo?{
@@ -22376,6 +22954,13 @@ function importBackupData(data){
   }
   if(isFinite(Number(data.weight))) state.weight=clamp(Math.round(Number(data.weight)),20,201);
   if(typeof data.voice==="boolean") state.voice=data.voice;
+  if(data.mindSound&&typeof data.mindSound==="object"){
+    if(["auto","bowl","drone","both","off"].indexOf(data.mindSound.mode)>=0)
+      mindSoundPref().mode=data.mindSound.mode;
+    if(typeof data.mindSound.volume==="number")
+      mindSoundPref().volume=clamp(Math.round(data.mindSound.volume),0,100);
+    applyMindVolume(); syncMindSoundUI();
+  }
   state.history=hist;
   state.assess=sanitizeAssess(data.assess);
   assessReturn=null;
@@ -22388,6 +22973,7 @@ function importBackupData(data){
   if(typeof syncVoiceUI==="function") syncVoiceUI();
   if(typeof syncAvatarLabels==="function") syncAvatarLabels();
   renderAvatarDesigner(); renderPlan(); renderLibrary(); renderSummary(); renderSummaryText(true); renderWeekly();
+  captureLastSetup();
   showPage("record");
   backupStatus("已匯入 "+hist.length+" 筆紀錄，設定也接回來了");
   return true;
