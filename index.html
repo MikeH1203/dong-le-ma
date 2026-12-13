@@ -16247,8 +16247,21 @@ function syncHomeTask(){
   var modeName=state.officeMode?"久坐放鬆":state.assessMode?"動作檢測":
     state.mode==="senior"?"銀髮活力":state.mode==="custom"?"專項體能 · "+sportName():
     state.mode==="mind"?"瑜珈冥想":"一般模式";
-  var goals=(state.custom&&state.custom.goals||[]).slice(0,2)
-    .map(function(id){ return goalShortName(id); }).filter(Boolean).join("、");
+  /* 目標依目前模式過濾，不跨模式殘留：久坐／檢測不換設定檔
+     （state.custom 仍指向上一模式，如專項的爆發力），只顯示
+     放鬆伸展／檢測類；瑜珈冥想只留瑜珈／皮拉提斯／冥想、
+     銀髮只留銀髮目標，一般／專項同理以該模式目標清單為準。 */
+  var goals;
+  if(state.officeMode) goals="放鬆伸展";
+  else if(state.assessMode) goals="站姿活動度";
+  else{
+    var valid={};
+    goalDefs().forEach(function(g){ valid[g.id]=true; });
+    goals=(state.custom&&state.custom.goals||[])
+      .filter(function(id){ return !!valid[id]; })
+      .slice(0,state.mode==="mind"?1:2)
+      .map(function(id){ return goalShortName(id); }).filter(Boolean).join("、");
+  }
   task.textContent=modeName+(goals?" · "+goals:"")+
     (state.officeMode||state.assessMode?"":" · "+state.custom.minutes+" 分鐘");
   try{
