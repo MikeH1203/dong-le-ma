@@ -6606,6 +6606,107 @@
 
   .plate-title{flex:none;font-weight:900}
   .plate-stage,.plate-dots{flex:none}
+
+  /* ===== 全站字級比例系統（定版） =====
+     基準 = body 字級（一般／銀髮／特大字只換基準，比例不變）：
+       展示 2.5 ／ 標題 1.6 ／ 小標 1.35 ／ 內文 1 ／ 按鈕 1.05 ／ 主按鈕 1.1 ／ 標籤 0.8
+     所有角色一律引用這組變數，不再各自寫 clamp 固定值，
+     特大字等比放大、層次不崩。數字展示（計次／計時／分數）維持原尺寸。 */
+  body{
+    --fs-display:2.5em; --fs-title:1.6em; --fs-head:1.35em;
+    --fs-body:1em; --fs-btn:1.05em; --fs-cta:1.1em; --fs-label:.8em;
+    --lh-title:1.25; --lh-body:1.6; --lh-label:1.4;
+    line-height:1.55;
+  }
+  /* 標題層 */
+  .page-head h2,.plan-head h2,.section-head h2,
+  body.big-text .page-head h2,body.senior .page-head h2,
+  body.senior .plan-head h2{
+    font-size:var(--fs-title);line-height:var(--lh-title);
+    font-weight:800;letter-spacing:.01em}
+  .card h2,.cues-card h2,.pain-sheet-card h3,.swap-head h3,
+  .safety-sheet-card h2,.report-verdict,.verdict{
+    font-size:var(--fs-head);line-height:1.35;font-weight:800}
+  .card h3,.golf-check h3,.framework h3,.weight-card h3,
+  .model-compare h3,.report-sec>h3,.rpe-box h3{
+    font-size:1.12em;line-height:1.4;font-weight:800}
+  .plate-title,body.big-text .plate-title{
+    font-size:var(--fs-display);line-height:1.15;font-weight:800;
+    letter-spacing:.08em;text-indent:.08em}
+  .today-title{font-size:2em;line-height:1.2;font-weight:800;letter-spacing:.01em}
+  .app-top .ttl{font-size:var(--fs-btn);line-height:1.3;font-weight:800}
+  /* 內文層 */
+  .page-head p,.plan-head p,.section-head p,.card .sub,
+  body.big-text .page-head p{
+    font-size:.92em;line-height:1.55;font-weight:500}
+  .fold.txt .fold-body,body.big-text .fold-body,body.big-text .fold.txt .fold-body{
+    font-size:.95em;line-height:var(--lh-body)}
+  .plan-item .t,body.big-text .plan-item .t,body.senior .plan-item .t{
+    font-size:1.02em;line-height:1.4;font-weight:700}
+  .plan-item .d,.plan-item .why{font-size:.86em;line-height:1.5}
+  .ex-card .t,body.big-text .ex-card .t{font-size:var(--fs-btn);line-height:1.35;font-weight:800}
+  .ex-card .d{font-size:.88em;line-height:1.5}
+  .ex-card .meta,body.big-text .ex-card .meta{font-size:.86em}
+  .menu-list button b{font-size:var(--fs-btn);font-weight:800}
+  .menu-list button span{font-size:.88em;line-height:1.5}
+  .seg-head b,.macro-head b{font-size:var(--fs-btn);font-weight:800;letter-spacing:.02em}
+  .seg-head .seg-sum{font-size:.86em;line-height:1.45}
+  .chip{font-size:var(--fs-body);line-height:1.4}
+  .chip small{font-size:var(--fs-label);line-height:var(--lh-label)}
+  .builder .glabel,body.senior .builder .glabel{font-size:1.05em;font-weight:800}
+  .stat .v{font-size:var(--fs-title);line-height:1.15;font-weight:800}
+  .stat .k,.today-metric span{font-size:var(--fs-label);line-height:var(--lh-label);font-weight:700}
+  .today-date{font-size:.9em}
+  .today-goal{font-size:var(--fs-btn)}
+  /* 按鈕層 */
+  .btn{font-size:var(--fs-btn);line-height:1.3;font-weight:800;letter-spacing:.03em}
+  .btn.primary,#start-plan,.ts-start,#safety-sheet-close,
+  .consult-nav .nav-btn.primary,body.big-text .consult-nav .nav-btn.primary{
+    font-size:var(--fs-cta);font-weight:800;letter-spacing:.05em}
+  .consult-nav .nav-btn{font-size:var(--fs-body);font-weight:800}
+  .hub-nav button{font-size:.88em;line-height:1.3;font-weight:800}
+  .fold-head,.fold.txt .fold-head,body.senior .fold.txt .fold-head{
+    font-size:var(--fs-body);font-weight:700}
+  .tab-row button,body.big-text .tab-row button{font-size:.92em;font-weight:700}
+  .plan-tools button,.check-options button,.coach-controls button,
+  .tier-seg button,.av-chip,.obs-chip{font-size:.9em;font-weight:700}
+  /* 標籤層 */
+  .tag,.phase-tag,.domain-tag,.guide-chip,.posture-tag,.assess-cat,
+  .ex-card .tag,body.senior .plan-item .tag,body.senior .plan-item .phase-tag{
+    font-size:var(--fs-label);line-height:var(--lh-label);font-weight:800}
+  .kicker,.app-top .kicker,body.big-text .app-top .kicker{
+    font-size:.78em;letter-spacing:.18em;font-weight:700}
+  .hint-line,.note-line,.privacy,.model-note,.assess-ref{
+    font-size:.88em;line-height:1.55}
+  /* 安全確認彈窗：主文降到小標級、行距放寬、重點色只一行；
+     遮罩上淡下濃，首頁標題不被壓暗，卡片變矮露出槓片名稱 */
+  .safety-sheet{
+    background:linear-gradient(180deg,rgba(8,12,10,.16),rgba(8,12,10,.38) 55%,rgba(8,12,10,.46))}
+  .safety-sheet-card{
+    max-height:min(76dvh,640px);padding:24px 24px 20px}
+  .safety-sheet-card .safety-big{
+    margin:2px 0 14px;font-size:var(--fs-head);font-weight:800;
+    line-height:1.55;letter-spacing:.02em}
+  .safety-sheet-card .safety-big span+span{margin-top:.22em}
+  .safety-sheet-card summary{
+    font-size:.88em;font-weight:700;padding:10px 0}
+  .safety-sheet-card details p,.safety-sheet-card details li{
+    font-size:.95em;line-height:var(--lh-body);
+    color:color-mix(in srgb,var(--ink) 86%,var(--muted))}
+  #safety-sheet-close,body.big-text #safety-sheet-close{
+    min-height:58px;margin-top:16px}
+  /* 其他彈窗跟同一套比例 */
+  .pain-sheet-card p,body.big-text .pain-sheet-card p{
+    font-size:var(--fs-body);line-height:var(--lh-body)}
+  .pain-sheet-card .btn{min-height:54px}
+  .ws-head b{font-size:1.2em;font-weight:800}
+  .ws-done,.swap-confirm{font-size:var(--fs-btn);font-weight:800}
+  .swap-head p,.ws-hint,.swap-wheel-hint{font-size:.88em;line-height:1.5}
+  /* 短螢幕只縮基準（body 已處理），比例不動；標題不另縮 */
+  @media(max-height:560px){
+    .safety-sheet-card{padding:18px 20px 16px}
+    .safety-sheet-card .safety-big{margin-bottom:10px}
+  }
 </style>
 </head>
 <body data-mode="general">
