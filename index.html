@@ -6124,6 +6124,32 @@
   .fold-chev,.plan-chev,.seg-chev{transition:transform .28s var(--ease)}
   .screen.active{animation:in .32s var(--ease)}
   @media (prefers-reduced-motion:reduce){.screen.active{animation:none}}
+
+  /* ===== 首頁輪播幾何定版：同一水平中心線、等距、連續縮放淡化 =====
+     六項共用同一個 64cqw 方框與同一套距離公式（layoutPlate）：
+     中心永遠在舞台正中央同一條水平線上，水平位置＝距離×40cqw，
+     大小與淡化只由離中央的距離連續決定，無垂直位移、無額外放大。
+     特別壓過全站 button:active 的 scale(.975) 與 button 的 transform
+     transition——前者會在手指按下時蓋掉槓片的置中位移，讓槓片整片
+     沉到右下；後者讓每片位置拖尾、間距在滑動途中被拉歪。 */
+  .plate-stage .plate-hole,.plate-stage .plate-hole:active,
+  .plate-stage .plate-hole:hover,.plate-stage .plate-hole:focus-visible{
+    left:50%;top:50%;width:64cqw;height:64cqw;margin:0;
+    transform:translate(-50%,-50%) translateX(calc(var(--x,0)*1cqw))
+      scale(var(--s,1));
+    transform-origin:50% 50%;transition:none;will-change:transform}
+  .plate-stage .plate-step,.plate-stage .plate-step:active{
+    transform:translateY(-50%);transition:none}
+  /* 瑜珈冥想與槓片同尺寸基準：同一個方框、同一個 --s 縮放，
+     Logo 不再另乘放大倍率；圖頂對齊槓片盤頂，名稱與星號排在圖下 */
+  .plate-stage .plate-hole.mc-mind .mc-badge{
+    top:-8.6%;width:56cqw;height:56cqw;max-width:none;
+    transform:translateX(-50%)}
+  .plate-stage .plate-hole.mc-mind b{top:calc(50% + 16.8cqw)}
+  body.big-text .plate-stage .plate-hole.mc-mind b{top:calc(50% + 16.2cqw)}
+  .plate-stage .plate-hole.mc-mind .plate-stars{top:calc(50% + 19.8cqw)}
+  body.big-text .plate-stage .plate-hole.mc-mind .plate-stars{
+    top:calc(50% + 19.6cqw)}
 </style>
 </head>
 <body data-mode="general">
@@ -6166,7 +6192,7 @@
           <h2 class="plate-title">動了嗎<span class="q">？</span></h2>
           <div class="plate-stage" id="plate-stage">
             <div class="plate-holes" role="group" aria-label="模式選擇：照強度由輕到重由左到右排列，左右滑動或點選左右模式切換，中央模式點兩下開始">
-            <button id="office-entry" class="plate-hole mc-office" style="--x:80;--s:.5" data-off="2" aria-pressed="false" aria-label="久坐放鬆，強度一星，坐姿伸展，選取後按開始進入">
+            <button id="office-entry" class="plate-hole mc-office" style="--x:80;--s:.515" data-off="2" aria-pressed="false" aria-label="久坐放鬆，強度一星，坐姿伸展，選取後按開始進入">
               <span class="hole-inner">
                 <span class="plate-hub" aria-hidden="true"></span>
                 <span class="mc-badge" aria-hidden="true"><svg class="med-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -6181,7 +6207,7 @@
                 <span class="mc-check" aria-hidden="true">✓</span>
               </span>
             </button>
-            <button id="mode-mind" class="plate-hole mc-mind" style="--x:120;--s:.5" data-off="3" aria-pressed="false" aria-label="瑜珈冥想，強度一星半，瑜珈、皮拉提斯、冥想">
+            <button id="mode-mind" class="plate-hole mc-mind" style="--x:120;--s:.415" data-off="3" aria-pressed="false" aria-label="瑜珈冥想，強度一星半，瑜珈、皮拉提斯、冥想">
               <span class="hole-inner">
                 <span class="mc-badge" aria-hidden="true"><svg viewBox="0 0 200 200" fill="none" stroke-linecap="round" stroke-linejoin="round">
                 <!-- 原創金線 Logo：最少線條，就是一個人盤腿靜坐——
@@ -6208,7 +6234,7 @@
                 <span class="mc-check" aria-hidden="true">✓</span>
               </span>
             </button>
-            <button id="mode-senior" class="plate-hole mc-senior" style="--x:-80;--s:.5" data-off="2" aria-pressed="false" aria-label="銀髮活力，強度二星，扶著椅子慢慢來">
+            <button id="mode-senior" class="plate-hole mc-senior" style="--x:-80;--s:.515" data-off="2" aria-pressed="false" aria-label="銀髮活力，強度二星，扶著椅子慢慢來">
               <span class="hole-inner">
                 <span class="plate-hub" aria-hidden="true"></span>
                 <span class="mc-badge" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" stroke-linecap="round" stroke-linejoin="round">
@@ -15308,25 +15334,21 @@ function plateWrapOffset(p){
   return p;
 }
 function layoutPlate(settled){
-  /* 唱片機式等距滑動：六項位置與大小只由離中央的距離決定，全程同一套
-     節奏，不因瑜珈冥想接近中央就把左右槓片硬拉開——那會讓鄰居的移動
-     速度跟手指不一致，滑起來怪。瑜珈冥想置中時，左右槓片留在原本
-     間距、只淡化給 Logo 留白；Logo 本身依距離連續放大。 */
-  var mindClose=Math.max(0,1-Math.abs(plateWrapOffset(platePos-PLATE_ORDER.indexOf("mind"))));
+  /* 唱片機式等距滑動：六項位置、大小與淡化只由離中央的距離決定，
+     全程同一套節奏；不硬拉開鄰居、不額外放大任何一項，
+     手指到哪畫面到哪，滑動途中版面保持穩定。 */
   PLATE_ORDER.forEach(function(m,i){
     var el=plateEl(m); if(!el) return;
     var p=plateWrapOffset(i-platePos),ap=Math.abs(p);
+    /* 等距橫移＋依距離連續縮放淡化，六項同一套公式（含瑜珈冥想）：
+       位置只由距離決定，滑動全程同一水平中心線、不上下漂移 */
     el.style.setProperty("--x",(p*40).toFixed(2));
-    el.style.setProperty("--s",(1-Math.min(ap,1)*0.32-Math.max(ap-1,0)*0.18).toFixed(3));
-    if(m==="mind")
-      el.style.setProperty("--mind-scale",(0.94+0.20*(1-Math.min(ap,1))).toFixed(3));
-    el.style.zIndex=String(20-Math.round(ap*4));
+    el.style.setProperty("--s",(1/(1+0.47*ap)).toFixed(3));
+    el.style.zIndex=String(100-Math.round(ap*20)+(m==="mind"?3:0));
     var dim=Math.min(ap,1);
-    /* 只有緊鄰瑜珈冥想的左右兩片淡化（ap 約 1 時最淡），位置不動 */
-    var fade=m==="mind"?0:mindClose*0.42*Math.max(0,1-Math.abs(ap-1));
-    el.style.opacity=(1-fade).toFixed(3);
+    el.style.opacity=(1-0.14*Math.min(ap,2)).toFixed(3);
     el.style.filter="brightness("+(1-dim*0.08).toFixed(3)+") saturate("+
-      (1-dim*0.12-fade*0.5).toFixed(3)+") drop-shadow(0 1.4cqw 1.8cqw rgba(20,24,22,.32))";
+      (1-dim*0.12).toFixed(3)+") drop-shadow(0 1.4cqw 1.8cqw rgba(20,24,22,.32))";
     el.tabIndex=ap>1.5?-1:0;
     /* 最外側兩片停穩時完全在畫面外：隱藏不進無障礙／Tab 順序，
        滑動中仍顯示，讓它從邊緣滑進來 */
@@ -15367,12 +15389,12 @@ function animatePlateTo(target,onSettle,velocity){
   /* 穩穩吸附：不論放開時甩多快，動畫都固定約 340–450ms ease-out
      （easeOutQuad 起步不衝、不回彈、不過衝），不被甩速帶著飛；
      距離越短時長越短，但不快過這個節奏。velocity 只用來決定落點。 */
-  var dur=340+110*Math.min(ad,1);
+  var dur=260+80*Math.min(ad,1);
   var t0=null;
   function step(ts){
     if(!t0) t0=ts;
     var k=Math.min(1,(ts-t0)/dur);
-    var e=1-Math.pow(1-k,2);
+    var e=1-Math.pow(1-k,3);
     setPlatePos(from+dist*e);
     if(k<1) plateAnim=requestAnimationFrame(step);
     else { plateAnim=null; setPlatePos(target,true); normalizePlatePos();
@@ -15413,7 +15435,7 @@ function stepPlate(dir){
     if(!drag||!drag.moved) return;
     var dt=drag.lastTs?Math.min(50,ts-drag.lastTs):16.7;
     drag.lastTs=ts;
-    var alpha=drag.reduce?1:1-Math.exp(-dt/42);
+    var alpha=1; /* 直接跟手，不加阻尼拖尾，順順滑 */
     var next=platePos+(drag.target-platePos)*alpha;
     if(Math.abs(drag.target-next)<0.001) next=drag.target;
     setPlatePos(next);
