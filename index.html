@@ -2989,7 +2989,7 @@
   body[data-page="welcome"] #consult-summary{display:none}
 
   /* 久坐放鬆比照四象限：點中央金圈只選取（勾選＋金圈發亮、四象限退色），
-     按底部「開始久坐放鬆」才進坐姿伸展頁，不再點了直接跳頁 */
+     按底部「開始放鬆」才進坐姿伸展頁，不再點了直接跳頁 */
   body[data-mode="office"]{--bg:#f2f3f1;--panel:#ffffff;--panel2:#e9ebe8;--ink:#101312;
     --muted:#5b655f;--line:#d9dcd8;--stage:#0a0d0b;--gold:#a87f35;
     --accent:#8a6d3f;--accent-bright:#dcbd82;--accent-soft:#f3ead6;--accent-ink:#ffffff}
@@ -4921,11 +4921,38 @@
   }
   .goal-sep{margin:0 6px;opacity:.7}
   .office-map{display:flex;flex-direction:column;align-items:center;gap:8px}
-  .office-body-map{height:min(50dvh,520px);width:auto;max-width:100%}
-  .office-body-map .zone.on{fill:var(--accent)}
+  .body-map.office-body-map{height:min(55dvh,560px);width:auto;max-width:100%}
   .office-labels{justify-content:center;min-height:40px}
   .office-labels .area-label{border-color:var(--accent);background:var(--accent-soft)}
-  body.big-text .office-body-map{height:min(42dvh,440px)}
+  /* 快速選取縮小：只坐姿是明確開關，全選／清除退成小字 */
+  .office-quick{display:flex;align-items:center;gap:6px;padding:0 2px}
+  .office-quick .office-seated-switch{display:inline-flex;align-items:center;gap:9px;
+    min-height:40px;padding:5px 7px 5px 14px;border-radius:999px;
+    border:1.5px solid var(--line);background:var(--panel);color:var(--muted);
+    font:inherit;font-weight:900;cursor:pointer;white-space:nowrap}
+  .office-seated-switch .switch-track{position:relative;flex:none;width:44px;height:26px;
+    border-radius:999px;background:color-mix(in srgb,var(--muted) 32%,var(--panel2));
+    transition:background .18s ease}
+  .office-seated-switch .switch-thumb{position:absolute;top:3px;left:3px;width:20px;height:20px;
+    border-radius:50%;background:color-mix(in srgb,var(--ink) 45%,var(--panel));
+    transition:transform .18s ease,background .18s ease}
+  .office-quick .office-seated-switch[aria-checked="true"]{color:var(--ink);
+    border-color:color-mix(in srgb,var(--gold) 70%,var(--line));background:var(--panel)}
+  .office-seated-switch[aria-checked="true"] .switch-track{
+    background:color-mix(in srgb,var(--gold) 68%,var(--panel2))}
+  .office-seated-switch[aria-checked="true"] .switch-thumb{transform:translateX(18px);
+    background:#fffaf0}
+  .office-quick .office-quick-small{min-height:40px;padding:6px 5px;border:0;background:none;
+    color:var(--muted);font:inherit;font-size:.92em;font-weight:800;cursor:pointer;
+    white-space:nowrap}
+  .office-quick #office-sel-all{margin-left:auto}
+  .office-quick .office-quick-small[aria-pressed="true"]{color:var(--gold);
+    text-decoration:underline;text-underline-offset:4px}
+  body.big-text .office-quick .office-seated-switch,
+  body.big-text .office-quick .office-quick-small{min-height:46px}
+  @media(prefers-reduced-motion:reduce){
+    .office-seated-switch .switch-track,.office-seated-switch .switch-thumb,
+    .body-map .zone{transition:none}}
   .plan-weight-metric{background:none;border:0;padding:0;cursor:pointer;text-align:left;
     color:inherit;font:inherit;min-height:44px}
   .plan-weight-metric b u{text-decoration:underline;text-underline-offset:5px;
@@ -5020,6 +5047,44 @@
   .cs-stops button{flex:1;border:0;background:transparent;color:var(--muted);
     font:inherit;font-weight:800;min-height:44px;padding:6px 2px;cursor:pointer;border-radius:10px}
   .cs-stops button[aria-pressed="true"]{color:var(--ink)}
+  /* 全站滑桿：平常只顯示標籤＋大數值＋編輯圖示，點開才展開，選完自動收起 */
+  .slider-card{border:1.5px solid var(--line);background:var(--panel);
+    border-radius:18px;overflow:hidden}
+  .slider-card.open{border-color:var(--accent)}
+  .slider-head{display:flex;align-items:center;gap:12px;width:100%;min-height:62px;
+    padding:10px 14px;border:0;background:transparent;color:var(--ink);font:inherit;
+    text-align:left;cursor:pointer}
+  .slider-head:disabled{cursor:default}
+  .sh-label{font-weight:800;color:var(--muted);white-space:nowrap}
+  .sh-value{margin-left:auto;display:flex;align-items:center;gap:10px;min-width:0}
+  .sh-value b{font-size:1.45em;font-weight:900;line-height:1.15;white-space:nowrap}
+  .sh-edit{flex:none;width:32px;height:32px;border-radius:50%;display:grid;
+    place-items:center;border:1.5px solid var(--accent);color:var(--accent);
+    background:var(--accent-soft);font-size:15px;font-weight:900;line-height:1}
+  .slider-card.open .sh-edit{background:var(--accent);color:var(--accent-ink)}
+  .slider-body{padding:0 14px 8px}
+  .slider-body[hidden]{display:none}
+  .consult-slider{margin:0 0 14px}
+  .consult-slider .cs-stars{font-size:1.05em;letter-spacing:2px}
+  body.big-text .sh-value b{font-size:1.3em}
+  body.big-text .slider-head{min-height:68px}
+  /* 安全滑桿改同一模式：數值列可點，滑桿收在卡片內 */
+  .safety-slider.slider-card{display:block;min-height:0}
+  .ss-top{display:flex;align-items:center;gap:4px}
+  .ss-top .slider-head{flex:1;min-width:0;min-height:56px}
+  .ss-top .ss-unknown{margin-right:10px;flex:none}
+  .safety-slider .ss-value{font-size:1.3em;min-width:0;text-align:right}
+  .safety-slider .slider-body input[type="range"]{height:48px}
+  /* 吃力 RPE 與檢測手動值：同一模式 */
+  .rpe-slider{padding:0}
+  .rpe-slider .rpe-value{display:inline;text-align:right;font-size:1.3em;min-height:0}
+  .rpe-options{display:block}
+  .rpe-options .slider-head{width:100%;height:auto;min-height:62px;border:0;
+    border-radius:0;background:transparent}
+  .assess-input.slider-card{padding:0}
+  .assess-input .slider-head{min-height:56px}
+  .assess-input .sh-value .num{font-size:1.35em;font-weight:900;white-space:nowrap}
+  @media(prefers-reduced-motion:reduce){.slider-card{transition:none}}
   .page[data-page="level"] .two-groups{display:block}
   .page[data-page="level"] .page-body{justify-content:center}
   .ws-slider-wrap{padding:10px 6px 4px}
@@ -5119,16 +5184,21 @@
     box-shadow:inset 0 0 0 1.5px var(--warn)}
   .area-quick.none[aria-pressed="true"]{border-color:var(--accent);
     background:var(--accent-soft);box-shadow:inset 0 0 0 1.5px var(--accent)}
-  .body-map{display:block;height:min(43dvh,500px);width:auto;max-width:100%;margin:0 auto}
-  .body-map .zone{fill:color-mix(in srgb,var(--muted) 30%,var(--panel));
-    stroke:var(--bg);stroke-width:3;stroke-linejoin:round;cursor:pointer;outline:none}
-  .body-map .zone.arm{fill:none;stroke:color-mix(in srgb,var(--muted) 30%,var(--panel));
-    stroke-width:24;stroke-linecap:round}
+  .body-map{display:block;height:min(47dvh,530px);width:auto;max-width:100%;margin:0 auto}
+  .body-map .zone{fill:color-mix(in srgb,var(--muted) 54%,var(--panel));
+    stroke:var(--bg);stroke-width:2.5;stroke-linejoin:round;cursor:pointer;outline:none;
+    transition:fill .15s ease,stroke .15s ease}
+  .body-map .zone.arm{fill:none;stroke:color-mix(in srgb,var(--muted) 54%,var(--panel));
+    stroke-width:21;stroke-linecap:round}
   @media(hover:hover){.body-map .zone:hover{filter:brightness(1.3)}}
-  .body-map .zone.on{fill:var(--warn)}
-  .body-map .zone.arm.on{fill:none;stroke:var(--warn)}
+  .body-map .zone.on{fill:color-mix(in srgb,var(--warn) 58%,var(--panel))}
+  .body-map .zone.arm.on{fill:none;stroke:color-mix(in srgb,var(--warn) 58%,var(--panel))}
+  /* 久坐放鬆選中：模式金色低飽和（蓋過安全頁的警示色） */
+  .body-map.office-body-map .zone.on{fill:color-mix(in srgb,var(--gold) 72%,var(--panel2))}
+  .body-map.office-body-map .zone.arm.on{fill:none;
+    stroke:color-mix(in srgb,var(--gold) 72%,var(--panel2))}
   .body-map .zone:focus-visible{stroke:var(--accent);stroke-width:4}
-  .body-map .zone.arm:focus-visible{stroke:var(--accent);stroke-width:24}
+  .body-map .zone.arm:focus-visible{stroke:var(--accent);stroke-width:21}
   .body-map .fig-detail{fill:none;stroke:var(--bg);stroke-width:2.5;
     stroke-linecap:round;opacity:.65;pointer-events:none}
   .area-labels{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:6px}
@@ -5168,12 +5238,12 @@
     border-radius:13px;padding:9px 12px;font-weight:900;line-height:1.4}
   .page[data-page="safety"] .page-body{gap:8px}
   .page[data-page="safety"] .safety-groups{gap:6px}
-  body.big-text .body-map{height:min(37dvh,430px)}
-  body.big-text .office-body-map{height:min(42dvh,440px)}
+  body.big-text .body-map{height:min(40dvh,460px)}
+  body.big-text .office-body-map{height:min(46dvh,480px)}
   body.big-text .safety-slider{min-height:58px;grid-template-columns:64px 1fr auto auto}
   body.big-text .safety-slider .ss-value{font-size:1.05em}
   @media(max-width:430px){
-    .body-map{height:min(41dvh,470px)}
+    .body-map{height:min(43dvh,500px)}
     .safety-slider{grid-template-columns:50px 1fr auto auto;gap:7px;min-height:48px}
     .safety-slider .ss-value{min-width:4.1em;font-size:1.02em}
     .area-quick{min-height:42px}
@@ -5634,7 +5704,7 @@
             <h3 class="today-title">選好模式，<br>開始訓練</h3>
             <p class="today-goal" id="today-goal">增肌／肌力</p>
             <div class="today-metrics">
-              <div class="today-metric"><div class="tm-row"><button class="num today-num-btn" id="today-min" aria-label="點開滑桿選擇訓練時間（分鐘）">20</button></div><span id="today-min-k">分鐘</span></div>
+              <div class="today-metric"><div class="tm-row"><button class="num today-num-btn" id="today-min" aria-label="點開滑桿選擇訓練時間（分鐘）">10</button></div><span id="today-min-k">分鐘</span></div>
               <div class="today-metric"><div class="tm-row"><button class="num today-num-btn" id="today-sets" aria-label="點開轉盤選擇總組數">–</button></div><span id="today-sets-k">總組數</span></div>
               <div class="today-metric"><div class="tm-row"><b class="num" id="today-kcal">–</b></div><span id="today-kcal-k">kcal</span></div>
             </div>
@@ -5918,16 +5988,16 @@
     <!-- 久坐放鬆 -->
     <div class="page" data-page="office">
       <div class="page-body top">
-        <div class="page-head office-head"><h2>久坐放鬆</h2><p>想放鬆哪裡？可多選</p></div>
+        <div class="page-head office-head"><h2>久坐放鬆</h2></div>
         <div class="office-quick" role="group" aria-label="快速選取">
-          <button type="button" id="office-sel-seated" aria-pressed="false">只坐姿</button>
-          <button type="button" id="office-sel-all" aria-pressed="false">全選</button>
-          <button type="button" id="office-sel-clear">清除</button>
+          <button type="button" id="office-sel-seated" class="office-seated-switch" role="switch" aria-checked="false"><span>只坐姿</span><span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span></button>
+          <button type="button" id="office-sel-all" class="office-quick-small" aria-pressed="false">全選</button>
+          <button type="button" id="office-sel-clear" class="office-quick-small">清除</button>
         </div>
         <div class="office-map" id="office-list"></div>
         <div class="area-labels office-labels" id="office-labels" aria-label="已選部位"></div>
         <div class="office-ctas office-ctas-one">
-          <button class="btn primary" id="office-start"><b id="office-start-label">開始久坐放鬆 →</b><small id="office-start-sub">已選 1 項 · 約 1 分鐘</small></button>
+          <button class="btn primary" id="office-start"><b id="office-start-label">開始放鬆 →</b><small id="office-start-sub">約1分鐘</small></button>
         </div>
       </div>
     </div>
@@ -8077,8 +8147,8 @@ function conflictText(analysis){
 
 /* ================= 狀態 ================= */
 function blankProfile(fields){
-  var base={ sport:"golf", customSport:"", goals:[], level:"intermediate",
-    minutes:20, equipment:"none", limits:[], intensity:1,
+  var base={ sport:"golf", customSport:"", goals:[], level:"beginner",
+    minutes:10, equipment:"none", limits:[], intensity:0.8,
     golfCheck:{hip:null,thoracic:null,shoulder:null,ankle:null,balance:null,dissociation:null},
     safety:safetyDefaults(),
     overrides:{}, targetAdj:{}, setsAdj:{}, restAdj:{}, setAdj:0 };
@@ -8091,9 +8161,9 @@ var state = {
   theme:(document.documentElement.dataset.theme==="dark"?"dark":"light"), themeManual:false,
   /* 三種模式各自記住設定；state.custom 永遠指向目前模式的設定檔，課表引擎共用 */
   profiles:{
-    general:blankProfile({ goals:["muscle"], level:"intermediate", minutes:20, equipment:"none", intensity:1 }),
-    senior:blankProfile({ goals:["fall","leg"], level:"independent", minutes:15, equipment:"chair", intensity:0.85 }),
-    custom:blankProfile({ sport:"golf", goals:["power"], level:"intermediate", minutes:20, equipment:"none", intensity:1 })
+    general:blankProfile({ goals:["muscle"], level:"beginner", minutes:10, equipment:"none", intensity:0.8 }),
+    senior:blankProfile({ goals:["fall","leg"], level:"support", minutes:10, equipment:"chair", intensity:0.85 }),
+    custom:blankProfile({ sport:"golf", goals:["power"], level:"beginner", minutes:10, equipment:"none", intensity:0.8 })
   },
   custom:null,
   queue:null, queuePos:0, planContext:null, lastResult:null,
@@ -13069,6 +13139,58 @@ function sportPickerHtml(){
     '<div class="chips sport-grid" role="group" aria-label="專項">'+
     chipsHtml(first,"sport")+'</div></div>';
 }
+/* 全站滑桿收合模式：平常只顯示標籤＋大數值＋✎，點開展開（一次只開一個），
+   選完（change／點停點）自動收起；換頁也全部收起 */
+var openSliderKey=null;
+function syncSliderOpenUI(){
+  Array.prototype.forEach.call(document.querySelectorAll("[data-slider-toggle]"),function(btn){
+    var open=openSliderKey===btn.getAttribute("data-slider-toggle");
+    btn.setAttribute("aria-expanded",open?"true":"false");
+    var card=btn.closest(".slider-card");
+    if(card){
+      card.classList.toggle("open",open);
+      var body=card.querySelector(".slider-body");
+      if(body) body.hidden=!open;
+    }
+  });
+}
+function collapseAllSliders(){
+  if(openSliderKey===null&&!document.querySelector(".slider-card.open")) return;
+  openSliderKey=null; syncSliderOpenUI();
+}
+function closeSliderAfterSelect(key,focusBack){
+  openSliderKey=null; syncSliderOpenUI();
+  if(focusBack){
+    var head=document.querySelector('[data-slider-toggle="'+key+'"]');
+    if(head) head.focus({preventScroll:true});
+  }
+}
+function bindSliderToggles(scope){
+  Array.prototype.forEach.call((scope||document).querySelectorAll("[data-slider-toggle]"),function(btn){
+    if(btn.getAttribute("data-slider-bound")) return;
+    btn.setAttribute("data-slider-bound","1");
+    btn.addEventListener("click",function(e){
+      if(btn.disabled) return;
+      var key=btn.getAttribute("data-slider-toggle");
+      openSliderKey=openSliderKey===key?null:key;
+      syncSliderOpenUI();
+      /* 鍵盤開啟時焦點進滑桿，方向鍵直接選；滑鼠開啟不搶焦點 */
+      if(openSliderKey===key&&e.detail===0){
+        var card=btn.closest(".slider-card");
+        var input=card?card.querySelector('input[type="range"]'):null;
+        if(input) input.focus({preventScroll:true});
+      }
+    });
+  });
+}
+function sliderHeadHtml(key,label,valueHtml,disabled){
+  return '<button type="button" class="slider-head" data-slider-toggle="'+key+
+    '" aria-expanded="'+(openSliderKey===key)+'" aria-label="'+escHtml(label)+
+    '，點開調整"'+(disabled?" disabled":"")+'>'+
+    '<span class="sh-label">'+escHtml(label)+'</span>'+
+    '<span class="sh-value">'+valueHtml+
+    '<span class="sh-edit" aria-hidden="true">✎</span></span></button>';
+}
 function consultStopSliderHtml(field,label,options,idx,stars){
   idx=Math.max(0,idx);
   var cur=options[idx];
@@ -13078,24 +13200,28 @@ function consultStopSliderHtml(field,label,options,idx,stars){
     for(var i=0;i<3;i++) starHtml+='<span class="'+(i<=idx?"on":"off")+'">★</span>';
     starHtml+='</span>';
   }
-  return '<div class="group consult-slider" data-cs="'+field+'">'+
-    '<p class="glabel">'+escHtml(label)+'</p>'+
-    '<div class="cs-value"><b data-cs-value>'+escHtml(cur.name)+'</b>'+starHtml+'</div>'+
+  return '<div class="group consult-slider slider-card'+(openSliderKey==="cs:"+field?" open":"")+
+    '" data-cs="'+field+'">'+
+    sliderHeadHtml("cs:"+field,label,
+      '<b data-cs-value>'+escHtml(cur.name)+'</b>'+starHtml,false)+
+    '<div class="slider-body"'+(openSliderKey==="cs:"+field?"":" hidden")+'>'+
     '<input type="range" min="0" max="'+(options.length-1)+'" step="1" value="'+idx+'" '+
     'data-cs-input="'+field+'" aria-label="'+escHtml(label)+'" aria-valuetext="'+escHtml(cur.name)+'">'+
     '<div class="cs-stops">'+options.map(function(o,i){
       return '<button type="button" data-cs-stop="'+field+'" data-cs-idx="'+i+'" '+
         'aria-pressed="'+(i===idx)+'">'+escHtml(o.name)+'</button>';
-    }).join("")+'</div></div>';
+    }).join("")+'</div></div></div>';
 }
 function consultMinutesSliderHtml(label,min,max,value){
-  return '<div class="group consult-slider" data-cs="minutes">'+
-    '<p class="glabel">'+escHtml(label)+'</p>'+
-    '<div class="cs-value"><b class="num" data-cs-value>'+value+' 分鐘</b></div>'+
+  return '<div class="group consult-slider slider-card'+(openSliderKey==="cs:minutes"?" open":"")+
+    '" data-cs="minutes">'+
+    sliderHeadHtml("cs:minutes",label,
+      '<b class="num" data-cs-value>'+value+' 分鐘</b>',false)+
+    '<div class="slider-body"'+(openSliderKey==="cs:minutes"?"":" hidden")+'>'+
     '<input type="range" min="'+min+'" max="'+max+'" step="5" value="'+value+'" '+
     'data-cs-input="minutes" aria-label="'+escHtml(label)+'" aria-valuetext="'+value+' 分鐘">'+
     '<div class="cs-stops"><button type="button" data-cs-minutes-stop="'+min+'">'+min+' 分鐘</button>'+
-    '<button type="button" data-cs-minutes-stop="'+max+'">'+max+' 分鐘</button></div></div>';
+    '<button type="button" data-cs-minutes-stop="'+max+'">'+max+' 分鐘</button></div></div></div>';
 }
 function applyConsultSlider(field,idx,commit){
   var cfg=modeConfig(), c=state.custom;
@@ -13117,6 +13243,7 @@ function applyConsultSlider(field,idx,commit){
   }
 }
 function bindConsultSliders(){
+  bindSliderToggles(document);
   Array.prototype.forEach.call(document.querySelectorAll("[data-cs-input]"),function(input){
     var field=input.getAttribute("data-cs-input");
     input.addEventListener("input",function(){
@@ -13142,17 +13269,26 @@ function bindConsultSliders(){
       }
     });
     input.addEventListener("change",function(){
+      var kb=false;
+      try{ kb=input.matches(":focus-visible"); }catch(e){}
+      openSliderKey=null; /* 選完自動收起 */
       applyConsultSlider(field,parseInt(input.value,10),true);
+      if(kb){
+        var head=document.querySelector('[data-slider-toggle="cs:'+field+'"]');
+        if(head) head.focus({preventScroll:true});
+      }
     });
   });
   Array.prototype.forEach.call(document.querySelectorAll("[data-cs-stop]"),function(btn){
     btn.addEventListener("click",function(){
+      openSliderKey=null;
       applyConsultSlider(btn.getAttribute("data-cs-stop"),
         parseInt(btn.getAttribute("data-cs-idx"),10),true);
     });
   });
   Array.prototype.forEach.call(document.querySelectorAll("[data-cs-minutes-stop]"),function(btn){
     btn.addEventListener("click",function(){
+      openSliderKey=null;
       applyConsultSlider("minutes",parseInt(btn.getAttribute("data-cs-minutes-stop"),10),true);
     });
   });
@@ -14911,7 +15047,8 @@ function finishSession(reached){
       :"評分依每次動作的幅度計算。");
   refreshResultNextButton();
   var rpeVal=$("rpe-value"); if(rpeVal) rpeVal.textContent="未選";
-  var rpeSlider=$("rpe-slider"); if(rpeSlider) rpeSlider.value=5;
+  var rpeSlider=$("rpe-slider"); if(rpeSlider) rpeSlider.value=1;
+  if(typeof closeSliderAfterSelect==="function") closeSliderAfterSelect("rpe",false);
   /* 說明折疊預設收起，內容區捲回頂部，底部下一組按鈕固定可見 */
   Array.prototype.forEach.call(document.querySelectorAll("#screen-result .fold"),function(f){
     f.classList.remove("open");
@@ -14991,12 +15128,15 @@ function rpeText(n){
     n<=7?"吃力":n===8?"很吃力，只能說短句":n===9?"非常吃力":"接近極限";
 }
 $("rpe-options").innerHTML=
-  '<div class="rpe-slider"><b class="rpe-value" id="rpe-value">未選</b>'+
-  '<input type="range" id="rpe-slider" min="1" max="10" step="1" value="5" '+
+  '<div class="rpe-slider slider-card">'+
+  sliderHeadHtml("rpe","吃力",'<b class="rpe-value" id="rpe-value">未選</b>',false)+
+  '<div class="slider-body" hidden>'+
+  '<input type="range" id="rpe-slider" min="1" max="10" step="1" value="1" '+
   'aria-label="吃力程度 1 到 10">'+
   '<div class="cs-stops">'+[1,5,10].map(function(n){
     return '<button type="button" data-rpe-stop="'+n+'">'+n+" "+rpeText(n)+'</button>';
-  }).join("")+'</div></div>';
+  }).join("")+'</div></div></div>';
+bindSliderToggles($("rpe-options"));
 function setRpeValue(n){
   if(!state.lastResult) return;
   state.lastResult.rpe=n;
@@ -15008,9 +15148,15 @@ function setRpeValue(n){
 $("rpe-slider").addEventListener("input",function(){
   setRpeValue(parseInt(this.value,10));
 });
+$("rpe-slider").addEventListener("change",function(){
+  var kb=false;
+  try{ kb=this.matches(":focus-visible"); }catch(e){}
+  closeSliderAfterSelect("rpe",kb);
+});
 Array.prototype.forEach.call(document.querySelectorAll("[data-rpe-stop]"),function(btn){
   btn.addEventListener("click",function(){
     setRpeValue(parseInt(btn.getAttribute("data-rpe-stop"),10));
+    closeSliderAfterSelect("rpe",false);
   });
 });
 $("pain-no").addEventListener("click",function(){
@@ -17070,10 +17216,12 @@ function renderAssessTest(){
   $("assess-inputs").innerHTML=sides.map(function(sd){
     var v=r[sd]!=null?r[sd]:t.def;
     var label=t.side?(sd==="L"?"左側":"右側"):"結果";
-    return '<div class="assess-input"><label><span>'+label+'</span>'+
-      '<span class="num" id="assess-val-'+sd+'">'+v+" "+t.unit+'</span></label>'+
+    return '<div class="assess-input slider-card">'+
+      sliderHeadHtml("assess:"+sd,label,
+        '<span class="num" id="assess-val-'+sd+'">'+v+" "+t.unit+'</span>',false)+
+      '<div class="slider-body" hidden>'+
       '<input type="range" id="assess-range-'+sd+'" min="'+t.min+'" max="'+t.max+'" step="1" value="'+v+'" '+
-      'aria-label="'+t.name+label+'"></div>';
+      'aria-label="'+t.name+label+'"></div></div>';
   }).join("")+(t.obsOptions?
     '<div class="fold txt assess-obs-fold"><button class="fold-head" data-txt-fold aria-expanded="false"><span>有看到這些嗎？'+
     (a.obsSel.length?"（已選 "+a.obsSel.length+"）":"")+'</span><span class="fold-chev" aria-hidden="true">▾</span></button>'+
@@ -17085,11 +17233,17 @@ function renderAssessTest(){
     '<div class="assess-side" role="group" aria-label="相機量測哪一邊">'+
     '<button data-assess-side="L" aria-pressed="'+(a.side==="L")+'">量左側</button>'+
     '<button data-assess-side="R" aria-pressed="'+(a.side==="R")+'">量右側</button></div>':"");
+  bindSliderToggles($("assess-inputs"));
   sides.forEach(function(sd){
     var range=$("assess-range-"+sd);
     range.addEventListener("input",function(){
       $("assess-val-"+sd).textContent=this.value+" "+t.unit;
       updateAssessValue();
+    });
+    range.addEventListener("change",function(){
+      var kb=false;
+      try{ kb=this.matches(":focus-visible"); }catch(e){}
+      closeSliderAfterSelect("assess:"+sd,kb);
     });
   });
   Array.prototype.forEach.call(document.querySelectorAll("[data-obs]"),function(btn){
@@ -17838,12 +17992,11 @@ function syncOfficeSelUI(){
   var startBtn=$("office-start");
   if(startBtn){
     startBtn.disabled=!items.length;
-    $("office-start-label").textContent=items.length?"開始久坐放鬆 →":"先選部位";
-    $("office-start-sub").textContent=items.length?
-      items.map(function(it){ return it.label; }).join("、")+" · 約 "+officeEstLabel(items)+" 分鐘":"";
+    $("office-start-label").textContent=items.length?"開始放鬆 →":"先選部位";
+    $("office-start-sub").textContent=items.length?"約"+officeEstLabel(items)+"分鐘":"";
   }
   var bSeated=$("office-sel-seated"), bAll=$("office-sel-all");
-  if(bSeated) bSeated.setAttribute("aria-pressed",officeSeatedOnly?"true":"false");
+  if(bSeated) bSeated.setAttribute("aria-checked",officeSeatedOnly?"true":"false");
   if(bAll) bAll.setAttribute("aria-pressed",
     officeSelectedAreaIds().length===Object.keys(OFFICE_AREA_STRETCH).length?"true":"false");
 }
@@ -17987,6 +18140,7 @@ function isConsultPage(name){
   return CONSULT_PAGES.indexOf(name)>=0;
 }
 function showPage(name){
+  if(typeof collapseAllSliders==="function") collapseAllSliders();
   currentPage=name;
   document.body.setAttribute("data-page",name);
   Array.prototype.forEach.call(document.querySelectorAll("#screen-home .page"),function(p){
@@ -18012,7 +18166,7 @@ function showPage(name){
       (name!=="welcome"&&(state.assessMode||state.officeMode))?"":"none";
     $("consult-back").disabled=idx<=0;
     $("consult-next").textContent=name==="avatar"?"看我的課表 →":
-      name==="welcome"?(state.officeMode?"開始久坐放鬆 →":state.assessMode?"開始動作檢測 →":
+      name==="welcome"?(state.officeMode?"開始放鬆 →":state.assessMode?"開始動作檢測 →":
         state.mode==="senior"?"開始銀髮活力運動 →":state.mode==="custom"?"開始專項體能訓練 →":
         "開始一般運動 →"):
       name==="assess"?"開始檢測 →":name==="assess-test"?"下一項 →":
@@ -18027,7 +18181,7 @@ function showPage(name){
   }else if(name==="office"){
     $("top-action").style.display="";
     $("consult-nav").style.display="none"; $("hub-nav").style.display="none";
-    $("top-kicker").textContent="坐姿伸展";
+    $("top-kicker").style.display="none"; /* 標題已是久坐放鬆，不再重複坐姿伸展標籤 */
     $("top-title").textContent="動了嗎？";
     $("progress-track").style.display="none";
     $("top-action").textContent="回首頁";
@@ -18219,27 +18373,28 @@ function bodyFigureSvg(back,opts){
     });
   };
   var z="";
-  /* 由下往上疊：相鄰區只共用邊界，命中永遠只有最上層一區 */
-  z+=zone("thigh",'<path class="zone" d="M72 188 L98 188 L96 232 L75 232 Z"/>');
-  z+=zone("thigh",'<path class="zone" d="M102 188 L128 188 L125 232 L104 232 Z"/>');
-  z+=zone("knee",'<path class="zone" d="M75 235 L96 235 L95 252 L76 252 Z"/>');
-  z+=zone("knee",'<path class="zone" d="M104 235 L125 235 L124 252 L105 252 Z"/>');
-  z+=zone("calfankle",'<path class="zone" d="M76 255 L95 255 L94 294 L78 294 Z"/>');
-  z+=zone("calfankle",'<path class="zone" d="M105 255 L124 255 L122 294 L106 294 Z"/>');
-  z+=zone("calfankle",'<ellipse class="zone" cx="86" cy="302" rx="15" ry="8"/>');
-  z+=zone("calfankle",'<ellipse class="zone" cx="114" cy="302" rx="15" ry="8"/>');
-  z+=zone("hipglute",'<path class="zone" d="M76 156 L124 156 L126 185 Q100 194 74 185 Z"/>');
-  z+=zone("waist",'<path class="zone" d="M75 122 L125 122 L124 153 L76 153 Z"/>');
-  z+=zone("chestback",'<path class="zone" d="M70 70 Q100 59 130 70 L125 119 L75 119 Z"/>');
-  z+=zone("arm",'<path class="zone arm" d="M58 94 L45 136 L39 184"/>');
-  z+=zone("arm",'<path class="zone arm" d="M142 94 L155 136 L161 184"/>');
-  z+=zone("neckshoulder",'<ellipse class="zone" cx="64" cy="72" rx="17" ry="13"/>');
-  z+=zone("neckshoulder",'<ellipse class="zone" cx="136" cy="72" rx="17" ry="13"/>');
-  z+=zone("neckshoulder",'<rect class="zone" x="90" y="46" width="20" height="18" rx="6"/>');
-  z+=zone("neckshoulder",'<circle class="zone" cx="100" cy="29" r="20"/>');
+  /* 流暢人體比例（約 7.3 頭身）：圓潤曲線拼成完整輪廓，腿與手臂有肌肉弧度；
+     疊放順序讓相鄰區只共用邊界，一次點選只命中一區。
+     手臂先畫、軀幹蓋住內側，肩帶最後蓋住手臂頂端。 */
+  z+=zone("arm",'<path class="zone arm" d="M66 90 Q52 118 47 150 Q44 174 48 196"/>');
+  z+=zone("arm",'<path class="zone arm" d="M134 90 Q148 118 153 150 Q156 174 152 196"/>');
+  z+=zone("thigh",'<path class="zone" d="M73 192 Q85 199 98 193 Q99 216 96 238 Q85 243 75 238 Q71 215 73 192 Z"/>');
+  z+=zone("thigh",'<path class="zone" d="M127 192 Q115 199 102 193 Q101 216 104 238 Q115 243 125 238 Q129 215 127 192 Z"/>');
+  z+=zone("knee",'<path class="zone" d="M75 241 Q86 246 96 241 Q96 252 94 258 Q85 262 77 258 Q74 250 75 241 Z"/>');
+  z+=zone("knee",'<path class="zone" d="M125 241 Q114 246 104 241 Q104 252 106 258 Q115 262 123 258 Q126 250 125 241 Z"/>');
+  z+=zone("calfankle",'<path class="zone" d="M77 261 Q85 265 94 261 Q95 276 90 292 Q88 300 88 304 L79 304 Q78 288 76 274 Q75 267 77 261 Z"/>');
+  z+=zone("calfankle",'<path class="zone" d="M123 261 Q115 265 106 261 Q105 276 110 292 Q112 300 112 304 L121 304 Q122 288 124 274 Q125 267 123 261 Z"/>');
+  z+=zone("calfankle",'<ellipse class="zone" cx="84" cy="309" rx="15" ry="6"/>');
+  z+=zone("calfankle",'<ellipse class="zone" cx="116" cy="309" rx="15" ry="6"/>');
+  z+=zone("hipglute",'<path class="zone" d="M75 161 L125 161 Q130 176 126 190 Q114 198 100 198 Q86 198 74 190 Q70 176 75 161 Z"/>');
+  z+=zone("waist",'<path class="zone" d="M76 130 L124 130 Q120 144 124 158 L76 158 Q80 144 76 130 Z"/>');
+  z+=zone("chestback",'<path class="zone" d="M71 93 Q100 100 129 93 Q128 112 124 127 L76 127 Q72 112 71 93 Z"/>');
+  z+=zone("neckshoulder",'<path class="zone" d="M62 84 Q58 64 78 58 L88 54 L112 54 L122 58 Q142 64 138 84 Q136 92 128 92 L72 92 Q64 92 62 84 Z"/>');
+  z+=zone("neckshoulder",'<rect class="zone" x="91" y="44" width="18" height="16" rx="6"/>');
+  z+=zone("neckshoulder",'<ellipse class="zone" cx="100" cy="30" rx="17" ry="21"/>');
   var detail=back?
-    '<path class="fig-detail" d="M100 74 V148M82 166 Q100 176 118 166"/>':
-    '<path class="fig-detail" d="M80 94 Q100 104 120 94M100 136 v.1"/>';
+    '<path class="fig-detail" d="M100 98 V152M84 178 Q100 188 116 178"/>':
+    '<path class="fig-detail" d="M82 108 Q100 116 118 108M100 142 v.1"/>';
   return z+detail;
 }
 function renderAreaPicker(){
@@ -18288,15 +18443,20 @@ function painColor(score){
   return score===0?"#3d9970":score<=3?"#d9a441":score<=6?"#e07b39":"#d64545";
 }
 function safetySliderHtml(field,label,value,max,display,color,disabled,unknownOn){
-  return '<div class="safety-slider'+(disabled?" disabled":"")+(unknownOn?" unknown":"")+
-    '" style="--sc:'+color+';--pct:'+(max?Math.round(value/max*100):0)+
-    '%"><span class="ss-label">'+escHtml(label)+'</span>'+
+  var key="ss:"+field, open=openSliderKey===key&&!disabled;
+  return '<div class="safety-slider slider-card'+(open?" open":"")+
+    (disabled?" disabled":"")+(unknownOn?" unknown":"")+
+    '" style="--sc:'+color+';--pct:'+(max?Math.round(value/max*100):0)+'%">'+
+    '<div class="ss-top">'+
+    sliderHeadHtml(key,label,
+      '<b class="ss-value" data-slider-value="'+field+'">'+escHtml(display)+'</b>',disabled)+
+    (field==="painScore"?"":'<button type="button" class="ss-unknown" data-safety-unknown="'+
+      field+'" aria-pressed="'+!!unknownOn+'">不確定</button>')+'</div>'+
+    '<div class="slider-body"'+(open?"":" hidden")+'>'+
     '<input type="range" min="0" max="'+max+'" step="1" value="'+value+'" '+
     'data-safety-slider="'+field+'" aria-label="'+escHtml(label)+'" '+
     'aria-valuetext="'+escHtml(display)+'"'+(disabled?" disabled":"")+'>'+
-    '<b class="ss-value" data-slider-value="'+field+'">'+escHtml(display)+'</b>'+
-    (field==="painScore"?"":'<button type="button" class="ss-unknown" data-safety-unknown="'+
-      field+'" aria-pressed="'+!!unknownOn+'">不確定</button>')+'</div>';
+    '</div></div>';
 }
 function renderSafetyPage(){
   var c=state.custom, sf=ensureSafety(c);
@@ -18331,6 +18491,7 @@ function renderSafetyPage(){
     ["#3d9970","#d9a441","#d64545"][balIdx],false,sf.balance==="unknown");
   groups+=safetyOptionGroup("地板","floor",SAFETY_FLOOR,2,sf.floor,null,true);
   $("safety-groups").innerHTML=groups;
+  bindSliderToggles($("safety-groups"));
   Array.prototype.forEach.call($("safety-groups").querySelectorAll("[data-safety-field]"),function(btn){
     btn.addEventListener("click",function(){
       setSafetyAnswer(btn.getAttribute("data-safety-field"),btn.getAttribute("data-safety-value"));
@@ -18339,6 +18500,7 @@ function renderSafetyPage(){
   Array.prototype.forEach.call($("safety-groups").querySelectorAll("[data-safety-unknown]"),function(btn){
     btn.addEventListener("click",function(){
       var f=btn.getAttribute("data-safety-unknown"), cur=ensureSafety(state.custom)[f];
+      openSliderKey=null;
       setSafetyAnswer(f,cur==="unknown"?(f==="mobility"?"good":"steady"):"unknown");
     });
   });
@@ -18371,10 +18533,16 @@ function renderSafetyPage(){
       renderPlan(); renderSummaryText();
     });
     input.addEventListener("change",function(){
-      var v=parseInt(input.value,10);
+      var v=parseInt(input.value,10), kb=false;
+      try{ kb=input.matches(":focus-visible"); }catch(e){}
+      openSliderKey=null; /* 選完自動收起 */
       if(field==="painScore") setSafetyAnswer("painScore",v);
       else setSafetyAnswer(field,field==="mobility"?
         ["good","stiff","limited"][v]:["steady","wobbly","support"][v]);
+      if(kb){
+        var head=document.querySelector('[data-slider-toggle="ss:'+field+'"]');
+        if(head) head.focus({preventScroll:true});
+      }
     });
   });
   /* 「今天這樣排」長文字框已移除，頁面只留圖、滑桿與確認 */
