@@ -10416,7 +10416,7 @@ function renderAvoidedFold(items){
   wrap.style.display="";
 }
 var planOpen=-1; /* 課表折收：一次只展開一個動作的細節，預設全收 */
-var planSegOpen=null; /* 段落折疊：null=預設只開第一段，之後記住使用者開關 */
+var planSegOpen={}; /* 段落折疊：預設全收（含第一段暖身），點段落標題才展開，之後記住使用者開關 */
 function renderPlan(flash){
   var items=buildPlan(), totals=planTotals(items), html="";
   $("plan-heading").textContent = state.mode==="custom" ? "你的專項課表" :
@@ -10432,7 +10432,7 @@ function renderPlan(flash){
       segGroups.push({id:seg,items:[]});
     segGroups[segGroups.length-1].items.push(i);
   });
-  if(planSegOpen===null){ planSegOpen={}; if(segGroups.length) planSegOpen[segGroups[0].id]=true; }
+  if(!planSegOpen) planSegOpen={};
   var segOfIndex={};
   segGroups.forEach(function(g){ g.items.forEach(function(i){ segOfIndex[i]=g; }); });
   items.forEach(function(it,i){
