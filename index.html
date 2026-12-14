@@ -5110,6 +5110,8 @@
   .cs-stops button{flex:1;border:0;background:transparent;color:var(--muted);
     font:inherit;font-weight:800;min-height:44px;padding:6px 2px;cursor:pointer;border-radius:10px}
   .cs-stops button[aria-pressed="true"]{color:var(--ink)}
+  .cs-stops button:first-child{text-align:left}
+  .cs-stops button:last-child{text-align:right}
   /* 全站滑桿：平常只顯示標籤＋大數值＋編輯圖示，點開才展開，選完自動收起 */
   .slider-card{border:1.5px solid var(--line);background:var(--panel);
     border-radius:18px;overflow:hidden}
@@ -8293,6 +8295,60 @@
     body.senior .page[data-page="welcome"] .crest-col{
       --plate-d:min(408px,calc(100dvh - 364px))}
   }
+
+  /* ===== 桌面選教練頁修復（≥760px）=====
+     問題：客製選項 fold 以 flex:1 1 0 等分剩餘高度，桌面卡片高
+     不足時每列被壓成細線、文字裁切；關節點鈕整寬橫條擋住教練頭。
+     作法：選項改雙欄格、每列保底 54px 不壓縮，展開列跨雙欄；
+     關節點鈕縮回右上角小膠囊。 */
+  .avatar-preview .joints-toggle{left:auto;right:12px;top:12px;width:auto;
+    text-align:center;padding:6px 14px;font-size:.88em;min-height:38px}
+  @media(min-width:760px){
+    .page[data-page="avatar"] .avatar-grid{
+      grid-template-columns:minmax(300px,380px) minmax(0,1fr);gap:22px}
+    #avatar-controls{gap:12px;justify-content:center}
+    #avatar-controls .fold-list{display:grid;grid-template-columns:1fr 1fr;
+      gap:10px;flex:none;min-height:0}
+    #avatar-controls .fold{flex:none;min-height:54px}
+    #avatar-controls .fold-head{flex:none;min-height:54px;
+      padding:10px 14px}
+    #avatar-controls .fold.open{grid-column:1/-1;flex:none}
+    #avatar-controls .fold.open .fold-body{
+      max-height:168px;overflow-y:auto;min-height:0}
+    #avatar-controls .av-actions{justify-content:flex-end}
+    #avatar-controls .av-actions button{min-height:46px;padding:8px 20px}
+  }
+  @media(min-width:760px) and (max-height:760px){
+    #avatar-controls{gap:9px}
+    #avatar-controls .fold-list{gap:8px}
+    #avatar-controls .fold,#avatar-controls .fold-head{min-height:48px}
+    #avatar-controls .fold.open .fold-body{max-height:120px}
+  }
+  /* 桌面動作庫：示範圖放大看得清動作，篩選列收緊保一頁 */
+  @media(min-width:1024px){
+    .page[data-page="library"] .lib-chip{min-height:36px;padding:4px 13px}
+    .page[data-page="library"] .lib-filter-rows{gap:5px}
+    .page[data-page="library"] .ex-card{padding:10px 12px;gap:3px}
+    .page[data-page="library"] .ex-card canvas{
+      flex:none;height:104px;min-height:104px}
+    .page[data-page="library"] .ex-grid{gap:12px}
+  }
+  @media(min-width:1024px) and (max-height:760px){
+    .page[data-page="library"] .ex-card canvas{height:72px;min-height:72px}
+  }
+  /* 桌面「為什麼這樣排」展開：覆蓋式說明卡，課表列不被壓扁 */
+  @media(min-width:1024px){
+    .page[data-page="plan"]{position:relative}
+    .page[data-page="plan"]:has(.plan-note-fold.open) .plan-list{display:flex}
+    .page[data-page="plan"] .plan-note-fold.open{
+      position:absolute;left:0;right:0;bottom:122px;z-index:30;
+      max-height:46dvh;display:flex;flex-direction:column;
+      background:var(--panel);border:1.5px solid var(--line);
+      border-radius:20px;box-shadow:0 22px 48px rgba(18,33,27,.22)}
+    .page[data-page="plan"] .plan-note-fold.open .fold-body{
+      overflow-y:auto;min-height:0}
+    .lib-chip{flex:none}
+  }
 </style>
 </head>
 <body data-mode="general">
@@ -8899,7 +8955,7 @@
           </div>
           <div class="fold txt">
             <button class="fold-head" data-txt-fold aria-expanded="false"><span>肌力與體能規劃</span><span class="fold-chev" aria-hidden="true">▾</span></button>
-            <div class="fold-body"><ul><li>先看需求：專項、經驗、器材、身體限制。</li><li>動作種類輪流練：蹲、折髖、推、拉、單腳、旋轉、核心穩定、負重行走。</li><li>順序：活動度 → 爆發（還沒累時）→ 主要肌力 → 輔助 → 核心 → 體能 → 緩和。</li><li>強度看吃力程度，不做到完全沒力；放下時慢慢來，底端停一下。</li><li>一週分強度日、活動日、恢復日；一次只增加一項，累積 3 週後安排 1 週輕鬆週。</li><li>速度明顯變慢，就停止這一組，不用疲勞換次數。</li></ul></div>
+            <div class="fold-body"><ul><li>先看需求：專項、經驗、器材、身體限制。</li><li>動作種類輪流練：蹲、折髖、推、拉、單腳、旋轉、核心穩定、負重行走。</li><li>順序：活動度 → 爆發（還沒累時）→ 主要肌力 → 輔助 → 核心 → 體能 → 緩和。</li><li>強度看吃力程度，不做到完全沒力；放下時慢慢來，底端停一下。</li><li>一週分強度日、活動日、恢復日；一次只增加一項，累積 3 週後安排 1 週輕鬆週。</li><li>速度明顯變慢，就停止這一組，不用疲勞換次數。</li><li>選手處方區間（進階／選手級專項）：爆發 3–5 組×3–5 下、休息 90–180 秒、吃力 7–8；肌力主項 4–6 下、休息約 120 秒、吃力 7–9、還能再做 1–3 下（負荷約最大肌力八成五以上，徒手太輕就加負荷、改單腳或放慢離心）；輔助肌肥大 6–12 下、休息 60–90 秒；肌耐力／體能 15–25 下、休息 30–45 秒、吃力 7–9。時間短就減組數，不壓主項休息、不把次數灌出區間。</li></ul></div>
           </div>
           <div class="fold txt">
             <button class="fold-head" data-txt-fold aria-expanded="false"><span>課表段落結構</span><span class="fold-chev" aria-hidden="true">▾</span></button>
@@ -10222,8 +10278,8 @@ var SPORTS = [
   { id:"custom", name:"自訂專項", focus:{squat:1,chair:1,knee:1,calf:1,jack:1,plank:1,lunge:1,bridge:1,sidestep:1,highknee:1,pushup:1,balance:1} }
 ];
 var GOALS = [
-  { id:"strength", name:"肌力", phrase:"大肌群訓練優先、次數略減、下降放慢、起身快速", focus:{squat:4,chair:2,knee:0,calf:2,jack:-1,plank:2,lunge:4,bridge:3,sidestep:1,highknee:0,pushup:4,balance:0} },
-  { id:"power", name:"爆發力／揮桿速度", phrase:"快速發力動作優先、充分休息以維持速度與動作品質", focus:{squat:3,chair:-1,knee:1,calf:3,jack:4,plank:1,lunge:3,bridge:2,sidestep:2,highknee:3,pushup:2,balance:0} },
+  { id:"strength", name:"肌力", phrase:"主項低次數高負荷、輔助中次數、下降放慢、起身快速", focus:{squat:4,chair:2,knee:0,calf:2,jack:-1,plank:2,lunge:4,bridge:3,sidestep:1,highknee:0,pushup:4,balance:0} },
+  { id:"power", name:"爆發力／揮桿速度", phrase:"快速發力優先、低次數多組、充分休息保速度", focus:{squat:3,chair:-1,knee:1,calf:3,jack:4,plank:1,lunge:3,bridge:2,sidestep:2,highknee:3,pushup:2,balance:0} },
   { id:"mobility", name:"活動度", phrase:"髖部活動範圍與大幅度慢速動作優先", focus:{squat:2,chair:2,knee:4,calf:1,jack:-1,plank:0,lunge:3,bridge:2,sidestep:3,highknee:1,pushup:0,balance:2} },
   { id:"balance", name:"平衡與穩定", phrase:"單腳穩定與腳踝控制優先、延長停留時間", focus:{squat:0,chair:2,knee:2,calf:3,jack:-1,plank:2,lunge:2,bridge:1,sidestep:2,highknee:0,pushup:0,balance:5} },
   { id:"core", name:"核心控制", phrase:"軀幹穩定與抗旋轉優先、延長支撐時間", focus:{squat:1,chair:0,knee:1,calf:0,jack:0,plank:5,lunge:1,bridge:3,sidestep:0,highknee:1,pushup:3,balance:2} },
@@ -10390,7 +10446,7 @@ function replacementForLimits(exId,limits,used){
 var INTENSITIES = [
   { id:0.8, name:"輕鬆一點", phrase:"訓練量減少，先求姿勢穩定、呼吸順暢" },
   { id:1, name:"標準", phrase:"依你的經驗程度安排適當訓練量" },
-  { id:1.2, name:"加強", phrase:"組數次數增加、休息縮短，密度拉高" }
+  { id:1.2, name:"加強", phrase:"組數與吃力程度拉高，體能段休息縮短" }
 ];
 var BASE_REASON = {
   squat:"下肢推蹬力量", chair:"低衝擊下肢肌力與起身能力", knee:"髖活動度與單腳平衡",
@@ -13667,8 +13723,15 @@ function rirForGoal(){
   var a=conflictAnalysis();
   if(a.level>=2) return "保留很多力氣（安全優先，不做到疲勞）";
   var g=a.primary, id=g?(g.id||g.engine):"";
-  return {muscle:"RIR 2–3（還能再做 2–3 下）",strength:"RIR 2–3（還能再做 2–3 下）",
-    power:"RIR 3–4（速度優先，不做到疲勞）",
+  /* RIR 跟程度／強度走：新手與輕鬆保留更多餘力，
+     選手／進階肌力主項才進 RIR 1–3（對應吃力 7–9） */
+  var easy=state.custom.level==="beginner"||state.custom.intensity<1;
+  var athleteRir=state.mode==="custom"&&!easy&&
+    (state.custom.level==="athlete"||state.custom.level==="intermediate");
+  return {muscle:easy?"RIR 3–4（還能再做 3–4 下）":"RIR 2–3（還能再做 2–3 下）",
+    strength:athleteRir?"RIR 1–3（還能再做 1–3 下）":
+      easy?"RIR 3–4（還能再做 3–4 下）":"RIR 2–3（還能再做 2–3 下）",
+    power:easy?"RIR 4 以上（速度優先，不做到疲勞）":"RIR 3 以上（速度優先，不做到疲勞）",
     fatloss:"RIR 1–2（接近吃力但姿勢不走樣）",cardio:"RIR 1–2（接近吃力但姿勢不走樣）",
     endurance:"RIR 3–4（配速穩定、保留力氣）",
     mobility:"不做到力竭（幅度優先）",balance:"能穩定呼吸（站穩優先）",
@@ -14199,10 +14262,11 @@ function sportDose(){
   return SPORT_DOSE[state.custom.sport]||SPORT_DOSE.custom;
 }
 /* ===== 專項能量系統劑量 =====
-   依專項能量系統調整密度：磷酸原（爆發品質）多組、休息保留但不拖；
-   磷酸原＋醣解（間歇）與醣解＋有氧（反覆來回）次數拉高、休息壓短；
-   有氧為主次數最多、休息最短。強度「加強」真的拉高組數／次數並縮短
-   休息，「標準」也比輕鬆密；恢復／活動度／平衡目標與安全降階不硬推。 */
+   能量系統決定「體能段」密度，不決定主項休息：爆發／肌力主項靠
+   神經與磷酸原恢復，休息壓短只會讓速度與負荷掉下來、變成耐力訓練，
+   所以主項休息不壓（restCap 給高值＝不壓縮）、次數不灌水（capAdd 歸零），
+   加強改拉組數與吃力程度；醣解／有氧的密度只套在體能段與核心段。
+   恢復／活動度／平衡目標與安全降階不硬推。 */
 function sportEnergyDose(analysis){
   if(state.mode!=="custom") return null;
   var a=analysis||conflictAnalysis();
@@ -14225,22 +14289,27 @@ function sportEnergyDose(analysis){
     :/磷酸原＋醣解/.test(energy)?"interval":"power";
   var tier=state.custom.intensity>1?"high":state.custom.intensity>=1?"mid":"low";
   var table={
-    power:{mid:{setsAdd:1,targetMul:1.08,capAdd:2,restCap:{power:90,strength:75,finisher:45,stability:45}},
-           high:{setsAdd:2,targetMul:1.18,capAdd:3,restCap:{power:75,strength:60,finisher:35,stability:40}}},
-    interval:{mid:{setsAdd:1,targetMul:1.12,capAdd:4,restCap:{power:75,strength:60,finisher:45,stability:45}},
-              high:{setsAdd:2,targetMul:1.25,capAdd:6,restCap:{power:60,strength:45,finisher:30,stability:35}}},
-    mixed:{mid:{setsAdd:1,targetMul:1.15,capAdd:4,restCap:{power:70,strength:55,finisher:40,stability:45}},
-           high:{setsAdd:2,targetMul:1.28,capAdd:6,restCap:{power:55,strength:40,finisher:30,stability:35}}},
-    aerobic:{mid:{setsAdd:1,targetMul:1.18,capAdd:6,restCap:{power:65,strength:50,finisher:35,stability:40}},
-             high:{setsAdd:2,targetMul:1.32,capAdd:8,restCap:{power:50,strength:40,finisher:25,stability:30}}}
+    power:{mid:{setsAdd:1,targetMul:1.08,capAdd:2,restCap:{power:180,strength:150,finisher:45,stability:45}},
+           high:{setsAdd:2,targetMul:1.18,capAdd:3,restCap:{power:180,strength:150,finisher:35,stability:40}}},
+    interval:{mid:{setsAdd:1,targetMul:1.12,capAdd:4,restCap:{power:180,strength:150,finisher:45,stability:45}},
+              high:{setsAdd:2,targetMul:1.25,capAdd:6,restCap:{power:180,strength:150,finisher:30,stability:35}}},
+    mixed:{mid:{setsAdd:1,targetMul:1.15,capAdd:4,restCap:{power:180,strength:150,finisher:40,stability:45}},
+           high:{setsAdd:2,targetMul:1.28,capAdd:6,restCap:{power:180,strength:150,finisher:30,stability:35}}},
+    aerobic:{mid:{setsAdd:1,targetMul:1.18,capAdd:6,restCap:{power:180,strength:150,finisher:35,stability:40}},
+             high:{setsAdd:2,targetMul:1.32,capAdd:8,restCap:{power:180,strength:150,finisher:25,stability:30}}}
   };
+  /* 爆發／肌力目標：次數留在處方區間（爆發 3–5、肌力主項 4–6），
+     能量系統只加組數，不把次數灌到肌肥大／耐力區間冒充主項。 */
+  var qualityGoal=(engine==="power"||engine==="strength");
   if(tier==="low") return {system:system,tier:tier,setsAdd:0,targetMul:1,capAdd:0,restCap:null,capped:capped};
   var d=table[system][tier];
   if(capped) return {system:system,tier:tier,setsAdd:Math.min(1,d.setsAdd),
-    targetMul:Math.min(d.targetMul,1.15),capAdd:Math.min(d.capAdd,2),
+    targetMul:qualityGoal?1:Math.min(d.targetMul,1.15),
+    capAdd:qualityGoal?0:Math.min(d.capAdd,2),
     restCap:d.restCap,capped:true};
-  return {system:system,tier:tier,setsAdd:d.setsAdd,targetMul:d.targetMul,
-    capAdd:d.capAdd,restCap:d.restCap,capped:false};
+  return {system:system,tier:tier,setsAdd:d.setsAdd,
+    targetMul:qualityGoal?1:d.targetMul,
+    capAdd:qualityGoal?0:d.capAdd,restCap:d.restCap,capped:false};
 }
 function sportCareStretch(){
   if(state.mode==="custom"&&state.custom.sport==="custom"){
@@ -14449,6 +14518,17 @@ function scPeriodText(){
     "總組數減少約 30–50%、RPE 降 1–2 級、保留更多 RIR，動作模式照練但不衝量；"+
     "比賽或重要活動前一週也用減量週讓身體恢復。週期節奏：累積（加量）→ 強化（強度提高、量略降）→ 減量（減量週後依身體反應調整下一週期）。";
 }
+function setsRangeText(list,fallback){
+  if(!list.length) return fallback;
+  var lo=Math.min.apply(null,list.map(function(it){return it.sets;}));
+  var hi=Math.max.apply(null,list.map(function(it){return it.sets;}));
+  return lo===hi?String(lo):lo+"–"+hi;
+}
+function rpeRangeText(list,fallback){
+  var seen=[];
+  list.forEach(function(it){ if(it.rpe&&seen.indexOf(it.rpe)<0) seen.push(it.rpe); });
+  return seen.length?seen.join("／"):fallback;
+}
 function prescriptionExplain(items){
   if(state.mode==="mind"){
     var gid=mindGoalId(), analysis0=conflictAnalysis();
@@ -14481,22 +14561,36 @@ function prescriptionExplain(items){
   var edX=state.mode==="custom"?sportEnergyDose(analysis):null;
   if(edX&&edX.tier!=="low")
     text+=" 專項劑量依能量系統（"+(sportDose().energy||"")+"）調整："+
-      (edX.tier==="high"?"加強強度組數與次數拉高、休息壓短，密度明顯提高"
-                        :"標準強度組數次數增加、休息縮短")+
-      (edX.system==="power"?"；爆發段休息仍保留到速度不掉為止。":"。");
-  var mainRests=main.map(function(it){ return it.rest||0; }).filter(function(r){ return r>0; });
+      (edX.tier==="high"?"加強強度拉高組數與吃力程度，體能段休息壓短、密度提高"
+                        :"標準強度組數增加，體能段休息縮短")+
+      "；爆發／肌力主項休息不壓短、次數不灌水，保速度與負荷品質。";
+  var athleteZone=state.mode==="custom"&&analysis.level<2&&
+    (state.custom.level==="athlete"||state.custom.level==="intermediate");
+  if(athleteZone)
+    text+=" 選手處方區間（依肌力與體能訓練常用區間）：爆發 3–5 組×3–5 下、"+
+      "休息 90–180 秒、吃力 7–8、速度下降就停組；肌力主項 4–6 下、休息約 120 秒、"+
+      "吃力 7–9、RIR 1–3，負荷選到最後 2 下吃力（約最大肌力八成五以上；徒手太輕就加負荷、"+
+      "改單腳或放慢離心，次數不加到 8 下以上冒充肌力）；輔助肌肥大 6–12 下、休息 60–90 秒、"+
+      "吃力 7–9；肌耐力／體能 15–25 下、休息 30–45 秒、吃力 7–9。"+
+      "時間短就減組數與輔助量，不壓主項休息。";
+  var primaryPhases={power:["power"],strength:["strength"],muscle:["strength"],
+    cardio:["finisher","strength"],core:["core"],balance:["balance","single"],
+    mobility:["mobility","warmup"],recovery:["mobility","core"]};
+  var pPhases=primaryPhases[tpl.id]||primaryPhases[analysis.primary&&analysis.primary.engine]||[];
+  var primary=items.filter(function(it){ return pPhases.indexOf(it.phase)>=0; });
+  if(!primary.length) primary=main;
+  var mainRests=primary.map(function(it){ return it.rest||0; }).filter(function(r){ return r>0; });
   var restText=mainRests.length?
     (Math.min.apply(null,mainRests)===Math.max.apply(null,mainRests)?
       Math.min.apply(null,mainRests)+" 秒":
       Math.min.apply(null,mainRests)+"–"+Math.max.apply(null,mainRests)+" 秒"):
     dose.restMain+" 秒";
   return {shortText:tpl.why,text:text,
-    mainNames:main.map(function(it){ return exById(it.id).name; }).join("、"),
-    shortDose:"主項每項 "+(main.length?Math.max.apply(null,main.map(function(it){return it.sets;})):dose.setsMain)+
-      " 組、輔助／核心／體能段依時間 1–2 組、主項休息 "+restText+
-      "（依可用時間調整）、"+dose.rpeMain+"、"+rirForGoal()+"、"+dose.tempo+"。",
-    doseText:"主項每項 "+(main.length?Math.max.apply(null,main.map(function(it){return it.sets;})):dose.setsMain)+
-      " 組、輔助／核心／體能段依可用時間 1–2 組、主項休息 "+restText+"（依可用時間調整）、"+dose.rpeMain+"、"+dose.tempo+
+    mainNames:main.filter(function(it){return it.phase!=="mobility"&&it.phase!=="preview";}).map(function(it){ return exById(it.id).name; }).join("、"),
+    shortDose:"主訓練每項 "+setsRangeText(primary,dose.setsMain)+
+      " 組、休息 "+restText+"、"+rpeRangeText(primary,dose.rpeMain)+"、"+rirForGoal()+"、"+dose.tempo+"。",
+    doseText:"主訓練每項 "+setsRangeText(primary,dose.setsMain)+
+      " 組、休息 "+restText+"、"+rpeRangeText(primary,dose.rpeMain)+"、"+dose.tempo+
       "。編排依頻率、強度、時間、類型、總量與漸進安排，肌力／有氧／柔軟度／平衡各有份量；"+
       "課程分暖身、主訓練、緩和，每個動作都能進階或退階；"+
       "先看需求（目標、程度、器材、身體限制），再依動作模式排主項與輔助動作，用吃力程度管理強度，週期安排累積、強化與減量；"+
@@ -14668,13 +14762,24 @@ function swapTargetFor(it,newEx){
 }
 function completeStructure(items,sc){
   var c=state.custom, used={}, analysis=conflictAnalysis();
-  items.forEach(function(it){ it.segment=segmentOfItem(it); used[it.id]=true; });
+  items.forEach(function(it){ it.segment=segmentOfItem(it); });
+  /* 選手爆發／肌力日（45 分鐘以下）不留象徵性體能段干擾主項品質 */
+  if(state.mode==="custom"&&analysis.level<2&&c.minutes<45&&
+     (c.level==="athlete"||c.level==="intermediate"||c.level==="advanced")&&
+     (hasGoal("power")||hasGoal("strength"))&&!hasGoal("cardio"))
+    items=items.filter(function(it){ return it.segment!=="conditioning"; });
+  items.forEach(function(it){ used[it.id]=true; });
   var has=function(seg){ return items.some(function(it){ return it.segment===seg; }); };
   var senior=state.mode==="senior";
   var goal0=analysis.primary||{}, goalId=goal0.id||"", engine=goal0.engine||"";
   var gentle=engine==="recovery"||engine==="mobility";
   var insert=function(seg,picks,label){
     if(has(seg)) return;
+    /* 10 分鐘選手短課表：主項＋核心就好，不補輔助段灌爆估時 */
+    if(state.mode==="custom"&&c.minutes<=10&&analysis.level<2&&
+       (c.level==="athlete"||c.level==="intermediate"||c.level==="advanced")&&
+       (hasGoal("power")||hasGoal("strength"))&&
+       ["core","mobility","cooldown"].indexOf(seg)<0) return;
     /* 補段也用專項動作池，避免補進來的段落把各專項拉成同一套 */
     var sp2=(state.mode==="custom"&&analysis.level<2)?sportPool():null;
     if(sp2){
@@ -14724,9 +14829,33 @@ function completeStructure(items,sc){
         edI.restCap[seg==="conditioning"?"finisher":seg==="core"?"stability":"strength"]);
     if(analysis.level>0&&seg!=="mobility")
       insertRest=Math.max(insertRest,analysis.caps.minRest);
+    var insertRpe=null;
+    if(state.mode==="custom"&&analysis.level<2&&
+       (c.level==="athlete"||c.level==="intermediate")&&seg!=="mobility"){
+      if(seg==="core"){
+        target=ex.unit==="秒"?clamp(target,20,40):clamp(target,8,14);
+        insertRest=45; insertRpe="吃力 6–8";
+        if(c.minutes>=20) sets=Math.max(sets,2);
+        sets=Math.min(sets,3);
+      }else if(seg==="conditioning"){
+        target=ex.unit==="秒"?clamp(target,30,45):clamp(target,15,25);
+        insertRest=engine==="cardio"?35:40;
+        insertRpe="吃力 7–8（只能說短句）";
+        if(c.minutes>=20) sets=Math.max(sets,2);
+        sets=Math.min(sets,4);
+      }else if(["strength","power","core"].indexOf(engine)>=0){
+        /* 補進來的推／拉／單腳＝輔助肌肥大區間 6–12 下、休息 75 秒 */
+        target=ex.unit==="秒"?clamp(target,25,45):clamp(target,6,12);
+        insertRest=75; insertRpe=c.level==="athlete"?"吃力 7–9":"吃力 6–8";
+        if(c.minutes>=20) sets=Math.max(sets,2);
+        sets=Math.min(sets,4);
+      }
+      if(chosen==="balance"){ sets=Math.min(sets,2); target=Math.min(target,30); }
+    }
     items.push({id:chosen,target:target,sets:sets,
       rest:insertRest,
       rpe:analysis.caps.maxRpe&&seg!=="mobility"?analysis.caps.maxRpe:
+        insertRpe?insertRpe:
         senior?"吃力 3–5（能扶穩、能說話）":
         seg==="conditioning"?(hasGoal("recovery")?"吃力 3–5":"吃力 6–7"):
         seg==="mobility"?"吃力 2–4":
@@ -14761,7 +14890,8 @@ function completeStructure(items,sc){
       analysis.level>=2?["deadbug","birddog","balance"]:
       ["antirot","deadbug","birddog","carry","plank","bearhold","sideplank"],"核心");
   var wantCond=!analysis.caps.noConditioning&&(senior?["leg","daily","walk"].indexOf(goalId)>=0:
-    (engine==="cardio"||(engine==="strength"&&c.minutes>=30)));
+    (engine==="cardio"||(engine==="strength"&&c.minutes>=(state.mode==="custom"&&
+      (c.level==="athlete"||c.level==="intermediate")?45:30))));
   if(wantCond)
     insert("conditioning",
       senior||analysis.level>=2?["sidestep","knee","chairlegraise","calf"]:
@@ -14820,7 +14950,7 @@ function completeStructure(items,sc){
         return (a.segment==="conditioning"?0:1)-(b.segment==="conditioning"?0:1);
       return segmentOrder(a.segment)-segmentOrder(b.segment);
     });
-  var rehearsalCount=c.minutes<=15?1:(state.mode==="custom"&&c.minutes>=45)?3:2;
+  var rehearsalCount=c.minutes<=(senior?15:20)?1:(state.mode==="custom"&&c.minutes>=45)?3:2;
   var prepUsed={};
   items.forEach(function(it){
     if(it.segment==="warmup"||it.segment==="mobility") prepUsed[it.id]=true;
@@ -14877,7 +15007,7 @@ function completeStructure(items,sc){
     cand=cand.concat(["quadstretch","hamstretch","glutestretch","hipflexorstretch",
       "calfstretch","cheststretch","neckstretch","wriststretch"]);
     var pool=cand.filter(function(id){ return !used[id]&&!sc.excluded[id]&&exById(id); });
-    var count=c.minutes<=10?1:(state.mode==="custom"&&c.minutes>=45)?3:2;
+    var count=c.minutes<=(senior?10:20)?1:(state.mode==="custom"&&c.minutes>=45)?3:2;
     for(var i=0;i<count&&i<pool.length;i++){
       var sid=pool[i];
       used[sid]=true;
@@ -14960,10 +15090,24 @@ function completeStructure(items,sc){
         return ["power","lower","push","pull","single","core","conditioning"]
           .indexOf(it.segment)>=0;
       }).sort(function(a,b){ return segmentOrder(a.segment)-segmentOrder(b.segment); });
+      var capFor=function(it){
+        if(it.id==="balance") return 2;
+        if(it.segment==="core") return 3;
+        if(it.segment==="conditioning") return 4;
+        if(it.segment==="power") return c.level==="athlete"?(c.intensity>1?5:4):(c.intensity>1?4:3);
+        if(it.inserted) return 4;
+        return setCap;
+      };
       var guard2=0;
       while(planTotals(items).totalSec<fillTarget&&guard2++<80){
-        var cand=fillItems.filter(function(it){ return it.sets<setCap; })
-          .sort(function(a,b){ return a.sets-b.sets; })[0];
+        var cand=fillItems.filter(function(it){ return it.sets<capFor(it); })
+          .sort(function(a,b){
+            var pri=function(it){ return it.segment==="power"?0:
+              ["lower","push","pull"].indexOf(it.segment)>=0&&!it.inserted?1:
+              it.segment==="conditioning"&&engine==="cardio"?1:
+              it.segment==="single"?2:it.segment==="core"?4:3; };
+            return pri(a)-pri(b)||a.sets-b.sets;
+          })[0];
         if(!cand) break;
         cand.sets++;
       }
@@ -14990,10 +15134,23 @@ function completeStructure(items,sc){
       /* 休息下限依能量系統：磷酸原爆發段保留較長休息保品質，
          間歇／有氧段才壓到最短 */
       var restFloorOf=function(it){
+        if(state.mode==="custom"&&analysis.level<2&&
+           (c.level==="athlete"||c.level==="intermediate")){
+          if(it.segment==="power") return c.level==="athlete"?(c.minutes>=30?120:90):(c.minutes>=30?90:75);
+          if(["lower","push","pull","single"].indexOf(it.segment)>=0){
+            if(it.inserted) return 60;
+            var mainSlot=(engine==="strength"&&it.slot<=2)||
+              (engine==="power"&&it.slot<=3);
+            return mainSlot?(c.level==="athlete"?(c.minutes>=30?120:90)
+              :(c.minutes>=30?90:75)):75;
+          }
+          if(it.segment==="core") return 45;
+          if(it.segment==="conditioning") return 30;
+        }
         var cap=edO.restCap[it.segment==="power"?"power":
           it.segment==="conditioning"?"finisher":
           it.segment==="core"?"stability":"strength"]||45;
-        return Math.max(25,cap-(it.segment==="power"?15:10),
+        return Math.max(25,Math.min(cap,60),
           analysis.level>0?analysis.caps.minRest:0);
       };
       var guardRest=0;
@@ -15009,13 +15166,32 @@ function completeStructure(items,sc){
         restCand.rest=Math.max(restFloorOf(restCand),restCand.rest-15);
       }
     }
+    var minSetsOf=function(it){
+      if(state.mode==="custom"&&analysis.level<2&&
+         (c.level==="athlete"||c.level==="intermediate")&&!it.inserted&&
+         (it.segment==="power"||(engine==="strength"&&it.slot<=2&&
+           ["lower","push","pull","single"].indexOf(it.segment)>=0)||
+          (engine==="power"&&it.slot<=3&&
+           ["lower","push","pull","single"].indexOf(it.segment)>=0)||
+          (engine==="cardio"&&it.segment==="conditioning")))
+        return c.intensity>1&&c.minutes>=45?4:c.minutes>=20?3:2;
+      if(it.inserted&&c.minutes>=30&&state.mode==="custom"&&analysis.level<2&&
+         (c.level==="athlete"||c.level==="intermediate")&&
+         (it.segment==="push"||it.segment==="pull"))
+        return 2;
+      if(it.segment==="core"&&c.minutes>=30&&state.mode==="custom"&&
+         analysis.level<2&&(c.level==="athlete"||c.level==="intermediate"))
+        return 2;
+      return 1;
+    };
     while(planTotals(items).totalSec>overTarget&&guardOver++<80){
       var shrinkCand=items.filter(function(it){
-        return it.sets>1&&["conditioning","core","single","push","pull","lower","power"]
+        return it.sets>minSetsOf(it)&&["conditioning","core","single","push","pull","lower","power"]
           .indexOf(it.segment)>=0;
       }).sort(function(a,b){
-        var pri=function(it){ return it.segment==="conditioning"?0:
-          it.segment==="core"?1:it.inserted?2:3; };
+        var pri=function(it){ return it.segment==="conditioning"&&engine!=="cardio"?0:
+          it.id==="balance"?1:it.inserted?2:it.segment==="core"?3:
+          it.segment==="power"?5:4; };
         return pri(a)-pri(b)||b.sets-a.sets;
       })[0];
       if(!shrinkCand) break;
@@ -15028,7 +15204,10 @@ function completeStructure(items,sc){
         var oit=items[oi], oex=exById(oit.id);
         if(oit.segment==="warmup"||oit.segment==="cooldown"||
            oit.segment==="rehearsal") continue;
-        var floorT=oex.unit==="次"?6:20;
+        var floorT=oex.unit==="秒"?20:
+          oit.segment==="power"?3:
+          oit.segment==="conditioning"?15:
+          oit.segment==="core"?8:6;
         if(oit.target>floorT){
           oit.target=Math.max(floorT,oit.target-(oex.unit==="次"?2:10));
           shrank=true;
@@ -15367,7 +15546,7 @@ function buildCustomPlan(){
     var picks=martialOv?martialOv.picks.slice():slotDef.picks.slice();
     /* 專項動作池：段落由目標決定，段落裡的主動作由專項決定；
        安全降階（level>=2）時不套專項池，回到低衝擊模板 */
-    var sPool=(state.mode==="custom"&&analysis.level<2&&!martialOv)?sportPool():null;
+    var sPool=(state.mode==="custom"&&analysis.level<2&&!martialOv&&phase!=="cooldown")?sportPool():null;
     if(sPool){
       var poolKey=slot===0?"warmup":slotDef===tpl.extra?"extra":phase;
       var poolList=sPool[poolKey]||sPool.strength;
@@ -15389,8 +15568,32 @@ function buildCustomPlan(){
     if(analysis.assess.corrective.length&&slot===4)
       picks=analysis.assess.corrective.slice(1).concat(picks);
     /* 專項招牌動作（高爾夫以外） */
-    if(analysis.level<2&&state.mode==="custom"&&c.sport!=="golf"&&!martialOv&&slot===2&&sportSignature().length)
-      picks=sportSignature().concat(picks);
+    if(analysis.level<2&&state.mode==="custom"&&c.sport!=="golf"&&!martialOv&&slot===2&&sportSignature().length){
+      var sig=sportSignature().filter(function(id){
+        if(phase==="power")
+          return ["rotpower","woodchop","jack","highknee","skater","burpee",
+            "knee","pushup"].indexOf(id)>=0;
+        return phase==="finisher"||PHASE_POOLS.strength.indexOf(id)>=0;
+      });
+      picks=sig.concat(picks);
+    }
+    /* 肌力主項槽位守動作模式：推段排推、拉段排拉、下肢段排下肢，
+       專項池輪替不能把側移／平衡塞進主項槽冒充主訓練 */
+    if(state.mode==="custom"&&analysis.level<2&&phase==="strength"&&!martialOv){
+      var goalEng0=goals[0]?(goals[0].engine||goals[0].id):"";
+      var patOk=null;
+      if(goalEng0==="strength"&&slot===2) patOk=function(id){ return patternOf(id)==="推"; };
+      else if(goalEng0==="strength"&&slot===3)
+        patOk=function(id){ return ["拉","髖鉸鏈","髖鉸鏈／單腳"].indexOf(patternOf(id))>=0; };
+      else if(slot===1||(goalEng0==="power"&&slot===3))
+        patOk=function(id){ return ["蹲","單腳蹲","髖鉸鏈","髖鉸鏈／單腳","單腳","踝推蹬"]
+          .indexOf(patternOf(id))>=0; };
+      if(patOk){
+        var filtered=picks.filter(patOk);
+        if(filtered.length) picks=filtered.concat(picks.filter(function(id){
+          return filtered.indexOf(id)<0&&patOk(id); }));
+      }
+    }
     /* 高爾夫較弱項目優先但不佔主項：活動度準備先處理最弱的一項，
        爆發／主要肌力照常排，輔助段再補第二較弱項目（主輔順序） */
     if(weak.length&&slot===0) picks=weak[0].exercises.concat(picks);
@@ -15460,7 +15663,8 @@ function buildCustomPlan(){
         if(c.intensity<1&&slot>=3) rx.sets=Math.max(1,rx.sets-1);
       }
       if(analysis.level<2&&hasGoal("power")&&phase==="strength"){
-        rx.rpe="吃力 6–8"; rx.tempo="離心下降放慢 3 秒、底端停 1 秒、起身／推起有力";
+        if(state.mode!=="custom") rx.rpe="吃力 6–8";
+        rx.tempo="離心下降放慢 3 秒、底端停 1 秒、起身／推起有力";
       }
       var minMul=c.minutes<=10?0.65:c.minutes<=15?0.85:c.minutes>=30?0.9:1;
       var sportMul=(state.mode==="custom"&&analysis.level<2)?
@@ -15483,6 +15687,67 @@ function buildCustomPlan(){
         :Math.min(dose.capReps+(ed?ed.capAdd:0),exCap+(ed?ed.capAdd:0));
       rx.target=clamp(rx.target,ex.step,
         ex.unit==="秒"?dose.capSec+(ed?ed.capAdd*2:0):capReps);
+      /* ===== 選手處方區間（專項＋進階／選手級，安全未降階）=====
+         依肌力與體能訓練常用區間：爆發 3–5 組×3–5 下、休息 90–180 秒；
+         肌力主項 4–6 下、休息約 120 秒、RPE 7–9／RIR 1–3（負荷約
+         最大肌力的八成五以上，徒手太輕就加負荷、改單腳或慢離心）；
+         輔助肌肥大 6–12 下、休息 60–90 秒；肌耐力／體能 15–25 下、
+         休息 30–45 秒。時間短就減組數，不壓主項休息、不灌次數。 */
+      if(state.mode==="custom"&&analysis.level<2&&
+         (c.level==="athlete"||c.level==="advanced"||c.level==="intermediate")){
+        var ath=c.level==="athlete", mainRest=ath?(c.minutes>=30?120:90):(c.minutes>=30?90:75),
+            goalEng=goals[0]?(goals[0].engine||goals[0].id):"";
+        if(phase==="power"){
+          if(ex.unit==="次") rx.target=clamp(rx.target,3,5);
+          else rx.target=clamp(rx.target,15,25);
+          rx.rest=mainRest;
+          rx.rpe=ath?"吃力 7–8（速度優先，速度掉就停組）":"吃力 6–8（速度優先，速度掉就停組）";
+          rx.rir="RIR 3 以上（速度優先，不做到疲勞）";
+          if(c.minutes>=20) rx.sets=Math.max(rx.sets,3);
+          rx.sets=Math.min(rx.sets,ath?(c.intensity>1?5:4):(c.intensity>1?4:3));
+        }else if(phase==="strength"&&(goalEng==="strength"||goalEng==="power")&&slot<=(goalEng==="power"?3:2)){
+          if(ex.unit==="次") rx.target=clamp(rx.target,4,6);
+          else rx.target=clamp(rx.target,20,35);
+          rx.rest=mainRest;
+          rx.rpe=ath?(c.intensity>1?"吃力 8–9":"吃力 7–9"):"吃力 7–8";
+          rx.rir="RIR 1–3（還能再做 1–3 下）";
+          if(c.minutes>=20) rx.sets=Math.max(rx.sets,3);
+          rx.sets=Math.min(rx.sets,ath?(c.intensity>1?5:4):(c.intensity>1?4:3));
+        }else if(phase==="strength"&&goalEng==="cardio"){
+          /* 心肺日的肌力循環＝肌耐力區間，不冒充最大肌力 */
+          if(ex.unit==="次") rx.target=clamp(rx.target,12,20);
+          else rx.target=clamp(rx.target,30,45);
+          rx.rest=clamp(rx.rest,40,60);
+          rx.rpe="吃力 7–8（只能說短句）";
+          rx.sets=Math.min(rx.sets,4);
+        }else if(phase==="strength"&&
+                 ["strength","power","core"].indexOf(goalEng)>=0){
+          /* 輔助＝肌肥大區間，與主項分工，不再全部同一次數 */
+          if(ex.unit==="次") rx.target=clamp(rx.target,6,12);
+          else rx.target=clamp(rx.target,25,45);
+          rx.rest=Math.max(rx.rest,60); rx.rest=Math.min(rx.rest,90);
+          rx.rpe=ath?"吃力 7–9":"吃力 6–8";
+          rx.rir="RIR 1–3（還能再做 1–3 下）";
+          rx.sets=Math.min(rx.sets,4);
+        }else if(phase==="finisher"&&goalEng==="cardio"){
+          if(ex.unit==="次") rx.target=clamp(rx.target,15,25);
+          else rx.target=clamp(rx.target,30,45);
+          rx.rest=clamp(rx.rest,30,45);
+          rx.rpe=c.intensity>1?"吃力 8–9（只能說短句）":"吃力 7–8（只能說短句）";
+          if(c.minutes>=20) rx.sets=Math.max(rx.sets,3);
+          rx.sets=Math.min(rx.sets,4);
+        }else if(phase==="stability"){
+          if(ex.unit==="秒") rx.target=clamp(rx.target,20,40);
+          else rx.target=clamp(rx.target,8,14);
+          rx.rest=clamp(rx.rest,45,60);
+          rx.rpe=ath?"吃力 6–8":"吃力 5–7";
+          rx.sets=Math.min(rx.sets,3);
+        }
+        if(c.minutes<=10) rx.sets=Math.min(rx.sets,2);
+        if(c.intensity<1){ /* 輕鬆：減一組、吃力降一級，區間不變 */
+          rx.sets=Math.max(1,rx.sets-1);
+        }
+      }
     }else if(phase==="warmup"&&state.mode==="senior"&&(hasSelectedGoal("joint"))){
       rx.sets=2;
     }
@@ -16058,8 +16323,9 @@ function fittSummary(items,totals){
     else if(hasGoal("cardio")) frequency="有氧每週 3–5 天累積；肌力至少 2 天（可與有氧分開）";
     else if(state.custom.sport==="golf") frequency="結構化體能每週 2–3 次（非連續日）；活動度可每日短時間練習";
     else frequency="主要肌群肌力每週至少 2 天；爆發／肌力課表安排非連續日";
-    intensity=hasGoal("power")?"爆發 吃力 6–8 但速度優先；肌力 吃力 6–8，疲勞前停止":
-      hasGoal("cardio")?"收尾 吃力 7–8；肌力 吃力 5–7；用說話測試確認":
+    intensity=hasGoal("power")?"爆發 3–5 下／組、休息 90–180 秒、吃力 7–8 速度優先；肌力主項 4–6 下、休息約 120 秒、吃力 7–9":
+      hasGoal("strength")?"肌力主項 4–6 下、休息約 120 秒、吃力 7–9、RIR 1–3；輔助 6–12 下、休息 60–90 秒":
+      hasGoal("cardio")?"體能 15–25 下／組、休息 30–45 秒、吃力 7–9（只能說短句）；肌力循環 12–20 下":
       hasGoal("recovery")?"吃力 3–5，能輕鬆說完整句子，疼痛就退階":
       "各動作吃力 2–8；中等強度能說話、不能唱歌";
     type=items.map(function(it){ return it.domain; }).filter(function(v,i,a){ return a.indexOf(v)===i; }).join("、");
@@ -17652,7 +17918,7 @@ function renderSummaryText(flash){
     if(hasLimit("shoulder")) lines.push("肩部不適：已避開撐地、過頭推與上肢負荷動作，改下肢低衝擊動作，轉胸口縮小幅度。");
   }else if(state.mode==="general"){
     lines.push("順序為暖身／活動度 → 主要訓練（肌力）→ 穩定／核心 → 體能訓練 → 緩和／伸展；進階增肌會在主要訓練前加入爆發力訓練，趁未疲勞時先練習速度。");
-    lines.push("經驗程度「"+level.name+"」與整體強度會調整訓練量；肌力採較少次數，主項休息依可用時間調整（"+(c.minutes<=10?"本次短課表約 30–45 秒；20 分鐘以上拉長到 90–120 秒":c.minutes<=15?"本次約 45–60 秒；20 分鐘以上拉長到 90–120 秒":"本次 90–120 秒")+"），減脂與耐力訓練採較多次數與短休息，活動度／平衡採慢速或停留。");
+    lines.push("經驗程度「"+level.name+"」與整體強度會調整訓練量；肌力採較少次數，主項休息 90–120 秒、輔助 60–90 秒（短課表減組數，不壓主項休息），減脂與耐力訓練採較多次數與短休息，活動度／平衡採慢速或停留。");
     lines.push("器材「"+equip.name+"」"+(c.equipment==="none"?"：以徒手動作為主。":"：已提高對應動作的優先順序，課表標示每個動作的器材用法。"));
     if(hasLimit("knee")) lines.push("膝部不適：已排除跳躍、深蹲與單腳蹲，改椅子深蹲、坐站練習與橋式，訓練量減少；課表頁「已避開」折疊有完整清單。");
     if(hasLimit("balance")) lines.push("平衡不佳：已排除跳躍、快速移動與無扶持單腳動作，平衡動作扶著椅背或靠牆、時間縮短。");
@@ -17670,7 +17936,7 @@ function renderSummaryText(flash){
         lines.push("高爾夫自我評估優先處理："+golfWeaknessText()+"。對應動作排入活動度準備與輔助段（標示較弱項目優先／較弱項目輔助），爆發力與主要肌力不被較弱項目佔用。");
       }
     }
-    lines.push("經驗程度「"+level.name+"」與整體強度會調整訓練量；爆發力與肌力訓練採較少次數，主項休息依可用時間調整（"+(c.minutes<=10?"本次短課表約 30–45 秒；20 分鐘以上拉長到 90–120 秒":c.minutes<=15?"本次約 45–60 秒；20 分鐘以上拉長到 90–120 秒":"本次 90–120 秒")+"），活動度與平衡訓練採慢速或停留，心肺訓練收尾才縮短休息。");
+    lines.push("經驗程度「"+level.name+"」與整體強度會調整訓練量；爆發力與肌力訓練採較少次數，主項休息 90–120 秒、輔助 60–90 秒（短課表減組數，不壓主項休息），活動度與平衡訓練採慢速或停留，心肺訓練收尾才縮短休息。");
     lines.push("器材「"+equip.name+"」"+(c.equipment==="none"?"：以徒手動作為主，抗旋轉與旋轉爆發力改用徒手版本。":"：已提高對應動作的優先順序，課表標示每個動作的器材用法。"));
     if(hasLimit("knee")) lines.push("膝部不適：已排除跳躍、深蹲、單腳蹲與旋轉爆發力，改椅子深蹲、坐站練習與橋式，訓練量減少；課表頁「已避開」折疊有完整清單。");
     if(hasLimit("balance")) lines.push("平衡不佳：已排除跳躍、快速移動與無扶持單腳動作，平衡動作扶著椅背或靠牆、時間縮短。");
