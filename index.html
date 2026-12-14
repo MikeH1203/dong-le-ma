@@ -7034,7 +7034,7 @@
   .brand-word{letter-spacing:.07em;white-space:nowrap}
   /* 底線跟著伸展一起拉長（--title-stretch 由頁尾 script 驅動，
      久坐拉得比瑜珈冥想更長） */
-  .plate-title::after{flex:0 0 100%;height:4px;margin-top:.12em;
+  .plate-title::after{flex:0 0 100%;height:4px;margin-top:.38em;
     background:linear-gradient(90deg,var(--accent),var(--accent-bright))
       center/calc(52px + var(--title-stretch,0)*36px) 4px no-repeat}
   .plate-stars{opacity:.5}
@@ -7893,23 +7893,24 @@
     color:var(--accent);border-radius:999px;padding:5px 14px;font-weight:900;min-height:36px}
   /* 內頁標題：純文字「動了嗎？」，只有問號跟模式 accent 走 */
   .app-top .ttl .ttl-q{color:var(--accent);transition:color .35s ease}
-  /* 首頁標題「動」換完整動字 Logo（無圓圈、透明底）：
-     左重右力筆畫完整——重部橫筆向左錯落作速度線、中央豎筆
-     貫穿日部；力部作奔跑人形：豎筆上方圓點為頭、橫筆為擺臂、
-     撇筆彎成前跨腿、橫折鉤為後蹬腿。整字先可辨認、人形融入
-     筆畫；筆畫粗細與字高對齊「了嗎」900 字重，顏色用
-     var(--accent) 跟模式變色；負 margin 讓字底落在「了嗎」
-     基線附近；浮動／伸展動畫仍由外層 .bw1 transform 驅動 */
-  .plate-title .bw1{margin-right:.02em}
-  .plate-title .bw-run{width:1.05em;height:1.03em;display:block;overflow:visible;
-    margin-bottom:-.15em}
-  .plate-title .bw-run .run-line{fill:none;stroke:var(--accent);
+  /* 首頁標題「動」＝分享縮圖同款粗筆畫 Logo（透明底、無圓圈）：
+     左重右力——重部粗橫筆＋中央豎筆貫穿日部；力部是大奔跑
+     人形：圓頭、勾臂前擺、軀幹斜壓、前跨腿、後蹬腿拖長。
+     實心筆畫粗細對齊「了嗎」900 字重，顏色用 var(--accent)
+     跟模式變色；整字 1.55em 高、負 margin 讓重部字底落在
+     「了嗎」基線、雙腿自然垂到基線下；浮動／伸展動畫仍由
+     外層 .bw1 transform 驅動 */
+  .plate-title .bw1{margin-right:.04em}
+  .plate-title .bw-run{width:1.55em;height:1.55em;display:block;overflow:visible;
+    margin-bottom:-.48em}
+  .plate-title .bw-run .run-fill,.plate-title .bw-run .run-head{
+    fill:var(--accent);transition:fill .35s ease}
+  .plate-title .bw-run .run-arm{fill:none;stroke:var(--accent);stroke-width:8;
     stroke-linecap:round;stroke-linejoin:round;transition:stroke .35s ease}
-  .plate-title .bw-run .run-line[stroke-linecap="butt"]{stroke-linecap:butt}
-  .plate-title .bw-run .run-head{fill:var(--accent);transition:fill .35s ease}
   @media (prefers-reduced-motion:reduce){
     .app-top .ttl .ttl-q,
-    .plate-title .bw-run .run-line,.plate-title .bw-run .run-head{transition:none}}
+    .plate-title .bw-run .run-fill,.plate-title .bw-run .run-arm,
+    .plate-title .bw-run .run-head{transition:none}}
 </style>
 </head>
 <body data-mode="general">
@@ -7949,7 +7950,7 @@
             <p class="today-done" id="today-done">尚未開始</p>
           </aside>
           <div class="crest-col">
-          <h2 class="plate-title" aria-label="動了嗎？"><span class="brand-word" aria-hidden="true"><span class="bw bw1"><svg class="bw-run" viewBox="0 0 102 100" aria-hidden="true"><path class="run-line" stroke-width="10" stroke-linecap="butt" d="M32 14V86"/><path class="run-line" stroke-width="9.5" d="M9 16L54 12M12 28H55M12 76H54M8 90L56 86"/><path class="run-line" stroke-width="8.5" stroke-linecap="butt" d="M15 38V64M49 38V64M15 39H49M15 51H49M15 64H49"/><path class="run-line" stroke-width="11" stroke-linecap="butt" d="M71 23V34"/><path class="run-line" stroke-width="10" d="M55 31H94"/><path class="run-line" stroke-width="11" d="M71 31Q70 66 50 93M90 31V76Q90 89 76 90H70"/><circle class="run-head" cx="71" cy="12" r="7.5"/></svg></span><span class="bw bw2">了</span><span class="bw bw3">嗎</span><span class="q">？</span></span></h2>
+          <h2 class="plate-title" aria-label="動了嗎？"><span class="brand-word" aria-hidden="true"><span class="bw bw1"><svg class="bw-run" viewBox="0 0 100 100" aria-hidden="true"><path class="run-fill" fill-rule="evenodd" d="M12.5 32.5L49 32.5L48 62L12 62Z M19.5 39L42.5 39L42.2 45L19.2 45Z M19 50.5L42 50.5L41.7 56.5L18.7 56.5Z"/><path class="run-fill" d="M13 13L50 9L52 17.5L15 21.5Z M10 22L51.5 22L51 30.5L9.5 30.5Z M10.5 64.5L46 64.5L45.5 71L10 71Z M6.5 73.5L41 68L43 67.5L37 74.5L7 80Z M29 14.5L36.5 13.5L34.5 73L27 73Z"/><path class="run-fill" d="M50.5 28L68 28L56.5 56.5L80 71.5L54.5 98L51 93.5L63.5 73.5L45 63.5L57.5 35L50 35Z"/><path class="run-fill" d="M48.5 67.5L37.5 84L1 99L4 92L31.5 80.5L40.5 70Z"/><path class="run-arm" d="M66.5 40.5Q68.5 50 73 51.5Q84.5 45.5 96.5 31"/><circle class="run-head" cx="68" cy="13.5" r="10"/></svg></span><span class="bw bw2">了</span><span class="bw bw3">嗎</span><span class="q">？</span></span></h2>
           <div class="plate-stage" id="plate-stage">
             <div class="plate-holes" role="group" aria-label="模式選擇：照強度由輕到重由左到右排列，左右滑動或點選左右模式切換，中央模式點兩下開始">
             <button id="office-entry" class="plate-hole mc-office" style="--x:80;--s:.515" data-off="2" aria-pressed="false" aria-label="久坐放鬆，強度一星，坐姿伸展，選取後按開始進入">
