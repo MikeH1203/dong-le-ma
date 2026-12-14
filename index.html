@@ -8235,6 +8235,64 @@
     body[data-page="welcome"] #consult-next{min-height:66px}
     body.big-text[data-page="welcome"] #consult-next{min-height:72px}
   }
+
+  /* ============================================================
+     桌面首頁三欄對齊（2026-12-14，≥1024px）
+     問題：轉盤舞台寬度由剩餘高度反推（約 370–600px），遠窄於
+     下方今日卡與開始鈕（840px），左右槓片又超出舞台被裁平邊；
+     矮視窗時內容還溢出 page-body、冒出右側捲軸。
+     作法：舞台／今日卡／開始鈕一律同寬 900px、左右邊界對齊；
+     舞台高度只由中央槓片直徑決定（依視窗高度縮放、一頁看完），
+     槓片本體改在舞台內的置中容器裡以原比例縮放，左右鄰片
+     中心固定 ±300px，完整落在 900px 舞台內、不裁切。
+     手機與平板（<1024px）完全不動。
+     ============================================================ */
+  @media(min-width:1024px){
+    .page[data-page="welcome"] .page-body{overflow:hidden}
+    .page[data-page="welcome"] .crest-col{
+      --plate-d:min(408px,calc(100dvh - 378px))}
+    body.big-text .page[data-page="welcome"] .crest-col,
+    body.senior .page[data-page="welcome"] .crest-col{
+      --plate-d:min(408px,calc(100dvh - 402px))}
+    /* 舞台與下方欄位同寬，高度＝中央槓片直徑＋落影餘裕 */
+    .page[data-page="welcome"] .plate-stage,
+    body.big-text .page[data-page="welcome"] .plate-stage,
+    body.senior .page[data-page="welcome"] .plate-stage{
+      width:min(900px,100%);aspect-ratio:auto;
+      height:calc(var(--plate-d) + 30px);margin:0 auto}
+    /* 槓片容器：寬度反推自中央直徑（64cqw＝直徑），
+       內部圖示／名稱／強度條維持原比例；容器本身不裁切，
+       鄰片完整顯示在舞台範圍內 */
+    .page[data-page="welcome"] .plate-holes{
+      container-type:inline-size;left:50%;right:auto;top:0;bottom:0;
+      width:calc(var(--plate-d) / .64);transform:translateX(-50%)}
+    /* 鄰片中心固定 ±300px（--x 每格 40）：直徑最大 408px 時
+       鄰片外緣距舞台邊仍有 11px，完整不裁 */
+    .page[data-page="welcome"] .plate-hole{
+      transform:translate(-50%,-50%) translateX(calc(var(--x,0)*7.5px))
+        scale(var(--s,1))}
+    /* 光暈與落影跟中央槓片直徑走，不再以舞台寬計算 */
+    .page[data-page="welcome"] .plate-stage::before{
+      width:calc(var(--plate-d)*1.06);height:calc(var(--plate-d)*1.06)}
+    .page[data-page="welcome"] .plate-stage::after{
+      top:calc(50% + var(--plate-d)*.48);
+      width:calc(var(--plate-d)*.82);height:calc(var(--plate-d)*.11)}
+    .page[data-page="welcome"] .plate-step{width:48px;height:48px}
+    .page[data-page="welcome"] #plate-prev{left:6px}
+    .page[data-page="welcome"] #plate-next{right:6px}
+    /* 今日卡與開始鈕同寬 900px，左右邊界與舞台一致 */
+    .page[data-page="welcome"] .today-strip{width:min(900px,100%)}
+    body[data-page="welcome"] .consult-nav{max-width:900px;width:100%}
+  }
+  /* 矮桌面：標題／今日卡／開始鈕已收小，槓片可再放大一點，
+     總高仍留餘裕、一頁看完不捲動 */
+  @media(min-width:1024px) and (max-height:760px){
+    .page[data-page="welcome"] .crest-col{
+      --plate-d:min(408px,calc(100dvh - 340px))}
+    body.big-text .page[data-page="welcome"] .crest-col,
+    body.senior .page[data-page="welcome"] .crest-col{
+      --plate-d:min(408px,calc(100dvh - 364px))}
+  }
 </style>
 </head>
 <body data-mode="general">
@@ -18087,7 +18145,7 @@ function stepPlate(dir){
       moved:false,startCell:Math.round(platePos),lastTs:0,
       reduce:!!(window.matchMedia&&
         window.matchMedia("(prefers-reduced-motion: reduce)").matches),
-      stepPx:Math.max(70,stage.clientWidth*0.40),
+      stepPx:Math.max(70,Math.min(stage.clientWidth*0.40,300)),
       cell:Math.round(platePos),samples:[{t:e.timeStamp,pos:platePos}]};
     stage.classList.add("dragging");
   });
