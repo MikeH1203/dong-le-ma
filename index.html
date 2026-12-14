@@ -7861,6 +7861,45 @@
     .rest-ring-wrap{width:158px;height:158px}
     .rest-ring-wrap .prog-ring{width:158px}
   }
+  /* 量測信心：相機量測時即時顯示，報告第一層逐項呈現 */
+  .assess-conf{position:absolute;left:10px;bottom:10px;z-index:6;max-width:78%;
+    background:rgba(10,16,12,.72);color:#eafff3;border-radius:14px;
+    padding:7px 12px;font-weight:800;font-size:.92em;line-height:1.35;
+    backdrop-filter:blur(4px)}
+  .assess-conf small{display:block;font-weight:700;color:#bfe6cf;font-size:.85em}
+  .assess-conf .conf-dot{display:inline-block;width:10px;height:10px;border-radius:50%;
+    margin-right:6px;vertical-align:-1px}
+  .conf-hi{background:#57c98a}.conf-mid{background:#e3c766}.conf-lo{background:#e08a5a}
+  .layer-head{display:flex;align-items:baseline;gap:10px;margin:18px 2px 8px}
+  .layer-head .layer-no{flex:none;width:26px;height:26px;border-radius:50%;
+    background:var(--accent);color:var(--accent-ink,#fff);display:grid;place-items:center;
+    font-weight:900;font-size:.9em;align-self:center}
+  .layer-head h3{margin:0;font-size:1.12em;font-weight:900;letter-spacing:.04em}
+  .layer-head p{margin:0;color:var(--muted);font-size:.88em;line-height:1.45}
+  .conf-row{display:flex;align-items:center;gap:8px;padding:7px 0;
+    border-bottom:1px solid var(--hairline,var(--line));flex-wrap:wrap}
+  .conf-row:last-child{border-bottom:0}
+  .conf-row .grow{flex:1;min-width:130px}
+  .conf-row small{display:block;color:var(--muted);font-weight:600}
+  .conf-chip{flex:none;border-radius:999px;padding:3px 11px;font-weight:900;font-size:.86em;
+    background:var(--panel2);color:var(--ink)}
+  .conf-chip.hi{background:#dcefe2;color:#2e6b47}
+  .conf-chip.mid{background:#f5edd2;color:#8a6d1c}
+  .conf-chip.lo{background:#f7e3d8;color:#9c4a26}
+  html[data-theme="dark"] .conf-chip.hi{background:#1e3528;color:#9fd8bb}
+  html[data-theme="dark"] .conf-chip.mid{background:#38300f;color:#e3c766}
+  html[data-theme="dark"] .conf-chip.lo{background:#3d2718;color:#f0b48f}
+  .retest-btn{flex:none;border:1.5px solid var(--accent);background:transparent;
+    color:var(--accent);border-radius:999px;padding:5px 14px;font-weight:900;min-height:36px}
+  /* 內頁標題：奔跑人形取代「動」字（無圓圈），顏色跟模式 accent 走 */
+  .app-top .ttl{display:inline-flex;align-items:center;gap:.02em}
+  .ttl-run{width:1.18em;height:1.18em;flex:none;display:block;overflow:visible}
+  .ttl-run .run-line{fill:none;stroke:var(--accent);stroke-linecap:round;
+    stroke-linejoin:round;transition:stroke .35s ease}
+  .ttl-run .run-head{fill:var(--accent);transition:fill .35s ease}
+  .app-top .ttl .ttl-q{color:var(--accent);transition:color .35s ease}
+  @media (prefers-reduced-motion:reduce){
+    .ttl-run .run-line,.ttl-run .run-head,.app-top .ttl .ttl-q{transition:none}}
 </style>
 </head>
 <body data-mode="general">
@@ -7869,7 +7908,7 @@
   <!-- ================= HOME：健身諮詢分頁流程 ================= -->
   <section class="screen active" id="screen-home">
     <div class="app-top">
-      <div class="app-top-brand"><div><div class="kicker" id="top-kicker">1 / 6</div><div class="ttl" id="top-title">動了嗎？</div></div></div>
+      <div class="app-top-brand"><div><div class="kicker" id="top-kicker">1 / 6</div><div class="ttl" id="top-title" aria-label="動了嗎？"></div></div></div>
       <div class="app-top-actions"><button id="theme-toggle" type="button" aria-label="切換夜間模式" aria-pressed="false" title="日間／夜間"><svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg><svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.2 5.2l1.7 1.7M17.1 17.1l1.7 1.7M18.8 5.2l-1.7 1.7M6.9 17.1l-1.7 1.7"/></svg></button><button class="top-action" id="top-action">看今日課表</button></div>
     </div>
     <div class="progress-track" id="progress-track"><i id="progress-fill"></i></div>
@@ -8171,6 +8210,7 @@
             <span class="v-label" id="assess-value-label">結果</span>
             <span class="v-num num" id="assess-value-num">–</span><span class="v-unit" id="assess-value-unit"></span>
           </div>
+          <div class="assess-conf" id="assess-conf" hidden role="status"></div>
           <div class="assess-drawer" id="assess-drawer">
             <button type="button" class="assess-drawer-toggle" id="assess-drawer-toggle"
               aria-expanded="true">收合 ▾</button>
@@ -8204,7 +8244,7 @@
       <div class="consult-nav">
         <button class="nav-btn" id="report-again">重新檢測</button>
         <button class="nav-btn" id="report-return" hidden>回到部位選擇</button>
-        <button class="nav-btn primary" id="report-corrective">產生改善課表</button>
+        <button class="nav-btn primary" id="report-corrective">產生練習課表</button>
       </div>
     </div>
 
@@ -11552,9 +11592,9 @@ function drawAvatar(ctx,w,h,id,t,opts){
   function Y(pt){ return hh/2+(pt[1]-0.55)*unit; }
   function pt(k){ return [X(p[k]),Y(p[k])]; }
   var buildF=av.build==="slim"?0.78:av.build==="strong"?1.32:1;
-  var limbW=Math.max(5,unit*0.047*buildF); /* 短手短腳、圓潤四肢 */
-  var torsoW=Math.max(10,unit*0.134*buildF);
-  var headR=Math.max(11,unit*(av.type==="samoyed"?0.094:av.type==="cat"?0.09:0.082)); /* 大頭身比：吉祥物比例 */
+  var limbW=Math.max(5,unit*0.045*buildF); /* 圓潤四肢，漸細收尾不顯粗笨 */
+  var torsoW=Math.max(10,unit*0.13*buildF);
+  var headR=Math.max(11,unit*(av.type==="samoyed"?0.089:av.type==="cat"?0.086:0.079)); /* 吉祥物大頭，略收斂更精緻 */
   var skin=av.skin, primary=av.primary, secondary=av.secondary;
   var orangeTabby=(av.type==="cat"&&skin==="#f59a3c"); /* 橘貓虎斑：深橘色條紋 */
   var stripeColor="#b85c14";
@@ -11566,6 +11606,15 @@ function drawAvatar(ctx,w,h,id,t,opts){
   ctx.strokeStyle=dark?(cssVar("--accent-bright")||"#2bd98f"):cssVar("--accent"); ctx.globalAlpha=.4; ctx.lineWidth=2;
   ctx.beginPath(); ctx.moveTo(X([0.06,0.93]),Y([0.06,0.93])); ctx.lineTo(X([0.94,0.93]),Y([0.94,0.93])); ctx.stroke();
   ctx.globalAlpha=1;
+  /* 舞台柔光：教練身後一圈淡淡光暈，白毛／淺膚色也立體分明 */
+  (function(){
+    var gx=w/2, gy=hh*0.46, gr=unit*0.52;
+    var g=ctx.createRadialGradient(gx,gy,gr*0.1,gx,gy,gr);
+    g.addColorStop(0,dark?"rgba(255,244,214,.16)":"rgba(255,250,235,.55)");
+    g.addColorStop(1,"rgba(255,250,235,0)");
+    ctx.fillStyle=g;
+    ctx.beginPath(); ctx.arc(gx,gy,gr,0,Math.PI*2); ctx.fill();
+  })();
   /* 地板動作：身體下方鋪瑜伽墊，一眼知道要到地板上、要鋪墊 */
   if(p.mat){
     ctx.fillStyle=dark?"rgba(43,217,143,.20)":"rgba(20,140,90,.16)";
@@ -11685,32 +11734,141 @@ function drawAvatar(ctx,w,h,id,t,opts){
     ctx.beginPath(); ctx.moveTo(a[0],a[1]); ctx.lineTo(b[0],b[1]); ctx.stroke();
   }
   function lerpPt(a,b,f){ return [a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f]; }
+  /* 漸細肢體：起點寬、末端窄的膠囊形＋左上受光面，
+     關節中心線不變，動作角度與關節點位置完全準確 */
+  function limb(a,b,w1,w2,color){
+    var dx=b[0]-a[0], dy=b[1]-a[1], len=Math.hypot(dx,dy)||1;
+    var nx=-dy/len, ny=dx/len;
+    var grad=ctx.createLinearGradient(a[0]+nx*w1,a[1]+ny*w1,a[0]-nx*w1,a[1]-ny*w1);
+    grad.addColorStop(0,shadeColor(color,-0.16));
+    grad.addColorStop(0.45,color);
+    grad.addColorStop(1,shadeColor(color,0.14));
+    ctx.fillStyle=grad;
+    ctx.beginPath();
+    ctx.moveTo(a[0]+nx*w1/2,a[1]+ny*w1/2);
+    ctx.lineTo(b[0]+nx*w2/2,b[1]+ny*w2/2);
+    ctx.arc(b[0],b[1],w2/2,Math.atan2(ny,nx),Math.atan2(-ny,-nx),false);
+    ctx.lineTo(a[0]-nx*w1/2,a[1]-ny*w1/2);
+    ctx.arc(a[0],a[1],w1/2,Math.atan2(-ny,-nx),Math.atan2(ny,nx),false);
+    ctx.closePath(); ctx.fill();
+    /* 受光細線：沿肢體左上緣一道柔亮 */
+    ctx.strokeStyle="rgba(255,255,255,.28)"; ctx.lineWidth=Math.max(1.2,w2*0.16);
+    ctx.beginPath();
+    ctx.moveTo(a[0]-nx*w1*0.30,a[1]-ny*w1*0.30);
+    ctx.lineTo(b[0]-nx*w2*0.30,b[1]-ny*w2*0.30);
+    ctx.stroke();
+  }
+  function blob(c,r,color){ ctx.fillStyle=color;
+    ctx.beginPath(); ctx.arc(c[0],c[1],r,0,Math.PI*2); ctx.fill(); }
   var hipMid=lerpPt(pt("hipL"),pt("hipR"),0.5);
   var neck=pt("neck"), head=pt("head");
+  /* 落地影：腳下柔和橢圓影，教練站得穩、不漂浮 */
+  (function(){
+    var aL=pt("anL"), aR=pt("anR");
+    var cx=(aL[0]+aR[0])/2, cy=Math.max(aL[1],aR[1])+unit*0.012;
+    var rx=Math.max(unit*0.13,Math.abs(aR[0]-aL[0])*0.62+unit*0.07);
+    var g=ctx.createRadialGradient(cx,cy,rx*0.1,cx,cy,rx);
+    g.addColorStop(0,dark?"rgba(0,0,0,.42)":"rgba(60,50,30,.30)");
+    g.addColorStop(1,"rgba(0,0,0,0)");
+    ctx.save(); ctx.translate(cx,cy); ctx.scale(1,0.24); ctx.translate(-cx,-cy);
+    ctx.fillStyle=g; ctx.beginPath(); ctx.arc(cx,cy,rx,0,Math.PI*2); ctx.fill();
+    ctx.restore();
+  })();
+  /* 尾巴（直立時才畫，藏在身體後方，不干擾動作判讀）：
+     薩摩耶蓬鬆捲尾、橘貓長尾帶虎斑 */
+  (function(){
+    var hipM=lerpPt(pt("hipL"),pt("hipR"),0.5), nk=pt("neck");
+    /* 只在站立（膝明顯低於髖、踝近地面）才畫尾巴，
+       坐姿／地板動作不畫，避免白毛團干擾判讀 */
+    if(nk[1]>hipM[1]-unit*0.08) return;
+    if(p.knL[1]<p.hipL[1]+0.13||p.knR[1]<p.hipR[1]+0.13) return;
+    if(p.anL[1]<0.84||p.anR[1]<0.84) return;
+    var side=pt("hipR")[0]>=pt("hipL")[0]?1:-1;
+    if(av.type==="samoyed"){
+      var base=[hipM[0]+side*torsoW*0.42,hipM[1]+unit*0.01];
+      /* 緊密重疊的毛球鏈＋微陰影描邊，像捲起的蓬尾不像氣球 */
+      [[0,0,0.30],[0.07,-0.06,0.34],[0.12,-0.13,0.32],[0.15,-0.21,0.26]].forEach(function(b,i){
+        var c=[base[0]+side*b[0]*unit*0.55,base[1]+b[1]*unit*0.55];
+        blob(c,unit*0.038*b[2]/0.3+1.5,shadeColor(skin,-0.16));
+        blob(c,unit*0.038*b[2]/0.3,shadeColor(skin,i<2?-0.05:0));
+      });
+    }else if(av.type==="cat"){
+      var cb=[hipM[0]+side*torsoW*0.40,hipM[1]+unit*0.02];
+      ctx.strokeStyle=skin; ctx.lineWidth=limbW*0.62;
+      ctx.beginPath(); ctx.moveTo(cb[0],cb[1]);
+      ctx.quadraticCurveTo(cb[0]+side*unit*0.17,cb[1]+unit*0.03,
+                           cb[0]+side*unit*0.19,cb[1]-unit*0.15);
+      ctx.stroke();
+      if(orangeTabby){
+        ctx.strokeStyle=stripeColor; ctx.lineWidth=limbW*0.64;
+        [[0.155,0.005],[0.185,-0.07]].forEach(function(o){
+          ctx.beginPath();
+          ctx.moveTo(cb[0]+side*unit*o[0],cb[1]+unit*o[1]-unit*0.016);
+          ctx.lineTo(cb[0]+side*unit*o[0],cb[1]+unit*o[1]+unit*0.016);
+          ctx.stroke();
+        });
+      }
+      blob([cb[0]+side*unit*0.19,cb[1]-unit*0.155],limbW*0.34,shadeColor(skin,0.3));
+    }
+  })();
   /* 腿：男教練／薩摩耶大腿著短褲色（上半段）、小腿膚／毛色；
      女教練穿緊身褲（整條腿配色）；鞋或爪 */
   ["L","R"].forEach(function(side){
     var hip=pt("hip"+side), knee=pt("kn"+side), ank=pt("an"+side);
+    var calfMid=lerpPt(knee,ank,0.34);
     if(av.type==="female"){
-      seg(knee,ank,secondary,limbW*0.88);
-      seg(hip,knee,secondary,limbW*1.08);
+      /* 緊身褲：大腿漸細＋小腿肚弧線＋側邊配色線 */
+      limb(knee,calfMid,limbW*0.92,limbW*0.98,secondary);
+      limb(calfMid,ank,limbW*0.98,limbW*0.62,secondary);
+      limb(hip,knee,limbW*1.22,limbW*0.92,secondary);
+      var sgn=side==="L"?-1:1;
+      seg([hip[0]+sgn*limbW*0.42,hip[1]],[ank[0]+sgn*limbW*0.24,ank[1]-unit*0.012],
+          shadeColor(secondary,0.35),Math.max(1.6,limbW*0.14));
     }else{
-      seg(knee,ank,skin,limbW*0.88);
-      seg(hip,lerpPt(hip,knee,0.62),secondary,limbW*1.18);
-      seg(lerpPt(hip,knee,0.55),knee,skin,limbW);
+      /* 小腿：膝下微膨（小腿肚）再收向腳踝 */
+      limb(knee,calfMid,limbW*0.94,limbW*1.0,skin);
+      limb(calfMid,ank,limbW*1.0,limbW*0.60,skin);
       if(orangeTabby){ /* 小腿虎斑紋 */
-        seg(lerpPt(knee,ank,0.30),lerpPt(knee,ank,0.42),stripeColor,limbW*0.90);
-        seg(lerpPt(knee,ank,0.60),lerpPt(knee,ank,0.72),stripeColor,limbW*0.90);
+        seg(lerpPt(knee,ank,0.30),lerpPt(knee,ank,0.42),stripeColor,limbW*0.92);
+        seg(lerpPt(knee,ank,0.60),lerpPt(knee,ank,0.72),stripeColor,limbW*0.84);
       }
+      /* 短褲：大腿上段漸細＋褲口配色邊 */
+      var hem=lerpPt(hip,knee,0.60);
+      limb(lerpPt(hip,knee,0.52),knee,limbW*1.02,limbW*0.94,skin);
+      limb(hip,hem,limbW*1.30,limbW*1.16,secondary);
+      seg(lerpPt(hip,knee,0.545),hem,shadeColor(secondary,0.38),limbW*1.18);
+      seg(lerpPt(hip,knee,0.575),hem,secondary,limbW*1.17);
     }
     if(av.type==="samoyed"||av.type==="cat"){
-      ctx.fillStyle=shadeColor(skin,-0.05);
-      ctx.beginPath(); ctx.ellipse(ank[0]+unit*0.014,ank[1],unit*0.032,unit*0.018,0,0,Math.PI*2); ctx.fill();
+      /* 圓爪＋趾線 */
+      ctx.fillStyle=shadeColor(skin,-0.04);
+      ctx.beginPath(); ctx.ellipse(ank[0]+unit*0.016,ank[1],unit*0.034,unit*0.019,0,0,Math.PI*2); ctx.fill();
+      ctx.strokeStyle="rgba(90,70,50,.45)"; ctx.lineWidth=Math.max(1.2,unit*0.0035);
+      [-0.010,0.004].forEach(function(o){
+        ctx.beginPath();
+        ctx.moveTo(ank[0]+unit*(0.016+o),ank[1]-unit*0.013);
+        ctx.lineTo(ank[0]+unit*(0.016+o),ank[1]+unit*0.004);
+        ctx.stroke();
+      });
     }else{
-      ctx.fillStyle=primary;
-      ctx.beginPath(); ctx.ellipse(ank[0]+unit*0.016,ank[1],unit*0.036,unit*0.019,0,0,Math.PI*2); ctx.fill();
+      /* 運動鞋：鞋身＋鞋頭＋配色鞋底＋鞋帶點 */
+      var sx=ank[0]+unit*0.017, sy=ank[1];
+      ctx.fillStyle=shadeColor(primary,-0.08);
+      ctx.beginPath(); ctx.ellipse(sx,sy-unit*0.004,unit*0.038,unit*0.020,0,Math.PI,Math.PI*2);
+      ctx.lineTo(sx+unit*0.038,sy+unit*0.008); ctx.lineTo(sx-unit*0.038,sy+unit*0.008);
+      ctx.closePath(); ctx.fill();
+      ctx.fillStyle=shadeColor(primary,0.30);
+      ctx.beginPath(); ctx.ellipse(sx+unit*0.024,sy-unit*0.002,unit*0.015,unit*0.013,0,0,Math.PI*2); ctx.fill();
       ctx.fillStyle=secondary;
-      ctx.beginPath(); ctx.ellipse(ank[0]+unit*0.016,ank[1]+unit*0.011,unit*0.036,unit*0.008,0,0,Math.PI); ctx.fill();
+      ctx.beginPath();
+      if(ctx.roundRect) ctx.roundRect(sx-unit*0.040,sy+unit*0.006,unit*0.080,unit*0.010,unit*0.005);
+      else ctx.rect(sx-unit*0.040,sy+unit*0.006,unit*0.080,unit*0.010);
+      ctx.fill();
+      ctx.strokeStyle="rgba(255,255,255,.8)"; ctx.lineWidth=Math.max(1.2,unit*0.0035);
+      [-0.014,-0.004].forEach(function(o){
+        ctx.beginPath(); ctx.moveTo(sx+unit*o,sy-unit*0.016);
+        ctx.lineTo(sx+unit*(o+0.008),sy-unit*0.008); ctx.stroke();
+      });
     }
   });
   if(p.toes){
@@ -11720,15 +11878,63 @@ function drawAvatar(ctx,w,h,id,t,opts){
       ctx.lineTo(a[0]+unit*0.04,Y([0,0.93])); ctx.stroke();
     });
   }
-  /* 軀幹：上衣主色＋胸前配色條（薩摩耶穿運動背心） */
-  seg(neck,hipMid,primary,torsoW);
-  /* 骨盆／短褲或緊身褲腰頭 */
-  seg(pt("hipL"),pt("hipR"),secondary,limbW*1.5);
-  seg(lerpPt(neck,hipMid,0.30),lerpPt(neck,hipMid,0.44),secondary,torsoW*0.96);
+  /* 軀幹：肩寬腰窄的漸層上衣（肩／髖點決定輪廓，姿勢不變形）；
+     肩髖太接近的側身姿勢退回膠囊軀幹 */
+  (function(){
+    var shL=pt("shL"),shR=pt("shR"),hpL=pt("hipL"),hpR=pt("hipR");
+    var shW=Math.hypot(shR[0]-shL[0],shR[1]-shL[1]);
+    if(shW<torsoW*0.55){ limb(neck,hipMid,torsoW*0.98,torsoW*0.9,primary); }
+    else{
+      function out(c,from,f){ return [c[0]+(c[0]-from[0])*f,c[1]+(c[1]-from[1])*f]; }
+      var shM=lerpPt(shL,shR,0.5);
+      var a=out(shL,shM,0.34), b=out(shR,shM,0.34);
+      var c=out(hpR,hipMid,0.30), d=out(hpL,hipMid,0.30);
+      a[1]-=torsoW*0.16; b[1]-=torsoW*0.16;
+      c[1]+=torsoW*0.20; d[1]+=torsoW*0.20;
+      var grad=ctx.createLinearGradient(a[0],a[1],b[0],b[1]);
+      grad.addColorStop(0,shadeColor(primary,0.16));
+      grad.addColorStop(0.5,primary);
+      grad.addColorStop(1,shadeColor(primary,-0.20));
+      ctx.fillStyle=grad;
+      ctx.beginPath();
+      ctx.moveTo(a[0],a[1]);
+      ctx.quadraticCurveTo(shM[0],shM[1]-torsoW*0.30,b[0],b[1]);
+      ctx.quadraticCurveTo(lerpPt(b,c,0.5)[0]+(b[0]-shM[0])*0.06,lerpPt(b,c,0.5)[1],c[0],c[1]);
+      ctx.quadraticCurveTo(hipMid[0],hipMid[1]+torsoW*0.34,d[0],d[1]);
+      ctx.quadraticCurveTo(lerpPt(d,a,0.5)[0]+(a[0]-shM[0])*0.06,lerpPt(d,a,0.5)[1],a[0],a[1]);
+      ctx.closePath(); ctx.fill();
+      ctx.strokeStyle="rgba(40,32,20,.16)"; ctx.lineWidth=Math.max(1.2,unit*0.004);
+      ctx.stroke();
+    }
+  })();
+  /* 領口 V 形＋胸前配色條＋下襬 */
+  (function(){
+    var chest=lerpPt(neck,hipMid,0.10);
+    ctx.strokeStyle=secondary; ctx.lineWidth=Math.max(2,torsoW*0.10);
+    ctx.beginPath();
+    ctx.moveTo(chest[0]-torsoW*0.20,chest[1]-torsoW*0.10);
+    ctx.lineTo(chest[0],chest[1]+torsoW*0.14);
+    ctx.lineTo(chest[0]+torsoW*0.20,chest[1]-torsoW*0.10);
+    ctx.stroke();
+  })();
+  ctx.lineCap="butt"; /* 胸前色條平頭收邊，不溢出腰身 */
+  seg(lerpPt(neck,hipMid,0.35),lerpPt(neck,hipMid,0.45),secondary,torsoW*0.80);
+  seg(lerpPt(neck,hipMid,0.41),lerpPt(neck,hipMid,0.45),shadeColor(secondary,-0.14),torsoW*0.80);
+  ctx.lineCap="round";
+  /* 骨盆／短褲或緊身褲腰頭＋腰帶線 */
+  seg(pt("hipL"),pt("hipR"),secondary,limbW*1.55);
+  seg([pt("hipL")[0],pt("hipL")[1]-limbW*0.55],[pt("hipR")[0],pt("hipR")[1]-limbW*0.55],
+      shadeColor(secondary,0.35),Math.max(1.6,limbW*0.16));
   if(av.type==="samoyed"){
     /* 胸前蓬毛圍脖 */
-    ctx.fillStyle=skin;
     var ruffC=lerpPt(neck,hipMid,0.16);
+    ctx.fillStyle=shadeColor(skin,-0.10); /* 圍脖下層陰影，蓬毛有層次 */
+    [[-0.75,0.10,0.36],[-0.38,0.32,0.40],[0,0.40,0.44],[0.38,0.32,0.40],[0.75,0.10,0.36]].forEach(function(b){
+      ctx.beginPath();
+      ctx.arc(ruffC[0]+b[0]*torsoW*0.62,ruffC[1]+b[1]*torsoW,b[2]*torsoW*0.62,0,Math.PI*2);
+      ctx.fill();
+    });
+    ctx.fillStyle=skin;
     [[-0.75,0,0.34],[-0.38,0.22,0.38],[0,0.3,0.42],[0.38,0.22,0.38],[0.75,0,0.34]].forEach(function(b){
       ctx.beginPath();
       ctx.arc(ruffC[0]+b[0]*torsoW*0.62,ruffC[1]+b[1]*torsoW,b[2]*torsoW*0.62,0,Math.PI*2);
@@ -11742,6 +11948,15 @@ function drawAvatar(ctx,w,h,id,t,opts){
     ctx.beginPath();
     ctx.ellipse(chestC[0],chestC[1],torsoW*0.34,torsoW*0.46,0,0,Math.PI*2);
     ctx.fill();
+    /* 胸毛鋸齒邊 */
+    ctx.beginPath();
+    for(var ci=0;ci<=6;ci++){
+      var ca=Math.PI*(0.15+0.7*ci/6);
+      var cr=ci%2?0.30:0.40;
+      var cxp=chestC[0]+Math.cos(ca)*torsoW*cr, cyp=chestC[1]+Math.sin(ca)*torsoW*0.46;
+      if(ci===0) ctx.moveTo(cxp,cyp); else ctx.lineTo(cxp,cyp);
+    }
+    ctx.closePath(); ctx.fill();
   }
   /* 固定標示：旋轉類畫出「不動」的那一截 */
   if(opts.detail&&(p.pelvisFixed||p.thoraxFixed)){
@@ -11755,16 +11970,29 @@ function drawAvatar(ctx,w,h,id,t,opts){
   /* 手臂：袖子主色＋前臂膚／毛色 */
   ["L","R"].forEach(function(side){
     var sh=pt("sh"+side), el=pt("el"+side), wr=pt("wr"+side);
-    seg(el,wr,skin,limbW*0.82);
+    /* 前臂漸細到腕；上臂袖子漸細＋袖口配色邊 */
+    limb(el,wr,limbW*0.88,limbW*0.60,skin);
     var sleeveF=av.type==="female"?0.30:0.55; /* 女教練背心袖口較短、男教練 T 恤袖較長 */
-    seg(sh,lerpPt(sh,el,sleeveF),primary,limbW*1.05);
-    seg(lerpPt(sh,el,Math.max(0,sleeveF-0.1)),el,skin,limbW*0.92);
+    limb(lerpPt(sh,el,Math.max(0,sleeveF-0.12)),el,limbW*0.98,limbW*0.88,skin);
+    limb(sh,lerpPt(sh,el,sleeveF),limbW*1.14,limbW*1.0,primary);
+    seg(lerpPt(sh,el,sleeveF-0.07),lerpPt(sh,el,sleeveF),secondary,limbW*1.01);
     if(orangeTabby){ /* 前臂虎斑紋 */
-      seg(lerpPt(el,wr,0.34),lerpPt(el,wr,0.46),stripeColor,limbW*0.84);
-      seg(lerpPt(el,wr,0.64),lerpPt(el,wr,0.76),stripeColor,limbW*0.84);
+      seg(lerpPt(el,wr,0.34),lerpPt(el,wr,0.46),stripeColor,limbW*0.80);
+      seg(lerpPt(el,wr,0.64),lerpPt(el,wr,0.76),stripeColor,limbW*0.72);
     }
-    ctx.fillStyle=skin;
-    ctx.beginPath(); ctx.arc(wr[0],wr[1],limbW*0.68,0,Math.PI*2); /* 圓手掌／爪 */ ctx.fill();
+    /* 手掌／爪：主圓＋拇指小圓（動物加趾線） */
+    blob(wr,limbW*0.62,skin);
+    var sgn=side==="L"?-1:1;
+    blob([wr[0]+sgn*limbW*0.48,wr[1]-limbW*0.18],limbW*0.30,skin);
+    if(av.type==="samoyed"||av.type==="cat"){
+      ctx.strokeStyle="rgba(90,70,50,.45)"; ctx.lineWidth=Math.max(1.1,unit*0.0032);
+      [-0.22,0.05].forEach(function(o){
+        ctx.beginPath();
+        ctx.moveTo(wr[0]+limbW*o,wr[1]-limbW*0.42);
+        ctx.lineTo(wr[0]+limbW*o,wr[1]-limbW*0.08);
+        ctx.stroke();
+      });
+    }
   });
   /* 器材畫在教練身上：手持啞鈴／水瓶／購物袋、彈力帶套腿／踩帶／繞背。
      尺寸刻意放大，手機放 2 公尺外也看得出器材在哪、怎麼用。 */
@@ -11933,6 +12161,13 @@ function drawAvatar(ctx,w,h,id,t,opts){
       ctx.lineTo(head[0]+o*headR,head[1]-headR*(orangeTabby?0.52:0.62));
       ctx.stroke();
     });
+    /* 臉頰下緣柔影＋額頭 M 紋收尾 */
+    ctx.fillStyle="rgba(120,80,40,.14)";
+    [-1,1].forEach(function(dx){
+      ctx.beginPath();
+      ctx.ellipse(head[0]+dx*headR*0.78,head[1]+headR*0.62,headR*0.34,headR*0.22,dx*0.5,0,Math.PI*2);
+      ctx.fill();
+    });
     /* 腮紅 */
     ctx.fillStyle="rgba(244,150,175,.8)";
     [-1,1].forEach(function(dx){
@@ -12017,7 +12252,15 @@ function drawAvatar(ctx,w,h,id,t,opts){
       }
     }
     ear(-1,av.hair); ear(1,av.hair);
-    /* 蓬毛臉：主臉＋一圈毛球邊＋圓潤臉頰 */
+    /* 蓬毛臉：先鋪一圈微灰藍陰影輪廓（白毛在淺底也分明），
+       再疊主臉＋毛球邊＋圓潤臉頰 */
+    ctx.fillStyle=shadeColor(skin,-0.13);
+    for(var si=0;si<14;si++){
+      var sa=si/14*Math.PI*2;
+      ctx.beginPath();
+      ctx.arc(head[0]+Math.cos(sa)*headR*0.90,head[1]+Math.sin(sa)*headR*0.90+headR*0.05,headR*0.42,0,Math.PI*2);
+      ctx.fill();
+    }
     ctx.fillStyle=skin;
     for(var fi=0;fi<14;fi++){
       var fa=fi/14*Math.PI*2;
@@ -12028,6 +12271,17 @@ function drawAvatar(ctx,w,h,id,t,opts){
     ctx.beginPath(); ctx.arc(head[0],head[1],headR,0,Math.PI*2); ctx.fill();
     ctx.beginPath(); ctx.arc(head[0]-headR*0.78,head[1]+headR*0.45,headR*0.52,0,Math.PI*2); ctx.fill();
     ctx.beginPath(); ctx.arc(head[0]+headR*0.78,head[1]+headR*0.45,headR*0.52,0,Math.PI*2); ctx.fill();
+    /* 額前小撮毛＋下顎柔影 */
+    ctx.fillStyle=skin;
+    [[-0.22,-0.98,0.30],[0.05,-1.06,0.34],[0.30,-0.96,0.28]].forEach(function(b){
+      ctx.beginPath(); ctx.arc(head[0]+b[0]*headR,head[1]+b[1]*headR,b[2]*headR,0,Math.PI*2); ctx.fill();
+    });
+    ctx.fillStyle="rgba(120,130,150,.16)";
+    [-1,1].forEach(function(dx){
+      ctx.beginPath();
+      ctx.ellipse(head[0]+dx*headR*0.82,head[1]+headR*0.66,headR*0.36,headR*0.24,dx*0.5,0,Math.PI*2);
+      ctx.fill();
+    });
     /* 腮紅 */
     ctx.fillStyle="rgba(244,150,175,.8)";
     [-1,1].forEach(function(dx){
@@ -12047,6 +12301,13 @@ function drawAvatar(ctx,w,h,id,t,opts){
     ctx.beginPath(); ctx.arc(head[0]+headR*0.2,head[1]+headR*0.44,headR*0.22,0.15*Math.PI,0.9*Math.PI); ctx.stroke();
     ctx.fillStyle="#f9a8bc";
     ctx.beginPath(); ctx.ellipse(head[0],head[1]+headR*0.74,headR*0.17,headR*0.13,0,0,Math.PI); ctx.fill();
+    /* 眉上兩點奶油色眉毛（薩摩耶表情更生動） */
+    ctx.fillStyle=shadeColor(skin,-0.18);
+    [-1,1].forEach(function(dx){
+      ctx.beginPath();
+      ctx.ellipse(head[0]+dx*headR*0.44,head[1]-headR*0.42,headR*0.17,headR*0.09,dx*0.35,0,Math.PI*2);
+      ctx.fill();
+    });
     /* 大眼睛＋高光 */
     if(av.accessory!=="shades"){
       [-1,1].forEach(function(dx){
@@ -12059,6 +12320,13 @@ function drawAvatar(ctx,w,h,id,t,opts){
       });
     }
   }else{
+    /* 耳朵 */
+    ctx.fillStyle=shadeColor(skin,-0.06);
+    [-1,1].forEach(function(dx){
+      ctx.beginPath();
+      ctx.ellipse(head[0]+dx*headR*0.98,head[1]+headR*0.10,headR*0.20,headR*0.28,0,0,Math.PI*2);
+      ctx.fill();
+    });
     /* 圓潤大頭（脖子已在旋轉外畫好） */
     ctx.fillStyle=skin;
     ctx.beginPath(); ctx.arc(head[0],head[1],headR,0,Math.PI*2); ctx.fill();
@@ -12099,6 +12367,11 @@ function drawAvatar(ctx,w,h,id,t,opts){
         ctx.beginPath(); ctx.arc(head[0]-headR*0.16,head[1]-headR*1.3,headR*0.13,0,Math.PI*2); ctx.fill();
       }
     }
+    /* 頭髮光澤弧 */
+    if(av.hair!=="none"&&!horizontal){
+      ctx.strokeStyle="rgba(255,255,255,.35)"; ctx.lineWidth=Math.max(1.6,headR*0.09);
+      ctx.beginPath(); ctx.arc(head[0]-headR*0.18,head[1]-headR*0.30,headR*0.72,Math.PI*1.15,Math.PI*1.55); ctx.stroke();
+    }
     /* 腮紅 */
     ctx.fillStyle="rgba(244,150,175,.75)";
     [-1,1].forEach(function(dx){
@@ -12117,6 +12390,15 @@ function drawAvatar(ctx,w,h,id,t,opts){
         ctx.beginPath(); ctx.arc(exx+headR*0.045,eyy+headR*0.065,headR*0.025,0,Math.PI*2); ctx.fill();
       });
     }
+    /* 眉毛＋小鼻子 */
+    ctx.strokeStyle="rgba(43,33,24,.75)"; ctx.lineWidth=Math.max(1.6,headR*0.07);
+    [-1,1].forEach(function(dx){
+      ctx.beginPath();
+      ctx.arc(head[0]+dx*headR*0.37,head[1]-headR*0.20,headR*0.20,Math.PI*1.15,Math.PI*1.85);
+      ctx.stroke();
+    });
+    ctx.strokeStyle="rgba(160,100,70,.8)"; ctx.lineWidth=Math.max(1.4,headR*0.055);
+    ctx.beginPath(); ctx.arc(head[0]+headR*0.05,head[1]+headR*0.22,headR*0.09,Math.PI*0.1,Math.PI*0.9); ctx.stroke();
     ctx.strokeStyle="#2b2118"; ctx.lineWidth=Math.max(1.8,headR*0.08);
     ctx.beginPath(); ctx.arc(head[0],head[1]+headR*0.3,headR*0.32,0.18*Math.PI,0.82*Math.PI); ctx.stroke();
   }
@@ -21215,9 +21497,9 @@ function onPoseResults(results){
 
 
 /* ================= 動作檢測模式（自我檢測參考，非醫療診斷） =================
-   相機輔助量測＋滑桿自評並行；左右比較、紅黃綠、優先改善與矯正課表。 */
+   相機輔助量測＋滑桿自評並行；左右比較、紅黃綠、優先練習與調整課表。 */
 /* 三階段評估：姿態掃描（正面／側面對齊、膝與足弓）→ 關節活動度 ROM → 動作模式。
-   概念參考業界身體評估的公開做法（姿態對齊、ROM、左右對稱、動作模式、矯正處方），
+   概念參考業界身體評估的公開做法（姿態對齊、ROM、左右對稱、動作模式、調整處方），
    原創實作、不用任何商標或專有演算法；手機相機為估算，不宣稱與專業儀器同等效度。 */
 var ASSESS_CATS={
   scan:{name:"站姿",desc:"站姿對齊與觀察"},
@@ -21248,39 +21530,39 @@ var ASSESS_TESTS=[
   how:"側身對著相機自然站直，看耳、肩、髖、膝、踝是否大致在同一條垂直線上。相機估算頭部前移與軀幹傾斜；滑桿依對齊程度自評，並勾選觀察到的現象。看不到側面時，用鏡子或請人幫忙看也可以。",
   ref:"參考：耳－肩－髖－踝接近垂直一線，頭不往前探、腰弧不過大。",
   obsOptions:["頭往前探","圓肩駝背","腰部弧度過大","骨盆往後倒","膝蓋往後頂"],
-  obsLow:"側面對齊偏離較多，常見頭前傾或骨盆位置不理想，頸肩與下背容易代償。",obsOk:"側面對齊不錯，耳肩髖大致在一條線上。",
-  corrective:["thoracic","catcow","birddog"],advice:"胸椎活動與核心控制先行，減少頭前傾與圓肩的代償。"},
+  obsLow:"側面對齊偏離較多，常見頭前傾或骨盆位置不理想，頸肩與下背容易幫忙出力。",obsOk:"側面對齊不錯，耳肩髖大致在一條線上。",
+  corrective:["thoracic","catcow","birddog"],advice:"胸椎活動與核心控制先行，減少頭前傾與圓肩的幫忙出力。"},
  {id:"kneefoot",cat:"scan",view:"正面",name:"膝與足弓觀察",ex:"squat",side:false,unit:"分",min:0,max:100,def:70,
   zones:["knee","ankle"],
   how:"面對相機雙腳與肩同寬，慢慢半蹲再站直，看膝蓋方向是否對齊腳尖（第二腳趾方向）、足弓是否有弧度。相機估算膝蓋方向；足弓相機觀察不準，請靠觀察勾選與滑桿自評（100＝膝向穩定、足弓有弧度）。",
   ref:"參考：膝方向對齊腳尖不內夾，足弓有弧度、腳跟不浮起。",
-  obsOptions:["膝蓋往內夾","膝蓋往外開","足弓塌陷","腳跟容易浮起","腳尖外八明顯"],
-  obsLow:"膝方向或足弓控制不足，下蹲與走路時膝蓋容易受力不均。",obsOk:"膝方向與足弓觀察不錯，下蹲時膝蓋大致對齊腳尖。",
+  obsOptions:["膝蓋往內夾","膝蓋往外開","足弓較平","腳跟容易浮起","腳尖外八明顯"],
+  obsLow:"膝方向或足弓控制較少，下蹲與走路時膝蓋容易受力不均。",obsOk:"膝方向與足弓觀察不錯，下蹲時膝蓋大致對齊腳尖。",
   corrective:["chairlegraise","stepup","calf"],advice:"扶椅側抬腿與登階練膝方向控制，提踵補足踝與足弓力量。"},
  /* ---- 階段二：關節活動度 ROM ---- */
  {id:"shoulder",cat:"rom",view:"左右",name:"肩上舉",ex:"shoulderpress",side:true,unit:"分",min:0,max:100,def:75,
   zones:["shoulder","thorax"],
-  how:"一手往上舉過頭貼近耳朵，看能否舉直、是否聳肩或腰部後仰代償。左右各評分（100＝舉得直又輕鬆）；相機估算手腕高過肩膀的程度。",
+  how:"一手往上舉過頭貼近耳朵，看能否舉直、是否聳肩或腰部後仰幫忙出力。左右各評分（100＝舉得直又輕鬆）；相機估算手腕高過肩膀的程度。",
   ref:"參考：手臂貼近耳朵舉直、不聳肩不後仰，左右差 ≤15%。",
-  obsLow:"手臂上舉受限或容易聳肩，肩活動度需要改善。",obsOk:"肩活動度不錯，手臂能舉直不過度代償。",
+  obsLow:"手臂上舉較小或容易聳肩，肩活動度需要改善。",obsOk:"肩活動度不錯，手臂能舉直不過度幫忙出力。",
   corrective:["thoracic","shoulderpress","row"],advice:"胸椎活動加輕量肩推與划船，改善肩胛控制。"},
  {id:"thoracic",cat:"rom",view:"左右",name:"胸椎旋轉",ex:"thoracic",side:true,unit:"度",min:0,max:60,def:30,
   zones:["thorax"],
   how:"骨盆朝前固定，胸口往左右轉。記錄每邊大約轉動角度，或依順暢程度估算；相機估算胸口轉動角度。",
   ref:"參考：每邊轉動順暢、骨盆不跟轉，左右差 ≤15%。",
-  obsLow:"胸椎旋轉幅度偏小，上半身轉動可能由腰部代償。",obsOk:"胸椎旋轉不錯，胸口能獨立於骨盆轉動。",
+  obsLow:"胸椎旋轉幅度偏小，上半身轉動可能由腰部幫忙出力。",obsOk:"胸椎旋轉不錯，胸口能獨立於骨盆轉動。",
   corrective:["thoracic","catcow","woodchop"],advice:"胸椎旋轉活動與貓牛式，較弱一側多停留。"},
  {id:"hiprot",cat:"rom",view:"左右",name:"髖旋轉",ex:"hiprot",side:true,unit:"度",min:0,max:60,def:30,
   zones:["hip","pelvis"],
   how:"扶椅站穩，胸口朝前，讓骨盆帶動髖部往左右轉。記錄每邊大約轉動角度，或依順暢程度估算；相機估算骨盆轉動角度。",
   ref:"參考：每邊轉動順暢、胸口不跟轉，左右差 ≤15%。",
-  obsLow:"髖旋轉幅度偏小，轉身時可能用腰部代償。",obsOk:"髖旋轉幅度不錯，骨盆能帶動髖部轉動。",
+  obsLow:"髖旋轉幅度偏小，轉身時可能用腰部幫忙出力。",obsOk:"髖旋轉幅度不錯，骨盆能帶動髖部轉動。",
   corrective:["hip9090","hiprot","bridge"],advice:"90/90 髖旋轉與髖旋轉活動，較弱一側先做。"},
  {id:"legraise",cat:"rom",view:"左右",name:"直膝抬腿",ex:"slrdl",side:true,unit:"度",min:0,max:100,def:60,
   zones:["hip"],
   how:"躺平、一腳踩地，另一腳伸直慢慢抬起，記錄抬起與地面的夾角，骨盆不要翻開、膝蓋不要彎。相機放側面估算抬腿角度；不方便躺下就依感覺估算角度。後側緊繃或腰不舒服就停在不痛的範圍。",
   ref:"參考：約 70 度上下且骨盆不翻，重點看左右差 ≤15%。",
-  obsLow:"直膝抬腿角度偏小，後側鏈柔軟度或髖屈活動受限。",obsOk:"直膝抬腿角度不錯，後側鏈柔軟度足夠。",
+  obsLow:"直膝抬腿角度偏小，後側鏈柔軟度或髖屈活動較小。",obsOk:"直膝抬腿角度不錯，後側鏈柔軟度足夠。",
   corrective:["hamstretch","bridge","goodmorning"],advice:"腿後肌群伸展與橋式練後側鏈，較弱一側先做。"},
  {id:"ankle",cat:"rom",view:"左右",name:"踝背屈",ex:"calf",side:true,unit:"公分",min:0,max:15,def:8,
   zones:["ankle"],
@@ -21290,21 +21572,21 @@ var ASSESS_TESTS=[
   corrective:["calf","stepup","splitsquat"],advice:"提踵與登階補腳踝力量，搭配小腿伸展。"},
  /* ---- 階段三：動作模式 ----
     過頭深蹲（OHS）是主檢測：一次看踝／髖／胸椎／肩活動度與膝軌跡，
-    比一般深蹲多暴露手臂前倒與軀幹代償；一般深蹲保留給高齡、肩部不適
+    比一般深蹲多暴露手臂前倒與軀幹幫忙出力；一般深蹲保留給高齡、肩部不適
     或雙手舉不起來的人退階，兩項並列、做不了 OHS 就跳過做深蹲。 */
  {id:"ohs",cat:"move",view:"正面＋側面",name:"過頭深蹲",ex:"ohs",side:false,unit:"分",min:0,max:100,def:65,
   zones:["shoulder","thorax","hip","knee","ankle"],
   how:"雙腳與肩同寬、腳尖朝前，雙手舉直過頭（手臂貼近耳朵），慢慢往後坐蹲下再站直。正面看膝蓋軌跡、左右是否對稱、手臂有沒有歪一邊；側面看手臂是否前倒、軀幹是否過度前傾、腳跟是否離地——兩個角度重點不同，可各做一次或選一個。相機估算蹲的深度、手臂上舉、軀幹傾斜與膝軌跡；腳跟相機觀察不準，靠側面觀察勾選。肩膀不適、平衡不佳或雙手舉不起來，請跳過這項，改做下一項深蹲模式。",
   ref:"參考：手臂舉直不前倒、軀幹不太前傾、蹲到大腿接近水平、膝向對齊腳尖、腳跟踩穩。",
   obsOptions:["手臂前倒","軀幹過度前傾","膝蓋向內夾","腳跟離地","左右重心不均","蹲不到大腿水平","手臂舉不直或聳肩"],
-  obsLow:"過頭深蹲暴露了活動度或控制的限制：手臂前倒多與肩／胸椎有關，腳跟離地多與踝有關，膝蓋向內夾與髖部控制有關。",obsOk:"過頭深蹲不錯：手臂舉得直、軀幹穩定、膝軌跡大致對齊腳尖。",
+  obsLow:"過頭深蹲看得出活動度或控制還可以再練：手臂前倒多與肩／胸椎有關，腳跟離地多與踝有關，膝蓋向內夾與髖部控制有關。",obsOk:"過頭深蹲不錯：手臂舉得直、軀幹穩定、膝軌跡大致對齊腳尖。",
   corrective:["thoracic","hip9090","splitsquat"],advice:"先開胸椎與髖活動度、補踝背屈，再用分腿蹲練膝軌跡；手臂前倒明顯者先練胸椎活動與肩上舉，蹲的深度慢慢加。"},
  {id:"squat",cat:"move",view:"正面",name:"深蹲模式（退階）",ex:"squat",side:false,unit:"分",min:0,max:100,def:70,
   zones:["hip","knee","ankle"],
   how:"雙腳與肩同寬往後坐蹲下再站直，看深度、膝蓋是否內夾、軀幹是否過度前傾、腳跟是否浮起。相機量測蹲下時膝蓋角度；滑桿依深度與穩定自評，並勾選觀察到的現象。這是過頭深蹲的退階版：高齡、肩部不適或雙手舉不起來的人做這項就好。",
   ref:"參考：蹲到大腿接近水平、膝向對齊腳尖、腳跟踩穩。",
   obsOptions:["膝蓋向內夾","腳跟浮起","軀幹過度前傾","蹲不到大腿水平","左右重心不均"],
-  obsLow:"深蹲深度或穩定不足，可能髖踝活動度或下肢力量受限。",obsOk:"深蹲深度與穩定不錯，膝蓋方向大致對齊腳尖。",
+  obsLow:"深蹲深度或穩定較少，可能髖踝活動度或下肢力量較小。",obsOk:"深蹲深度與穩定不錯，膝蓋方向大致對齊腳尖。",
   corrective:["chair","splitsquat","hip9090"],advice:"用椅子深蹲與分腿蹲補下肢力量，搭配髖活動度。"},
  {id:"balance",cat:"move",view:"左右",name:"單腳平衡",ex:"balance",side:true,unit:"秒",min:0,max:60,def:20,
   zones:["ankle","core"],
@@ -21316,16 +21598,16 @@ var ASSESS_TESTS=[
   zones:["hip","core"],
   how:"單腳站立折髖，另一腳往後延伸，看骨盆是否翻開、是否站不穩。左右各評分（100＝穩又順）；相機估算折髖幅度。",
   ref:"參考：骨盆朝向地面不翻開、站得穩，左右差 ≤15%。",
-  obsLow:"單腳折髖不穩或骨盆容易翻開，臀部與單腳控制不足。",obsOk:"單腳硬舉控制不錯，骨盆保持朝向地面。",
+  obsLow:"單腳折髖不穩或骨盆容易翻開，臀部與單腳控制較少。",obsOk:"單腳硬舉控制不錯，骨盆保持朝向地面。",
   corrective:["slrdl","bridgeadv","balance"],advice:"扶椅單腳硬舉與單腳橋式，較弱一側先做。"},
  {id:"dissociation",cat:"rom",view:"正面",name:"轉體控制",ex:"antirot",side:false,unit:"分",min:0,max:100,def:65,
   zones:["thorax","pelvis","core"],
   how:"先只轉胸口、骨盆不動，再只轉骨盆、胸口不動，看能否分別控制。相機估算胸廓與骨盆的分離角度；滑桿依分離程度自評（100＝分得很清楚）。",
   ref:"參考：胸口與骨盆能分別轉動、互不跟隨。",
-  obsLow:"骨盆與軀幹容易一起轉，分離控制不足，旋轉動作效率較差。",obsOk:"骨盆與軀幹能分別轉動，力量傳遞條件不錯。",
+  obsLow:"骨盆與軀幹容易一起轉，分離控制較少，旋轉動作效率較差。",obsOk:"骨盆與軀幹能分別轉動，力量傳遞條件不錯。",
   corrective:["antirot","birddog","thoracic"],advice:"抗旋轉推與鳥狗式，練軀幹與骨盆分開控制。"}
 ];
-state.assess={idx:0,results:{},side:"L",stream:null,pose:null,capturing:false,samples:[],demo:false,obsSel:[],list:null};
+state.assess={idx:0,results:{},side:"L",stream:null,pose:null,capturing:false,samples:[],demo:false,obsSel:[],list:null,conf:{},confSamples:[]};
 /* 預設快速檢測 6 項：站姿正／側、肩上舉、轉體控制、過頭深蹲、單腳平衡，
    已涵蓋頭頸到踝各部位；完整檢測 13 項保留給想看細節的人 */
 var ASSESS_QUICK=["alignment","sidealign","shoulder","dissociation","ohs","balance"];
@@ -21337,7 +21619,7 @@ function assessList(){
 }
 function startAssess(full){
   state.assess.idx=0; state.assess.results={}; state.assess.demo=false;
-  state.assess.side="L";
+  state.assess.side="L"; state.assess.conf={};
   state.assess.list=full?ASSESS_TESTS.map(function(t){ return t.id; }):ASSESS_QUICK.slice();
   renderAssessTest();
 }
@@ -21421,6 +21703,7 @@ function renderAssessTest(){
       a.side=btn.getAttribute("data-assess-side"); renderAssessTest();
     });
   });
+  showAssessConf(null);
   $("assess-prev").disabled=a.idx<=0;
   $("assess-next").textContent=a.idx>=assessList().length-1?"看報告 →":"下一項 →";
   updateAssessValue();
@@ -21436,6 +21719,11 @@ function saveAssessInput(skipped){
     r[sd]=el?parseFloat(el.value):t.def;
   });
   if(a.obsSel&&a.obsSel.length) r.obs=a.obsSel.slice();
+  var conf={};
+  (t.side?["L","R"]:["S"]).forEach(function(sd){
+    if(a.conf[t.id+":"+sd]) conf[sd]=a.conf[t.id+":"+sd];
+  });
+  if(Object.keys(conf).length) r.conf=conf;
   a.results[t.id]=r;
 }
 function assessRows(keepOrder){
@@ -21461,7 +21749,7 @@ function assessRows(keepOrder){
       (findings.length?"觀察到："+findings.join("、")+"。":"")+
       (asym!=null&&asym>15?"左右差異 "+asym+"%，"+(weakSide==="L"?"左側":"右側")+"明顯較弱，訓練時較弱一側先做、多一組。":"");
     return {t:t,skipped:false,status:status,score:Math.round(score),asym:asym,
-      detail:detail,obs:obs,findings:findings,weakSide:weakSide,raw:r};
+      detail:detail,obs:obs,findings:findings,weakSide:weakSide,raw:r,conf:r.conf||null};
   });
   if(keepOrder) return rows;
   return rows.sort(function(a,b){
@@ -21485,7 +21773,7 @@ function assessSummary(rows){
     worstAsym:worstAsym,
     weakestCat:catList[0]||null,strongestCat:catList[catList.length-1]||null};
 }
-function statusWord(s){ return s==="g"?"良好":s==="y"?"留意":"優先改善"; }
+function statusWord(s){ return s==="g"?"穩定":s==="y"?"留意":"優先練習"; }
 function statusColor(s){ return s==="g"?"#6b7f66":s==="y"?"#c9a86a":"#a85a40"; }
 function heatZoneStatus(rows){
   var rank={g:0,y:1,r:2}, out={};
@@ -21511,7 +21799,7 @@ function heatFigureSvg(rows){
         '<title>'+escHtml(z.name)+"："+(st?statusWord(st.status):"未檢測")+'</title></circle>';
     }).join("");
   }).join("");
-  return '<svg viewBox="0 0 200 330" role="img" aria-label="身體需留意部位示意圖：圓點顏色代表各部位狀態，綠色良好、黃色留意、紅色優先改善">'+
+  return '<svg viewBox="0 0 200 330" role="img" aria-label="身體需留意部位示意圖：圓點顏色代表各部位狀態，綠色穩定、黃色留意、紅色優先練習">'+
     '<line x1="100" y1="6" x2="100" y2="322" stroke="#c9a86a" stroke-width="1.4" stroke-dasharray="5 5" opacity=".65"/>'+
     '<line x1="52" y1="82" x2="148" y2="82" stroke="'+alignColor+'" stroke-width="1.6" stroke-dasharray="4 4"/>'+
     '<line x1="60" y1="184" x2="140" y2="184" stroke="'+alignColor+'" stroke-width="1.6" stroke-dasharray="4 4"/>'+
@@ -21541,7 +21829,7 @@ function renderAssessReport(){
     overall>=85?"整體狀態不錯，身體各面向都算均衡，維持訓練、定期重測就好。":
     overall>=70?"大方向不錯，較弱項目集中在「"+weakCatName+"」，補起來會更均衡。":
     overall>=55?"有幾個明顯的較弱的環節，先處理「"+weakCatName+"」與左右差異，動作會順很多。":
-    "建議先從基礎矯正開始，把「"+weakCatName+"」與左右平衡慢慢補回來，不要急於提高強度。";
+    "建議先從基礎調整開始，把「"+weakCatName+"」與左右平衡慢慢補回來，不要急於提高強度。";
   var verdictSub=[];
   if(sum.done&&strongCatName&&strongCatName!==weakCatName)
     verdictSub.push("相對強的是「"+strongCatName+"」，相對弱的是「"+weakCatName+"」。");
@@ -21603,12 +21891,12 @@ function renderAssessReport(){
       return '<div class="lr-row"><div class="lr-head"><b>'+escHtml(r.t.name)+'</b>'+
         '<span class="asym '+cls+'">左右差 <span class="num">'+r.asym+'%</span></span></div>'+
         '<div class="lr-bars">'+bar("L",r.raw.L)+bar("R",r.raw.R)+'</div>'+
-        (r.asym>15?'<p class="lr-note">'+(r.weakSide==="L"?"左側":"右側")+'較弱，矯正訓練較弱一側先做、多一組。</p>':"")+
+        (r.asym>15?'<p class="lr-note">'+(r.weakSide==="L"?"左側":"右側")+'較弱，調整訓練較弱一側先做、多一組。</p>':"")+
         '</div>';
     }).join(""):'<p class="lr-note">左右項目都跳過了，補測後這裡會逐項比較。</p>')+'</section>';
-  /* 優先改善 */
+  /* 優先練習 */
   var weak=rows.filter(function(r){ return r.status!=="g"&&!r.skipped; });
-  var prio='<section class="report-sec"><h3>優先改善順序</h3>'+
+  var prio='<section class="report-sec"><h3>優先練習順序</h3>'+
     '<p class="sec-sub">依狀態與左右差異排序，先處理前三項就好，不要一次全改。</p>'+
     (weak.length?weak.slice(0,3).map(function(r,i){
       return '<div class="prio-row"><span class="no num">'+(i+1)+'</span><span>'+
@@ -21617,7 +21905,7 @@ function renderAssessReport(){
         (r.weakSide&&r.asym>15?"（"+(r.weakSide==="L"?"左側":"右側")+"先做）":"")+
         '<br><span class="ex-names">建議動作：'+r.t.corrective.map(function(id){
           var ex=exById(id); return ex?ex.name:id; }).join("、")+'</span></p></span></div>';
-    }).join(""):'<p class="lr-note">各項都在綠燈範圍，維持目前訓練，定期重測追蹤左右差異即可。</p>')+
+    }).join(""):'<p class="lr-note">各項都在穩定範圍，維持目前訓練，定期重測追蹤左右差異即可。</p>')+
     '</section>';
   /* 各項結果（依三階段分組） */
   var detail=Object.keys(ASSESS_CATS).map(function(c){
@@ -21631,17 +21919,58 @@ function renderAssessReport(){
         '<span class="score num">'+(row.score==null?"—":row.score+" 分")+'</span></div>';
     }).join("");
   }).join("");
-  $("report-grid").innerHTML=hero+heat+lr+prio+
+  /* 第一層 觀察：量測信心逐項呈現，信心低的項目建議重測，
+     避免把量測誤差看成身體表現 */
+  function rowConf(row){
+    if(!row.conf) return null;
+    var vals=Object.keys(row.conf).map(function(k){ return row.conf[k]; });
+    return vals.sort(function(x,y){ return x.score-y.score; })[0];
+  }
+  var confRows=ordered.filter(function(r){ return !r.skipped; }).map(function(row){
+    var c=rowConf(row);
+    if(!c) return '<div class="conf-row"><span class="grow"><b>'+escHtml(row.t.name)+
+      '</b><small>滑桿自評，未用相機量測</small></span>'+
+      '<span class="conf-chip">自評</span></div>';
+    var lv=confLevel(c.score);
+    return '<div class="conf-row"><span class="grow"><b>'+escHtml(row.t.name)+'</b>'+
+      '<small>完整度 '+c.complete+' · 角度 '+c.framing+
+      (c.light!=null?' · 光線 '+c.light:'')+
+      (c.tips&&c.tips.length?'；'+escHtml(c.tips.join("、")):'')+'</small></span>'+
+      '<span class="conf-chip '+lv+'">信心'+confWord(c.score)+' · '+c.score+'</span>'+
+      (lv==="lo"?'<button type="button" class="retest-btn" data-retest="'+row.t.id+'">重測這一項</button>':"")+
+      '</div>';
+  }).join("");
+  var confSec='<section class="report-sec"><h3>量測信心</h3>'+
+    '<div>'+(confRows||'<p class="lr-note">完成檢測後，這裡會逐項顯示量測信心。</p>')+'</div>'+
+    '<p class="lr-note">信心看骨架完整度、入鏡角度與光線，只代表這次量得準不準；信心低的項目先重測，再看分數。</p></section>';
+  function layerHead(no,title,sub){
+    return '<div class="layer-head"><span class="layer-no num">'+no+'</span>'+
+      '<div><h3>'+title+'</h3><p>'+sub+'</p></div></div>';
+  }
+  /* 三層報告：觀察（量到什麼）→ 表現（分數與左右差）→ 建議（先練什麼） */
+  $("report-grid").innerHTML=
+    layerHead(1,"觀察","這次量到了什麼、量得準不準")+
+    confSec+heat+
+    layerHead(2,"表現","分數、左右差異與各項結果")+
+    hero+lr+
     '<section class="report-sec"><h3>各項結果</h3>'+
-    '<p class="sec-sub">綠＝良好、黃＝留意、紅＝優先改善；參考值是一般自我檢測的粗略基準，不是臨床常模。</p>'+
-    '<div style="display:grid;gap:8px">'+detail+'</div></section>';
+    '<div style="display:grid;gap:8px">'+detail+'</div></section>'+
+    layerHead(3,"建議","先練什麼、怎麼練")+
+    prio;
+  Array.prototype.forEach.call(document.querySelectorAll("[data-retest]"),function(btn){
+    btn.addEventListener("click",function(){
+      var id=btn.getAttribute("data-retest");
+      var idx=assessList().findIndex(function(t){ return t.id===id; });
+      if(idx>=0){ state.assess.idx=idx; state.assess.demo=false; renderAssessTest(); }
+    });
+  });
   $("report-advice").innerHTML=(weak.length
     ?weak.slice(0,5).map(function(r){ return "<p><b>"+escHtml(r.t.name)+"：</b>"+escHtml(r.t.advice)+
        "（建議動作："+r.t.corrective.map(function(id){ var ex=exById(id); return ex?ex.name:id; }).join("、")+"）</p>"; }).join("")+
-     "<p>矯正課表照暖身準備→啟動→矯正主項→核心穩定→緩和收操的結構，依上面的優先順序排動作、較弱一側先做；建議每週 2–3 次，訓練中留意 RPE 與疼痛反應，睡眠差或痠痛明顯的那天減量，2–4 週後重測同一套檢測看變化，再依新結果調整。</p>"
-    :"<p>各項都在綠燈範圍，維持目前訓練，定期重測追蹤左右差異即可。</p>")+
+     "<p>調整課表照暖身準備→啟動→調整主項→核心穩定→緩和收操的結構，依上面的優先順序排動作、較弱一側先做；建議每週 2–3 次，訓練中留意 RPE 與疼痛反應，睡眠差或痠痛明顯的那天減量，2–4 週後重測同一套檢測看變化，再依新結果調整。</p>"
+    :"<p>各項都在穩定範圍，維持目前訓練，定期重測追蹤左右差異即可。</p>")+
     "<p>量測限制：手機相機是依關節點估算角度與傾斜，距離、光線、衣著、站位都會影響；足弓等細節相機觀察不準，靠觀察勾選。分數與參考值是自我檢測的粗略基準，不等同專業儀器或臨床評估。</p>"+
-    "<p>提醒：這是自我檢測參考，不是醫療診斷。疼痛、頭暈或明顯異常請諮詢醫師、物理治療師或合格運動專業人員。</p>";
+    "<p>提醒：這是自我檢測參考，不是醫療診斷。疼痛、頭暈或明顯不舒服請諮詢醫師、物理治療師或合格運動專業人員。</p>";
   if(typeof showPage==="function") showPage("assess-report");
 }
 function startCorrectivePlan(){
@@ -21652,8 +21981,8 @@ function startCorrectivePlan(){
     returnFromAssessment();
     return;
   }
-  /* 評估 → 訓練 → 恢復 的閉環：依檢測優先順序排矯正動作，
-     結構比照完整課表：暖身準備 → 活動度／啟動 → 矯正主項 → 核心穩定 → 緩和收操。
+  /* 評估 → 訓練 → 恢復 的閉環：依檢測優先順序排調整動作，
+     結構比照完整課表：暖身準備 → 活動度／啟動 → 調整主項 → 核心穩定 → 緩和收操。
      較弱一側先做；訓練中以 RPE 與動作品質追蹤，2–4 週後重測同一套檢測。 */
   var rows=assessRows().filter(function(r){ return r.status!=="g"&&!r.skipped; });
   var entries=[],seen={};
@@ -21669,7 +21998,7 @@ function startCorrectivePlan(){
   if(!entries.length) entries=["balance","antirot","thoracic"].map(function(id,i){
     return {id:id,rank:i+1,from:"維持訓練",weakSide:null};
   });
-  /* 身體限制／衝突上限：矯正動作若屬禁忌，自動換成低負荷替代 */
+  /* 身體限制／衝突上限：調整動作若屬禁忌，自動換成低負荷替代 */
   var conflictEx=conflictExcludedIds(analysis);
   entries.forEach(function(e){
     if(isAvoidedForLimits(e.id,state.custom.limits)||conflictEx[e.id]){
@@ -21681,28 +22010,28 @@ function startCorrectivePlan(){
     {id:"sidestep",role:"暖身準備",seg:"warmup",phase:"warmup",sets:1,targetMul:0.6,
       reason:"暖身準備：輕有氧升溫，心率慢慢拉高"},
     {id:"catcow",role:"活動度",seg:"mobility",phase:"warmup",sets:1,
-      reason:"活動度：先放鬆與活動脊椎，再進入矯正訓練"}];
+      reason:"活動度：先放鬆與活動脊椎，再進入調整訓練"}];
   if(!seen["bridge"]) steps.push({id:"bridge",role:"啟動",seg:"mobility",phase:"warmup",sets:1,
-    reason:"啟動：啟動臀部與核心，讓矯正主項用對肌群"});
-  /* 動作預演：第一個矯正主項先輕量做一輪 */
+    reason:"啟動：啟動臀部與核心，讓調整主項用對肌群"});
+  /* 動作預演：第一個調整主項先輕量做一輪 */
   if(entries.length){
     var firstId=entries[0].id, rehearsalId=REHEARSAL_OF[firstId]||firstId;
     if(isAvoidedForLimits(rehearsalId,state.custom.limits))
       rehearsalId=replacementForLimits(firstId,state.custom.limits,null)||firstId;
     steps.push({id:rehearsalId,role:"動作預演",seg:"rehearsal",phase:"rehearsal",sets:1,targetMul:0.5,
-      reason:"動作預演：矯正主項「"+exById(firstId).name+"」先用輕量／退階版本做一輪，確認姿勢與身體反應再進主訓練"});
+      reason:"動作預演：調整主項「"+exById(firstId).name+"」先用輕量／退階版本做一輪，確認姿勢與身體反應再進主訓練"});
   }
   entries.forEach(function(e,i){
-    steps.push({id:e.id,role:i<2?"矯正主項":"矯正輔助",
+    steps.push({id:e.id,role:i<2?"調整主項":"調整輔助",
       sets:analysis.level>0?Math.min(2,analysis.caps.maxSets):2,
       seg:segmentOfItem({id:e.id,phase:"strength",slot:2,pattern:patternOf(e.id)}),
       phase:"strength",
-      reason:"矯正優先 "+e.rank+"（"+e.from+"）"+(e.weakSide?"："+(e.weakSide==="L"?"左側":"右側")+"先做":"：較弱一側先做")});
+      reason:"調整優先 "+e.rank+"（"+e.from+"）"+(e.weakSide?"："+(e.weakSide==="L"?"左側":"右側")+"先做":"：較弱一側先做")});
   });
   if(!seen["deadbug"]) steps.push({id:"deadbug",role:"核心穩定",seg:"core",phase:"stability",sets:1,
     reason:"核心穩定：軀幹控制收尾，呼吸保持順暢"});
   steps.push({id:"hipflexorstretch",role:"伸展",seg:"cooldown",phase:"cooldown",sets:1,
-    reason:"伸展：髖屈肌伸展，久坐與深蹲代償常見緊繃處，左右各停留一半"});
+    reason:"伸展：髖屈肌伸展，久坐與深蹲幫忙出力常見緊繃處，左右各停留一半"});
   steps.push({id:"cooldown",role:"緩和收操",seg:"cooldown",phase:"cooldown",sets:1,
     reason:"緩和收操：慢呼吸與伸展，幫助身體回到放鬆狀態"});
   var queue=[];
@@ -21844,6 +22173,80 @@ function assessMetric(t,lm,wlm){
   if(t.id==="dissociation") return clamp(Math.abs(mt.separation)*2.2,0,100);
   return null;
 }
+/* ===== 量測信心：骨架完整度＋入鏡／角度＋光線 =====
+   只描述「這次量得準不準」，不評斷身體；信心低就建議重測，
+   分數照常呈現但在報告標明，避免把量測誤差當成身體表現。 */
+var CONF_JOINTS=[11,12,13,14,15,16,23,24,25,26,27,28];
+var confLightCanvas=null, confLightAt=0, confLightVal=null;
+function assessLight(video){
+  var now=Date.now();
+  if(now-confLightAt<600) return confLightVal;
+  confLightAt=now;
+  try{
+    if(!video||video.readyState<2) return confLightVal;
+    if(!confLightCanvas) confLightCanvas=document.createElement("canvas");
+    confLightCanvas.width=32; confLightCanvas.height=24;
+    var c=confLightCanvas.getContext("2d",{willReadFrequently:true});
+    c.drawImage(video,0,0,32,24);
+    var d=c.getImageData(0,0,32,24).data, sum=0,n=0;
+    for(var i=0;i<d.length;i+=16){ sum+=0.299*d[i]+0.587*d[i+1]+0.114*d[i+2]; n++; }
+    confLightVal=n?sum/n:null;
+  }catch(e){ confLightVal=null; }
+  return confLightVal;
+}
+function assessConfidence(t,lm,video){
+  if(!lm) return null;
+  var visSum=0,inFrame=0;
+  CONF_JOINTS.forEach(function(i){
+    visSum+=lmVis(lm,i);
+    var q=lm[i];
+    if(q&&q.x>0.02&&q.x<0.98&&q.y>0.02&&q.y<0.99) inFrame++;
+  });
+  var complete=Math.round((visSum/CONF_JOINTS.length*0.65+
+    inFrame/CONF_JOINTS.length*0.35)*100);
+  /* 入鏡：身體高度佔畫面比例＋水平置中 */
+  var topY=lm[0]?lm[0].y:0.1, botY=Math.max(lm[27].y,lm[28].y);
+  var bodyH=botY-topY;
+  var cx=(lm[11].x+lm[12].x+lm[23].x+lm[24].x)/4;
+  var frameScore=100;
+  if(bodyH<0.55) frameScore-=Math.round((0.55-bodyH)*130);
+  if(bodyH>0.97) frameScore-=Math.round((bodyH-0.97)*260);
+  frameScore-=Math.round(Math.abs(cx-0.5)*90);
+  /* 角度：正面項目肩寬要夠、側面項目肩寬要窄 */
+  var torso=Math.abs((lm[23].y+lm[24].y)/2-(lm[11].y+lm[12].y)/2)||0.3;
+  var shRatio=Math.abs(lm[12].x-lm[11].x)/torso;
+  var angleTip="";
+  if(t.view.indexOf("正面")>=0&&shRatio<0.55){ frameScore-=22; angleTip="身體轉正、面對相機"; }
+  if(t.view==="側面"&&shRatio>0.5){ frameScore-=22; angleTip="側身對著相機"; }
+  frameScore=clamp(frameScore,0,100);
+  var lum=assessLight(video);
+  var lightScore=lum==null?null:
+    lum<55?clamp(lum/55*70,0,70):lum>215?clamp(100-(lum-215)*1.6,40,100):
+    clamp(78+Math.min(lum-55,215-lum)*0.22,78,100);
+  var score=lightScore==null?
+    Math.round(complete*0.6+frameScore*0.4):
+    Math.round(complete*0.45+frameScore*0.3+lightScore*0.25);
+  var tips=[];
+  if(complete<70) tips.push("讓頭到腳都入鏡、手腳不要被遮住");
+  if(bodyH<0.55) tips.push("靠近相機一點");
+  else if(bodyH>0.97) tips.push("退後一點，全身入鏡");
+  if(Math.abs(cx-0.5)>0.16) tips.push("站到畫面中央");
+  if(angleTip) tips.push(angleTip);
+  if(lum!=null&&lum<55) tips.push("光線偏暗，開燈或面向光源");
+  if(lum!=null&&lum>215) tips.push("光線太亮，避免背光");
+  return {score:score,complete:complete,framing:frameScore,
+    light:lightScore==null?null:Math.round(lightScore),tips:tips};
+}
+function confLevel(score){ return score>=75?"hi":score>=55?"mid":"lo"; }
+function confWord(score){ return score>=75?"高":score>=55?"中":"低"; }
+function showAssessConf(conf){
+  var el=$("assess-conf"); if(!el) return;
+  if(!conf){ el.hidden=true; return; }
+  el.hidden=false;
+  el.innerHTML='<span class="conf-dot conf-'+confLevel(conf.score)+'"></span>'+
+    "量測信心 "+confWord(conf.score)+" · "+conf.score+
+    (conf.tips&&conf.tips.length?'<small>'+escHtml(conf.tips[0])+'</small>':"");
+}
 function startAssessCamera(){
   var a=state.assess, status=$("assess-cam-status");
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
@@ -21869,7 +22272,7 @@ function startAssessCamera(){
     a.pose=new window.Pose({locateFile:function(f){ return mpBase+f; }});
     a.pose.setOptions({modelComplexity:1,smoothLandmarks:true,
       minDetectionConfidence:0.35,minTrackingConfidence:0.35});
-    a.samples=[]; a.capturing=true;
+    a.samples=[]; a.confSamples=[]; a.capturing=true;
     var started=Date.now(), lastSec=-1;
     a.pose.onResults(function(res){
       /* 骨架即時疊在全畫面影像上；量測結束後相機還開著也繼續顯示 */
@@ -21877,6 +22280,8 @@ function startAssessCamera(){
       if(!a.capturing) return;
       var t0=assessTest();
       if(res.poseLandmarks&&res.poseWorldLandmarks){
+        var confNow=assessConfidence(t0,res.poseLandmarks,$("assess-video"));
+        if(confNow){ a.confSamples.push(confNow); showAssessConf(confNow); }
         var val=assessMetric(t0,res.poseLandmarks,res.poseWorldLandmarks);
         if(val!=null&&isFinite(val)){
           a.samples.push(val);
@@ -21893,6 +22298,14 @@ function startAssessCamera(){
       if(Date.now()-started>4000){
         a.capturing=false;
         setAssessDrawer(false); /* 量測完展開控制，看結果、微調滑桿、按下一步 */
+        var confFinal=null;
+        if(a.confSamples&&a.confSamples.length){
+          var cs=a.confSamples.slice().sort(function(x,y){ return x.score-y.score; });
+          confFinal=cs[Math.floor(cs.length/2)]; /* 中位數，避開瞬間遮擋 */
+          var tt=assessTest();
+          a.conf[tt.id+":"+(tt.side?a.side:"S")]=confFinal;
+          showAssessConf(confFinal);
+        }
         if(a.samples.length>=5){
           var sorted=a.samples.slice().sort(function(x,y){ return x-y; });
           var best=sorted[Math.floor(sorted.length*0.85)];
@@ -21907,14 +22320,19 @@ function startAssessCamera(){
               b.setAttribute("aria-pressed",b.getAttribute("data-assess-side")==="R"?"true":"false");
             });
             updateAssessValue();
-            status.textContent="左側完成，換右側：再按一次「相機量測」，或用滑桿記錄。";
+            status.textContent="左側完成"+(confFinal?"（量測信心"+confWord(confFinal.score)+"）":"")+
+              "，換右側：再按一次「相機量測」，或用滑桿記錄。";
           }else{
             updateAssessValue();
-            status.textContent="量測完成，可用滑桿微調，再按「"+$("assess-next").textContent+"」。";
+            status.textContent="量測完成"+(confFinal?"（量測信心"+confWord(confFinal.score)+" · "+confFinal.score+"）":"")+
+              (confFinal&&confFinal.score<55?"：信心偏低，建議"+(confFinal.tips[0]||"調整站位")+"後重測，或用滑桿記錄。":
+               "，可用滑桿微調，再按「"+$("assess-next").textContent+"」。");
           }
         }else{
           updateAssessValue();
-          status.textContent="相機觀察不清楚你的動作，請往後一點或改用滑桿記錄。";
+          status.textContent="相機觀察不清楚你的動作（量測信心低），請"+
+            (confFinal&&confFinal.tips[0]?confFinal.tips[0]:"往後一點全身入鏡")+
+            "後重測，或改用滑桿記錄。";
         }
       }
     });
@@ -21942,12 +22360,20 @@ function initAssess(){
     state.assess.results={
       alignment:{S:62,obs:["肩膀一高一低","骨盆一高一低"]},
       sidealign:{S:58,obs:["頭往前探","圓肩駝背"]},
-      kneefoot:{S:64,obs:["膝蓋往內夾","足弓塌陷"]},
+      kneefoot:{S:64,obs:["膝蓋往內夾","足弓較平"]},
       shoulder:{L:55,R:82},thoracic:{L:22,R:36},hiprot:{L:18,R:34},
       legraise:{L:52,R:68},ankle:{L:5,R:10},
       ohs:{S:54,obs:["手臂前倒","膝蓋向內夾","腳跟離地"]},
       squat:{S:58,obs:["膝蓋向內夾","腳跟浮起"]},balance:{L:12,R:26},
       slrdl:{L:48,R:72},dissociation:{S:52}};
+    function demoConf(score,complete,framing,light,tips){
+      return {score:score,complete:complete,framing:framing,light:light,tips:tips||[]};
+    }
+    state.assess.results.alignment.conf={S:demoConf(88,92,86,84)};
+    state.assess.results.sidealign.conf={S:demoConf(64,70,58,72,["側身對著相機"])};
+    state.assess.results.shoulder.conf={L:demoConf(82,88,80,76),R:demoConf(85,90,82,76)};
+    state.assess.results.ohs.conf={S:demoConf(42,48,40,52,["退後一點，全身入鏡","光線偏暗，開燈或面向光源"])};
+    state.assess.results.balance.conf={L:demoConf(79,84,78,74),R:demoConf(81,86,78,74)};
     renderAssessReport();
   });
   $("assess-next").addEventListener("click",function(){
@@ -22399,6 +22825,19 @@ function confirmPlanSafety(){
   syncSafetyToLimits();
   if(safetyComplete()) sf.confirmedKey=safetySelectionKey();
 }
+/* 內頁標題「動了嗎？」：「動」換成奔跑人形 Logo（無圓圈），
+   人形顏色用 var(--accent)，切換模式自動跟著變色 */
+function renderTopTitle(){
+  var el=$("top-title"); if(!el||el.dataset.done) return;
+  el.dataset.done="1";
+  el.innerHTML='<svg class="ttl-run" viewBox="0 0 64 64" aria-hidden="true">'+
+    '<path class="run-line" stroke-width="4.6" d="M15 16H28M13 24H25"/>'+
+    '<path class="run-line" stroke-width="5.8" d="M42 16L36 33"/>'+
+    '<path class="run-line" stroke-width="4.8" d="M40 21L27 32M41 20L50 26L47 18"/>'+
+    '<path class="run-line" stroke-width="5.4" d="M36 33L48 40L45 54M36 33L25 43L16 52"/>'+
+    '<circle class="run-head" cx="43" cy="9" r="5"/></svg>'+
+    '<span>了嗎</span><span class="ttl-q">？</span>';
+}
 function showPage(name){
   if(typeof collapseAllSliders==="function") collapseAllSliders();
   currentPage=name;
@@ -22416,10 +22855,11 @@ function showPage(name){
   var modeName=state.officeMode?"久坐放鬆":state.assessMode?"動作檢測":
     state.mode==="senior"?"銀髮活力":state.mode==="custom"?"專項體能":
     state.mode==="mind"?"瑜珈冥想":"一般模式";
+  renderTopTitle();
   $("top-kicker").style.display=name==="welcome"?"none":"";
   if(consult){
     $("top-kicker").textContent=(idx+1)+" / "+steps.length;
-    $("top-title").textContent="動了嗎？";
+    renderTopTitle();
     /* 首頁不顯示「第幾步」與進度條：第一次來只要點模式、按開始 */
     $("progress-track").style.display=name==="welcome"?"none":"block";
     $("progress-fill").style.width=Math.round((idx+1)/steps.length*100)+"%";
@@ -22446,20 +22886,20 @@ function showPage(name){
     $("top-action").style.display="";
     $("consult-nav").style.display="none"; $("hub-nav").style.display="none";
     $("top-kicker").style.display="none"; /* 標題已是久坐放鬆，不再重複坐姿伸展標籤 */
-    $("top-title").textContent="動了嗎？";
+    renderTopTitle();
     $("progress-track").style.display="none";
     $("top-action").textContent="回首頁";
   }else if(name==="prep"){
     $("top-action").style.display="";
     $("consult-nav").style.display="none"; $("hub-nav").style.display="none";
     $("top-kicker").textContent="準備";
-    $("top-title").textContent="動了嗎？";
+    renderTopTitle();
     $("progress-track").style.display="none";
     $("top-action").textContent="← 返回";
   }else{
     $("top-action").style.display="";
     $("top-kicker").textContent=modeName;
-    $("top-title").textContent="動了嗎？";
+    renderTopTitle();
     $("progress-track").style.display="none";
     $("top-action").textContent="重新選擇";
     var hubKey=(name==="info"||name==="reference"||name==="avatar")?"more":name;
