@@ -7818,10 +7818,10 @@
   .placeholder .big{font-size:clamp(30px,5.2dvh,44px);font-weight:900}
   .coach-panel{border-radius:20px}
   .mini-stats{opacity:.85}
-  /* 桌面首頁：轉盤讓位給今日任務卡，不被開始鈕遮住 */
+  /* 桌面首頁：轉盤讓位給今日任務卡，不被開始鈕遮住
+     （舊公式 (100dvh-580px)*1.25 在常見桌面高度把轉盤算到只剩
+     一百多 px、只剩箭頭；正確版面在樣式表最後的桌面整理段） */
   @media(min-width:760px){
-    .page[data-page="welcome"] .plate-stage{
-      width:min(760px,calc((100dvh - 580px)*1.25))!important}
     .today-strip{width:min(640px,94vw);padding:10px 16px;gap:5px}
     .day-ring{width:44px;height:44px}
   }
@@ -7911,6 +7911,93 @@
     .app-top .ttl .ttl-q,
     .plate-title .bw-run .run-fill,.plate-title .bw-run .run-arm,
     .plate-title .bw-run .run-head{transition:none}}
+
+  /* ============================================================
+     桌面寬螢幕全面整理（2026-12-14）
+     問題：舊桌面公式把轉盤壓到只剩箭頭、底部導覽被擠出畫面、
+     標題 Logo 與卡片／開始鈕比例不一致。
+     原則：轉盤依「實際剩餘高度」算（容器單位 cqh，不再用
+     100dvh 猜測扣除量），今日任務卡改左右兩欄壓低高度把
+     空間還給轉盤；標題隨視窗高度縮放；卡片與開始鈕同寬置中。
+     手機版面完全不動（全部包在 min-width:760px 內）。
+     ============================================================ */
+  @media(min-width:760px){
+    /* 首頁欄位成為尺寸容器，轉盤寬度直接由剩餘高度反推；
+       列高明確給 1fr，cqh 才是「可用高度」不是內容高度
+       （否則欄位被內容撐大、今日卡被開始鈕壓住） */
+    .page[data-page="welcome"] .page-body{
+      grid-template-rows:minmax(0,1fr)}
+    .page[data-page="welcome"] .crest-col{
+      container-type:size;height:100%;min-height:0;
+      justify-content:center;gap:10px}
+    .page[data-page="welcome"] .plate-title{
+      font-size:clamp(40px,6.2dvh,58px);padding-top:0}
+    body.big-text .page[data-page="welcome"] .plate-title,
+    body.senior .page[data-page="welcome"] .plate-title{
+      font-size:clamp(40px,6.2dvh,58px)}
+    .page[data-page="welcome"] .plate-title::after{margin-top:.18em}
+    /* 扣除量＝標題（含底線）＋指示點＋今日卡＋間距＋餘裕；
+       先給 dvh 近似值當 fallback，再用 cqh 精確值覆蓋 */
+    .page[data-page="welcome"] .plate-stage{
+      width:min(760px,100%,calc((100dvh - 426px)/.86));
+      width:min(760px,100%,calc((100cqh - 250px)/.86));
+      margin:0 auto}
+    body.big-text .page[data-page="welcome"] .plate-stage,
+    body.senior .page[data-page="welcome"] .plate-stage{
+      width:min(760px,100%,calc((100dvh - 442px)/.86));
+      width:min(760px,100%,calc((100cqh - 266px)/.86))}
+    .page[data-page="welcome"] .plate-dots{margin-top:0}
+    /* 今日任務卡：左標題＋活動環、右今日／本週進度，高度減半 */
+    .page[data-page="welcome"] .today-strip{
+      display:grid;grid-template-columns:minmax(230px,.92fr) 1.08fr;
+      align-items:center;column-gap:24px;
+      width:min(680px,100%);padding:12px 20px}
+    .page[data-page="welcome"] .ts-head{flex-wrap:wrap;row-gap:2px}
+    .page[data-page="welcome"] .ts-head span#ts-task{
+      flex:1 1 100%;order:3}
+    .page[data-page="welcome"] .day-ring{width:46px;height:46px}
+    .page[data-page="welcome"] .ts-week{margin-top:6px}
+    /* 開始鈕與今日卡同寬，整欄視覺軸線一致 */
+    .consult-nav{max-width:680px}
+    /* 內頁桌面：內容欄收斂置中、標題與卡片比例一致 */
+    .page-head h2{font-size:clamp(28px,4.2dvh,38px)}
+    .hub-nav{max-width:680px;margin-left:auto;margin-right:auto;width:100%}
+    /* 本週：卡片填滿高度、七天格均分，不再下半張空卡 */
+    .page[data-page="weekly"] .weekly{
+      flex:1;min-height:0;display:flex;flex-direction:column}
+    .page[data-page="weekly"] .weekly-grid{flex:1;min-height:0}
+    .page[data-page="weekly"] .load-note,
+    .page[data-page="weekly"] .fold{flex:none}
+    /* 紀錄：兩張卡等高填滿、數據格均分高度 */
+    .page[data-page="record"] .record-grid{flex:1;min-height:0}
+    .page[data-page="record"] .record-grid .card{
+      display:flex;flex-direction:column;min-height:0}
+    .page[data-page="record"] .stats{
+      flex:1;min-height:0;grid-auto-rows:1fr}
+    .page[data-page="record"] .stat{
+      display:flex;flex-direction:column;justify-content:center}
+    /* 更多：標題靠上與其他內頁一致，選單列加大好點 */
+    .page[data-page="more"] .page-body{justify-content:flex-start}
+    .page[data-page="more"] .menu-list{gap:12px}
+    .page[data-page="more"] .menu-list>*{min-height:76px}
+  }
+  /* 矮桌面視窗（筆電小視窗／分屏）：再收標題與今日卡，
+     轉盤保底可讀、一頁仍完整看完 */
+  @media(min-width:760px) and (max-height:700px){
+    .page[data-page="welcome"] .plate-title,
+    body.big-text .page[data-page="welcome"] .plate-title,
+    body.senior .page[data-page="welcome"] .plate-title{
+      font-size:clamp(34px,5.6dvh,42px)}
+    .page[data-page="welcome"] .today-strip{padding:9px 18px}
+    .page[data-page="welcome"] .day-ring{width:40px;height:40px}
+    .page[data-page="welcome"] .plate-stage{
+      width:min(760px,100%,calc((100dvh - 386px)/.86));
+      width:min(760px,100%,calc((100cqh - 210px)/.86))}
+    body.big-text .page[data-page="welcome"] .plate-stage,
+    body.senior .page[data-page="welcome"] .plate-stage{
+      width:min(760px,100%,calc((100dvh - 402px)/.86));
+      width:min(760px,100%,calc((100cqh - 226px)/.86))}
+  }
 </style>
 </head>
 <body data-mode="general">
