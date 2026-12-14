@@ -7867,6 +7867,7 @@
     padding:7px 12px;font-weight:800;font-size:.92em;line-height:1.35;
     backdrop-filter:blur(4px)}
   .assess-conf small{display:block;font-weight:700;color:#bfe6cf;font-size:.85em}
+  #assess-cam-row button{padding:6px 4px;white-space:nowrap}
   .assess-conf .conf-dot{display:inline-block;width:10px;height:10px;border-radius:50%;
     margin-right:6px;vertical-align:-1px}
   .conf-hi{background:#57c98a}.conf-mid{background:#e3c766}.conf-lo{background:#e08a5a}
@@ -8319,6 +8320,7 @@
             </div>
             <div class="assess-side" id="assess-cam-row">
               <button id="assess-cam">相機量測</button>
+              <button id="assess-manual" style="display:none">手動完成</button>
               <button id="assess-cam-stop" style="display:none">關閉相機</button>
               <button id="assess-joints" aria-pressed="true">關節點：開</button>
             </div>
@@ -9739,11 +9741,57 @@ var JUDGE = {
 function isMindGuidedId(id){
   return ["mindbreath","mindscan","mindrelax","mindfocus","mindsound","mindstretch"].indexOf(id)>=0;
 }
+/* ===== 久坐放鬆半身模式 =====
+   手機放桌上只拍半身時，MediaPipe 仍會推估畫面外的髖／膝／踝，
+   那些點會亂飄、把骨架與判定拉走。半身模式只判讀上半身關節
+   （頭、肩、肘、腕），下半身缺失不補、不畫、不進信心計算；
+   信心指標只看上半身完整度，拍半身不會被扣分。 */
+var OFFICE_UPPER_IDS=["neckstretch","shoulderstretch","cheststretch","thoracic",
+  "seatcatcow","wriststretch","glutestretch","seathamstretch",
+  "hipflexorstretch","calfstretch","latstretch"];
+var OFFICE_SEATED_IDS=["neckstretch","shoulderstretch","cheststretch",
+  "seatcatcow","wriststretch","glutestretch","seathamstretch"];
+var UPPER_GROUPS={
+  neckstretch:[[0,11,12],[11,12]],
+  shoulderstretch:[[11,12,15,16],[11,16],[12,15]],
+  cheststretch:[[11,12,15,16],[11,15],[12,16]],
+  thoracic:[[11,12,13,14],[11,12]],
+  seatcatcow:[[0,11,12],[11,12]],
+  wriststretch:[[11,13,15],[12,14,16],[11,12,15,16]],
+  glutestretch:[[0,11,12],[11,12,15,16],[11,12]],
+  seathamstretch:[[0,11,12],[11,12,15,16],[11,12]],
+  hipflexorstretch:[[0,11,12],[11,12]],
+  calfstretch:[[0,11,12],[11,12]],
+  latstretch:[[11,12,15,16],[11,15],[12,16]]
+};
+function upperOnlyFor(id){
+  if(OFFICE_SEATED_IDS.indexOf(id)>=0) return true;
+  return OFFICE_UPPER_IDS.indexOf(id)>=0&&
+    typeof state!=="undefined"&&!!state.officeMode;
+}
 function judgeOf(ex){
   if(isMindGuidedId(ex.id)) return {judge:"voice",confidence:"語音",basis:"語音引導與呼吸節奏，不開相機",
     camera:"不開相機",distance:"坐穩就好，手機放旁邊",need:"坐穩",
     required:[],groups:[],machine:{enter:0,target:0,exit:0,minInterval:0}};
-  return JUDGE[ex.id]||{judge:"auto",confidence:"中",basis:ex.metric,camera:"正面",distance:"拍到要動的部位就可以，不需全身入鏡",need:"要動的部位",required:[11,12,23,24],groups:[[11,12,23,24]],machine:{enter:.32,target:.68,exit:.14,minInterval:800}};
+  var j=JUDGE[ex.id]||{judge:"auto",confidence:"中",basis:ex.metric,camera:"正面",distance:"拍到要動的部位就可以，不需全身入鏡",need:"要動的部位",required:[11,12,23,24],groups:[[11,12,23,24]],machine:{enter:.32,target:.68,exit:.14,minInterval:800}};
+  if(upperOnlyFor(ex.id)){
+    var groups=UPPER_GROUPS[ex.id]||[[11,12]];
+    var need={neckstretch:"頭與肩膀",shoulderstretch:"肩膀與雙手",
+      cheststretch:"肩膀與雙手",thoracic:"肩膀與上半身",
+      seatcatcow:"頭、肩膀與上半身",wriststretch:"肩膀與雙手",
+      glutestretch:"頭、肩膀與上半身",seathamstretch:"頭、肩膀與上半身",
+      hipflexorstretch:"頭、肩膀與上半身",calfstretch:"頭、肩膀與上半身",
+      latstretch:"上半身與舉起的手"}[ex.id]||"上半身";
+    var basis=(ex.id==="hipflexorstretch"||ex.id==="calfstretch")
+      ?"半身入鏡只看上半身穩定停留，後腳姿勢照示範擺好，姿勢正確才累計秒數"
+      :(ex.id==="glutestretch"||ex.id==="seathamstretch")
+      ?"半身入鏡看上半身微微前傾的幅度，姿勢正確才累計秒數"
+      :j.basis;
+    return Object.assign({},j,{need:need,basis:basis,groups:groups,
+      required:groups[0].slice(),
+      distance:"手機放桌上約 0.6–1.5 公尺，拍半身就好：拍到"+need+"，腿不用入鏡"});
+  }
+  return j;
 }
 function judgeLabel(ex){
   if(isMindGuidedId(ex.id)) return "語音引導 · 不開相機";
@@ -10048,7 +10096,7 @@ function replacementForLimits(exId,limits,used){
 var INTENSITIES = [
   { id:0.8, name:"輕鬆一點", phrase:"訓練量減少，先求姿勢穩定、呼吸順暢" },
   { id:1, name:"標準", phrase:"依你的經驗程度安排適當訓練量" },
-  { id:1.2, name:"加強", phrase:"訓練量增加，組間休息不變" }
+  { id:1.2, name:"加強", phrase:"組數次數增加、休息縮短，密度拉高" }
 ];
 var BASE_REASON = {
   squat:"下肢推蹬力量", chair:"低衝擊下肢肌力與起身能力", knee:"髖活動度與單腳平衡",
@@ -13856,6 +13904,50 @@ function sportDose(){
   }
   return SPORT_DOSE[state.custom.sport]||SPORT_DOSE.custom;
 }
+/* ===== 專項能量系統劑量 =====
+   依專項能量系統調整密度：磷酸原（爆發品質）多組、休息保留但不拖；
+   磷酸原＋醣解（間歇）與醣解＋有氧（反覆來回）次數拉高、休息壓短；
+   有氧為主次數最多、休息最短。強度「加強」真的拉高組數／次數並縮短
+   休息，「標準」也比輕鬆密；恢復／活動度／平衡目標與安全降階不硬推。 */
+function sportEnergyDose(analysis){
+  if(state.mode!=="custom") return null;
+  var a=analysis||conflictAnalysis();
+  var engine=a.primary?(a.primary.engine||a.primary.id):"";
+  if(["recovery","mobility","balance"].indexOf(engine)>=0) return null;
+  /* 安全降階不硬推；但只是「新手＋高負荷目標」被降階、身體狀況都正常時，
+     在安全上限（組數／休息下限／吃力）內仍讓加強真的拉高密度 */
+  var capped=false;
+  if(a.level>=2){
+    var sf=ensureSafety(state.custom);
+    var beginnerOnly=state.custom.level==="beginner"&&!state.custom.limits.length&&
+      sf.painScore===0&&sf.areas.indexOf("none")>=0&&
+      sf.mobility==="good"&&sf.balance==="steady";
+    if(!beginnerOnly) return null;
+    capped=true;
+  }
+  var energy=(sportDose()||{}).energy||"";
+  var system=/有氧為主/.test(energy)?"aerobic"
+    :/醣解/.test(energy)&&/有氧/.test(energy)&&!/^磷酸原＋醣解/.test(energy)?"mixed"
+    :/磷酸原＋醣解/.test(energy)?"interval":"power";
+  var tier=state.custom.intensity>1?"high":state.custom.intensity>=1?"mid":"low";
+  var table={
+    power:{mid:{setsAdd:1,targetMul:1.08,capAdd:2,restCap:{power:90,strength:75,finisher:45,stability:45}},
+           high:{setsAdd:2,targetMul:1.18,capAdd:3,restCap:{power:75,strength:60,finisher:35,stability:40}}},
+    interval:{mid:{setsAdd:1,targetMul:1.12,capAdd:4,restCap:{power:75,strength:60,finisher:45,stability:45}},
+              high:{setsAdd:2,targetMul:1.25,capAdd:6,restCap:{power:60,strength:45,finisher:30,stability:35}}},
+    mixed:{mid:{setsAdd:1,targetMul:1.15,capAdd:4,restCap:{power:70,strength:55,finisher:40,stability:45}},
+           high:{setsAdd:2,targetMul:1.28,capAdd:6,restCap:{power:55,strength:40,finisher:30,stability:35}}},
+    aerobic:{mid:{setsAdd:1,targetMul:1.18,capAdd:6,restCap:{power:65,strength:50,finisher:35,stability:40}},
+             high:{setsAdd:2,targetMul:1.32,capAdd:8,restCap:{power:50,strength:40,finisher:25,stability:30}}}
+  };
+  if(tier==="low") return {system:system,tier:tier,setsAdd:0,targetMul:1,capAdd:0,restCap:null,capped:capped};
+  var d=table[system][tier];
+  if(capped) return {system:system,tier:tier,setsAdd:Math.min(1,d.setsAdd),
+    targetMul:Math.min(d.targetMul,1.15),capAdd:Math.min(d.capAdd,2),
+    restCap:d.restCap,capped:true};
+  return {system:system,tier:tier,setsAdd:d.setsAdd,targetMul:d.targetMul,
+    capAdd:d.capAdd,restCap:d.restCap,capped:false};
+}
 function sportCareStretch(){
   if(state.mode==="custom"&&state.custom.sport==="custom"){
     var r=resolvedCustomSport();
@@ -14092,6 +14184,12 @@ function prescriptionExplain(items){
     /* 專項依據放最前面：課表頁折疊一打開就看到，不用捲 */
     if(csP) text=csP.basisShort+"能量系統："+csP.energy+"；照護："+csP.care+"。 "+text;
   }
+  var edX=state.mode==="custom"?sportEnergyDose(analysis):null;
+  if(edX&&edX.tier!=="low")
+    text+=" 專項劑量依能量系統（"+(sportDose().energy||"")+"）調整："+
+      (edX.tier==="high"?"加強強度組數與次數拉高、休息壓短，密度明顯提高"
+                        :"標準強度組數次數增加、休息縮短")+
+      (edX.system==="power"?"；爆發段休息仍保留到速度不掉為止。":"。");
   var mainRests=main.map(function(it){ return it.rest||0; }).filter(function(r){ return r>0; });
   var restText=mainRests.length?
     (Math.min.apply(null,mainRests)===Math.max.apply(null,mainRests)?
@@ -14312,17 +14410,24 @@ function completeStructure(items,sc){
     var phase=seg==="mobility"?"warmup":seg==="core"?"stability":
       seg==="conditioning"?"finisher":seg==="cooldown"?"cooldown":"strength";
     var rx=prescriptionFor(phase,ex);
+    var edI=state.mode==="custom"?sportEnergyDose(analysis):null;
     var sets=c.minutes<=20?1:2;
     if(state.mode==="custom"&&c.minutes>=45&&seg!=="mobility") sets=3;
+    if(edI&&edI.tier!=="low"&&seg!=="mobility")
+      sets=Math.min(c.level==="beginner"?4:5,sets+(edI.tier==="high"?2:1));
     if(senior||seg==="mobility") sets=1;
     if(seg==="conditioning"&&(hasGoal("cardio")||hasSelectedGoal("walk"))) sets=c.minutes<=10?1:2;
     if(analysis.level>0) sets=Math.min(sets,analysis.caps.maxSets);
-    var target=Math.max(ex.step,Math.round(rx.target*0.85/ex.step)*ex.step);
-    if(ex.unit==="秒") target=clamp(target,15,45);
+    var target=Math.max(ex.step,Math.round(rx.target*0.85*(edI?edI.targetMul:1)/ex.step)*ex.step);
+    if(ex.unit==="秒") target=clamp(target,15,45+(edI?edI.capAdd*2:0));
+    else if(edI) target=Math.min(target,16+edI.capAdd);
     if(analysis.level>0)
       target=clamp(target,ex.step,ex.unit==="秒"?analysis.caps.capSec:analysis.caps.capReps);
     var insertRest=Math.min(seg==="conditioning"?(hasGoal("cardio")?35:45):seg==="core"?45:60,
         c.minutes<=10?(senior?45:35):c.minutes<=15?45:60);
+    if(edI&&edI.restCap)
+      insertRest=Math.min(insertRest,
+        edI.restCap[seg==="conditioning"?"finisher":seg==="core"?"stability":"strength"]);
     if(analysis.level>0&&seg!=="mobility")
       insertRest=Math.max(insertRest,analysis.caps.minRest);
     items.push({id:chosen,target:target,sets:sets,
@@ -14499,7 +14604,9 @@ function completeStructure(items,sc){
      輔助段落填時間；疼痛嚴重或剛受傷才不填，照保守劑量。 */
   var fillSf=ensureSafety(c);
   if(c.minutes>=10&&fillSf.painScore<7&&fillSf.stage!=="acute"){
-    var fillTarget=c.minutes*60*0.98;
+    var edF=state.mode==="custom"?sportEnergyDose(analysis):null;
+    /* 高強度把時間填滿做功，輕鬆留白；密度差異來自做功占比不是拉長休息 */
+    var fillTarget=c.minutes*60*(edF?(edF.capped?0.90:edF.tier==="high"?1.0:edF.tier==="mid"?0.96:0.92):0.98);
     var addFillItem=function(seg){
       var pool=segmentPool(seg), chosen2=null;
       var sp3=analysis.level<2?sportPool():null;
@@ -14516,15 +14623,23 @@ function completeStructure(items,sc){
       var phase2=seg==="conditioning"?"finisher":seg==="mobility"?"warmup":
         (seg==="push"||seg==="pull"||seg==="lower")?"strength":"stability";
       var rx2=prescriptionFor(phase2,ex2);
-      var target2=clamp(Math.round(rx2.target*0.9/ex2.step)*ex2.step,ex2.step,
-        ex2.unit==="秒"?45:16);
+      var target2=clamp(Math.round(rx2.target*0.9*(edF?edF.targetMul:1)/ex2.step)*ex2.step,ex2.step,
+        ex2.unit==="秒"?45+(edF?edF.capAdd*2:0):16+(edF?edF.capAdd:0));
       if(analysis.level>0)
         target2=clamp(target2,ex2.step,
           ex2.unit==="秒"?analysis.caps.capSec:analysis.caps.capReps);
+      var fillSets=analysis.level>=2?Math.min(2,analysis.caps.maxSets):
+          c.minutes>=35?3:c.minutes>=20?2:1;
+      if(edF&&edF.tier!=="low")
+        fillSets=Math.min(c.level==="beginner"?4:5,fillSets+(edF.tier==="high"?2:1));
+      if(analysis.level>0) fillSets=Math.min(fillSets,analysis.caps.maxSets);
+      var fillRest=seg==="conditioning"?45:60;
+      if(edF&&edF.restCap)
+        fillRest=Math.min(fillRest,
+          edF.restCap[seg==="conditioning"?"finisher":"strength"]);
       items.push({id:chosen2,target:target2,
-        sets:analysis.level>=2?Math.min(2,analysis.caps.maxSets):
-          c.minutes>=35?3:c.minutes>=20?2:1,
-        rest:Math.max(seg==="conditioning"?45:60,
+        sets:fillSets,
+        rest:Math.max(fillRest,
           analysis.level>0?analysis.caps.minRest:0),
         rpe:analysis.caps.maxRpe&&analysis.level>=2?analysis.caps.maxRpe:
           seg==="conditioning"?"吃力 6–7":"吃力 5–7",
@@ -14544,8 +14659,9 @@ function completeStructure(items,sc){
       });
     if(analysis.level<2){
       var setCap=senior?(c.level==="support"?2:3):
-        c.level==="beginner"?3:(state.mode==="custom"&&c.minutes>=55?6:
-        state.mode==="custom"&&c.minutes>=35?5:4);
+        c.level==="beginner"?(edF&&edF.tier==="high"?5:edF&&edF.tier==="mid"?4:3)
+        :(state.mode==="custom"&&c.minutes>=55?6:
+        state.mode==="custom"&&c.minutes>=35?5:4)+(edF&&edF.tier==="high"?1:0);
       var fillItems=items.filter(function(it){
         return ["power","lower","push","pull","single","core","conditioning"]
           .indexOf(it.segment)>=0;
@@ -14574,6 +14690,31 @@ function completeStructure(items,sc){
      再逐步減目標量，不動暖身與緩和結構；手動微調在這之後套用，不被覆寫 */
   if(c.minutes>=10){
     var overTarget=c.minutes*60*1.06, guardOver=0;
+    /* 超時先壓休息保密度，不先砍組數次數把高強度打回原形 */
+    var edO=state.mode==="custom"?sportEnergyDose(analysis):null;
+    if(edO&&edO.tier!=="low"){
+      /* 休息下限依能量系統：磷酸原爆發段保留較長休息保品質，
+         間歇／有氧段才壓到最短 */
+      var restFloorOf=function(it){
+        var cap=edO.restCap[it.segment==="power"?"power":
+          it.segment==="conditioning"?"finisher":
+          it.segment==="core"?"stability":"strength"]||45;
+        return Math.max(25,cap-(it.segment==="power"?15:10),
+          analysis.level>0?analysis.caps.minRest:0);
+      };
+      var guardRest=0;
+      while(planTotals(items).totalSec>overTarget&&guardRest++<60){
+        var restCand=items.filter(function(it){
+          return (it.rest||0)>restFloorOf(it)&&
+            ["conditioning","core","single","push","pull","lower","power"]
+            .indexOf(it.segment)>=0;
+        }).sort(function(a,b){
+          return ((b.rest||0)-restFloorOf(b))-((a.rest||0)-restFloorOf(a));
+        })[0];
+        if(!restCand) break;
+        restCand.rest=Math.max(restFloorOf(restCand),restCand.rest-15);
+      }
+    }
     while(planTotals(items).totalSec>overTarget&&guardOver++<80){
       var shrinkCand=items.filter(function(it){
         return it.sets>1&&["conditioning","core","single","push","pull","lower","power"]
@@ -15006,11 +15147,22 @@ function buildCustomPlan(){
       if(analysis.level>0) rx.rest=Math.max(rx.rest,analysis.caps.minRest);
       rx.rpe=dose.rpeMain; rx.tempo=dose.tempo;
       if(analysis.level>0) rx.rest+=(analysis.caps.restAdd||0);
-      /* 專項劑量微調＋強度選擇真的改變組數／休息（不只是次數） */
+      /* 專項能量系統劑量：組數／次數密度與休息依系統＋強度真的拉開 */
+      var ed=state.mode==="custom"?sportEnergyDose(analysis):null;
       if(state.mode==="custom"&&analysis.level<2){
         var sd2=sportDose();
-        rx.rest=clamp(rx.rest+sd2.restAdd,30,180);
-        if(c.intensity>1&&slot<=2) rx.sets=Math.min(4,rx.sets+1);
+        rx.rest=clamp(rx.rest+sd2.restAdd,25,180);
+        if(ed&&ed.tier!=="low"){
+          var setsCap=c.level==="beginner"?4:5;
+          if(analysis.level>0) setsCap=Math.min(setsCap,analysis.caps.maxSets);
+          rx.sets=Math.min(setsCap,rx.sets+(slot<=2?ed.setsAdd:Math.max(1,ed.setsAdd-1)));
+          var restCap=ed.restCap[phase]||ed.restCap.strength;
+          rx.rest=Math.max(25,Math.min(rx.rest,restCap));
+          if(analysis.level>0) rx.rest=Math.max(rx.rest,analysis.caps.minRest);
+          if(ed.tier==="high"&&(phase==="strength"||phase==="power"||phase==="finisher"))
+            rx.rpe=phase==="power"?"吃力 7–8（速度優先，速度掉就停組）"
+              :phase==="finisher"?"吃力 7–9（只能說短句）":"吃力 7–8";
+        }
         if(c.intensity<1&&slot>=3) rx.sets=Math.max(1,rx.sets-1);
       }
       if(analysis.level<2&&hasGoal("power")&&phase==="strength"){
@@ -15021,16 +15173,22 @@ function buildCustomPlan(){
         (sportDose().targetMul):1;
       /* 可用時間每 5 分鐘一格都改變劑量：時間多，次數略增、休息略縮 */
       var minutesMul=1+(c.minutes-20)*0.008;
-      rx.target=Math.round(rx.target*dose.mul*minMul*sportMul*minutesMul/ex.step)*ex.step;
-      rx.rest=clamp(Math.round(rx.rest-(c.minutes-20)*0.5),30,180);
-      if(c.minutes<=10) rx.sets=state.mode==="senior"?Math.min(rx.sets,2):1;
+      rx.target=Math.round(rx.target*dose.mul*minMul*sportMul*minutesMul*
+        (ed?ed.targetMul:1)/ex.step)*ex.step;
+      rx.rest=clamp(Math.round(rx.rest-(c.minutes-20)*0.5),25,180);
+      if(ed&&ed.restCap) rx.rest=Math.min(rx.rest,ed.restCap[phase]||ed.restCap.strength);
+      if(c.minutes<=10)
+        rx.sets=state.mode==="senior"?Math.min(rx.sets,2)
+          :(ed&&ed.tier!=="low")?Math.min(rx.sets,2):1;
       var exCap={lunge:16,squat:20,pushup:12,slrdl:12,row:14,burpee:12,climber:16,skater:16,jack:20,highknee:20}[ex.id]||99;
       if(c.level==="beginner"&&["jack","highknee","burpee","skater","climber"].indexOf(ex.id)>=0)
         exCap=Math.min(exCap,12);
       if(c.level==="beginner"&&ex.id==="pushup") exCap=Math.min(exCap,8);
       if(c.level==="beginner"&&ex.id==="lunge") exCap=Math.min(exCap,12);
-      var capReps=ex.id==="carry"?Math.max(dose.capReps,28):Math.min(dose.capReps,exCap);
-      rx.target=clamp(rx.target,ex.step,ex.unit==="秒"?dose.capSec:capReps);
+      var capReps=ex.id==="carry"?Math.max(dose.capReps,28)
+        :Math.min(dose.capReps+(ed?ed.capAdd:0),exCap+(ed?ed.capAdd:0));
+      rx.target=clamp(rx.target,ex.step,
+        ex.unit==="秒"?dose.capSec+(ed?ed.capAdd*2:0):capReps);
     }else if(phase==="warmup"&&state.mode==="senior"&&(hasSelectedGoal("joint"))){
       rx.sets=2;
     }
@@ -20558,6 +20716,11 @@ function validateRotPower(peakAngVel,peakWristSpeed){
 function angleAt(a,b,c){ return angle3D(a,b,c); }
 function lmVis(lm,i){ var p=lm&&lm[i]; return p?(p.visibility==null?0.8:p.visibility):0; }
 function vis(lm,i){ return lm[i]&&lmVis(lm,i)>0.12; } /* 放寬：部分入鏡／被遮擋的關節也先畫出來、納入判定 */
+/* 繪製門檻比判定嚴：低信心或畫面外的推估點不畫，骨架才不會亂飄 */
+function drawable(lm,i){
+  var p=lm&&lm[i];
+  return p&&lmVis(lm,i)>=0.35&&p.x>-0.04&&p.x<1.04&&p.y>-0.04&&p.y<1.04;
+}
 function sideScore(lm,idxs){
   var sum=0; idxs.forEach(function(i){ sum+=lmVis(lm,i); });
   return idxs.length?sum/idxs.length:0;
@@ -20578,7 +20741,7 @@ function midPoint(a,b){ return {x:(a.x+b.x)/2,y:(a.y+b.y)/2,z:((a.z||0)+(b.z||0)
 function defaultBaseline(){
   return {kneeAngle:172,hipAngle:172,elbowAngle:168,shoulderW:0.38,hipW:0.28,
     torso:0.52,leg:0.82,pelvisYaw:0,thoraxYaw:0,separation:0,ankleRatio:0.9,
-    calfLift:0,headRatio:0.42,calibrated:false};
+    calfLift:0,headRatio:0.30,imgShW:0.42,imgShY:0.35,calibrated:false};
 }
 /* 由一幀 landmark 算校準／判定要用的量測（判定用 world，入鏡檢查用影像座標） */
 function metricsFromLandmarks(lm,wlm){
@@ -20598,9 +20761,12 @@ function metricsFromLandmarks(lm,wlm){
   var hipL=angle3D(wlm[11],wlm[23],wlm[25]), hipR=angle3D(wlm[12],wlm[24],wlm[26]);
   var elbowL=angle3D(wlm[11],wlm[13],wlm[15]), elbowR=angle3D(wlm[12],wlm[14],wlm[16]);
   var imgSh=midPoint(lm[11],lm[12]), imgPel=midPoint(lm[23],lm[24]);
-  var torsoImg=Math.hypot(imgPel.x-imgSh.x,imgPel.y-imgSh.y)||0.25;
+  /* 頭肩距離以肩寬為分母（上半身量測）：半身入鏡時骨盆在畫面外，
+     用軀幹長當分母會被推估的骨盆位置拉走 */
+  var imgShW=Math.abs(lm[12].x-lm[11].x)||0.3;
   return {
-    headRatio:(imgSh.y-lm[0].y)/Math.max(torsoImg,0.08),
+    headRatio:(imgSh.y-lm[0].y)/Math.max(imgShW,0.08),
+    imgShW:imgShW, imgShY:imgSh.y,
     kneeAngle:pickSide(kneeL,kneeR,sc.kneeL,sc.kneeR), kneeL:kneeL, kneeR:kneeR,
     hipAngle:pickSide(hipL,hipR,sc.hipL,sc.hipR), hipL:hipL, hipR:hipR,
     elbowAngle:pickSide(elbowL,elbowR,sc.elbowL,sc.elbowR), elbowL:elbowL, elbowR:elbowR,
@@ -20636,7 +20802,9 @@ function coverageLabel(lm){
 /* 依動作需要的關節組判定：任一組（常是單邊）看得到就過關，
    頭或腳出鏡、單側被遮擋都不擋；出鏡但模型還推估得到的點也算部分可用 */
 function frameQuality(lm,jinfo){
-  var groups=(jinfo&&jinfo.groups&&jinfo.groups.length)?jinfo.groups:[(jinfo&&jinfo.required)||[11,12,23,24]];
+  var upper=!!(session&&upperOnlyFor(session.ex.id));
+  var groups=upper&&UPPER_GROUPS[session.ex.id]?UPPER_GROUPS[session.ex.id]
+    :(jinfo&&jinfo.groups&&jinfo.groups.length)?jinfo.groups:[(jinfo&&jinfo.required)||[11,12,23,24]];
   var best=null;
   groups.forEach(function(g){
     if(!g.length) return;
@@ -20644,7 +20812,8 @@ function frameQuality(lm,jinfo){
     g.forEach(function(i){
       var v=lmVis(lm,i), pt=lm[i];
       sum+=v;
-      if(v>=0.18) present++;
+      /* 半身模式只認真的看得到的點：低信心推估點不算入鏡 */
+      if(v>=(upper?0.35:0.18)) present++;
       if(pt&&pt.x>-0.06&&pt.x<1.06&&pt.y>-0.06&&pt.y<1.06) inFrame++;
     });
     var n=g.length, avg=sum/n, presence=present/n;
@@ -20667,8 +20836,11 @@ function frameQuality(lm,jinfo){
   var quality=Math.round(clamp(0.5*best.avgVis*100+0.3*best.presence*100+0.2*stability,0,100));
   if(session&&!session.hasWorld) quality=Math.max(0,quality-10);
   return {avgVis:best.avgVis,presence:best.presence,inFrame:best.inFrame,stability:stability,
-    quality:quality,coverage:coverageLabel(lm),
-    gateOk:(state.mode==="mind"&&session&&isFloorEx(session.ex.id))
+    quality:quality,coverage:upper?"上半身":coverageLabel(lm),upperOnly:upper,
+    /* 信心同步：半身只用上半身關節算完整度，下半身缺失不扣分；
+       但上半身點本身要夠清楚才判定，不用推估點硬判 */
+    gateOk:upper?best.avgVis>=0.32&&best.presence>=0.5
+      :(state.mode==="mind"&&session&&isFloorEx(session.ex.id))
       ?best.avgVis>=0.14&&best.presence>=0.25
       :best.avgVis>=0.20&&best.presence>=0.34};
   /* 放寬：單邊／部分入鏡、信心偏低也先判定；瑜珈冥想地板遮擋多再放寬 */
@@ -20701,7 +20873,9 @@ function updateQualityUI(){
     hint.textContent="畫面晃了一下，先保持動作，計次不會馬上中斷。";
     hint.classList.remove("warn");
   }else if(q&&!q.gateOk){
-    hint.textContent="現在拍到"+q.coverage+"，還沒拍到"+j.need+"：把手機放低一點或往後一點點就好，不用全身入鏡。";
+    hint.textContent=q.upperOnly
+      ?"半身模式：讓"+j.need+"清楚入鏡就好，腿不用入鏡。"
+      :"現在拍到"+q.coverage+"，還沒拍到"+j.need+"：把手機放低一點或往後一點點就好，不用全身入鏡。";
     hint.classList.add("warn");
   }else if(session.angleMismatch){
     var ang2=angleInfo(session.ex);
@@ -20712,7 +20886,9 @@ function updateQualityUI(){
     hint.textContent="這個裝置的偵測效果有限，計次可能不準；看不清楚時會改用手動計次。";
     hint.classList.add("warn");
   }else{
-    hint.textContent=q?("現在拍到"+q.coverage+"。這個動作看"+j.need+"就夠，可以開始；往後一點、拍得越多會更準。")
+    hint.textContent=(q&&q.upperOnly)
+      ?"半身模式：只看上半身，拍半身就夠，腿不用入鏡。"
+      :q?("現在拍到"+q.coverage+"。這個動作看"+j.need+"就夠，可以開始；往後一點、拍得越多會更準。")
       :("這個動作看"+j.need+"就夠，不用全身入鏡，拍到就可以開始。");
     hint.classList.remove("warn");
   }
@@ -20951,6 +21127,20 @@ function computeSignal(id,lm,wlm,base,kin){
     sig.countMsg=function(e){return e<0.82?"完成！下次折髖幅度再大一點":"做得好，換另一腳！";};
     sig.score=scoreIdeal(0.9,95);
   }
+  else if(id==="thoracic"&&upperOnlyFor(id)){
+    /* 半身：骨盆在畫面外，只看胸廓轉動（肩線 yaw＋肩寬縮窄），不補骨盆 */
+    var dThorU=Math.abs(wrapDeg(mt.thoraxYaw-base.thoraxYaw));
+    var shShrink=(base.calibrated&&base.imgShW)?1-mt.imgShW/base.imgShW:0;
+    sig.rotDeg=dThorU;
+    sig.progress=Math.max(dThorU/((session&&session.rotFullDeg)||16),
+      progressBetween(shShrink,0.04,0.30));
+    sig.rawText="胸口轉動 "+Math.round(dThorU)+"°";
+    sig.startMsg="坐穩，慢慢把胸口轉向一側"; sig.enterMsg="很好，胸口再轉一點點就到位";
+    sig.targetMsg="轉得好，慢慢回到中央"; sig.returnMsg="回到中央才算一次";
+    sig.abortMsg="差一點點就到了！胸口再多轉一點點，再試一次";
+    sig.countMsg=function(e){return e<0.72?"完成！下次胸口再轉多一點點":"做得好！";};
+    sig.score=scoreIdeal(0.8,70);
+  }
   else if(id==="thoracic"){
     var dThor=Math.abs(wrapDeg(mt.thoraxYaw-base.thoraxYaw));
     var dPelv2=Math.abs(wrapDeg(mt.pelvisYaw-base.pelvisYaw));
@@ -21143,7 +21333,8 @@ function computeSignal(id,lm,wlm,base,kin){
       sig.countMsg=function(){return "很好，配合呼吸慢慢來";};
     }else if(id==="seatcatcow"){
       /* 坐姿：以校準時的頭肩距離為基準，開胸抬頭變大、拱背收下巴變小 */
-      sig.progress=progressBetween(mt.headRatio,(base.headRatio||0.42)-0.02,(base.headRatio||0.42)+0.13);
+      sig.progress=(lmVis(lm,0)>=0.35&&lmVis(lm,11)>=0.35&&lmVis(lm,12)>=0.35)
+        ?progressBetween(mt.headRatio,(base.headRatio||0.30)-0.015,(base.headRatio||0.30)+0.09):0;
       sig.rawText="頭與上背起伏";
       sig.startMsg="坐直手扶膝，吸氣胸口打開、頭輕輕抬起";
       sig.enterMsg="很好，胸口再打開一點點"; sig.targetMsg="很好，吐氣拱背、下巴微收";
@@ -21187,27 +21378,67 @@ function computeSignal(id,lm,wlm,base,kin){
         sig.progress=progressBetween(Math.min(mt.kneeL,mt.kneeR),150,75);
       else if(id==="hamstretch")
         sig.progress=progressBetween(Math.min(mt.hipL,mt.hipR),162,100);
-      else if(id==="seathamstretch")
-        sig.progress=progressBetween(Math.min(mt.hipL,mt.hipR),98,68);
-      else if(id==="glutestretch")
-        sig.progress=progressBetween(Math.abs(wlm[27].y-wlm[28].y)/mt.leg,0.04,0.32);
-      else if(id==="hipflexorstretch"||id==="calfstretch")
-        sig.progress=progressBetween(Math.abs((wlm[27].z||0)-(wlm[28].z||0))/mt.leg,0.10,0.55);
+      else if(id==="seathamstretch"||id==="glutestretch"){
+        if(upperOnlyFor(id)){
+          /* 半身：腿在畫面外不推估，改看上半身前傾（肩寬變大＝身體靠近鏡頭、
+             肩膀下沉、頭肩距離縮小），校準時先坐直再前傾 */
+          var widthGain=(base.calibrated&&base.imgShW)?mt.imgShW/base.imgShW:1;
+          sig.progress=Math.max(progressBetween(widthGain,1.03,1.22),
+            base.calibrated?progressBetween(mt.imgShY-(base.imgShY||mt.imgShY),0.015,0.07):0,
+            progressBetween((base.headRatio||0.30)-mt.headRatio,0.01,0.07));
+        }else if(id==="seathamstretch")
+          sig.progress=progressBetween(Math.min(mt.hipL,mt.hipR),98,68);
+        else
+          sig.progress=progressBetween(Math.abs(wlm[27].y-wlm[28].y)/mt.leg,0.04,0.32);
+      }
+      else if(id==="hipflexorstretch"||id==="calfstretch"){
+        if(upperOnlyFor(id)){
+          /* 半身站姿伸展：後腳看不到就不亂判，只確認上半身穩定入鏡停留 */
+          var shLevel=Math.abs(lm[11].y-lm[12].y);
+          sig.progress=(lmVis(lm,11)>=0.35&&lmVis(lm,12)>=0.35)
+            ?(shLevel<0.09?0.85:0.45):0;
+        }else
+          sig.progress=progressBetween(Math.abs((wlm[27].z||0)-(wlm[28].z||0))/mt.leg,0.10,0.55);
+      }
       else if(id==="adductorstretch")
         sig.progress=progressBetween(mt.ankleRatio,1.1,2.3);
-      else if(id==="cheststretch")
-        sig.progress=progressBetween(dist3D(wlm[15],wlm[16])/(mt.shoulderW||0.38),1.1,2.4);
-      else if(id==="shoulderstretch"){
-        var dCross=Math.min(Math.abs(wlm[15].x-wlm[12].x),Math.abs(wlm[16].x-wlm[11].x))/(mt.shoulderW||0.38);
-        sig.progress=clamp((1.15-dCross)/0.85,0,1);
+      else if(id==="cheststretch"){
+        /* 只用真的看得到的手腕：雙手都看到看張開距離，單手看到看離肩距離 */
+        var wrL=lmVis(lm,15)>=0.35, wrR=lmVis(lm,16)>=0.35;
+        if(wrL&&wrR)
+          sig.progress=progressBetween(dist3D(wlm[15],wlm[16])/(mt.shoulderW||0.38),1.1,2.4);
+        else if(wrL||wrR){
+          var wPt=wrL?wlm[15]:wlm[16], sPt=wrL?wlm[11]:wlm[12];
+          sig.progress=progressBetween(dist3D(wPt,sPt)/(mt.shoulderW||0.38),0.7,1.5);
+        }else sig.progress=0;
       }
-      else if(id==="latstretch")
-        sig.progress=progressBetween((mt.shoulderMid.y-Math.min(wlm[15].y,wlm[16].y))/mt.torso,0.1,0.75);
+      else if(id==="shoulderstretch"){
+        var crossVals=[];
+        if(lmVis(lm,15)>=0.35&&lmVis(lm,12)>=0.35)
+          crossVals.push(Math.abs(wlm[15].x-wlm[12].x));
+        if(lmVis(lm,16)>=0.35&&lmVis(lm,11)>=0.35)
+          crossVals.push(Math.abs(wlm[16].x-wlm[11].x));
+        sig.progress=crossVals.length
+          ?clamp((1.15-Math.min.apply(null,crossVals)/(mt.shoulderW||0.38))/0.85,0,1):0;
+      }
+      else if(id==="latstretch"){
+        var upWrists=[];
+        if(lmVis(lm,15)>=0.35) upWrists.push(wlm[15].y);
+        if(lmVis(lm,16)>=0.35) upWrists.push(wlm[16].y);
+        sig.progress=upWrists.length
+          ?progressBetween((mt.shoulderMid.y-Math.min.apply(null,upWrists))/
+            (upperOnlyFor(id)?(mt.shoulderW||0.38)*1.4:mt.torso),0.1,0.75):0;
+      }
       else if(id==="neckstretch")
-        sig.progress=progressBetween(Math.abs(lm[0].x-mt.imgShoulder.x),0.012,0.07);
+        /* 頭偏移以肩寬正規化：半身近拍肩寬大，不用絕對座標門檻 */
+        sig.progress=(lmVis(lm,0)>=0.35&&lmVis(lm,11)>=0.35&&lmVis(lm,12)>=0.35)
+          ?progressBetween(Math.abs(lm[0].x-mt.imgShoulder.x)/Math.max(mt.imgShW,0.08),0.06,0.34):0;
       else if(id==="wriststretch"){
-        var armStraight=Math.max(mt.elbowL,mt.elbowR);
-        sig.progress=progressBetween(armStraight,120,165);
+        var elbowVals=[];
+        if(lmVis(lm,11)>=0.35&&lmVis(lm,13)>=0.35&&lmVis(lm,15)>=0.35) elbowVals.push(mt.elbowL);
+        if(lmVis(lm,12)>=0.35&&lmVis(lm,14)>=0.35&&lmVis(lm,16)>=0.35) elbowVals.push(mt.elbowR);
+        sig.progress=elbowVals.length
+          ?progressBetween(Math.max.apply(null,elbowVals),120,165):0;
       }
       sig.rawText="伸展停留中";
       if(isSideStretchId(id)&&typeof session!=="undefined"&&session&&session.side){
@@ -21292,8 +21523,12 @@ function finishCalibration(partial,quality){
   var c=session.calib;
   var base=defaultBaseline();
   if(c.samples.length>=3){
-    var keys=["kneeAngle","hipAngle","elbowAngle","shoulderW","hipW","torso","leg",
-      "pelvisYaw","thoraxYaw","separation","ankleRatio","calfLift","headRatio"];
+    /* 半身校準只取上半身基準，下半身推估值不進基準 */
+    var keys=upperOnlyFor(session.ex.id)
+      ?["elbowAngle","shoulderW","thoraxYaw","headRatio","imgShW","imgShY"]
+      :["kneeAngle","hipAngle","elbowAngle","shoulderW","hipW","torso","leg",
+        "pelvisYaw","thoraxYaw","separation","ankleRatio","calfLift","headRatio",
+        "imgShW","imgShY"];
     keys.forEach(function(k){
       base[k]=medianOf(c.samples.map(function(m){return m[k];}));
     });
@@ -21327,9 +21562,12 @@ function processCalibration(lm,wlm,quality,now){
   /* 姿勢檢查只看拍得到的部位：上半身、下半身或單邊都可以校準；
      地面動作（棒式／伏地挺身／橋式）直接在起始姿勢靜止也可以 */
   var floorEx=["plank","pushup","bridge","sideplank","bearhold","bridgeadv","inclinepush","pikepush","climber","superman","deadbug","birddog","catcow","russiantwist","hip9090","cooldown"].indexOf(session.ex.id)>=0;
+  var upperCal=upperOnlyFor(session.ex.id);
   var shSeen=sideScore(lm,[11,12])>=0.2, hipSeen=sideScore(lm,[23,24])>=0.2,
       ankSeen=sideScore(lm,[27,28])>=0.2;
-  var postureOk=floorEx
+  var postureOk=upperCal
+    ?(lmVis(lm,0)<0.35||lm[0].y<mt.imgShoulder.y-0.02)
+    :floorEx
     ||(!shSeen||!hipSeen||lm[11].y<lm[23].y-0.03)
      &&(!hipSeen||!ankSeen||lm[23].y<Math.max(lm[27].y,lm[28].y)-0.03);
   if(!postureOk){
@@ -21338,7 +21576,7 @@ function processCalibration(lm,wlm,quality,now){
     return;
   }
   var moved=1, moves=[];
-  if(c.lastPelvis&&hipSeen) moves.push(Math.hypot(mt.imgPelvis.x-c.lastPelvis.x,mt.imgPelvis.y-c.lastPelvis.y));
+  if(!upperCal&&c.lastPelvis&&hipSeen) moves.push(Math.hypot(mt.imgPelvis.x-c.lastPelvis.x,mt.imgPelvis.y-c.lastPelvis.y));
   if(c.lastShoulder&&shSeen) moves.push(Math.hypot(mt.imgShoulder.x-c.lastShoulder.x,mt.imgShoulder.y-c.lastShoulder.y));
   if(moves.length) moved=Math.max.apply(null,moves);
   c.lastPelvis=mt.imgPelvis; c.lastShoulder=mt.imgShoulder;
@@ -21405,8 +21643,10 @@ function onPoseResults(results){
   function py(p){ return oy+p.y*dh; }
   /* 骨架畫粗一點：站在 2 公尺外也要看得清自己的動作；
      與教練示範共用同一套關節點模型（drawJointSkeleton），方便對比 */
+  var upperDraw=upperOnlyFor(session.ex.id);
   drawJointSkeleton(ctx,function(i){
-    return vis(lm,i)?[px(lm[i]),py(lm[i])]:null;
+    if(upperDraw&&i>=23) return null; /* 半身模式不畫下半身推估點 */
+    return drawable(lm,i)?[px(lm[i]),py(lm[i])]:null;
   },1);
   if(session.paused){
     clearNoPerson();
@@ -21419,7 +21659,7 @@ function onPoseResults(results){
 
   var jinfo=judgeOf(session.ex), id=session.ex.id;
   var mt0=metricsFromLandmarks(lm,wlm);
-  session.pelvisTrail.push(mt0.imgPelvis);
+  session.pelvisTrail.push(upperOnlyFor(id)?mt0.imgShoulder:mt0.imgPelvis);
   if(session.pelvisTrail.length>15) session.pelvisTrail.shift();
   var quality=frameQuality(lm,jinfo);
   session.qualityInfo=quality;
@@ -21459,7 +21699,10 @@ function onPoseResults(results){
     noteNoPerson();
     session.phase=calibDone?"lowconf":"calibrating";
     if(calibDone&&isHoldId(id)) session.phase="ready";
-    setFeedback(calibDone
+    setFeedback(quality.upperOnly
+      ?(calibDone?"半身模式：讓"+jinfo.need+"清楚入鏡就好，腿不用入鏡"
+                 :"校準：坐直，讓"+jinfo.need+"入鏡、保持不動一下就好")
+      :calibDone
       ?"現在拍到"+quality.coverage+"，還差"+jinfo.need+"：手機放低一點或往後一點點，拍不到頭或腳沒關係"
       :"校準：現在拍到"+quality.coverage+"，再讓"+jinfo.need+"入鏡、站穩一下就好",true);
     updateQualityUI(); /* 看不清楚先等你調整位置，不自動退回手動；想改手動可從「控制」切換 */
@@ -21741,12 +21984,20 @@ function updateAssessValue(liveVal,liveLabel){
   $("assess-value-num").textContent=isFinite(v)?Math.round(v):"–";
   $("assess-value-unit").textContent=t.unit;
 }
+/* 側面項目：側身時遠側關節本來就被擋，信心只看靠相機那一側，
+   門檻放寬、提示轉身角度，抓不到就手動完成不卡住 */
+var SIDE_ASSESS_IDS=["sidealign","legraise","ankle","ohs"];
+function isSideAssess(t){ return !!t&&SIDE_ASSESS_IDS.indexOf(t.id)>=0; }
 function renderAssessTest(){
   var t=assessTest(), a=state.assess;
   var cat=ASSESS_CATS[t.cat];
   $("assess-cat").textContent=(a.idx+1)+"／"+assessList().length+" · "+cat.name+" · "+t.view+(t.side?"左右":"");
   $("assess-title").textContent=t.name;
-  $("assess-sub").textContent="";
+  $("assess-sub").textContent=isSideAssess(t)
+    ?(t.id==="ohs"?"正面或側身90°都可以 · 抓不到可手動完成"
+                 :"側身90°拍 · 抓不到可手動完成"):"";
+  var manualBtn=$("assess-manual");
+  if(manualBtn) manualBtn.style.display=isSideAssess(t)?"":"none";
   $("assess-progress").innerHTML=assessList().map(function(x,i){
     return '<i class="'+(i<a.idx?"done":i===a.idx?"now":"")+'"></i>';
   }).join("");
@@ -22029,12 +22280,12 @@ function renderAssessReport(){
     if(!c) return '<div class="conf-row"><span class="grow"><b>'+escHtml(row.t.name)+
       '</b><small>滑桿自評，未用相機量測</small></span>'+
       '<span class="conf-chip">自評</span></div>';
-    var lv=confLevel(c.score);
+    var lv=confLevel(c.score,c);
     return '<div class="conf-row"><span class="grow"><b>'+escHtml(row.t.name)+'</b>'+
       '<small>完整度 '+c.complete+' · 角度 '+c.framing+
       (c.light!=null?' · 光線 '+c.light:'')+
       (c.tips&&c.tips.length?'；'+escHtml(c.tips.join("、")):'')+'</small></span>'+
-      '<span class="conf-chip '+lv+'">信心'+confWord(c.score)+' · '+c.score+'</span>'+
+      '<span class="conf-chip '+lv+'">信心'+confWord(c.score,c)+' · '+c.score+'</span>'+
       (lv==="lo"?'<button type="button" class="retest-btn" data-retest="'+row.t.id+'">重測這一項</button>':"")+
       '</div>';
   }).join("");
@@ -22200,7 +22451,7 @@ function drawAssessSkeleton(lm){
   function py(p){ return oy+p.y*dh; }
   /* 與教練示範共用同一套關節點模型（drawJointSkeleton），方便對比 */
   drawJointSkeleton(ctx,function(i){
-    return vis(lm,i)?[px(lm[i]),py(lm[i])]:null;
+    return drawable(lm,i)?[px(lm[i]),py(lm[i])]:null;
   },1);
 }
 function assessMetric(t,lm,wlm){
@@ -22294,28 +22545,52 @@ function assessLight(video){
 }
 function assessConfidence(t,lm,video){
   if(!lm) return null;
-  var visSum=0,inFrame=0;
-  CONF_JOINTS.forEach(function(i){
-    visSum+=lmVis(lm,i);
-    var q=lm[i];
-    if(q&&q.x>0.02&&q.x<0.98&&q.y>0.02&&q.y<0.99) inFrame++;
-  });
-  var complete=Math.round((visSum/CONF_JOINTS.length*0.65+
-    inFrame/CONF_JOINTS.length*0.35)*100);
+  var sideView=isSideAssess(t);
+  var complete;
+  if(sideView){
+    /* 側面只看靠相機那一側的耳–肩–肘–腕–髖–膝–踝，遠側被擋不扣分 */
+    var chains=[[7,11,13,15,23,25,27],[8,12,14,16,24,26,28]];
+    complete=Math.round(Math.max.apply(null,chains.map(function(chain){
+      var vs=0,fr=0;
+      chain.forEach(function(i){
+        vs+=lmVis(lm,i);
+        var q=lm[i];
+        if(q&&q.x>0.01&&q.x<0.99&&q.y>0.01&&q.y<0.99) fr++;
+      });
+      return (vs/chain.length*0.65+fr/chain.length*0.35)*100;
+    })));
+  }else{
+    var visSum=0,inFrame=0;
+    CONF_JOINTS.forEach(function(i){
+      visSum+=lmVis(lm,i);
+      var q=lm[i];
+      if(q&&q.x>0.02&&q.x<0.98&&q.y>0.02&&q.y<0.99) inFrame++;
+    });
+    complete=Math.round((visSum/CONF_JOINTS.length*0.65+
+      inFrame/CONF_JOINTS.length*0.35)*100);
+  }
   /* 入鏡：身體高度佔畫面比例＋水平置中 */
   var topY=lm[0]?lm[0].y:0.1, botY=Math.max(lm[27].y,lm[28].y);
   var bodyH=botY-topY;
   var cx=(lm[11].x+lm[12].x+lm[23].x+lm[24].x)/4;
   var frameScore=100;
-  if(bodyH<0.55) frameScore-=Math.round((0.55-bodyH)*130);
+  var minBodyH=sideView?0.45:0.55;
+  if(bodyH<minBodyH) frameScore-=Math.round((minBodyH-bodyH)*110);
   if(bodyH>0.97) frameScore-=Math.round((bodyH-0.97)*260);
-  frameScore-=Math.round(Math.abs(cx-0.5)*90);
-  /* 角度：正面項目肩寬要夠、側面項目肩寬要窄 */
+  frameScore-=Math.round(Math.abs(cx-0.5)*(sideView?60:90));
+  /* 角度：影像 x/y 正規化基準不同，先乘長寬比還原再比肩寬／軀幹
+     （正面約 0.73、斜45 約 0.51、側面約 0.27，與 viewClassOf 一致） */
   var torso=Math.abs((lm[23].y+lm[24].y)/2-(lm[11].y+lm[12].y)/2)||0.3;
-  var shRatio=Math.abs(lm[12].x-lm[11].x)/torso;
+  var aspect=(video&&video.videoWidth&&video.videoHeight)
+    ?video.videoWidth/video.videoHeight:0.5625;
+  var shRatio=Math.abs(lm[12].x-lm[11].x)*aspect/torso;
   var angleTip="";
-  if(t.view.indexOf("正面")>=0&&shRatio<0.55){ frameScore-=22; angleTip="身體轉正、面對相機"; }
-  if(t.view==="側面"&&shRatio>0.5){ frameScore-=22; angleTip="側身對著相機"; }
+  if(sideView&&t.id!=="ohs"){
+    if(shRatio>0.60){ frameScore-=16; angleTip="側身90°：臉朝側邊、肩膀一前一後"; }
+    else if(shRatio>0.42){ frameScore-=7; angleTip="再轉一點，側身90°對著相機"; }
+  }else if(t.view.indexOf("正面")>=0&&t.id!=="ohs"&&shRatio<0.42){
+    frameScore-=22; angleTip="身體轉正、面對相機";
+  }
   frameScore=clamp(frameScore,0,100);
   var lum=assessLight(video);
   var lightScore=lum==null?null:
@@ -22323,32 +22598,59 @@ function assessConfidence(t,lm,video){
     clamp(78+Math.min(lum-55,215-lum)*0.22,78,100);
   var score=lightScore==null?
     Math.round(complete*0.6+frameScore*0.4):
-    Math.round(complete*0.45+frameScore*0.3+lightScore*0.25);
+    sideView?Math.round(complete*0.5+frameScore*0.25+lightScore*0.25)
+    :Math.round(complete*0.45+frameScore*0.3+lightScore*0.25);
   var tips=[];
-  if(complete<70) tips.push("讓頭到腳都入鏡、手腳不要被遮住");
-  if(bodyH<0.55) tips.push("靠近相機一點");
+  if(angleTip) tips.push(angleTip);
+  if(complete<(sideView?60:70))
+    tips.push(sideView?"讓靠相機那側的耳、肩、髖、踝入鏡就好"
+                      :"讓頭到腳都入鏡、手腳不要被遮住");
+  if(bodyH<minBodyH) tips.push("靠近相機一點");
   else if(bodyH>0.97) tips.push("退後一點，全身入鏡");
   if(Math.abs(cx-0.5)>0.16) tips.push("站到畫面中央");
-  if(angleTip) tips.push(angleTip);
   if(lum!=null&&lum<55) tips.push("光線偏暗，開燈或面向光源");
   if(lum!=null&&lum>215) tips.push("光線太亮，避免背光");
-  return {score:score,complete:complete,framing:frameScore,
+  return {score:score,complete:complete,framing:frameScore,sideView:sideView,
     light:lightScore==null?null:Math.round(lightScore),tips:tips};
 }
-function confLevel(score){ return score>=75?"hi":score>=55?"mid":"lo"; }
-function confWord(score){ return score>=75?"高":score>=55?"中":"低"; }
+/* 側面項目信心門檻放寬：遠側遮擋是角度特性，不是量測失敗 */
+function confLevel(score,conf){
+  var hi=conf&&conf.sideView?68:75, mid=conf&&conf.sideView?45:55;
+  return score>=hi?"hi":score>=mid?"mid":"lo";
+}
+function confWord(score,conf){
+  var lv=confLevel(score,conf);
+  return lv==="hi"?"高":lv==="mid"?"中":"低";
+}
 function showAssessConf(conf){
   var el=$("assess-conf"); if(!el) return;
   if(!conf){ el.hidden=true; return; }
   el.hidden=false;
-  el.innerHTML='<span class="conf-dot conf-'+confLevel(conf.score)+'"></span>'+
-    "量測信心 "+confWord(conf.score)+" · "+conf.score+
+  el.innerHTML='<span class="conf-dot conf-'+confLevel(conf.score,conf)+'"></span>'+
+    "量測信心 "+confWord(conf.score,conf)+" · "+conf.score+
     (conf.tips&&conf.tips.length?'<small>'+escHtml(conf.tips[0])+'</small>':"");
+}
+/* 抓不到就手動完成：關相機、展開抽屜並打開滑桿，不卡在量測畫面 */
+function assessManualComplete(){
+  var t=assessTest(), a=state.assess;
+  stopAssessCamera();
+  setAssessDrawer(false);
+  var sd=t.side?a.side:"S";
+  openSliderKey="assess:"+sd; syncSliderOpenUI();
+  updateAssessValue();
+  $("assess-cam-status").textContent=
+    "已改手動完成：用滑桿填這項，再按「"+$("assess-next").textContent+"」。";
+  var range=$("assess-range-"+sd);
+  if(range) range.focus({preventScroll:true});
 }
 function startAssessCamera(){
   var a=state.assess, status=$("assess-cam-status");
+  var test0=assessTest(), sideView=isSideAssess(test0);
+  var captureMs=sideView?6000:4000; /* 側面多給時間轉身找角度 */
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
-    status.textContent="這個環境無法開啟相機，請用滑桿記錄。"; return;
+    status.textContent="這個環境無法開啟相機，請用滑桿記錄。";
+    $("assess-manual").style.display="";
+    return;
   }
   stopAssessCamera(); /* 連按兩次先關舊串流，避免舊鏡頭沒停、一直亮著 */
   var gen=++assessCamGen;
@@ -22363,76 +22665,107 @@ function startAssessCamera(){
     $("assess-stage").classList.add("cam-on");
     setAssessDrawer(true); /* 相機為主體：控制收起，影像露出七成以上 */
     $("assess-cam-stop").style.display="";
-    status.textContent="相機已開啟：站到畫面中做動作，量測約 4 秒…";
+    status.textContent=sideView
+      ?"側面項目：側身90°對著相機，臉朝側邊、靠相機那側入鏡就好，量測約 6 秒…"
+      :"相機已開啟：站到畫面中做動作，量測約 4 秒…";
     return loadMediaPipe();
   }).then(function(){
     if(!a.stream||gen!==assessCamGen) return;
     a.pose=new window.Pose({locateFile:function(f){ return mpBase+f; }});
+    /* 側面遠側被擋、偵測分數本來就低，門檻放寬才抓得到 */
     a.pose.setOptions({modelComplexity:1,smoothLandmarks:true,
-      minDetectionConfidence:0.35,minTrackingConfidence:0.35});
+      minDetectionConfidence:sideView?0.25:0.35,
+      minTrackingConfidence:sideView?0.25:0.35});
     a.samples=[]; a.confSamples=[]; a.capturing=true;
-    var started=Date.now(), lastSec=-1;
+    var started=Date.now(), lastSec=-1, lastSeenAt=started, hinted=false;
+    function finishCapture(){
+      if(!a.capturing||gen!==assessCamGen) return;
+      a.capturing=false;
+      setAssessDrawer(false); /* 量測完展開控制，看結果、微調滑桿、按下一步 */
+      var confFinal=null;
+      if(a.confSamples&&a.confSamples.length){
+        var cs=a.confSamples.slice().sort(function(x,y){ return x.score-y.score; });
+        confFinal=cs[Math.floor(cs.length/2)]; /* 中位數，避開瞬間遮擋 */
+        var tt=assessTest();
+        a.conf[tt.id+":"+(tt.side?a.side:"S")]=confFinal;
+        showAssessConf(confFinal);
+      }
+      var needSamples=sideView?3:5; /* 側面抓到的幀少，3 幀就採用 */
+      if(a.samples.length>=needSamples){
+        var sorted=a.samples.slice().sort(function(x,y){ return x-y; });
+        var best=sorted[Math.floor(sorted.length*0.85)];
+        var t=assessTest(), sd=t.side?a.side:"S";
+        var range=$("assess-range-"+sd);
+        if(range){ range.value=Math.round(clamp(best,t.min,t.max));
+          $("assess-val-"+sd).textContent=range.value+" "+t.unit; }
+        if(t.side&&sd==="L"){
+          /* 左側量完自動換右側，少按一次選邊 */
+          a.side="R";
+          Array.prototype.forEach.call(document.querySelectorAll("[data-assess-side]"),function(b){
+            b.setAttribute("aria-pressed",b.getAttribute("data-assess-side")==="R"?"true":"false");
+          });
+          updateAssessValue();
+          status.textContent="左側完成"+(confFinal?"（量測信心"+confWord(confFinal.score,confFinal)+"）":"")+
+            "，換右側：再按一次「相機量測」，或用滑桿記錄。";
+        }else{
+          updateAssessValue();
+          var lowAt=sideView?45:55;
+          status.textContent="量測完成"+(confFinal?"（量測信心"+confWord(confFinal.score,confFinal)+" · "+confFinal.score+"）":"")+
+            (confFinal&&confFinal.score<lowAt?"：信心偏低，建議"+(confFinal.tips[0]||"調整站位")+"後重測，或按「手動完成」用滑桿填。":
+             "，可用滑桿微調，再按「"+$("assess-next").textContent+"」。");
+          if(confFinal&&confFinal.score<lowAt) $("assess-manual").style.display="";
+        }
+      }else{
+        /* 抓不到不卡住：直接打開滑桿手動填，報告照常產出 */
+        $("assess-manual").style.display="";
+        var t2=assessTest(), sd2=t2.side?a.side:"S";
+        openSliderKey="assess:"+sd2; syncSliderOpenUI();
+        updateAssessValue();
+        status.textContent=(sideView
+          ?"側面抓不到：先側身90°、臉朝側邊、靠相機那側入鏡再重測；"
+          :"相機觀察不清楚你的動作：請"+(confFinal&&confFinal.tips[0]?confFinal.tips[0]:"往後一點全身入鏡")+"後重測；")+
+          "或直接用滑桿手動完成這一項，不會卡住。";
+      }
+    }
+    /* 模型沒回應也逾時收尾，不無限停在量測中 */
+    setTimeout(finishCapture,captureMs+3500);
     a.pose.onResults(function(res){
       /* 骨架即時疊在全畫面影像上；量測結束後相機還開著也繼續顯示 */
       drawAssessSkeleton(res.poseLandmarks||null);
       if(!a.capturing) return;
       var t0=assessTest();
       if(res.poseLandmarks&&res.poseWorldLandmarks){
+        lastSeenAt=Date.now();
         var confNow=assessConfidence(t0,res.poseLandmarks,$("assess-video"));
         if(confNow){ a.confSamples.push(confNow); showAssessConf(confNow); }
-        var val=assessMetric(t0,res.poseLandmarks,res.poseWorldLandmarks);
+        /* 側面只收信心夠的幀（門檻已放寬），避免亂飄的點污染量測 */
+        var accept=!sideView||(confNow&&confNow.score>=32);
+        var val=accept?assessMetric(t0,res.poseLandmarks,res.poseWorldLandmarks):null;
         if(val!=null&&isFinite(val)){
           a.samples.push(val);
           /* 即時量測數字放大顯示，站在 2 公尺外也看得到 */
-          var remain=Math.max(0,Math.ceil((4000-(Date.now()-started))/1000));
+          var remain=Math.max(0,Math.ceil((captureMs-(Date.now()-started))/1000));
           updateAssessValue(clamp(val,t0.min,t0.max),
             "量測中 "+remain+" 秒"+(t0.side?" · "+(a.side==="L"?"左側":"右側"):""));
           if(remain!==lastSec){
             lastSec=remain;
-            status.textContent="量測中…站到畫面中做動作，還剩約 "+remain+" 秒";
+            status.textContent=sideView
+              ?"量測中…保持側身90°，還剩約 "+remain+" 秒"
+              :"量測中…站到畫面中做動作，還剩約 "+remain+" 秒";
           }
+        }else if(sideView&&confNow&&confNow.tips.length&&!hinted){
+          hinted=true;
+          status.textContent="還沒抓穩："+confNow.tips[0]+"，抓不到可按「手動完成」。";
+          $("assess-manual").style.display="";
         }
+      }else if(Date.now()-lastSeenAt>2500&&!hinted){
+        hinted=true;
+        $("assess-manual").style.display="";
+        status.textContent=sideView
+          ?"還看不到你：側身90°、臉朝側邊、站到畫面中央；抓不到可按「手動完成」。"
+          :"還看不到你：站到畫面中央、全身入鏡；抓不到可按「手動完成」。";
       }
-      if(Date.now()-started>4000){
-        a.capturing=false;
-        setAssessDrawer(false); /* 量測完展開控制，看結果、微調滑桿、按下一步 */
-        var confFinal=null;
-        if(a.confSamples&&a.confSamples.length){
-          var cs=a.confSamples.slice().sort(function(x,y){ return x.score-y.score; });
-          confFinal=cs[Math.floor(cs.length/2)]; /* 中位數，避開瞬間遮擋 */
-          var tt=assessTest();
-          a.conf[tt.id+":"+(tt.side?a.side:"S")]=confFinal;
-          showAssessConf(confFinal);
-        }
-        if(a.samples.length>=5){
-          var sorted=a.samples.slice().sort(function(x,y){ return x-y; });
-          var best=sorted[Math.floor(sorted.length*0.85)];
-          var t=assessTest(), sd=t.side?a.side:"S";
-          var range=$("assess-range-"+sd);
-          if(range){ range.value=Math.round(clamp(best,t.min,t.max));
-            $("assess-val-"+sd).textContent=range.value+" "+t.unit; }
-          if(t.side&&sd==="L"){
-            /* 左側量完自動換右側，少按一次選邊 */
-            a.side="R";
-            Array.prototype.forEach.call(document.querySelectorAll("[data-assess-side]"),function(b){
-              b.setAttribute("aria-pressed",b.getAttribute("data-assess-side")==="R"?"true":"false");
-            });
-            updateAssessValue();
-            status.textContent="左側完成"+(confFinal?"（量測信心"+confWord(confFinal.score)+"）":"")+
-              "，換右側：再按一次「相機量測」，或用滑桿記錄。";
-          }else{
-            updateAssessValue();
-            status.textContent="量測完成"+(confFinal?"（量測信心"+confWord(confFinal.score)+" · "+confFinal.score+"）":"")+
-              (confFinal&&confFinal.score<55?"：信心偏低，建議"+(confFinal.tips[0]||"調整站位")+"後重測，或用滑桿記錄。":
-               "，可用滑桿微調，再按「"+$("assess-next").textContent+"」。");
-          }
-        }else{
-          updateAssessValue();
-          status.textContent="相機觀察不清楚你的動作（量測信心低），請"+
-            (confFinal&&confFinal.tips[0]?confFinal.tips[0]:"往後一點全身入鏡")+
-            "後重測，或改用滑桿記錄。";
-        }
-      }
+      if(Date.now()-started>captureMs) finishCapture();
     });
     var poseBusy=false;
     (function loop(){
@@ -22445,8 +22778,10 @@ function startAssessCamera(){
     })();
   }).catch(function(err){
     if(gen!==assessCamGen) return; /* 已被新的開啟／關閉取代，不蓋掉目前狀態 */
-    status.textContent="相機無法開啟（"+(err&&err.name?err.name:"錯誤")+"），請用滑桿記錄，一樣可以產出報告。";
+    status.textContent="相機無法開啟（"+(err&&err.name?err.name:"錯誤")+"），請按「手動完成」用滑桿記錄，一樣可以產出報告。";
+    $("assess-manual").style.display="";
     stopAssessCamera();
+    setAssessDrawer(false);
   });
 }
 function initAssess(){
@@ -22492,6 +22827,7 @@ function initAssess(){
     setAssessDrawer(!$("assess-drawer").classList.contains("collapsed"));
   });
   $("assess-cam").addEventListener("click",startAssessCamera);
+  $("assess-manual").addEventListener("click",assessManualComplete);
   $("assess-cam-stop").addEventListener("click",function(){
     stopAssessCamera(); updateAssessValue();
     $("assess-cam-status").textContent="相機已關閉，可用滑桿記錄。";
